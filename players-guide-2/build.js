@@ -48,7 +48,7 @@ const cover = `
 <section class="page c7">
   <div class="c7-tag">- 己の才能を証明せよ -</div>
   <div class="c7-pg">PLAYER'S GUIDE</div>
-  <div class="c7-date">2027.01.30-31 <span>SAT-SUN</span></div>
+  <div class="c7-date">2027.02.27-28 <span>SAT-SUN</span></div>
   <div class="c7-title"><img src="${img('title.png')}" alt=""><div class="city">FUKUOKA</div></div>
   <div class="c7-foot"><div><span class="pill">VENUE</span>${D.event.venue}<small>${D.event.address}</small></div><div class="org">${D.event.org}</div></div>
 </section>`;
@@ -139,7 +139,7 @@ ${t.day2 ? `
 const TABLE = img('table.png');
 const rules = `
 <section class="page">
-  ${header('SIX TEAM MATCH RULES', '軍団戦のルール &nbsp;/&nbsp; 1/31 sun 11:00 START')}
+  ${header('SIX TEAM MATCH RULES', '軍団戦のルール &nbsp;/&nbsp; 2/28 sun 11:00 START')}
   <div class="flow">
     <div class="st"><div class="no">STEP 1</div><div class="pile big"><i style="bottom:0px"></i><i style="bottom:7px"></i><i style="bottom:14px"></i><i style="bottom:21px"></i><i style="bottom:28px"></i><i style="bottom:35px"></i><i style="bottom:42px"></i><i style="bottom:49px"></i><i style="bottom:56px"></i></div><div class="v">180,000</div><div class="t">チームスタック<br><small>6人の共有財産</small></div></div>
     <div class="ar"><div>引き出す</div><b>10BB以上</b><span>→</span></div>

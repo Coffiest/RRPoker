@@ -30,14 +30,14 @@ for (const line of fs.readFileSync(path.join(__dirname, 'blinds.txt'), 'utf8').s
   } else blinds[cur].push(t.split('/').map(Number));
 }
 
-const days = { d1: { label: '1/30', dow: 'sat' }, d2: { label: '1/31', dow: 'sun' } };
+const days = { d1: { label: '2/27', dow: 'sat' }, d2: { label: '2/28', dow: 'sun' } };
 const sf = (student, adult) => ({ student, adult });
 
 module.exports = {
   event: {
     edition: '#2',
     city: 'FUKUOKA',
-    date: '2027.01.30-31',
+    date: '2027.02.27-28',
     venue: 'eスタジアムコミュニティハウス福岡', // 会場未定。決まったらここを直す
     address: '福岡県福岡市中央区薬院4丁目2-11',
     facilityFee: 1000,
