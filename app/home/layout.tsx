@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import PcSidebar from '@/components/PcSidebar'
+import WhatsNew from '@/components/WhatsNew'
 import { auth, db } from '@/lib/firebase'
 import { doc, getDoc } from 'firebase/firestore'
 
@@ -10,6 +11,8 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
   const router = useRouter()
   const pathname = usePathname() ?? ''
   const [ready, setReady] = useState(false)
+  // 新機能のお知らせ(lib/whatsNew.ts)に使う、アカウントの情報
+  const [me, setMe] = useState<{ uid: string; role: string | null; seen: string[]; createdAtMs: number | null } | null>(null)
 
   useEffect(() => {
     const unsub = auth.onAuthStateChanged(async (user) => {
@@ -28,6 +31,12 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
         router.replace('/onboarding/user/name')
         return
       }
+      setMe({
+        uid: user.uid,
+        role: typeof data?.role === 'string' ? data.role : null,
+        seen: Array.isArray(data?.whatsNewSeen) ? data.whatsNewSeen : [],
+        createdAtMs: data?.createdAt?.toMillis?.() ?? null,
+      })
       setReady(true)
     })
     return () => unsub()
@@ -46,6 +55,7 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
     <div className="a-app-bg pc-shell">
       <PcSidebar variant={variant} />
       {children}
+      {me && <WhatsNew uid={me.uid} role={me.role} seen={me.seen} createdAtMs={me.createdAtMs} />}
     </div>
   )
 }

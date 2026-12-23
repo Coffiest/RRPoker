@@ -15,8 +15,7 @@ export default function VerifyEmailPage() {
   const [messageType, setMessageType] = useState<"ok" | "err" | "">("")
   const [checking, setChecking] = useState(false)
   const [resending, setResending] = useState(false)
-  const [orbPhase, setOrbPhase] = useState(0)
-  const animRef = useRef<number | null>(null)
+  const orbPhase = 0
 
   useEffect(() => {
     const user = auth.currentUser
@@ -30,12 +29,8 @@ export default function VerifyEmailPage() {
   }, [cooldown])
 
   // ambient orb
-  useEffect(() => {
-    let t = 0
-    const tick = () => { t += 0.007; setOrbPhase(t); animRef.current = requestAnimationFrame(tick) }
-    animRef.current = requestAnimationFrame(tick)
-    return () => { if (animRef.current) cancelAnimationFrame(animRef.current) }
-  }, [])
+  // 背景のにじみは動かさない(電池対策・2026-12-23)。以前は毎コマ(rAF)状態を書き換え、
+  // 画面全体を 1 秒に 60 回作り直して配置し直していた(docs/BATTERY.md)。
 
   const handleResend = async () => {
     const user = auth.currentUser

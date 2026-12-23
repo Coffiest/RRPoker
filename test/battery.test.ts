@@ -2,6 +2,9 @@
  * 電池を減らす書き方が紛れ込まないかの検査(オーナー指示・2026-11-16。決まりは docs/BATTERY.md と CLAUDE.md)。
  * - ずっと動き続けるアニメ(infinite)は、決めた例外だけ
  * - 1 秒より短い間隔の setInterval は使わない
+ * - requestAnimationFrame(毎コマ動く)は、決めたファイルだけ(2026-12-23 追加)。
+ *   ログイン・登録などの画面で、背景のにじみを動かすために毎コマ状態を書き換え、画面全体を 1 秒に 60 回作り直していた。
+ *   CSS の infinite も setInterval も使わないので、上の 2 つの検査では見つからなかった。
  */
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -30,7 +33,25 @@ const ALLOW = [
   /breatheGold|goldDotPulse|shimmer 2\.4s/,                                             // 使っていない定義(class が無い)
 ]
 
+// requestAnimationFrame を使ってよいファイル(どれも、指で動かしている間・数百ミリ秒の動き・カメラを使っている間だけ)。
+// 新しく足すときは、止まる条件があることを確かめてから理由を書いて足す。
+const RAF_ALLOW: Record<string, string> = {
+  'components/AppleSheet.tsx': '下から出る画面のばね。止まったら止める',
+  'components/MergeBoard.tsx': '並べ替えで指を動かしている間だけ',
+  'components/PlayerBottomNav.tsx': '最初の 2 コマだけ(動きを付ける準備)',
+  'components/StoreBottomNav.tsx': '最初の 2 コマだけ(動きを付ける準備)',
+  'app/components/QRScanner.tsx': 'カメラで QR を読んでいる間だけ(0.1 秒に 1 回読む)',
+  'app/home/page.tsx': '数字のカウントアップ(progress < 1 の間だけ)',
+}
+
 describe('電池', () => {
+  it('requestAnimationFrame は決めたファイルだけ', () => {
+    const bad = files
+      .filter(f => /requestAnimationFrame\s*\(/.test(readFileSync(f, 'utf8')))
+      .map(f => f.replace(/\\/g, '/'))
+      .filter(f => !(f in RAF_ALLOW))
+    expect(bad).toEqual([])
+  })
   it('ずっと動くアニメは例外だけ', () => {
     const bad: string[] = []
     for (const f of files) {

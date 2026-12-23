@@ -1167,8 +1167,9 @@ html.pc .pc-only { display: flex !important }
 html.pc .pc-hide { display: none !important }
 /* PC 版だけに出すもの(店舗ホームの TIMER / TIMER · SPLIT)。スマホでは隠す。 */
 html:not(.pc) .pc-show { display: none !important }
-/* スマホでは TIMER が無いので、残り 3 つのうち最後(PAY OUT)を横いっぱいにして段を揃える。 */
-html:not(.pc) .tc-actions > :last-child { grid-column: 1 / -1 }
+/* 店舗ホームのトナメ制御カードのボタン。スマホは ADJUST・PLAYERS・終了時刻を設定・PAY OUT の 2×2。
+   PC は TIMER が増えて 5 つなので、最後(PAY OUT)を横いっぱいにして段を揃える(2026-12-23)。 */
+html.pc .tc-actions > :last-child { grid-column: 1 / -1 }
 html:not(.pc) .tc-split-row { justify-content: center }
 
 html.pc .pc-shell { padding-left: 248px }
