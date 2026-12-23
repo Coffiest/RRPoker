@@ -30,14 +30,13 @@ export default function LoginPage() {
   const [success, setSuccess] = useState(false)
   const [scrollY, setScrollY] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [orbPhase, setOrbPhase] = useState(0)
+  const orbPhase = 0
   const [adminModalOpen, setAdminModalOpen] = useState(false)
   const [adminPw, setAdminPw] = useState("")
   const [adminError, setAdminError] = useState("")
   const [adminLoading, setAdminLoading] = useState(false)
 
 
-  const animRef = useRef<number | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrollY(window.scrollY)
@@ -51,16 +50,8 @@ export default function LoginPage() {
   }, [menuOpen])
 
   // ── Orb ambient animation ──
-  useEffect(() => {
-    let t = 0
-    const tick = () => {
-      t += 0.008
-      setOrbPhase(t)
-      animRef.current = requestAnimationFrame(tick)
-    }
-    animRef.current = requestAnimationFrame(tick)
-    return () => { if (animRef.current) cancelAnimationFrame(animRef.current) }
-  }, [])
+  // 背景のにじみは動かさない(電池対策・2026-12-23)。以前は毎コマ(rAF)状態を書き換え、
+  // 画面全体を 1 秒に 60 回作り直して配置し直していた(docs/BATTERY.md)。
 
   // ログイン中に利用停止になった人は、AuthGuard がここへ戻す(?banned=1)。
   useEffect(() => {

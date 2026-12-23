@@ -33,7 +33,7 @@ export default function RegisterPage() {
 
   const [scrollY, setScrollY] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [orbPhase, setOrbPhase] = useState(0)
+  const orbPhase = 0
   const [step, setStep] = useState<'form' | 'sent'>('form')
 
   // パスワード強度
@@ -49,7 +49,6 @@ export default function RegisterPage() {
   const pwMatch = confirmPassword.length > 0 && password === confirmPassword
   const pwMismatch = confirmPassword.length > 0 && password !== confirmPassword
 
-  const animRef = useRef<number | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrollY(window.scrollY)
@@ -62,16 +61,8 @@ export default function RegisterPage() {
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
-  useEffect(() => {
-    let t = 0
-    const tick = () => {
-      t += 0.007
-      setOrbPhase(t)
-      animRef.current = requestAnimationFrame(tick)
-    }
-    animRef.current = requestAnimationFrame(tick)
-    return () => { if (animRef.current) cancelAnimationFrame(animRef.current) }
-  }, [])
+  // 背景のにじみは動かさない(電池対策・2026-12-23)。以前は毎コマ(rAF)状態を書き換え、
+  // 画面全体を 1 秒に 60 回作り直して配置し直していた(docs/BATTERY.md)。
 
   const handleRegister = async () => {
     if (!email || !password || !confirmPassword) { setError('すべての項目を入力してください'); return }

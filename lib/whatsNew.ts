@@ -1,0 +1,72 @@
+/**
+ * 新機能のお知らせ(オーナー指定・2026-12-23)。
+ *
+ * アプデのたびに、ここの RELEASES の先頭に 1 つ足す(CLAUDE.md の「新機能のお知らせ」)。
+ * - 足したあと最初にアプリ(ホーム)を開いたときに 1 度だけ、まとめてポップアップで出す(components/WhatsNew.tsx)。
+ * - 見た印はアカウントに残す(users/{uid}.whatsNewSeen)。別の端末で開いても二度は出ない。端末にも写しを持つ。
+ * - audience: 'store' は店舗アカウント(role === 'store')だけ、'player' はプレイヤーだけ、'all' は全員。
+ * - アカウントを作る前のお知らせは出さない(date がアカウントの作成日より前)。
+ * - id は一度出したら変えない(変えると、もう一度出てしまう)。
+ */
+export type Audience = 'all' | 'store' | 'player'
+
+export type Release = {
+  /** 変えない ID */
+  id: string
+  /** 出した日 YYYY-MM-DD */
+  date: string
+  audience: Audience
+  title: string
+  items: { title: string; body: string }[]
+}
+
+export const RELEASES: Release[] = [
+  {
+    id: '2026-12-23-fit-end',
+    date: '2026-12-23',
+    audience: 'store',
+    title: '終了時刻までに終わらせる',
+    items: [
+      {
+        title: '「終了時刻を設定」ボタン',
+        body: 'ホームのトナメ制御カード、PAY OUT の左に追加しました。RC ブレイクが終わると押せます。',
+      },
+      {
+        title: '終わってほしい時刻から、ブラインドを自動で作り直す',
+        body: '「あと○分」か「○時○分まで」を入れると、ヘッズのアベレージが 7BB 以下になるレベルまでに間に合うよう、次のレベルから先の時間を作り直します。序盤は長め・終盤は短め。確定する前に 1 レベルずつ見比べて直せます。',
+      },
+    ],
+  },
+  {
+    id: '2026-12-23-battery',
+    date: '2026-12-23',
+    audience: 'all',
+    title: '電池の減りと発熱を抑えました',
+    items: [
+      {
+        title: 'ログイン・登録の画面で電池が減りにくく',
+        body: '背景の飾りが画面を 1 秒に 60 回描き直し続けていたのを止めました。開いたままでもスマホが熱くなりにくくなります。',
+      },
+    ],
+  },
+]
+
+export const SEEN_KEY = 'rrpoker.whatsNewSeen'
+
+/** まだ見ていない、その人向けのお知らせ(新しい順)。 */
+export function unseenReleases(opts: { role?: string | null; seen: string[]; createdAtMs?: number | null; releases?: Release[] }): Release[] {
+  const list = opts.releases ?? RELEASES
+  const seen = new Set(opts.seen)
+  const isStore = opts.role === 'store'
+  return list.filter(r => {
+    if (seen.has(r.id)) return false
+    if (r.audience === 'store' && !isStore) return false
+    if (r.audience === 'player' && isStore) return false
+    if (opts.createdAtMs) {
+      // アカウントを作った日より前のお知らせは出さない(作った日と同じ日は出す)
+      const end = new Date(`${r.date}T23:59:59`).getTime()
+      if (Number.isFinite(end) && end < opts.createdAtMs) return false
+    }
+    return true
+  })
+}

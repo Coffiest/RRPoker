@@ -26,6 +26,8 @@ import { autoStartTournament, isAutoStartDue } from "@/lib/autoStart"
 import MergeBoard, { MAX_MERGE, MergeGrip, type MergeItem } from "@/components/MergeBoard"
 import { createPortal } from "react-dom"
 import AppleSheet from "@/components/AppleSheet"
+import FitEndTimeSheet from "@/components/FitEndTimeSheet"
+import { rcBreakIndex } from "@/lib/endEstimate"
 import BlindLevelEditor, { type Level } from "@/components/BlindLevelEditor"
 import { computeLiveLevelState, type TimerLevel } from "@/lib/timerCompute"
 import { ensureClockCalibrated, getServerNow } from "@/lib/serverClock"
@@ -99,6 +101,34 @@ function getLiveLevelState(t: any) {
     levels,
     t.timerRunning ?? false,
     getServerNow()
+  )
+}
+
+/**
+ * 「終了時刻を設定」ボタン(オーナー指定・2026-12-23)。PAY OUT の左隣。
+ * RC ブレイクが終わるまでは灰色で押せず「RC後に押せます」。RC 後は他のボタンと同じ金。
+ * RC ブレイクの無い大会は、タイマーが始まっていれば押せる。
+ */
+function FitEndButton({ t, onOpen, compact }: { t: any; onOpen: () => void; compact?: boolean }) {
+  const levels: any[] = Array.isArray(t.customBlindLevels) && t.customBlindLevels.length > 0 ? t.customBlindLevels : DEFAULT_BLIND_LEVELS
+  const rc = rcBreakIndex(levels)
+  const started = t.levelStartedAtMs !== null || (t.currentLevelIndex ?? 0) > 0
+  const live = getLiveLevelState(t)
+  const ready = started && (rc === null || live.levelIndex > rc)
+  const size = compact ? 13 : 14
+  if (!ready) {
+    return (
+      <button type="button" className="action-btn" disabled aria-disabled
+        style={{ flexDirection: 'column', gap: 0, background: '#E5E5EA', color: 'var(--label2)', border: 'none', cursor: 'default', lineHeight: 1.2, ...(compact ? { height: 36, fontSize: 11 } : {}) }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><FiClock size={size}/> 終了時刻を設定</span>
+        <span style={{ fontSize: 9, fontWeight: 500, color: 'var(--label2)' }}>{started ? 'RC後に押せます' : 'スタート後・RC後に押せます'}</span>
+      </button>
+    )
+  }
+  return (
+    <button type="button" className="action-btn btn-gold" onClick={onOpen} style={compact ? { height: 36, fontSize: 11 } : undefined}>
+      <FiClock size={size}/> 終了時刻を設定
+    </button>
   )
 }
 
@@ -403,6 +433,8 @@ export default function StorePage() {
   const [activeTournaments, setActiveTournaments] = useState<any[]>([])
   const [showPlayerModal, setShowPlayerModal] = useState<string | null>(null)
   const [showPrizeModal, setShowPrizeModal] = useState<string | null>(null)
+  // 「終了時刻までに終わらせる」(components/FitEndTimeSheet.tsx。2026-12-23)
+  const [fitEndId, setFitEndId] = useState<string | null>(null)
   const [activeTab, setActiveTab] = useState<"in" | "out">("in")
   const [storePlayersPage, setStorePlayersPage] = useState(1)
   const pageSize = 10
@@ -1323,6 +1355,7 @@ export default function StorePage() {
           <button className="action-btn btn-gold" onClick={() => setShowPlayerModal(t.id)}>
             <FiUsers size={14}/> Players
           </button>
+          <FitEndButton t={t} onOpen={() => setFitEndId(t.id)} />
           <button className="action-btn btn-gold" onClick={() => setShowPrizeModal(t.id)} disabled={t.status !== "active"} style={{ opacity: t.status !== "active" ? 0.4 : 1 }}>
             <FiDollarSign size={14}/> Pay Out
           </button>
@@ -1435,9 +1468,10 @@ export default function StorePage() {
               {/* 大会名の下に、開始・RC・終了 */}
               <ClockLine t={t} style={{ margin: '0 0 0 4px' }} />
               {/* 単体のカードと同じ操作 */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 8 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8, marginTop: 8 }}>
                 <button className="action-btn btn-gold" style={{ height: 36, fontSize: 11 }} onClick={() => openAdjustModal(t.id, getLiveLevelState(t).remainingSec, (t.customBlindLevels && t.customBlindLevels.length > 0) ? t.customBlindLevels : presetMap[t.blindPresetId]?.levels ?? null)}><FiEdit2 size={13}/> ADJUST</button>
                 <button className="action-btn btn-gold" style={{ height: 36, fontSize: 11 }} onClick={() => setShowPlayerModal(t.id)}><FiUsers size={13}/> PLAYERS</button>
+                <FitEndButton t={t} compact onOpen={() => setFitEndId(t.id)} />
                 <button className="action-btn btn-gold" style={{ height: 36, fontSize: 11 }} onClick={() => setShowPrizeModal(t.id)}><FiDollarSign size={13}/> PAY OUT</button>
               </div>
               </div>
@@ -1654,6 +1688,13 @@ export default function StorePage() {
       </AppleSheet>
 
       {showPlayerModal && <PlayerManageModal tournamentId={showPlayerModal} storeId={storeId} balanceGroupId={store?.balanceGroupId ?? storeId ?? undefined} chipUnit={store?.chipUnitLabel} chipUnitBefore={store?.chipUnitBefore} onClose={() => setShowPlayerModal(null)} />}
+      {(() => {
+        const ft = fitEndId ? activeTournaments.find(x => x.id === fitEndId) : null
+        if (!ft || !storeId) return null
+        return <FitEndTimeSheet open onClose={() => setFitEndId(null)} storeId={storeId} t={ft}
+          levels={levelsOf(ft, presetMap[ft.blindPresetId]?.levels) as any}
+          getLive={() => { const x = activeTournaments.find(y => y.id === ft.id) ?? ft; return getLiveLevelState(x) }} />
+      })()}
       {showPrizeModal && <PrizeDistributeModal tournamentId={showPrizeModal} storeId={storeId} balanceGroupId={store?.balanceGroupId ?? storeId ?? undefined} chipUnit={store?.chipUnitLabel} chipUnitBefore={store?.chipUnitBefore} onClose={() => setShowPrizeModal(null)} />}
       <ConfirmDialog request={confirmReq} onClose={() => setConfirmReq(null)} />
       {historyPlayerId && balGroupId && <PlayerHistoryModal playerId={historyPlayerId} storeId={balGroupId} storeIds={historyStoreIds} playerName={storePlayers.find(p => p.id === historyPlayerId)?.name} chipUnit={store?.chipUnitLabel} chipUnitBefore={store?.chipUnitBefore} onClose={() => setHistoryPlayerId(null)} />}
