@@ -61,7 +61,7 @@ export default function DealerConfirmSheet({
     <div
       style={{
         position: 'fixed', inset: 0, zIndex: 300,
-        background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)',
+        background: 'rgba(0,0,0,0.45)',
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24,
       }}
       onClick={busy ? undefined : onCancel}
@@ -72,7 +72,7 @@ export default function DealerConfirmSheet({
         style={{
           transform: 'rotate(180deg)',
           width: '100%', maxWidth: 340,
-          background: 'var(--paper)', borderRadius: 34, overflow: 'hidden',
+          background: 'var(--lg-sheet)', backdropFilter: 'blur(26px) saturate(190%) brightness(1.25)', WebkitBackdropFilter: 'blur(26px) saturate(190%) brightness(1.25)', borderRadius: 34, overflow: 'hidden',
           boxShadow: '0 18px 50px rgba(0,0,0,0.28)',
         }}
       >
@@ -91,7 +91,7 @@ export default function DealerConfirmSheet({
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 16 }}>
             <div style={{
               width: 38, height: 38, borderRadius: 999, overflow: 'hidden', flexShrink: 0,
-              background: '#F6F1DE', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              background: 'var(--well)', display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               {playerIconUrl
                 ? <img src={playerIconUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />

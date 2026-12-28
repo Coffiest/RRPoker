@@ -1353,7 +1353,7 @@ export default function StorePage() {
         {/* Timer controls(PC で横に並べたとき、カードの下端にそろえる) */}
         <div className="pc-push-bottom" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'clamp(8px, 4vw, 16px)', paddingTop: 16, borderTop: '1px solid var(--hairline)' }}>
           <button className="timer-btn" aria-label="前のレベル" onClick={() => prevLevel(t.id)}
-            style={{ width: 44, height: 44, borderRadius: '50%', background: '#fff', border: '1px solid #A8A18A' }}
+            style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--lg-chip)', border: 'none', boxShadow: 'var(--lg-rim), 0 3px 10px -4px rgba(58,50,16,0.4)' }}
           ><FiSkipBack size={17} style={{ color: 'var(--label)' }}/></button>
 
           <button className="timer-btn" aria-label={timerRunning[t.id] ? "一時停止" : "再生"} onClick={() => toggleTimer(t.id)}
@@ -1363,12 +1363,12 @@ export default function StorePage() {
           </button>
 
           <button className="timer-btn" aria-label="次のレベル" onClick={() => nextLevel(t.id)}
-            style={{ width: 44, height: 44, borderRadius: '50%', background: '#fff', border: '1px solid #A8A18A' }}
+            style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--lg-chip)', border: 'none', boxShadow: 'var(--lg-rim), 0 3px 10px -4px rgba(58,50,16,0.4)' }}
           ><FiSkipForward size={17} style={{ color: 'var(--label)' }}/></button>
 
           {/* 拡大はスマホ版だけ。PC 版は上の TIMER を使う(オーナー指定)。 */}
           <button className="timer-btn pc-hide" aria-label="タイマーを拡大表示" onClick={() => setExpandedTimerId(t.id)}
-            style={{ width: 44, height: 44, borderRadius: '50%', background: '#fff', border: '1px solid #A8A18A' }}
+            style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--lg-chip)', border: 'none', boxShadow: 'var(--lg-rim), 0 3px 10px -4px rgba(58,50,16,0.4)' }}
           ><FiMaximize2 size={16} style={{ color: 'var(--label)' }}/></button>
         </div>
         </div>
@@ -1403,7 +1403,7 @@ export default function StorePage() {
   // ── 合体したタイマーのカード(2〜4 分割) ──
   const renderGroupCard = (ids: string[], gripProps: React.HTMLAttributes<HTMLElement>) => {
     const ts = ids.map(id => activeTournaments.find(x => x.id === id)).filter(Boolean) as any[]
-    const smallBtn: React.CSSProperties = { width: 38, height: 38, borderRadius: '50%', background: '#fff', border: '1px solid #A8A18A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }
+    const smallBtn: React.CSSProperties = { width: 38, height: 38, borderRadius: '50%', background: 'var(--lg-chip)', border: 'none', boxShadow: 'var(--lg-rim), 0 3px 10px -4px rgba(58,50,16,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }
     return (
       <div className="ios-card con-live-panel pc-fill" style={{ overflow: 'hidden' }}>
         <div className="pc-fill-inner" style={{ padding: '16px 16px 16px', position: 'relative', zIndex: 1 }}>
@@ -1501,11 +1501,11 @@ export default function StorePage() {
         .d4  { animation-delay:.27s; }
         .d5  { animation-delay:.33s; }
 
-        /* 面は紙の質感(.tx-paper と同じ画像)と細い線。上端の線は使わない(CLAUDE.md) */
+        /* 面はガラス(--paper)。上端の線は使わない(CLAUDE.md) */
         .ios-card {
           position:relative; overflow:hidden; border-radius:20px;
-          background:url(/textures/paper.webp) 0 0 / 128px 128px #fff;
-          box-shadow:0 0 0 1px var(--hairline), 0 1px 2px rgba(58,50,16,0.05), 0 12px 24px -16px rgba(58,50,16,0.22);
+          background:var(--paper);
+          box-shadow:var(--card-shadow);
         }
         /* 見出しは二重スラッシュ付きの等幅。下の罫が左から引かれる。 */
         .section-hd {
@@ -1537,12 +1537,12 @@ export default function StorePage() {
 
         /* 主ボタン。黄色い革の粒に白い文字 */
         .btn-gold { background:var(--fill-key); color:#fff; }
-        /* 大会カードの中の操作は、線だけの静かなボタン。1枚のカードで塗るのは再生だけ */
+        /* 大会カードの中の操作は、色の無いガラスのボタン。1枚のカードで塗るのは再生だけ */
         .tc-actions .action-btn, .tc-mini .action-btn {
-          background:transparent; color:var(--label); box-shadow:inset 0 0 0 1px #A8A18A; min-width:0; padding:0 8px;
+          background:var(--lg-chip); color:var(--label); box-shadow:var(--lg-rim), 0 4px 12px -6px rgba(58,50,16,0.4); min-width:0; padding:0 8px;
           letter-spacing:.04em; font-size:12.5px; white-space:nowrap;
         }
-        .tc-actions .action-btn:disabled, .tc-mini .action-btn:disabled { box-shadow:none; background:#F6F1DE !important; }
+        .tc-actions .action-btn:disabled, .tc-mini .action-btn:disabled { box-shadow:none; background:var(--well) !important; }
         /* Timer controls */
         .timer-btn {
           display:flex; align-items:center; justify-content:center;
@@ -2170,7 +2170,7 @@ export default function StorePage() {
                 <input
                   type="text" value={playerSearchInput} onChange={e => setPlayerSearchInput(e.target.value)}
                   placeholder="名前・IDで検索…" aria-label="プレイヤーを検索"
-                  style={{ width: '100%', height: 44, borderRadius: 12, border: 'none', background: '#F6F1DE', paddingLeft: 40, paddingRight: playerSearchInput ? 40 : 13, fontSize: 16, color: 'var(--label)', outline: 'none', boxSizing: 'border-box', transition: 'background 0.2s ease' }}
+                  style={{ width: '100%', height: 44, borderRadius: 12, border: 'none', background: 'var(--well)', paddingLeft: 40, paddingRight: playerSearchInput ? 40 : 13, fontSize: 16, color: 'var(--label)', outline: 'none', boxSizing: 'border-box', transition: 'background 0.2s ease' }}
                 />
                 {playerSearchInput && (
                   <button onClick={() => setPlayerSearchInput("")} style={{ position: 'absolute', right: 9, top: '50%', transform: 'translateY(-50%)', width: 22, height: 22, borderRadius: '50%', background: 'rgba(58,50,16,0.3)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.15s ease' }}>
@@ -2178,7 +2178,7 @@ export default function StorePage() {
                   </button>
                 )}
                 {playerSearchInput && filteredPlayers.length > 0 && (
-                  <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 20, marginTop: 8, background: '#fff', borderRadius: 15, boxShadow: '0 10px 40px rgba(0,0,0,0.12)', border: '1px solid var(--sep)', overflow: 'hidden' }}>
+                  <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 20, marginTop: 8, background: 'var(--lg-sheet)', backdropFilter: 'blur(26px) saturate(190%) brightness(1.25)', WebkitBackdropFilter: 'blur(26px) saturate(190%) brightness(1.25)', borderRadius: 22, boxShadow: 'var(--lg-rim), 0 12px 40px -8px rgba(58,50,16,0.38)', overflow: 'hidden' }}>
                     {filteredPlayers.map((p, i) => (
                       <button key={p.id} onClick={() => selectPlayer(p.id)}
                         style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '16px 16px', textAlign: 'left', background: 'none', border: 'none', borderBottom: i < filteredPlayers.length - 1 ? '1px solid var(--sep)' : 'none', cursor: 'pointer', transition: 'background 0.15s ease' }}
@@ -2280,7 +2280,7 @@ export default function StorePage() {
                   </div>
                   {merged.length === 0 && (
                     <div className="rr-dots" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '40px 24px', gap: 8, margin: 8 }}>
-                      <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#fff', boxShadow: 'var(--card-shadow)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--lg-chip)', boxShadow: 'var(--card-shadow)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <FiUsers size={24} style={{ color: 'var(--label2)' }}/>
                       </div>
                       <p style={{ fontSize: 14, color: 'var(--label)', margin: 0, fontWeight: 600 }}>

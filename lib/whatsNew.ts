@@ -22,6 +22,22 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: '2026-12-28-glass',
+    date: '2026-12-28',
+    audience: 'all',
+    title: '画面がガラスのデザインに',
+    items: [
+      {
+        title: '下のメニューと切り替え',
+        body: '半透明のガラスになり、選んだ所へ光る板が滑ります。押す場所と使い方は変わりません。',
+      },
+      {
+        title: 'カードもボタンも半透明に',
+        body: 'すべての画面をそろえました。タイマー画面は今までどおりです。',
+      },
+    ],
+  },
+  {
     id: '2026-12-28-curve',
     date: '2026-12-28',
     audience: 'all',

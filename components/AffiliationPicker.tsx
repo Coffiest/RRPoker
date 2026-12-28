@@ -66,7 +66,7 @@ export default function AffiliationPicker({ value, onChange, joinedStoreIds }: {
     const on = value.affiliationStoreId === s.id
     return (
       <button key={s.id} type="button" className="f-row has-ico" onClick={() => pick(s)} aria-pressed={on}>
-        <span style={{ width: 32, height: 32, borderRadius: '50%', overflow: 'hidden', background: '#F6F1DE', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <span style={{ width: 32, height: 32, borderRadius: '50%', overflow: 'hidden', background: 'var(--well)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           {s.iconUrl
             // eslint-disable-next-line @next/next/no-img-element -- 店舗のアイコン(data URL)
             ? <img src={s.iconUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />

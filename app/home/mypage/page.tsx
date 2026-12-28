@@ -531,7 +531,7 @@ export default function MyPage() {
           {/* アバター */}
           <div style={{ padding: '0 24px', marginTop: -40, marginBottom: 16 }}>
             <div style={{ position: 'relative', display: 'inline-block' }}>
-              <div style={{ width: 80, height: 80, borderRadius: '50%', border: '4px solid #FFFDF6', overflow: 'hidden', background: '#F6F1DE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: 80, height: 80, borderRadius: '50%', border: '4px solid #FFFDF6', overflow: 'hidden', background: 'var(--well)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 {previewUrl || profile.iconUrl
                   ? <img src={previewUrl ?? profile.iconUrl} alt="icon" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   : <PlayerAvatar size={80} radius={0} />
@@ -586,7 +586,7 @@ export default function MyPage() {
 
             {/* Player ID */}
             <button type="button" onClick={copyPlayerId}
-              style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#F6F1DE', borderRadius: 12, minHeight: 44, padding: '0 16px', border: 'none', cursor: 'pointer', marginBottom: 16, width: '100%' }}>
+              style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--well)', borderRadius: 12, minHeight: 44, padding: '0 16px', border: 'none', cursor: 'pointer', marginBottom: 16, width: '100%' }}>
               <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--label3)', fontFamily: 'var(--stack-mono)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left' }}>{profile.playerId || "@loading"}</span>
               {copySuccess
                 ? <FiCheck size={14} style={{ color: '#34C759', flexShrink: 0 }} />

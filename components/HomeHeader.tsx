@@ -307,7 +307,7 @@ export default function HomeHeader({
 	// ヘッダーは白のまま。模様は背景(TechBackdrop)が受け持つ。
 	// ここにも模様を敷くと紙面がうるさくなり、白いヘッダーとの境目も消える。
 	return (
-		<header className="sticky top-0 z-50 tx-paper" style={{ paddingTop: "env(safe-area-inset-top, 0px)", boxShadow: "0 1px 0 var(--hairline)" }}>
+		<header className="sticky top-0 z-50 lg-bar" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
 		<style>{`html { overflow-x: hidden; }`}</style>
 		<ConfirmDialog request={logoutConfirm} onClose={() => setLogoutConfirm(null)} />
 		<GrantAccessSheet open={grantOpen} onClose={() => setGrantOpen(false)} uid={me?.uid ?? null} />
@@ -319,7 +319,7 @@ export default function HomeHeader({
 					onClick={() => router.push(homePath)}
 					className="flex min-w-0 items-center gap-0 text-left"
 				>
-					<img src="/icon-192x192.png" alt="RRPoker logo" className="-ml-2 h-[52px] w-[52px] shrink-0 mix-blend-multiply" />
+					<img src="/logo-clear.png" alt="RRPoker logo" className="-ml-2 h-[52px] w-[52px] shrink-0" />
 					<span className="flex min-w-0 flex-col leading-none">
 						<span className="font-display text-[18px] font-bold tracking-tight text-label truncate">RRPOKER</span>
 						{/* 稼働中であることを示す計器風のサブラベル */}

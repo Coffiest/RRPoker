@@ -314,7 +314,7 @@ export default function TicketsPage() {
 
                     {/* プログレスバー + 最終入店 */}
                     <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 8 }}>
-                      <div style={{ flex: 1, height: 4, borderRadius: 99, background: "#F6F1DE", overflow: "hidden" }}>
+                      <div style={{ flex: 1, height: 4, borderRadius: 99, background: "var(--well)", overflow: "hidden" }}>
                         <div style={{
                           height: "100%", width: "100%", transform: `scaleX(${pct})`, transformOrigin: "left", borderRadius: 99,
                           background: "var(--fill-key)",

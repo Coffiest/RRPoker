@@ -297,7 +297,7 @@ export default function UserProfileOnboardingPage() {
           width: 100%;
           border-radius: 16px;
           border: 1.5px solid #e5e7eb;
-          background: #F6F1DE;
+          background: var(--well);
           padding: 0 16px;
           font-size: 16px;
           color: var(--label);
@@ -581,7 +581,7 @@ export default function UserProfileOnboardingPage() {
                       style={{
                         minHeight: 44, padding: '0 16px', borderRadius: 99,
                         fontSize: 12, fontWeight: 500,
-                        background: '#F6F1DE', color: 'var(--label2)',
+                        background: 'var(--well)', color: 'var(--label2)',
                         border: '1px solid #e5e7eb',
                         cursor: 'pointer', transition: 'all 0.15s',
                       }}

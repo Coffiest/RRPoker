@@ -159,14 +159,14 @@ export default function VerifyEmailPage() {
       </div>
 
       {/* ── Header（ロゴのみ・HomeHeader準拠） ── */}
-      <header className="sticky top-0 z-50 border-b"
-        style={{ background: 'var(--paper)', borderBottomColor:'rgba(58,50,16,0.07)', position:'relative', zIndex:50 }}
+      <header className="sticky top-0 z-50 lg-bar"
+        style={{ position:'relative', zIndex:50 }}
       >
         <div style={{ maxWidth:480, margin: '0 auto', padding: '0 24px', minHeight:64, display:'flex', alignItems:'center' }}>
           <button type="button" onClick={() => router.push('/')}
             style={{ display:'flex', alignItems:'center', gap: 0, background:'none', border:'none', cursor:'pointer', padding: 0 }}
           >
-            <img src="/logo.png" alt="RRPoker" style={{ height:60, width:60 }}/>
+            <img src="/logo-mark-clear.png" alt="RRPoker" style={{ height:60, width:60 }}/>
             <span style={{ fontSize:18, fontWeight:700, color:'#1C1C1E', letterSpacing:'-0.2px' }}>RRPOKER</span>
           </button>
         </div>
@@ -318,7 +318,7 @@ export default function VerifyEmailPage() {
         <div className="appear d5" style={{ marginTop: 32, textAlign:'center' }}>
           <div className="divider-line" style={{ marginBottom: 16 }}/>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap: 8, marginBottom: 8 }}>
-            <img src="/logo.png" alt="RRPoker" style={{ width:24, height:24, borderRadius:7, objectFit:'cover' }}/>
+            <img src="/logo-mark-clear.png" alt="RRPoker" style={{ width:24, height:24, borderRadius:7, objectFit:'cover' }}/>
             <span style={{ fontSize:12, fontWeight:700, color:'var(--label2)' }}>RRPOKER</span>
           </div>
           <p style={{ fontSize:10, color:'var(--label3)', marginBottom: 4 }}>ver 1.4.7</p>
