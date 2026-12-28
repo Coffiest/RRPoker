@@ -94,14 +94,14 @@ async function generateProfileCard(opts: {
   ctx.fillRect(0, 0, W, H)
 
   // Decorative circles
-  ctx.fillStyle = 'rgba(240,199,1,0.04)'
+  ctx.fillStyle = 'rgba(242, 169, 0,0.04)'
   ctx.beginPath(); ctx.arc(-30, -30, 150, 0, Math.PI * 2); ctx.fill()
   ctx.beginPath(); ctx.arc(W + 30, H * 0.7, 120, 0, Math.PI * 2); ctx.fill()
 
   // Gold top bar
   const goldGrad = ctx.createLinearGradient(0, 0, W, 0)
-  goldGrad.addColorStop(0, '#F0C701')
-  goldGrad.addColorStop(1, '#F0C701')
+  goldGrad.addColorStop(0, '#F2A900')
+  goldGrad.addColorStop(1, '#F2A900')
   ctx.fillStyle = goldGrad
   ctx.fillRect(0, 0, W, 5)
 
@@ -114,7 +114,7 @@ async function generateProfileCard(opts: {
   // Avatar ring
   const CX = W / 2, CY = 108, R = 46
   const ringGrad = ctx.createLinearGradient(CX - R, CY - R, CX + R, CY + R)
-  ringGrad.addColorStop(0, '#F0C701'); ringGrad.addColorStop(1, '#F0C701')
+  ringGrad.addColorStop(0, '#F2A900'); ringGrad.addColorStop(1, '#F2A900')
   ctx.strokeStyle = ringGrad; ctx.lineWidth = 3
   ctx.beginPath(); ctx.arc(CX, CY, R + 3, 0, Math.PI * 2); ctx.stroke()
 
@@ -164,7 +164,7 @@ async function generateProfileCard(opts: {
     ctx.fillStyle = 'rgba(255,255,255,0.06)'
     roundRectCanvas(ctx, bx, bY, bW, 60, 12); ctx.fill()
     // 絵文字は使わない(デザインルール)。等幅の英字ラベルを金で置く
-    ctx.font = `700 9px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#F0C701'
+    ctx.font = `700 9px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#F2A900'
     ctx.fillText(icon, bx + bW / 2, bY + 21)
     ctx.font = `600 10px ${FONT}`; ctx.fillStyle = '#FFFFFF'
     let v = value
@@ -185,7 +185,7 @@ async function generateProfileCard(opts: {
   ctx.font = `600 11px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.textAlign = 'center'
   ctx.fillText('トナメ偏差値', W / 2, 315)
   const ratingGrad = ctx.createLinearGradient(0, 320, 0, 395)
-  ratingGrad.addColorStop(0, '#F0C701'); ratingGrad.addColorStop(1, '#F0C701')
+  ratingGrad.addColorStop(0, '#F2A900'); ratingGrad.addColorStop(1, '#F2A900')
   ctx.fillStyle = ratingGrad
   ctx.font = `800 68px ${FONT}`
   ctx.fillText(opts.rrRating.toFixed(1), W / 2, 395)
@@ -214,7 +214,7 @@ async function generateProfileCard(opts: {
   if (opts.todayTournamentName) {
     ctx.font = `500 10px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.textAlign = 'center'
     ctx.fillText('今日参加したトナメ', W / 2, statsY + 68)
-    ctx.font = `600 13px ${FONT}`; ctx.fillStyle = '#F0C701'
+    ctx.font = `600 13px ${FONT}`; ctx.fillStyle = '#F2A900'
     ctx.fillText(opts.todayTournamentName, W / 2, statsY + 88)
     ctx.font = `400 10px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.22)'
     ctx.fillText('RR Poker でポーカーライフをシェア', W / 2, H - 18)
@@ -561,7 +561,7 @@ export default function MyPage() {
                   onChange={e => setDraftName(e.target.value)}
                   onKeyDown={e => { if (e.key === "Enter") saveName(); if (e.key === "Escape") { setDraftName(profile.name ?? ""); setIsEditingName(false) } }}
                   autoFocus
-                  style={{ flex: 1, height: 44, borderRadius: 999, border: 'none', background: 'rgba(120,106,48,0.10)', boxShadow: 'inset 0 0 0 1px rgba(240,199,1,0.32)', padding: '0 16px', fontSize: 16, fontFamily: 'inherit', outline: 'none', color: 'var(--label)' }}
+                  style={{ flex: 1, height: 44, borderRadius: 999, border: 'none', background: 'rgba(120,106,48,0.10)', boxShadow: 'inset 0 0 0 1px rgba(242, 169, 0,0.32)', padding: '0 16px', fontSize: 16, fontFamily: 'inherit', outline: 'none', color: 'var(--label)' }}
                   placeholder="名前を入力"
                 />
                 <button type="button" onClick={saveName} disabled={savingName}

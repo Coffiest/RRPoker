@@ -325,7 +325,7 @@ function GrantSheet({ template, storeId, storeName, groupIds, usableStoreNames, 
     const on = picked.some(x => x.uid === p.uid)
     return (
       <button type="button" role="checkbox" aria-checked={on} className="rr-row" onClick={() => toggle(p)}
-        style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 52, padding: '4px 16px', border: 'none', borderRadius: 12, background: on ? 'rgba(240,199,1,0.08)' : 'none', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
+        style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 52, padding: '4px 16px', border: 'none', borderRadius: 12, background: on ? 'rgba(242, 169, 0,0.08)' : 'none', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
         <PlayerAvatar src={p.iconUrl} size={32} />
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'block', fontSize: 14, fontWeight: 600, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name || '名前未設定'}</span>

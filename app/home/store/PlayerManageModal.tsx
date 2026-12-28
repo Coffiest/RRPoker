@@ -624,7 +624,7 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                     const before = originalPlayers.find(p => p.id === player.id)
                     const entered = ((player.entryCount ?? 0) + (player.reentryCount ?? 0)) > 0
                     return (
-                      <div key={player.id} style={{ background: player.isTemp ? 'rgba(240,199,1,0.06)' : entered ? '#fff' : '#F6F1DE', borderRadius: 12, padding: '8px 8px 8px', boxShadow: entered || player.isTemp ? '0 1px 3px rgba(0,0,0,0.08)' : 'none', position: 'relative', minWidth: 0 }}>
+                      <div key={player.id} style={{ background: player.isTemp ? 'rgba(242, 169, 0,0.06)' : entered ? '#fff' : '#F6F1DE', borderRadius: 12, padding: '8px 8px 8px', boxShadow: entered || player.isTemp ? '0 1px 3px rgba(0,0,0,0.08)' : 'none', position: 'relative', minWidth: 0 }}>
                         {/* 名前の行 */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 24 }}>
                           {!player.isTemp && <PlayerAvatar src={player.iconUrl} size={20} />}

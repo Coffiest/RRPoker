@@ -501,7 +501,7 @@ export default function HomeHeader({
 													onClick={() => { if (isUnread) markStoreNoticeRead(n.id) }}
 												>
 													<div className="flex items-center gap-2 mb-1">
-														{isUnread && <span className="h-2 w-2 rounded-full bg-[#F0C701] flex-shrink-0" />}
+														{isUnread && <span className="h-2 w-2 rounded-full bg-[#F2A900] flex-shrink-0" />}
 														<span className="tech-label text-[var(--accent-ink)] flex-1 truncate">{n.storeName}</span>
 														<span className="tech-num text-[10px] text-label3">{formatDateTime(n.createdAt?.seconds)}</span>
 													</div>
@@ -516,7 +516,7 @@ export default function HomeHeader({
 												onClick={() => { if (!n.read) markUserNotifRead(n.id) }}
 											>
 												<div className="flex items-center gap-2 mb-1">
-													{!n.read && <span className="h-2 w-2 rounded-full bg-[#F0C701] flex-shrink-0" />}
+													{!n.read && <span className="h-2 w-2 rounded-full bg-[#F2A900] flex-shrink-0" />}
 													<span className="tech-label text-[var(--accent-ink)] flex-1 truncate">{n.storeName}</span>
 													<span className="tech-num text-[10px] text-label3">{formatDateTime(n.createdAt?.seconds)}</span>
 												</div>

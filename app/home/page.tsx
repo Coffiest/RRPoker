@@ -1435,7 +1435,7 @@ const medalClass = (rank: number) => {
         }
         @keyframes deltaGlow {
           0%,100% { box-shadow: none; }
-          30%  { box-shadow: 0 0 0 3px rgba(240,199,1,0.35); }
+          30%  { box-shadow: 0 0 0 3px rgba(242, 169, 0,0.35); }
         }
         @keyframes countFlip {
           0%   { transform:translateY(6px); opacity:0; }
@@ -1452,8 +1452,8 @@ const medalClass = (rank: number) => {
         .delta-glow { animation: deltaGlow 2s ease-in-out 2; }
         .count-flip { animation: countFlip 0.28s cubic-bezier(0.22,1,0.36,1) both; }
         @keyframes pulseGlow {
-          0%,100% { box-shadow:0 0 0 0 rgba(240,199,1,0.3); }
-          50%      { box-shadow:0 0 0 8px rgba(240,199,1,0); }
+          0%,100% { box-shadow:0 0 0 0 rgba(242, 169, 0,0.3); }
+          50%      { box-shadow:0 0 0 8px rgba(242, 169, 0,0); }
         }
         @keyframes spin { to { transform:rotate(360deg); } }
         @keyframes sheetUp {
@@ -1485,15 +1485,15 @@ const medalClass = (rank: number) => {
 
         /* ── ストアバッジ ── */
         .store-badge {
-          background: linear-gradient(145deg,rgba(240,199,1,0.08) 0%,rgba(240,199,1,0.03) 100%);
-          border: 1.5px solid rgba(240,199,1,0.2);
+          background: linear-gradient(145deg,rgba(242, 169, 0,0.08) 0%,rgba(242, 169, 0,0.03) 100%);
+          border: 1.5px solid rgba(242, 169, 0,0.2);
         }
 
         /* ── RR ── */
         .rr-board {
           position:relative;
           background: linear-gradient(145deg,#FCF7DD 0%,#FCF7DD 100%);
-          border: 1px solid rgba(240,199,1,0.15);
+          border: 1px solid rgba(242, 169, 0,0.15);
           border-radius: 28px;
           padding: 24px;
           box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9);
@@ -1514,14 +1514,14 @@ const medalClass = (rank: number) => {
         }
         .rr-ranking-item {
           background:rgba(255,255,255,0.85); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-          border:1px solid rgba(240,199,1,0.1); border-radius:16px; padding:16px 16px;
+          border:1px solid rgba(242, 169, 0,0.1); border-radius:16px; padding:16px 16px;
           box-shadow:0 1px 3px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,1);
           transition:all 0.2s cubic-bezier(0.4,0,0.2,1);
         }
-        .rr-ranking-item:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.15),inset 0 1px 0 rgba(255,255,255,1); border-color:rgba(240,199,1,0.2); }
+        .rr-ranking-item:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.15),inset 0 1px 0 rgba(255,255,255,1); border-color:rgba(242, 169, 0,0.2); }
         .rr-my-entry {
           background:#FBF1C0;
-          border:1.5px solid rgba(240,199,1,0.3); border-radius:16px; padding:16px 16px;
+          border:1.5px solid rgba(242, 169, 0,0.3); border-radius:16px; padding:16px 16px;
           box-shadow:0 2px 8px rgba(0,0,0,0.12),inset 0 1px 0 rgba(255,255,255,0.9);
         }
 
@@ -1539,7 +1539,7 @@ const medalClass = (rank: number) => {
         .a-scrim { background:rgba(0,0,0,0.3); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
 
         /* ── 追加ユーティリティ ── */
-        .divider-gold { height:1px; background:linear-gradient(90deg,transparent,rgba(240,199,1,0.2),transparent); }
+        .divider-gold { height:1px; background:linear-gradient(90deg,transparent,rgba(242, 169, 0,0.2),transparent); }
         /* .gold-btn / .outline-gold-btn は globals.css へ移した */
         .section-label {
           font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:var(--label3);
@@ -1560,7 +1560,7 @@ const medalClass = (rank: number) => {
         }
 
         /* ── カレンダー ── */
-        .cal-day-dot { width:5px; height:5px; border-radius:50%; background:#F0C701; margin: 0 auto; }
+        .cal-day-dot { width:5px; height:5px; border-radius:50%; background:#F2A900; margin: 0 auto; }
 
         /* ── スタンプ ── */
         @keyframes stampPress {
@@ -1885,7 +1885,7 @@ const medalClass = (rank: number) => {
                     <p className="tech-label" style={{ fontSize: 9, color: 'var(--label2)', letterSpacing: '0.18em', whiteSpace: 'nowrap' }}>BANKROLL.SH</p>
                   </div>
                   <button type="button" onClick={() => { setIsHistoryFlipped(v => !v); setHistoryLimit(10) }} aria-expanded={isHistoryFlipped}
-                    style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, padding: '0 16px', borderRadius: 10, background: isHistoryFlipped ? 'rgba(240,199,1,0.16)' : 'rgba(255,255,255,0.06)', border: `1px solid ${isHistoryFlipped ? 'rgba(240,199,1,0.45)' : 'rgba(255,255,255,0.14)'}`, cursor: 'pointer', fontFamily: 'inherit' }}>
+                    style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, padding: '0 16px', borderRadius: 10, background: isHistoryFlipped ? 'rgba(242, 169, 0,0.16)' : 'rgba(255,255,255,0.06)', border: `1px solid ${isHistoryFlipped ? 'rgba(242, 169, 0,0.45)' : 'rgba(255,255,255,0.14)'}`, cursor: 'pointer', fontFamily: 'inherit' }}>
                     <FiClock style={{ fontSize: 11, color: isHistoryFlipped ? 'var(--accent-ink)' : 'rgba(255,255,255,0.75)' }} />
                     <span className="tech-label" style={{ fontSize: 9, color: isHistoryFlipped ? 'var(--accent-ink)' : 'rgba(255,255,255,0.75)' }}>LOG</span>
                     <FiChevronDown style={{ fontSize: 12, color: isHistoryFlipped ? 'var(--accent-ink)' : 'rgba(255,255,255,0.75)', transform: isHistoryFlipped ? 'rotate(180deg)' : 'none', transition: 'transform 160ms ease-out' }} />
@@ -2028,7 +2028,7 @@ const medalClass = (rank: number) => {
                           return next
                         })
                       }}
-                      className={`rounded-full px-2 py-1 text-[11px] font-semibold transition-all ${rankingMultiSelectMode ? "fill-key" : "bg-[#F0C701]/10 text-[var(--accent-ink)]"}`}
+                      className={`rounded-full px-2 py-1 text-[11px] font-semibold transition-all ${rankingMultiSelectMode ? "fill-key" : "bg-[#F2A900]/10 text-[var(--accent-ink)]"}`}
                     >
                       {rankingMultiSelectMode ? "完了" : "複数月を選択"}
                     </button>
@@ -2144,7 +2144,7 @@ const medalClass = (rank: number) => {
                 const myRank = rankingTab === 'all' ? userRank : monthlyUserRank
                 if (!myRank) return null
                 return (
-                  <div className="mb-2 flex items-center justify-between gap-2" style={{ borderRadius: 12, padding: '12px 16px', background: '#FCF7DD', boxShadow: 'inset 0 0 0 1.5px #F0C701' }}>
+                  <div className="mb-2 flex items-center justify-between gap-2" style={{ borderRadius: 12, padding: '12px 16px', background: '#FCF7DD', boxShadow: 'inset 0 0 0 1.5px #F2A900' }}>
                     <div className="flex items-center gap-2">
                       <FiUser size={16} style={{ color: "var(--label)", flexShrink: 0 }} />
                       <div>
@@ -2212,7 +2212,7 @@ const medalClass = (rank: number) => {
                       <button key={storeId} type="button" onClick={() => store && setSelectedStore(store)}
                         className={`flex-shrink-0 flex flex-col items-center gap-2 group`}
                       >
-                        <div className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 bg-white shadow-sm transition-all active:scale-95 ${isFav ? "border-[#F0C701]" : "border-gray-200"}`}>
+                        <div className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 bg-white shadow-sm transition-all active:scale-95 ${isFav ? "border-[#F2A900]" : "border-gray-200"}`}>
                           {store?.iconUrl ? <img src={store.iconUrl} alt={store.name} className="h-12 w-12 rounded-full object-cover" /> : <span className="text-[12px] text-label3">店</span>}
                         </div>
                         <span className="text-[10px] text-label2 max-w-[56px] truncate">{store?.name ?? ""}</span>
@@ -2583,7 +2583,7 @@ const medalClass = (rank: number) => {
                           className={`relative h-[58px] w-[58px] rounded-full overflow-hidden flex items-center justify-center ${isNew ? "stamp-new-press" : ""}`}
                           style={isStamped
                             ? { border: "3px solid #7B1818", boxShadow: "0 3px 10px rgba(123,24,24,0.28), inset 0 1px 2px rgba(0,0,0,0.12)" }
-                            : { border: "2px dashed #E6D88A", background: "rgba(240,199,1,0.04)" }}
+                            : { border: "2px dashed #E6D88A", background: "rgba(242, 169, 0,0.04)" }}
                         >
                           {isStamped ? (
                             <>
@@ -2638,7 +2638,7 @@ const medalClass = (rank: number) => {
               <input type="text" value={searchQuery}
                 onChange={e => { const v = e.target.value; setSearchQuery(v); if (v.trim() && !allStores.length) void loadAllStores() }}
                 placeholder="店舗コード or 店舗名"
-                className="h-12 flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px] text-label outline-none placeholder:text-gray-500 focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
+                className="h-12 flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px] text-label outline-none placeholder:text-gray-500 focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
               />
               <button type="button" onClick={handleSearch} className="a-btn a-btn-filled a-btn-icon" style={{ minHeight: 48, width: 48 }}>
                 <FiSearch size={17} />
@@ -2859,7 +2859,7 @@ const medalClass = (rank: number) => {
             {rrMyEntry && (
               <div style={{ margin: '0 16px 8px', background: '#FBF1C0', borderRadius: 16, padding: '16px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', border: '2px solid #F0C701', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: 36, height: 36, borderRadius: '50%', border: '2px solid #F2A900', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <PlayerAvatar src={profile.iconUrl} size={32} />
                   </div>
                   <div>
@@ -2960,7 +2960,7 @@ const medalClass = (rank: number) => {
                         <p className="text-[12px] text-label2 mt-1">{entry.storeName}</p>
                       </div>
                       {entry.repeatWeekly && (
-                        <span className="shrink-0 rounded-full bg-[#F0C701]/15 px-2 py-1 text-[10px] font-bold text-[var(--accent-ink)]">毎週</span>
+                        <span className="shrink-0 rounded-full bg-[#F2A900]/15 px-2 py-1 text-[10px] font-bold text-[var(--accent-ink)]">毎週</span>
                       )}
                     </div>
 

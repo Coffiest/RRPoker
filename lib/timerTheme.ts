@@ -26,10 +26,10 @@ export type TimerTheme = {
   accent: string
 }
 
-const DARK = { dark: true, fg: '#FFFFFF', sub: '#E5E5EA', accent: '#F0C701' } // contrast-ok: 濃い色の背景の上の文字(最低 6.0:1)
+const DARK = { dark: true, fg: '#FFFFFF', sub: '#E5E5EA', accent: '#F7CF6A' } // contrast-ok: 濃い色の背景の上の文字(最低 6.0:1)
 
 export const TIMER_COLORS: TimerTheme[] = [
-  { id: 'white', label: 'ホワイト', bg: '#FFFFFF', dark: false, fg: '#1C1C1E', sub: '#545458', accent: '#7A6100' },
+  { id: 'white', label: 'ホワイト', bg: '#FFFFFF', dark: false, fg: '#1C1C1E', sub: '#545458', accent: '#C8820A' },
   // スペースグレイの代わり(オーナー指定・2026-11-03)。白・灰・金の文字がどれも 5:1 以上で読める焦げたオレンジ
   { id: 'orange', label: 'オレンジ', bg: '#8A3B12', ...DARK },
   { id: 'midnight', label: 'ミッドナイト', bg: '#1E2A3A', ...DARK },
@@ -41,7 +41,7 @@ export const TIMER_COLORS: TimerTheme[] = [
   { id: 'brown', label: 'ブラウン', bg: '#4A3426', ...DARK },
   { id: 'slate', label: 'スレート', bg: '#4A5563', ...DARK },
   // 波紋(オーナー指定・2026-11-10。空の状態の .rr-dots と同じ模様)。白地と濃紺地の 2 つ
-  { id: 'ripple', label: '波紋', bg: 'repeating-radial-gradient(circle, #fff, #fff 5px, rgba(28,28,30,0.07) 6px) 0 0 / 50px 100px, #fff', dark: false, fg: '#1C1C1E', sub: '#545458', accent: '#7A6100' },
+  { id: 'ripple', label: '波紋', bg: 'repeating-radial-gradient(circle, #fff, #fff 5px, rgba(28,28,30,0.07) 6px) 0 0 / 50px 100px, #fff', dark: false, fg: '#1C1C1E', sub: '#545458', accent: '#C8820A' },
   { id: 'ripple-night', label: '波紋(夜)', bg: 'repeating-radial-gradient(circle, #1E2A3A, #1E2A3A 5px, rgba(255,255,255,0.08) 6px) 0 0 / 50px 100px, #1E2A3A', ...DARK },
 ]
 

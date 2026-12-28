@@ -165,8 +165,8 @@ export default function MergeBoard({ items, editing, setEditing, onMerge, render
             {render(item, { editing, gripProps: gripProps(item.key) })}
             {/* 重ねた先に「+」 */}
             {isTarget && (
-              <div aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: 16, border: '2px solid #F0C701', background: 'rgba(240,199,1,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', zIndex: 60 }}>
-                <span style={{ width: 64, height: 64, borderRadius: 32, background: '#F0C701', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(0,0,0,0.16)' }}>
+              <div aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: 16, border: '2px solid #F2A900', background: 'rgba(242, 169, 0,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', zIndex: 60 }}>
+                <span style={{ width: 64, height: 64, borderRadius: 32, background: '#F2A900', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(0,0,0,0.16)' }}>
                   <PlusIcon size={32} color="#fff" strokeWidth={3} />
                 </span>
               </div>
@@ -192,7 +192,7 @@ export default function MergeBoard({ items, editing, setEditing, onMerge, render
         @keyframes mbJiggle { 0% { transform: rotate(-0.7deg) } 50% { transform: rotate(0.7deg) } 100% { transform: rotate(-0.7deg) } }
         .mb-jiggle { animation: mbJiggle 0.26s ease-in-out infinite; transform-origin: 50% 40%; }
         @media (prefers-reduced-motion: reduce) {
-          .mb-jiggle { animation: none; outline: 2px dashed rgba(240,199,1,0.5); outline-offset: 4px; border-radius: 16px; }
+          .mb-jiggle { animation: none; outline: 2px dashed rgba(242, 169, 0,0.5); outline-offset: 4px; border-radius: 16px; }
         }
       `}</style>
     </div>

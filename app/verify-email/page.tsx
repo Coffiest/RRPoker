@@ -59,7 +59,7 @@ export default function VerifyEmailPage() {
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold:#F0C701; --gold-dk: var(--accent-ink);
+          --gold:#F2A900; --gold-dk: var(--accent-ink);
            --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
           --green:#34C759; --red:#FF3B30;
         }
@@ -82,9 +82,9 @@ export default function VerifyEmailPage() {
           to  { stroke-dashoffset:0; }
         }
         @keyframes pulse-ring {
-          0%  { box-shadow:0 0 0 0 rgba(240,199,1,0.4); }
-          70% { box-shadow:0 0 0 14px rgba(240,199,1,0); }
-          100%{ box-shadow:0 0 0 0 rgba(240,199,1,0); }
+          0%  { box-shadow:0 0 0 0 rgba(242, 169, 0,0.4); }
+          70% { box-shadow:0 0 0 14px rgba(242, 169, 0,0); }
+          100%{ box-shadow:0 0 0 0 rgba(242, 169, 0,0); }
         }
         @keyframes msg-in {
           from{ opacity:0; transform:translateY(6px); }
@@ -203,7 +203,7 @@ export default function VerifyEmailPage() {
               <span className="on-yellow fill-key k-plate">送信しました</span>
             </h1>
             {email && (
-              <div style={{ display:'inline-flex', alignItems:'center', gap: 8, background:'rgba(240,199,1,0.08)', border:'1px solid rgba(240,199,1,0.2)', borderRadius:99, padding: '4px 16px', marginTop: 4 }}>
+              <div style={{ display:'inline-flex', alignItems:'center', gap: 8, background:'rgba(242, 169, 0,0.08)', border:'1px solid rgba(242, 169, 0,0.2)', borderRadius:99, padding: '4px 16px', marginTop: 4 }}>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="var(--accent-ink)" strokeWidth="2" strokeLinecap="round"/>
                   <polyline points="22,6 12,13 2,6" stroke="var(--accent-ink)" strokeWidth="2" strokeLinecap="round"/>

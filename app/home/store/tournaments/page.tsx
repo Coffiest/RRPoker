@@ -514,7 +514,7 @@ export default function TournamentsPage() {
         :root {
           --sep: var(--hairline);
           --fill: #F6F1DE;
-          --gold: #F0C701;
+          --gold: #F2A900;
           --gold-dk: var(--accent-ink);
         }
         .tp-press { transition: transform 100ms ease-out, background-color 100ms ease-out, opacity 100ms ease-out; -webkit-tap-highlight-color: transparent; cursor: pointer; }

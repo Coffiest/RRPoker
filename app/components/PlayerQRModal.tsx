@@ -33,7 +33,7 @@ export default function PlayerQRModal({ uid, name, iconUrl, onClose }: Props) {
         .qr-sheet { animation: qr-sheet-up .38s cubic-bezier(.22,1,.36,1) both; }
         .qr-scan-line {
           position: absolute; left: 4px; right: 4px; height: 2px;
-          background: linear-gradient(90deg, transparent, #F0C701, transparent);
+          background: linear-gradient(90deg, transparent, #F2A900, transparent);
           animation: qr-scan-line 2.2s ease-in-out 3;
           border-radius: 2px;
         }
@@ -51,8 +51,8 @@ export default function PlayerQRModal({ uid, name, iconUrl, onClose }: Props) {
 
         {/* Title row */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.1)', border: '1px solid rgba(240,199,1,0.25)', borderRadius: 99, padding: '4px 16px' }}>
-            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F0C701', display: 'inline-block' }} />
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(242, 169, 0,0.1)', border: '1px solid rgba(242, 169, 0,0.25)', borderRadius: 99, padding: '4px 16px' }}>
+            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F2A900', display: 'inline-block' }} />
             <span className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--accent-ink)' }}>入店QRコード</span>
           </div>
           <button
@@ -81,7 +81,7 @@ export default function PlayerQRModal({ uid, name, iconUrl, onClose }: Props) {
 
         {/* Player info */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: '#F6F1DE', borderRadius: 16, padding: '16px 16px' }}>
-          <div style={{ width: 44, height: 44, borderRadius: '50%', border: '2px solid #F0C701', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: 44, height: 44, borderRadius: '50%', border: '2px solid #F2A900', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             {iconUrl
               ? <img src={iconUrl} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               : <User size={18} strokeWidth={2} color="var(--label3)" aria-hidden />

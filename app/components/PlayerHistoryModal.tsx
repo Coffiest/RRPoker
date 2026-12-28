@@ -182,7 +182,7 @@ export default function PlayerHistoryModal({ playerId, storeId, storeIds, player
                   {/* Direction icon */}
                   <div style={{
                     width: 36, height: 36, borderRadius: 11, flexShrink: 0, marginRight: 16,
-                    background: isAdd ? 'rgba(240,199,1,0.1)' : 'rgba(120,106,48,0.08)',
+                    background: isAdd ? 'rgba(242, 169, 0,0.1)' : 'rgba(120,106,48,0.08)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
                     {isAdd

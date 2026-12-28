@@ -57,11 +57,11 @@ export function actionBadge(a: { action: string; amount?: number }): { text: str
   }
 }
 
-const GOLD = "#F0C701"
+const GOLD = "#F2A900"
 const GOLD_DK = "var(--accent-ink)"
 
 const BADGE_STYLE: Record<SeatBadgeTone, CSSProperties> = {
-  raise: { background: "#FCF7DD", color: "var(--accent-ink)", border: "1px solid rgba(240,199,1,0.45)" },
+  raise: { background: "#FCF7DD", color: "var(--accent-ink)", border: "1px solid rgba(242, 169, 0,0.45)" },
   call: { background: "#FFFFFF", color: "#1C1C1E", border: "1px solid rgba(58,50,16,0.18)" },
   fold: { background: "#F6F1DE", color: "var(--label2)", border: "1px solid rgba(58,50,16,0.12)" },
   allin: { background: "#FFF1F0", color: "#C62828", border: "1px solid rgba(229,62,58,0.45)" },
@@ -90,11 +90,11 @@ export default function HandTable({ seats, anchorPos, board, boardCount, onBoard
         boxShadow: "0 10px 28px rgba(0,0,0,0.16), 0 2px 6px rgba(0,0,0,0.08)",
       }}>
         <div className="relative h-full w-full" style={{ borderRadius: 9999, background: "#FFFFFF", boxShadow: "inset 0 2px 10px rgba(0,0,0,0.06)" }}>
-          <div className="absolute pointer-events-none" style={{ inset: 7, borderRadius: 9999, border: `1.5px solid rgba(240,199,1,0.55)` }} />
+          <div className="absolute pointer-events-none" style={{ inset: 7, borderRadius: 9999, border: `1.5px solid rgba(242, 169, 0,0.55)` }} />
           {/* 中央: ポット・ボード・ロゴ */}
           <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ gap: 8, padding: "0 10%" }}>
             {pot && (
-              <span className="tech-num rounded-full" style={{ padding: "2px 10px", fontSize: 10, fontWeight: 800, color: "#1C1C1E", background: "rgba(240,199,1,0.14)" }}>
+              <span className="tech-num rounded-full" style={{ padding: "2px 10px", fontSize: 10, fontWeight: 800, color: "#1C1C1E", background: "rgba(242, 169, 0,0.14)" }}>
                 {pot}
               </span>
             )}
@@ -104,7 +104,7 @@ export default function HandTable({ seats, anchorPos, board, boardCount, onBoard
                   const c = board[i]
                   const inner = c
                     ? <PlayingCard card={c} height={34} />
-                    : <span style={{ width: 24, height: 34, borderRadius: 5, border: "1.5px dashed rgba(240,199,1,0.55)", background: "rgba(240,199,1,0.06)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, color: "var(--accent-ink)" }}>?</span>
+                    : <span style={{ width: 24, height: 34, borderRadius: 5, border: "1.5px dashed rgba(242, 169, 0,0.55)", background: "rgba(242, 169, 0,0.06)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, color: "var(--accent-ink)" }}>?</span>
                   return onBoardClick
                     ? <button key={i} type="button" onClick={() => onBoardClick(i)} className="active:scale-95 transition-transform" style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}>{inner}</button>
                     : <span key={i}>{inner}</span>

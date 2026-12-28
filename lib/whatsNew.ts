@@ -22,6 +22,22 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: '2026-12-28-yellow',
+    date: '2026-12-28',
+    audience: 'all',
+    title: '黄色を元の色に戻しました',
+    items: [
+      {
+        title: 'いつもの黄色に',
+        body: 'ボタン・偏差値カード・文字の黄色を、以前の色に戻しました。',
+      },
+      {
+        title: 'タイマー画面も元のまま',
+        body: 'タイマー画面の色と文字を、以前とまったく同じに戻しました。',
+      },
+    ],
+  },
+  {
     id: '2026-12-28-redesign-2',
     date: '2026-12-28',
     audience: 'all',

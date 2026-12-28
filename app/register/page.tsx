@@ -113,7 +113,7 @@ export default function RegisterPage() {
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold:#F0C701; --gold-dk: var(--accent-ink); --gold-lt:#F7DC52;
+          --gold:#F2A900; --gold-dk: var(--accent-ink); --gold-lt:#FFC53D;
            --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
           --green:#34C759; --red:#FF3B30;
         }
@@ -147,8 +147,8 @@ export default function RegisterPage() {
           to  { transform:scaleX(1); }
         }
         @keyframes field-focus-in {
-          from{ box-shadow:0 0 0 0 rgba(240,199,1,0); }
-          to  { box-shadow:0 0 0 3.5px rgba(240,199,1,0.15); }
+          from{ box-shadow:0 0 0 0 rgba(242, 169, 0,0); }
+          to  { box-shadow:0 0 0 3.5px rgba(242, 169, 0,0.15); }
         }
         @keyframes success-bounce {
           0%  { transform:scale(0.7) rotate(-5deg); opacity:0; }
@@ -184,7 +184,7 @@ export default function RegisterPage() {
         }
         .field-wrap.focused{
           border-color:var(--accent-ink); background:#FCF7DD;
-          box-shadow:0 0 0 3.5px rgba(240,199,1,0.15);
+          box-shadow:0 0 0 3.5px rgba(242, 169, 0,0.15);
           animation:field-focus-in .18s ease-out;
         }
         .field-wrap.has-error{ border-color:var(--red); background:#FBE9E4; }
@@ -298,7 +298,7 @@ export default function RegisterPage() {
             { label:'パスワードを忘れた方', action:() => { setMenuOpen(false); router.push('/forgot-password') }, gold:false },
           ].map(item => (
             <button key={item.label} onClick={item.action}
-              style={{ width:'100%', borderRadius:14, border:item.gold?'1.5px solid rgba(240,199,1,0.4)':'1px solid rgba(58,50,16,0.12)', background:item.gold?'rgba(240,199,1,0.06)':'none', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:600, color:item.gold?'var(--accent-ink)':'var(--label)', cursor:'pointer' }}
+              style={{ width:'100%', borderRadius:14, border:item.gold?'1.5px solid rgba(242, 169, 0,0.4)':'1px solid rgba(58,50,16,0.12)', background:item.gold?'rgba(242, 169, 0,0.06)':'none', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:600, color:item.gold?'var(--accent-ink)':'var(--label)', cursor:'pointer' }}
             >{item.label}</button>
           ))}
         </div>

@@ -59,7 +59,7 @@ const CLR = {
   white:   "#FFFFFF",
   surface: "#F6F1DE",
   border:  "#E6E0C8",
-  gold:    "#F0C701",
+  gold:    "#F2A900",
   goldDk:  "var(--accent-ink)",
   ink:     "var(--label)",
   gray2:   "var(--label2)",

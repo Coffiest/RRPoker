@@ -257,7 +257,7 @@ export default function LiveTournamentTimer({ tournament }: { tournament: LiveTo
 
       {/* ブラインドとアンティ */}
       {isBreak ? (
-        <p className="tech-label" style={{ textAlign: 'center', fontSize: 11, color: 'var(--accent-ink)', letterSpacing: '0.2em' }}>
+        <p className="tech-label" style={{ textAlign: 'center', fontSize: 11, color: '#D4910A', letterSpacing: '0.2em' }}>
           BREAK
         </p>
       ) : (

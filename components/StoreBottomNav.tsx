@@ -74,7 +74,7 @@ export default function StoreBottomNav() {
           width: 48,
           height: 48,
           borderRadius: '50%',
-          background: 'rgba(240,199,1,0.34)',
+          background: 'rgba(242, 169, 0,0.34)',
           opacity: indVisible ? 1 : 0,
           transition: transition
             ? 'left 0.4s cubic-bezier(0.32,0.72,0,1), opacity 0.25s ease'
@@ -106,7 +106,7 @@ export default function StoreBottomNav() {
               background: 'var(--fill-key)',
               border: 'none',
               cursor: 'pointer',
-              boxShadow: activeTab === 'action' ? '0 0 0 3px rgba(240,199,1,0.35)' : 'none',
+              boxShadow: activeTab === 'action' ? '0 0 0 3px rgba(242, 169, 0,0.35)' : 'none',
               transition: 'box-shadow 0.35s ease',
             }}
           >

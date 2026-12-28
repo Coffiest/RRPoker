@@ -205,7 +205,7 @@ export default function PlayerBottomNav() {
               width: L.indicatorSize,
               height: L.indicatorSize,
               borderRadius: '50%',
-              background: 'rgba(240,199,1,0.34)',
+              background: 'rgba(242, 169, 0,0.34)',
               opacity: activeIndex === CENTER_INDEX ? 0 : 1,
               transition: transition
                 ? 'left 0.4s cubic-bezier(0.32,0.72,0,1), opacity 0.25s ease'
@@ -235,7 +235,7 @@ export default function PlayerBottomNav() {
                 background: 'var(--fill-key)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0,
-                boxShadow: activeTab === 'action' ? '0 0 0 3px rgba(240,199,1,0.35)' : 'none',
+                boxShadow: activeTab === 'action' ? '0 0 0 3px rgba(242, 169, 0,0.35)' : 'none',
                 transition: 'box-shadow 0.35s ease',
               }}>
                 <MdQrCode2 size={Math.round(L.iconSize * 1.1)} style={{ color: '#fff' }} />

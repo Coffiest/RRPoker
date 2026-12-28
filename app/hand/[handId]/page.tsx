@@ -16,7 +16,7 @@ const ACT_JP: Record<string, string> = {
 }
 const CLR = {
   bg: "#FCF7DD", white: "var(--paper)", surface: "#F6F1DE", border: "rgba(58,50,16,0.14)",
-  gold: "#F0C701", goldDk: "var(--accent-ink)", ink: "var(--label)", gray2: "var(--label2)", gray3: "var(--label3)",
+  gold: "#F2A900", goldDk: "var(--accent-ink)", ink: "var(--label)", gray2: "var(--label2)", gray3: "var(--label3)",
   red: "#C62828",
 }
 

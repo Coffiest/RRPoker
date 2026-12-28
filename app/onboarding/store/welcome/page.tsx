@@ -68,7 +68,7 @@ export default function StoreWelcomePage() {
         }
         @keyframes sw-btn-pulse {
           0%,100%{ box-shadow: 0 6px 28px rgba(0,0,0,0.16); }
-          50%    { box-shadow: 0 6px 40px rgba(0,0,0,0.16), 0 0 0 8px rgba(240,199,1,0.07); }
+          50%    { box-shadow: 0 6px 40px rgba(0,0,0,0.16), 0 0 0 8px rgba(242, 169, 0,0.07); }
         }
         @keyframes sw-dot-blink {
           0%,100% { opacity: 1; }
@@ -86,8 +86,8 @@ export default function StoreWelcomePage() {
         .sw-d9 { animation-delay: 1.65s; }
         .sw-badge-anim { animation: sw-badge-drop .72s cubic-bezier(.22,1,.36,1) .1s both; }
         .sw-name-anim  { animation: sw-name-in .55s cubic-bezier(.22,1,.36,1) .7s both; }
-        .sw-ring1 { position:absolute; inset:-14px; border-radius:50%; border:1.5px solid rgba(240,199,1,0.35); animation: sw-ring-expand 2.4s ease-out .3s 3; }
-        .sw-ring2 { position:absolute; inset:-14px; border-radius:50%; border:1.5px solid rgba(240,199,1,0.2);  animation: sw-ring-expand 2.4s ease-out 1.0s 3; }
+        .sw-ring1 { position:absolute; inset:-14px; border-radius:50%; border:1.5px solid rgba(242, 169, 0,0.35); animation: sw-ring-expand 2.4s ease-out .3s 3; }
+        .sw-ring2 { position:absolute; inset:-14px; border-radius:50%; border:1.5px solid rgba(242, 169, 0,0.2);  animation: sw-ring-expand 2.4s ease-out 1.0s 3; }
         .sw-btn {
           width:100%; height:58px; border-radius:18px; border:none; cursor:pointer;
           background:var(--fill-key);

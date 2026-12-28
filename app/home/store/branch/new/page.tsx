@@ -154,10 +154,10 @@ export default function BranchStorePage() {
   return (
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
-        :root { --gold:#F0C701; --gold-dk: var(--accent-ink);  --sep:rgba(58,50,16,0.12); --red:#FF3B30; }
+        :root { --gold:#F2A900; --gold-dk: var(--accent-ink);  --sep:rgba(58,50,16,0.12); --red:#FF3B30; }
         @keyframes spin { to { transform:rotate(360deg); } }
         .bs-field { position:relative; display:flex; align-items:center; background:#FAFAFA; border:1.5px solid var(--sep); border-radius:14px; transition:border-color .18s,box-shadow .18s,background .18s; overflow:hidden; }
-        .bs-field:focus-within { border-color:var(--accent-ink); box-shadow:0 0 0 3px rgba(240,199,1,0.12); background:white; }
+        .bs-field:focus-within { border-color:var(--accent-ink); box-shadow:0 0 0 3px rgba(242, 169, 0,0.12); background:white; }
         .bs-field.field-error { border-color:var(--red)!important; box-shadow:0 0 0 3px rgba(255,59,48,0.09)!important; background:#FBE9E4!important; }
         .bs-input { flex:1; background:transparent; border:none; outline:none; font-size:16px; color:var(--label); padding: 0 16px; font-family:inherit; }
         .bs-input::placeholder { color:var(--label3); }
@@ -172,7 +172,7 @@ export default function BranchStorePage() {
         <PageHead title="系列店を作成" />
 
         {/* 説明 */}
-        <div style={{ background: 'rgba(240,199,1,0.08)', border: '1px solid rgba(240,199,1,0.2)', borderRadius: 14, padding: '16px 16px', marginBottom: 24 }}>
+        <div style={{ background: 'rgba(242, 169, 0,0.08)', border: '1px solid rgba(242, 169, 0,0.2)', borderRadius: 14, padding: '16px 16px', marginBottom: 24 }}>
           <p style={{ fontSize: 13, color: 'var(--accent-ink)', fontWeight: 600, lineHeight: 1.6 }}>
             系列店は同一ログインアカウントで管理できます。プレイヤーの店内通貨は全系列店で共有されます。
           </p>
@@ -181,7 +181,7 @@ export default function BranchStorePage() {
         {/* アイコンピッカー */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 24 }}>
           <button type="button" onClick={() => fileInputRef.current?.click()}
-            style={{ width: 90, height: 90, borderRadius: '50%', background: previewUrl ? 'transparent' : 'rgba(240,199,1,0.1)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', boxShadow: '0 0 0 3px rgba(240,199,1,0.25)' }}>
+            style={{ width: 90, height: 90, borderRadius: '50%', background: previewUrl ? 'transparent' : 'rgba(242, 169, 0,0.1)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', boxShadow: '0 0 0 3px rgba(242, 169, 0,0.25)' }}>
             {previewUrl ? (
               <img src={previewUrl} alt="store icon" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}/>
             ) : (

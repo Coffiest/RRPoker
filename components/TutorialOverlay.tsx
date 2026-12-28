@@ -136,8 +136,8 @@ export default function TutorialOverlay({ steps, onDone, onSkip }: Props) {
             left: spotlight.x, top: spotlight.y,
             width: spotlight.width, height: spotlight.height,
             borderRadius: spotlight.rx,
-            border: '2px solid rgba(240,199,1,0.75)',
-            boxShadow: '0 0 0 4px rgba(240,199,1,0.20)',
+            border: '2px solid rgba(242, 169, 0,0.75)',
+            boxShadow: '0 0 0 4px rgba(242, 169, 0,0.20)',
             pointerEvents: 'none',
             zIndex: 2,
           }} />
@@ -179,7 +179,7 @@ export default function TutorialOverlay({ steps, onDone, onSkip }: Props) {
                   width: i === currentStep ? 20 : 6,
                   height: 6,
                   borderRadius: 99,
-                  background: i === currentStep ? '#F0C701' : '#E6E0C8',
+                  background: i === currentStep ? '#F2A900' : '#E6E0C8',
                   transition: 'all 0.25s ease',
                   flexShrink: 0,
                 }} />

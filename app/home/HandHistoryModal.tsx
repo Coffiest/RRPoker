@@ -26,7 +26,7 @@ const CLR = {
   white:   "var(--paper)",
   surface: "#F6F1DE",
   border:  "#E6E0C8",
-  gold:    "#F0C701",
+  gold:    "#F2A900",
   goldDk:  "var(--accent-ink)",
   ink:     "var(--label)",
   gray2:   "var(--label2)",
@@ -1000,7 +1000,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                                   style={{color:isHeroAct?CLR.goldDk:CLR.gray2}}>{a.position}</span>
                                 <span className="text-[11px]" style={{color:
                                   a.action==="fold"?CLR.gray3:
-                                  a.action==="bet"||a.action==="raise"?"#F0C701":
+                                  a.action==="bet"||a.action==="raise"?"#F2A900":
                                   a.action==="allin"?CLR.red:CLR.ink}}>
                                   {ACT_JP[a.action]}{a.amount!=null?` ${a.amount} BB`:""}
                                 </span>
