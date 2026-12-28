@@ -144,10 +144,6 @@ export default function TopPage() {
           from{ opacity:0; transform:translateY(6px); }
           to  { opacity:1; transform:translateY(0); }
         }
-        @keyframes bounce-x {
-          0%,100%{ transform:translateX(0); }
-          50%    { transform:translateX(5px); }
-        }
         @keyframes slide-in-right {
           from{ transform:translateX(100%); }
           to  { transform:translateX(0); }
