@@ -304,8 +304,8 @@ export default function HomeHeader({
 		...(menuItems && menuItems.length > 0 ? menuItems : getCommonMenuItems(router, variant)),
 	]
 
-	// ヘッダーは白のまま。方眼は背景(TechBackdrop)が受け持つ。
-	// ここにも方眼を敷くと紙面がうるさくなり、白いヘッダーとの境目も消える。
+	// ヘッダーは白のまま。模様は背景(TechBackdrop)が受け持つ。
+	// ここにも模様を敷くと紙面がうるさくなり、白いヘッダーとの境目も消える。
 	return (
 		<header className="sticky top-0 z-50 tx-paper" style={{ paddingTop: "env(safe-area-inset-top, 0px)", boxShadow: "0 1px 0 var(--hairline)" }}>
 		<style>{`html { overflow-x: hidden; }`}</style>

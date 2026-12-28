@@ -1,5 +1,6 @@
 'use client'
 
+import RatingFace from '@/components/RatingFace'
 import { Clock, MapPin, Spade, Users } from 'lucide-react'
 import PlayerAvatar from "@/components/PlayerAvatar"
 import Loader from "@/components/Loader"
@@ -135,10 +136,7 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
         </div>
 
         <div className="f-group" style={{ textAlign: 'center' }}>
-          <div style={{ padding: '18px 16px 16px' }}>
-            <p className="tech-label" style={{ fontSize: 11, color: 'var(--label3)' }}>RR Rating</p>
-            <p className="tech-num" style={{ fontSize: 48, fontWeight: 700, letterSpacing: '-0.05em', lineHeight: 1.15, color: 'var(--accent-ink)' }}>{rrDisplay}</p>
-          </div>
+          <div style={{ textAlign: 'left' }}><RatingFace value={rrDisplay} /></div>
           <div className="f-tiles" style={{ borderTop: '1px solid var(--hairline)' }}>
             {[
               { label: '参加回数', value: stats.plays > 0 ? `${stats.plays}回` : '—' },

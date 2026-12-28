@@ -101,7 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="apple-mobile-web-app-title" content="RRPoker" />
       </head>
       <body className="min-h-[100dvh] min-h-[100svh] w-full overflow-x-clip flex flex-col" style={{ background: "transparent" }}>
-        {/* 全画面で同じ下地(店舗ホームと同じ: 方眼と金のにじみ)。各画面は背景を塗らない */}
+        {/* 全画面で同じ下地(TechBackdrop。波)。各画面は背景を塗らない */}
         <TechBackdrop />
         <CapacitorBoot />
         <Toaster />

@@ -57,7 +57,6 @@ const T = {
   // 明るい面の質感。元の色(黄色・アイボリー)は変えず、光の当たり方だけで凹凸を出す
   'ripple-yellow': relief('0.0022 0.0062', 1, 5, 'turbulence', 120, ['#C98600', '#DE9900', '#F2A900', '#FFD066'], 120),
   'pulse-ivory': relief('0.0022 0.0062', 1, 11, 'turbulence', 110, ['#E3D6A0', '#F1E8C2', '#FAF5DD', '#FFFFFF'], 120),
-  'obsidian-ivory': relief('0.0014 0.0044', 2, 23, 'fractalNoise', 150, ['#E3D6A0', '#F1E8C2', '#FAF5DD', '#FFFFFF'], 90),
   // 紙(白いカード)・黒いボタン・黄色い面の粒
   paper: grain('#FBF9F0', { scale: 2.2, k: 0.8, mode: 'soft-light', op: 0.55 }),
   'grain-ink': grain('#12110c', { scale: 2, k: 0.8, mode: 'screen', op: 0.13 }),

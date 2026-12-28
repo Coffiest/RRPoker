@@ -22,6 +22,22 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: '2026-12-28-material',
+    date: '2026-12-28',
+    audience: 'all',
+    title: '模様で何のカードか分かるように',
+    items: [
+      {
+        title: '同じ内容は同じ見た目に',
+        body: 'トナメ偏差値は黄色い波紋、残高は黒、店舗は白い模様です。どの画面で見ても同じ見た目になりました。',
+      },
+      {
+        title: '背景が新しくなりました',
+        body: 'すべての画面の背景を、薄い波の模様にそろえました。',
+      },
+    ],
+  },
+  {
     id: '2026-12-28-apple',
     date: '2026-12-28',
     audience: 'all',
