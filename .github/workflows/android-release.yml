@@ -32,6 +32,9 @@ jobs:
           cache-dependency-path: android-app/package-lock.json
 
       - uses: android-actions/setup-android@v3
+        with:
+          # 既定の "tools" は Google の配布から無くなり、入れようとすると失敗する
+          packages: "platform-tools"
 
       - name: Install JS dependencies
         run: npm ci
