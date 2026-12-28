@@ -46,7 +46,7 @@ export function TimerBgSwatches({ value, onPick, onImage, busy, defaultLabel }: 
         {TIMER_COLORS.map(c => sw(c.id, value === c.id, () => onPick(c.id),
           value === c.id ? <Check size={20} strokeWidth={2.5} color={c.dark ? '#fff' : '#1C1C1E'} aria-hidden /> : null, c.bg, c.label))}
         {sw('image', value === 'image', () => fileRef.current?.click(),
-          <ImagePlus size={20} strokeWidth={2} color="#545458" aria-hidden />, '#F6F1DE', busy ? '読み込み中…' : '画像')}
+          <ImagePlus size={20} strokeWidth={2} color="var(--label2)" aria-hidden />, '#F6F1DE', busy ? '読み込み中…' : '画像')}
       </div>
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onImage(f) }} />
     </div>

@@ -275,7 +275,7 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
           <div role="dialog" aria-modal="true" aria-label="行の操作" style={{ position: 'fixed', inset: 0, zIndex: 20000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '0 8px calc(8px + env(safe-area-inset-bottom, 0px))' }}>
             <div className="a-scrim" onClick={() => setMenuIdx(null)} style={{ position: 'absolute', inset: 0 }} />
             <div className="a-sheet is-bare" style={{ position: 'relative', width: '100%', maxWidth: 420, background: 'transparent', boxShadow: 'none', borderRadius: 0 }}>
-              <div role="menu" style={{ background: '#fff', borderRadius: 16, overflow: 'hidden' }}>
+              <div role="menu" style={{ background: 'var(--paper)', borderRadius: 16, overflow: 'hidden' }}>
                 <p style={{ fontSize: 11, color: 'var(--label2)', textAlign: 'center', margin: 0, padding: '16px 16px 8px' }}>
                   {lv.type === 'level' ? `レベル ${levelNo(idx)}` : lv.rc ? 'RC ブレイク' : 'ブレイク'}
                 </p>

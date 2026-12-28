@@ -619,9 +619,9 @@ export default function StoreMyPage() {
 
             {/* Messages */}
             {error && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-red-50 border border-red-200 px-4 py-4">
-                <FiAlertCircle className="text-red-600 shrink-0" size={18} />
-                <p className="text-[13px] text-red-700 font-medium">{error}</p>
+              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FBE9E4] border border-[#C62828]/20 px-4 py-4">
+                <FiAlertCircle className="text-[#C62828] shrink-0" size={18} />
+                <p className="text-[13px] text-[#C62828] font-medium">{error}</p>
               </div>
             )}
             {success && (
@@ -704,9 +704,9 @@ export default function StoreMyPage() {
             </div>
 
             {snsError && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-red-50 border border-red-200 px-4 py-2">
-                <FiAlertCircle className="text-red-600 shrink-0" size={16} />
-                <p className="text-[12px] text-red-700 font-medium">{snsError}</p>
+              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FBE9E4] border border-[#C62828]/20 px-4 py-2">
+                <FiAlertCircle className="text-[#C62828] shrink-0" size={16} />
+                <p className="text-[12px] text-[#C62828] font-medium">{snsError}</p>
               </div>
             )}
             {snsSuccess && (
@@ -763,9 +763,9 @@ export default function StoreMyPage() {
             </div>
 
             {blindError && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-red-50 border border-red-200 px-4 py-2">
-                <FiAlertCircle className="text-red-600 shrink-0" size={16} />
-                <p className="text-[12px] text-red-700 font-medium">{blindError}</p>
+              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FBE9E4] border border-[#C62828]/20 px-4 py-2">
+                <FiAlertCircle className="text-[#C62828] shrink-0" size={16} />
+                <p className="text-[12px] text-[#C62828] font-medium">{blindError}</p>
               </div>
             )}
             {blindSuccess && (
@@ -835,15 +835,15 @@ export default function StoreMyPage() {
                 </div>
 
                 {billingError && (
-                  <div className="mb-4 flex items-center gap-2 rounded-2xl bg-red-50 border border-red-200 px-4 py-2">
-                    <FiAlertCircle className="text-red-600 shrink-0" size={16} />
-                    <p className="text-[12px] text-red-700 font-medium">{billingError}</p>
+                  <div className="mb-4 flex items-center gap-2 rounded-2xl bg-[#FBE9E4] border border-[#C62828]/20 px-4 py-2">
+                    <FiAlertCircle className="text-[#C62828] shrink-0" size={16} />
+                    <p className="text-[12px] text-[#C62828] font-medium">{billingError}</p>
                   </div>
                 )}
                 {billingSuccess && (
-                  <div className="mb-4 flex items-center gap-2 rounded-2xl bg-green-50 border border-green-200 px-4 py-2">
-                    <FiCheckCircle className="text-green-600 shrink-0" size={16} />
-                    <p className="text-[12px] text-green-700 font-medium">{billingSuccess}</p>
+                  <div className="mb-4 flex items-center gap-2 rounded-2xl bg-[#E4F0DC] border border-[#1E7B34]/20 px-4 py-2">
+                    <FiCheckCircle className="text-[#1E7B34] shrink-0" size={16} />
+                    <p className="text-[12px] text-[#1E7B34] font-medium">{billingSuccess}</p>
                   </div>
                 )}
 
@@ -1017,8 +1017,8 @@ export default function StoreMyPage() {
               <p className="text-[14px] text-label2 leading-relaxed">
                 本当にアカウントを削除しますか？
               </p>
-              <div className="mt-4 bg-red-50 rounded-2xl p-4 border border-red-100">
-                <p className="text-[13px] text-red-700 font-medium">この操作は取り消せません</p>
+              <div className="mt-4 bg-[#FBE9E4] rounded-2xl p-4 border border-[#C62828]/20">
+                <p className="text-[13px] text-[#C62828] font-medium">この操作は取り消せません</p>
                 <p className="text-[12px] text-label2 mt-1">• 保持チップやレートも失われます</p>
                 <p className="text-[12px] text-label2">• すべてのデータが完全に削除されます</p>
               </div>

@@ -156,7 +156,7 @@ export default function TutorialOverlay({ steps, onDone, onSkip }: Props) {
               transform: 'translateX(-50%)',
               width: 'calc(100% - 48px)',
               maxWidth: 340,
-              background: '#fff',
+              background: 'var(--paper)',
               borderRadius: 22,
               padding: '24px 24px 16px',
               boxShadow: '0 8px 48px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.08)',

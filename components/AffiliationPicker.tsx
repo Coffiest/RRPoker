@@ -71,7 +71,7 @@ export default function AffiliationPicker({ value, onChange, joinedStoreIds }: {
           {s.iconUrl
             // eslint-disable-next-line @next/next/no-img-element -- 店舗のアイコン(data URL)
             ? <img src={s.iconUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            : <Store size={16} strokeWidth={2} color="#6E6E73" aria-hidden />}
+            : <Store size={16} strokeWidth={2} color="var(--label3)" aria-hidden />}
         </span>
         <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: on ? 700 : 500, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</span>
         {on && <Check size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />}
@@ -88,7 +88,7 @@ export default function AffiliationPicker({ value, onChange, joinedStoreIds }: {
   return (
     <div>
       <p style={{ fontSize: 11, color: 'var(--label2)', margin: '0 0 8px', lineHeight: 1.5 }}>所属しているサークル、もしくはよく行く店舗、所属している店舗など</p>
-      <input type="text" value={text} maxLength={40} placeholder="自由に入力(例: 〇〇大学ポーカーサークル)"
+      <input aria-label="所属" type="text" value={text} maxLength={40} placeholder="自由に入力(例: 〇〇大学ポーカーサークル)"
         onChange={e => { setText(e.target.value); onChange({ affiliation: e.target.value, affiliationStoreId: null, affiliationIconUrl: null }) }}
         style={{ width: '100%', height: 44, borderRadius: 12, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 16, color: '#1C1C1E', background: '#F6F1DE', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
       {value.affiliationStoreId && (

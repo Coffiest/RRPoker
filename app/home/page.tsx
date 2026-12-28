@@ -140,7 +140,7 @@ function GraphShelf({
     const lastVal = cumulatives[cumulatives.length - 1]
     const peak = Math.max(...cumulatives)
     const trough = Math.min(...cumulatives)
-    const lineColor = lastVal >= 0 ? "#10b981" : "#ef4444"
+    const lineColor = lastVal >= 0 ? "#1E7B34" : "#C62828"
 
     const W = 280, H = 130, PL = 8, PR = 8, PT = 10, PB = 10
     const minV = Math.min(...cumulatives), maxV = Math.max(...cumulatives)
@@ -250,7 +250,7 @@ function GraphShelf({
         const page = pages.find(p => p.key === tooltip.cardKey)
         const point = page?.points[tooltip.idx]
         if (!page || !point || point.delta === null || point.sec === null) return null
-        const deltaColor = point.delta > 0 ? "#10b981" : point.delta < 0 ? "#ef4444" : "#6b7280"
+        const deltaColor = point.delta > 0 ? "#1E7B34" : point.delta < 0 ? "#C62828" : "var(--label2)"
         return (
           <div style={{ position: "fixed", left: tooltip.left, top: tooltip.top, width: 200, zIndex: 500 }} onClick={e => e.stopPropagation()}>
             {!tooltip.above && (
@@ -1391,7 +1391,7 @@ const medalClass = (rank: number) => {
           />
           <p
             className="splash-name-anim"
-            style={{ marginTop: 16, fontSize: 18, fontWeight: 700, color: "#1D1D1F", letterSpacing: "0.06em" }}
+            style={{ marginTop: 16, fontSize: 18, fontWeight: 700, color: "var(--label)", letterSpacing: "0.06em" }}
           >
             RRPoker
           </p>
@@ -1478,7 +1478,7 @@ const medalClass = (rank: number) => {
 
         /* ── カード共通 ── */
         .profile-card {
-          background: linear-gradient(145deg,#fff 0%,#fefefe 100%);
+          background: var(--paper);
           box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
         }
         /* .section-card は globals.css へ移した(店舗側でも同じ面を使うため) */
@@ -1520,7 +1520,7 @@ const medalClass = (rank: number) => {
         }
         .rr-ranking-item:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.15),inset 0 1px 0 rgba(255,255,255,1); border-color:rgba(240,199,1,0.2); }
         .rr-my-entry {
-          background:linear-gradient(135deg,#FCF7DD 0%,#FCF3C4 100%);
+          background:#FBF1C0;
           border:1.5px solid rgba(240,199,1,0.3); border-radius:16px; padding:16px 16px;
           box-shadow:0 2px 8px rgba(0,0,0,0.12),inset 0 1px 0 rgba(255,255,255,0.9);
         }
@@ -1546,7 +1546,7 @@ const medalClass = (rank: number) => {
         }
         /* 入店中の緑の点。以前は影(box-shadow)をずっと動かして毎コマ描き直していたので止めた(電池対策・2026-11-16) */
         .pulse-dot { }
-        .net-neutral  { color:#6b7280; }
+        .net-neutral  { color:var(--label2); }
 
         /* ── チップグラフ ── */
         @keyframes drawLine {
@@ -1701,7 +1701,7 @@ const medalClass = (rank: number) => {
                     {(animRrRating ?? displayRrRating).toFixed(2)}
                   </p>
                   {showStatsDelta && statsDelta && Math.abs(statsDelta.rrRating) > 0.001 && (
-                    <span className="delta-badge" style={{ fontSize: 13, fontWeight: 800, color: statsDelta.rrRating >= 0 ? '#86EFAC' : '#FCA5A5', background: 'rgba(0,0,0,0.3)', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
+                    <span className="delta-badge" style={{ fontSize: 13, fontWeight: 800, color: '#fff', background: 'rgba(0,0,0,0.3)', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
                       {statsDelta.rrRating >= 0 ? '+' : ''}{statsDelta.rrRating.toFixed(2)}
                     </span>
                   )}
@@ -1730,7 +1730,7 @@ const medalClass = (rank: number) => {
                   <p className="k-stat-l">{s.label}</p>
                   <p className="k-stat-v is-lg">{s.value}</p>
                   {s.deltaVal !== null && s.deltaFmt && Math.abs(s.deltaVal) > 0.001 && (
-                    <span className="delta-badge" style={{ fontSize: 10, fontWeight: 800, color: '#fff', background: s.deltaVal >= 0 ? '#16A34A' : '#DC2626', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
+                    <span className="delta-badge" style={{ fontSize: 10, fontWeight: 800, color: '#fff', background: s.deltaVal >= 0 ? '#1E7B34' : '#C62828', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
                       {s.deltaFmt(s.deltaVal)}
                     </span>
                   )}
@@ -1751,7 +1751,7 @@ const medalClass = (rank: number) => {
                   <p className="k-stat-l">{s.label}</p>
                   <p className="k-stat-v">{s.value}</p>
                   {s.deltaVal !== null && s.deltaFmt && Math.abs(s.deltaVal) > 0.001 && (
-                    <span className="delta-badge" style={{ fontSize: 10, fontWeight: 800, color: '#fff', background: s.deltaVal >= 0 ? '#16A34A' : '#DC2626', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
+                    <span className="delta-badge" style={{ fontSize: 10, fontWeight: 800, color: '#fff', background: s.deltaVal >= 0 ? '#1E7B34' : '#C62828', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
                       {s.deltaFmt(s.deltaVal)}
                     </span>
                   )}
@@ -2379,7 +2379,7 @@ const medalClass = (rank: number) => {
       {/* Chart tooltip card */}
       {selectedTnIdx !== null && tooltipPos && tnChartData[selectedTnIdx] && (() => {
         const d = tnChartData[selectedTnIdx]
-        const pnlColor = d.pnl > 0 ? '#10b981' : d.pnl < 0 ? '#ef4444' : '#6b7280'
+        const pnlColor = d.pnl > 0 ? '#1E7B34' : d.pnl < 0 ? '#C62828' : 'var(--label2)'
         return (
           <div style={{ position: 'fixed', left: tooltipPos.left, top: tooltipPos.top, width: 268, zIndex: 500 }} onClick={e => e.stopPropagation()}>
             {!tooltipPos.above && (
@@ -2431,7 +2431,7 @@ const medalClass = (rank: number) => {
                       {d.rrDelta !== null && Math.abs(d.rrDelta) >= 0.01 && (
                         <span style={{
                           fontSize: 10, fontWeight: 700,
-                          color: d.rrDelta >= 0 ? '#10b981' : '#ef4444',
+                          color: d.rrDelta >= 0 ? '#1E7B34' : '#C62828',
                           background: d.rrDelta >= 0 ? 'rgba(16,185,129,0.10)' : 'rgba(239,68,68,0.10)',
                           borderRadius: 6, padding: '4px 4px',
                         }}>
@@ -2482,7 +2482,7 @@ const medalClass = (rank: number) => {
       {showGeoConsentModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center a-scrim">
           <div className="a-dialog p-6 w-[88%] max-w-sm text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg,#FCF7DD,#FBEFB0)' }}>
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: '#FBF1C0' }}>
               <FiGlobe className="text-[24px] text-[var(--accent-ink)]" />
             </div>
             <p className="text-[17px] font-bold text-label mb-2">{t('geo.title')}</p>
@@ -2502,7 +2502,7 @@ const medalClass = (rank: number) => {
       {isPendingModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center a-scrim">
           <div className="a-dialog p-6 w-[88%] max-w-sm text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg,#FCF7DD,#FBEFB0)' }}>
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: '#FBF1C0' }}>
               <FiClock className="text-[24px] text-[var(--accent-ink)]" />
             </div>
             <p className="text-[18px] font-bold text-label mb-1">入店申請中</p>
@@ -2707,21 +2707,20 @@ const medalClass = (rank: number) => {
               {(selectedStore.snsInstagram || selectedStore.snsX || selectedStore.snsWeb) && (
                 <div className="flex items-center gap-4 mb-6">
                   {selectedStore.snsInstagram && (
-                    <a href={selectedStore.snsInstagram} target="_blank" rel="noopener noreferrer"
-                      className="flex items-center justify-center w-10 h-10 rounded-full text-white shadow-sm active:scale-95 transition-transform"
-                      style={{ background: "linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" }}>
+                    <a href={selectedStore.snsInstagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                      className="k-ico">
                       <FaInstagram size={18} />
                     </a>
                   )}
                   {selectedStore.snsX && (
-                    <a href={selectedStore.snsX} target="_blank" rel="noopener noreferrer"
-                      className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-900 text-white shadow-sm active:scale-95 transition-transform">
+                    <a href={selectedStore.snsX} target="_blank" rel="noopener noreferrer" aria-label="X"
+                      className="k-ico">
                       <FaXTwitter size={17} />
                     </a>
                   )}
                   {selectedStore.snsWeb && (
-                    <a href={selectedStore.snsWeb} target="_blank" rel="noopener noreferrer"
-                      className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-500 text-white shadow-sm active:scale-95 transition-transform">
+                    <a href={selectedStore.snsWeb} target="_blank" rel="noopener noreferrer" aria-label="Webサイト"
+                      className="k-ico">
                       <FiGlobe size={17} />
                     </a>
                   )}
@@ -2744,7 +2743,7 @@ const medalClass = (rank: number) => {
                       <p className="a-eyebrow mb-2">累計チップ増減</p>
                       <p
                         className="a-title"
-                        style={{ color: modalNetGain > 0 ? '#1FA14B' : modalNetGain < 0 ? '#D70015' : 'var(--a-label)' }}
+                        style={{ color: modalNetGain > 0 ? '#1FA14B' : modalNetGain < 0 ? '#C62828' : 'var(--a-label)' }}
                       >
                         <KineticNumber
                           value={modalNetGain}
@@ -2832,7 +2831,7 @@ const medalClass = (rank: number) => {
         >
           <div
             className="animate-sheetUp"
-            style={{ background: '#fff', borderRadius: '28px 28px 0 0', width: '100%', maxWidth: 480, maxHeight: '88vh', display: 'flex', flexDirection: 'column' }}
+            style={{ background: 'var(--paper)', borderRadius: '28px 28px 0 0', width: '100%', maxWidth: 480, maxHeight: '88vh', display: 'flex', flexDirection: 'column' }}
             onClick={e => e.stopPropagation()}
           >
             {/* Handle */}
@@ -2850,7 +2849,7 @@ const medalClass = (rank: number) => {
                 </div>
               </div>
               <button type="button" onClick={() => setIsRankingModalOpen(false)}
-                style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(120,106,48,0.12)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                aria-label="閉じる" style={{ width: 44, height: 44, borderRadius: '50%', background: '#F6F1DE', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 <FiX size={15} style={{ color: '#1C1C1E' }} />
               </button>
@@ -2858,7 +2857,7 @@ const medalClass = (rank: number) => {
 
             {/* My entry (pinned) */}
             {rrMyEntry && (
-              <div style={{ margin: '0 16px 8px', background: 'linear-gradient(135deg,#FCF7DD,#FCF3C4)', border: '1.5px solid rgba(240,199,1,0.3)', borderRadius: 16, padding: '16px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+              <div style={{ margin: '0 16px 8px', background: '#FBF1C0', borderRadius: 16, padding: '16px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <div style={{ width: 36, height: 36, borderRadius: '50%', border: '2px solid #F0C701', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <PlayerAvatar src={profile.iconUrl} size={32} />
@@ -2872,9 +2871,6 @@ const medalClass = (rank: number) => {
               </div>
             )}
 
-            {/* Divider */}
-            <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(240,199,1,0.2),transparent)', margin: '0 16px 4px', flexShrink: 0 }} />
-
             {/* List */}
             <div style={{ overflowY: 'auto', flex: 1, padding: '4px 16px 40px' }}>
               {rrRankingLoading ? (
@@ -2882,18 +2878,16 @@ const medalClass = (rank: number) => {
                   <p className="tech-label term-comment" style={{ textAlign: 'center', color: 'var(--label3)', marginBottom: 16 }}>LOADING</p>
                   <div style={{ display: "flex", justifyContent: "center" }}><Loader size={40} /></div>
                 </div>
-              ) : (rrFullRanking.length > 0 ? rrFullRanking : rrRanking).filter(p => p.rrRating > 50).slice(0, 100).map((player, idx) => {
+              ) : (rrFullRanking.length > 0 ? rrFullRanking : rrRanking).filter(p => p.rrRating > 50).slice(0, 100).map((player) => {
                 const isMe = player.id === userId
                 return (
-                  <div key={player.id} onClick={() => setProfileUid(player.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 16px', borderRadius: 14, background: isMe ? 'rgba(240,199,1,0.07)' : idx % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', marginBottom: 4, cursor: 'pointer' }}>
+                  <div key={player.id} onClick={() => setProfileUid(player.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 56, padding: '8px', borderBottom: '1px solid var(--hairline)', background: isMe ? '#FBF1C0' : 'transparent', cursor: 'pointer' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <div style={{ width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, ...(player.rank === 1 ? { background: 'linear-gradient(135deg,#FFD700,#FFA500)', boxShadow: '0 2px 8px rgba(255,215,0,0.5)' } : player.rank === 2 ? { background: 'linear-gradient(135deg,#E8E8E8,#C0C0C0)', boxShadow: '0 2px 6px rgba(192,192,192,0.4)' } : player.rank === 3 ? { background: 'linear-gradient(135deg,#F4A460,#CD7F32)', boxShadow: '0 2px 6px rgba(205,127,50,0.4)' } : { background: '#F6F1DE' }) }}>
+                      <span className={`k-rank is-${player.rank}`}>{player.rank}</span>
                         <PlayerAvatar src={player.iconUrl} size={28} alt={player.name} />
-                      </div>
                       <div>
                         <p style={{ fontSize: 13, fontWeight: isMe ? 700 : 600, color: '#1C1C1E' }}>{player.name || 'プレイヤー'}{isMe && <span style={{ fontSize: 10, color: 'var(--accent-ink)', marginLeft: 4 }}>（あなた）</span>}</p>
-                        <p style={{ fontSize: 10, color: 'var(--label3)', marginTop: 4 }}>{player.rank}位</p>
-                      </div>
+                                              </div>
                     </div>
                     <p style={{ fontSize: 15, fontWeight: 700, color: '#1C1C1E', letterSpacing: '-0.3px' }}>{player.rrRating.toFixed(2)}</p>
                   </div>
@@ -2906,7 +2900,7 @@ const medalClass = (rank: number) => {
 
       {isDetailedRankingModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center a-scrim px-4">
-          <div className="mx-auto w-full max-w-sm rounded-3xl bg-white p-6 max-h-[80vh] overflow-y-auto shadow-2xl animate-slideUp">
+          <div className="mx-auto w-full max-w-sm rounded-3xl tx-paper p-6 max-h-[80vh] overflow-y-auto shadow-2xl animate-slideUp">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-[16px] font-semibold text-label">純増ランキング</h2>
               <button type="button" onClick={() => setIsDetailedRankingModalOpen(false)} className="text-label3 hover:text-gray-600"><FiX size={20} /></button>
@@ -2923,7 +2917,7 @@ const medalClass = (rank: number) => {
             {withdrawNotice.type === "pending" && (<><p className="text-[18px] font-bold text-label mb-1">引き出し申請中</p><p className="text-[13px] text-label2">この画面をスタッフに見せてください</p></>)}
             {withdrawNotice.type === "approved" && (<><p className="text-[18px] font-bold text-label mb-1">引き出し承認</p><p className="text-[13px] text-label2">{withdrawNotice.amount} が引き出されました</p></>)}
             {withdrawNotice.type === "rejected" && (<><p className="text-[18px] font-bold text-label mb-1">引き出し却下</p><p className="text-[13px] text-label2">引き出しが却下されました</p></>)}
-            <button onClick={() => setWithdrawNotice(null)} className="mt-6 w-full h-11 rounded-2xl gold-btn text-label font-semibold text-[14px]">OK</button>
+            <button onClick={() => setWithdrawNotice(null)} className="mt-6 w-full h-11 rounded-2xl gold-btn text-white font-semibold text-[14px]">OK</button>
           </div>
         </div>
       )}
@@ -2932,7 +2926,7 @@ const medalClass = (rank: number) => {
       {calDetailTournament && (
         <div className="fixed inset-0 z-[100] flex items-end justify-center px-0" style={{ background: "rgba(0,0,0,0.45)" }}
           onClick={() => { setCalDetailTournament(null); setCalDetailPreset(null) }}>
-          <div className="w-full max-w-sm rounded-t-[32px] bg-white shadow-2xl animate-slideUp flex flex-col" style={{ maxHeight: "82vh" }}
+          <div className="w-full max-w-sm rounded-t-[32px] tx-paper shadow-2xl animate-slideUp flex flex-col" style={{ maxHeight: "82vh" }}
             onClick={e => e.stopPropagation()}>
             {/* Handle bar */}
             <div className="flex justify-center pt-4 pb-1 shrink-0">
@@ -2945,20 +2939,20 @@ const medalClass = (rank: number) => {
                 <p className="text-[12px] text-label3 mt-1">{calDetailTournament.entries.length}件のトーナメント</p>
               </div>
               <button type="button" onClick={() => { setCalDetailTournament(null); setCalDetailPreset(null) }}
-                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-label2"><FiX size={16} /></button>
+                aria-label="閉じる" className="w-11 h-11 rounded-full bg-[#F6F1DE] flex items-center justify-center text-label2"><FiX size={16} /></button>
             </div>
 
             {/* Entry list */}
-            <div className="overflow-y-auto px-4 pb-8 space-y-4">
+            <div className="overflow-y-auto gutter pb-8">
               {calDetailTournament.entries.map((entry: any, idx: number) => (
-                <div key={idx} className="rounded-3xl bg-gray-50 border border-gray-100 overflow-hidden shadow-sm">
+                <div key={idx} className="border-t border-[var(--hairline)] first:border-t-0 overflow-hidden">
                   {/* Flyer image */}
                   {entry.flyerUrl && (
                     <div className="w-full aspect-[2/1] bg-gray-100 overflow-hidden">
                       <img src={entry.flyerUrl} alt="flyer" className="w-full h-full object-cover" />
                     </div>
                   )}
-                  <div className="p-4">
+                  <div className="py-4">
                     {/* Title row */}
                     <div className="flex items-start justify-between gap-2 mb-4">
                       <div className="flex-1 min-w-0">
@@ -2971,59 +2965,33 @@ const medalClass = (rank: number) => {
                     </div>
 
                     {/* Info grid */}
-                    <div className="grid grid-cols-2 gap-2 mb-4">
+                    <div className="mb-4">
 
                       {entry.startTime && (
-                        <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
-                          <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">開始日時</p>
-                          <p className="text-[13px] font-bold text-label mt-1">
-                            {formatDateTime(entry.startTime)}
-                          </p>
-                        </div>
+                        <div className="k-kv"><span>開始日時</span><b className="tech-num">{formatDateTime(entry.startTime)}</b></div>
                       )}
 
 
                       {entry.rcTime && (
-                        <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
-                          <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">RC</p>
-                          <p className="text-[13px] font-bold text-label mt-1">{entry.rcTime}</p>
-                        </div>
+                        <div className="k-kv"><span>RC</span><b className="tech-num">{entry.rcTime}</b></div>
                       )}
                       {entry.entryFee != null && (
-                        <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
-                          <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">エントリーチップ</p>
-                          <p className="text-[13px] font-bold text-[var(--accent-ink)] mt-1">{fmtChip(Number(entry.entryFee))}</p>
-                        </div>
+                        <div className="k-kv"><span>エントリーチップ</span><b className="tech-num">{fmtChip(Number(entry.entryFee))}</b></div>
                       )}
                       {entry.entryStack != null && (
-                        <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
-                          <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">スタートスタック</p>
-                          <p className="text-[13px] font-bold text-label mt-1">{Number(entry.entryStack).toLocaleString()}</p>
-                        </div>
+                        <div className="k-kv"><span>スタートスタック</span><b className="tech-num">{Number(entry.entryStack).toLocaleString()}</b></div>
                       )}
                       {entry.reentryFee != null && (
-                        <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
-                          <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">リエントリーチップ</p>
-                          <p className="text-[13px] font-bold text-[var(--accent-ink)] mt-1">{fmtChip(Number(entry.reentryFee))}</p>
-                        </div>
+                        <div className="k-kv"><span>リエントリーチップ</span><b className="tech-num">{fmtChip(Number(entry.reentryFee))}</b></div>
                       )}
                       {entry.reentryStack != null && (
-                        <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
-                          <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">リエントリー スタック</p>
-                          <p className="text-[13px] font-bold text-label mt-1">{Number(entry.reentryStack).toLocaleString()}</p>
-                        </div>
+                        <div className="k-kv"><span>リエントリー スタック</span><b className="tech-num">{Number(entry.reentryStack).toLocaleString()}</b></div>
                       )}
                       {entry.addonFee != null && (
-                        <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
-                          <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">アドオン</p>
-                          <p className="text-[13px] font-bold text-[var(--accent-ink)] mt-1">{fmtChip(Number(entry.addonFee))}</p>
-                        </div>
+                        <div className="k-kv"><span>アドオン</span><b className="tech-num">{fmtChip(Number(entry.addonFee))}</b></div>
                       )}
                       {entry.addonStack != null && (
-                        <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
-                          <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">アドオン スタック</p>
-                          <p className="text-[13px] font-bold text-label mt-1">{Number(entry.addonStack).toLocaleString()}</p>
-                        </div>
+                        <div className="k-kv"><span>アドオン スタック</span><b className="tech-num">{Number(entry.addonStack).toLocaleString()}</b></div>
                       )}
                     </div>
 
@@ -3049,14 +3017,14 @@ const medalClass = (rank: number) => {
                       const currentLevel = levels[levelIndex]
                       const isActive = live.status === "active"
                       return (
-                        <div className="mb-4 rounded-2xl bg-amber-50 border border-amber-100 p-4">
+                        <div className="mb-4 rounded-2xl bg-[#FBF1C0] p-4">
                           <div className="flex items-center gap-2 mb-2">
-                            {isActive && <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />}
+                            {isActive && <div className="h-1.5 w-1.5 rounded-full bg-[#1E7B34]" />}
                             <p className="text-[10px] font-bold text-label2 uppercase tracking-wide">{isActive ? "ライブ" : "終了"}</p>
                           </div>
                           {currentLevel && currentLevel.type !== "waiting" && (
                             <div className="mb-2">
-                              <div className="bg-white rounded-xl px-2 py-2 border border-amber-100">
+                              <div className="">
                                 <p className="text-[8px] text-label3">現在のブラインド</p>
                                 <p className="text-[12px] font-bold text-label">
                                   {currentLevel.type === "break" ? "Break" : `${currentLevel.smallBlind} / ${currentLevel.bigBlind}${currentLevel.ante ? ` ante : ${currentLevel.ante}` : ""}`}
@@ -3065,11 +3033,11 @@ const medalClass = (rank: number) => {
                             </div>
                           )}
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="bg-white rounded-xl px-4 py-2 text-center border border-amber-100">
+                            <div className="">
                               <p className="text-[8px] font-semibold text-label3 uppercase tracking-wider mb-1">Players</p>
                               <p className="text-[16px] font-bold text-label timer-num">{alivePlayers}/{totalEntry + totalReentry}</p>
                             </div>
-                            <div className="bg-white rounded-xl px-4 py-2 text-center border border-amber-100">
+                            <div className="">
                               <p className="text-[8px] font-semibold text-label3 uppercase tracking-wider mb-1">Avg Stack</p>
                               <p className="text-[16px] font-bold text-label timer-num">{avgStack.toLocaleString()}</p>
                             </div>
@@ -3101,7 +3069,7 @@ const medalClass = (rank: number) => {
                             ブラインド構成
                           </button>
                           {calDetailPreset?.tournamentId === key && calDetailPreset.levels && (
-                            <div className="mt-2 rounded-2xl bg-white border border-gray-100 divide-y divide-gray-50 overflow-hidden">
+                            <div className="mt-2 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)] overflow-hidden">
                               <div className="grid grid-cols-3 px-4 py-2 text-[9px] font-bold text-label3 uppercase tracking-wide">
                                 <span>Level</span><span>Blinds</span><span className="text-right">Time</span>
                               </div>
@@ -3129,19 +3097,19 @@ const medalClass = (rank: number) => {
                       <div className="flex items-center gap-4 mt-4 pt-4 border-t border-gray-100">
                         {entry.storeSnsInstagram && (
                           <a href={entry.storeSnsInstagram} target="_blank" rel="noopener noreferrer"
-                            className="flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-[#f09433] via-[#e6683c] to-[#bc1888] text-white shadow-sm active:scale-95 transition-transform">
+                            className="k-ico">
                             <FaInstagram size={17} />
                           </a>
                         )}
                         {entry.storeSnsX && (
                           <a href={entry.storeSnsX} target="_blank" rel="noopener noreferrer"
-                            className="flex items-center justify-center w-9 h-9 rounded-full bg-gray-900 text-white shadow-sm active:scale-95 transition-transform">
+                            className="k-ico">
                             <FaXTwitter size={16} />
                           </a>
                         )}
                         {entry.storeSnsWeb && (
                           <a href={entry.storeSnsWeb} target="_blank" rel="noopener noreferrer"
-                            className="flex items-center justify-center w-9 h-9 rounded-full bg-blue-500 text-white shadow-sm active:scale-95 transition-transform">
+                            className="k-ico">
                             <FiGlobe size={16} />
                           </a>
                         )}
@@ -3299,7 +3267,7 @@ function DetailedRankingList({
         <div
           key={player.id}
           onClick={() => onSelect(player.id)}
-          className="flex items-center justify-between rounded-2xl border border-gray-100 bg-gray-50 px-4 py-4 hover:bg-gray-100 transition-colors"
+          className="flex items-center justify-between border-b border-[var(--hairline)] px-1 py-4"
           style={{ cursor: 'pointer' }}
         >
           <div className="flex items-center gap-4">

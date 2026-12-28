@@ -1,7 +1,7 @@
 "use client"
 
+import PageHead from "@/components/PageHead"
 import { useEffect, useState } from "react"
-import BackButton from "@/components/BackButton"
 import { useRouter } from "next/navigation"
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "firebase/auth"
 import { auth, db } from "@/lib/firebase"
@@ -111,16 +111,14 @@ export default function StoreSettingsPage() {
   }
 
   return (
-    <main className="min-h-screen px-6">
+    <main className="min-h-screen pb-24">
       <HomeHeader homePath="/home/store" myPagePath="/home/store/mypage" variant="store" />
-      <div className="pc-form mx-auto max-w-sm">
-        <div className="pt-[56px] text-center">
-          <h1 className="text-[24px] font-semibold text-label">設定</h1>
-        </div>
+      <div className="pc-form page-w gutter mx-auto">
+        <PageHead title="設定" />
 
-        <div className="mt-6 rounded-[24px] border border-gray-200 p-4">
-          <label className="text-[12px] text-label2">店舗名</label>
-          <input
+        <div className="section-card">
+          <label className="k-label">店舗名</label>
+          <input aria-label="店舗名"
             type="text"
             value={name}
             onChange={e => setName(e.target.value)}
@@ -128,7 +126,7 @@ export default function StoreSettingsPage() {
           />
 
           <div className="mt-4" />
-          <label className="text-[12px] text-label2">店舗アイコン</label>
+          <label className="k-label">店舗アイコン</label>
           <input
             type="file"
             accept="image/*"
@@ -137,8 +135,8 @@ export default function StoreSettingsPage() {
           />
 
           <div className="mt-4" />
-          <label className="text-[12px] text-label2">住所</label>
-          <input
+          <label className="k-label">住所</label>
+          <input aria-label="住所"
             type="text"
             value={address}
             onChange={e => setAddress(e.target.value)}
@@ -146,7 +144,7 @@ export default function StoreSettingsPage() {
           />
 
           <div className="mt-4" />
-          <label className="text-[12px] text-label2">チップ単位</label>
+          <label className="k-label">チップ単位</label>
           <div className="mt-2 rr-seg" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
             {UNIT_OPTIONS.map(option => (
               <button
@@ -161,7 +159,7 @@ export default function StoreSettingsPage() {
           </div>
 
           {unit === "その他" && (
-            <input
+            <input aria-label="チップ単位"
               type="text"
               placeholder="単位を入力"
               value={customUnit}
@@ -179,23 +177,23 @@ export default function StoreSettingsPage() {
           </button>
         </div>
 
-        <div className="mt-4 rounded-[24px] border border-gray-200 p-4">
+        <div className="mt-4 section-card">
           <p className="text-[14px] font-semibold text-label">パスワード変更</p>
-          <input
+          <input aria-label="現在のパスワード"
             type="password"
             placeholder="現在のパスワード"
             value={currentPassword}
             onChange={e => setCurrentPassword(e.target.value)}
             className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
           />
-          <input
+          <input aria-label="新しいパスワード"
             type="password"
             placeholder="新しいパスワード"
             value={newPassword}
             onChange={e => setNewPassword(e.target.value)}
             className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
           />
-          <input
+          <input aria-label="新しいパスワード(確認)"
             type="password"
             placeholder="新しいパスワード（確認）"
             value={confirmPassword}
@@ -211,10 +209,8 @@ export default function StoreSettingsPage() {
           </button>
         </div>
 
-        {error && <p className="mt-4 text-center text-[13px] text-red-500">{error}</p>}
-        {success && <p className="mt-4 text-center text-[13px] text-green-600">{success}</p>}
-
-        <div className="flex justify-center mt-6"><BackButton /></div>
+        {error && <p className="mt-4 text-center text-[13px] text-[#C62828]">{error}</p>}
+        {success && <p className="mt-4 text-center text-[13px] text-[#1E7B34]">{success}</p>}
       </div>
     </main>
   )

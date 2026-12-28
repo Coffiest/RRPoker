@@ -41,9 +41,9 @@ export default function ForgotPasswordPage() {
           <p className="term-comment mt-2 text-[14px] text-label2">パスワード再設定</p>
         </div>
 
-        <div className="tech-corners mt-8 rounded-[24px] border border-gray-200 p-4">
+        <div className="tech-corners mt-8 section-card">
           <label className="tech-label tech-label-bracket block text-label2">メールアドレス</label>
-          <input
+          <input aria-label="メールアドレス"
             type="email"
             placeholder="name@example.com"
             value={email}
@@ -56,14 +56,14 @@ export default function ForgotPasswordPage() {
             type="button"
             onClick={handleResetPassword}
             disabled={isLoading}
-            className="mt-4 h-[52px] w-full rounded-[24px] fill-key text-[16px] font-semibold shadow-sm transition-transform active:scale-[0.99] disabled:opacity-50"
+            className="mt-4 rr-btn is-solid is-block min-h-[48px] shadow-sm transition-transform active:scale-[0.99] disabled:opacity-50"
           >
             {isLoading ? "送信中..." : "再設定メールを送信"}
           </button>
 
-          {error && <p className="term-prompt mt-4 text-center text-[13px] text-red-500">{error}</p>}
+          {error && <p className="term-prompt mt-4 text-center text-[13px] text-[#C62828]">{error}</p>}
           {success && (
-            <p className="term-prompt-arrow mt-4 text-center text-[13px] text-green-600">
+            <p className="term-prompt-arrow mt-4 text-center text-[13px] text-[#1E7B34]">
               パスワード再設定メールを送信しました。メールをご確認ください。
             </p>
           )}

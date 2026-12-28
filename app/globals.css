@@ -75,6 +75,8 @@ html, body {
   --ivory: #FCF7DD;
   --accent-ink: #7A6100;
   --fill-key: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F0C701;
+  --paper: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
+  --card-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
   --fill-ink: url(/textures/grain-ink.webp) 0 0 / 128px 128px #12110C;
   --hairline: rgba(58, 50, 16, 0.13);
 }
@@ -1852,6 +1854,21 @@ button.k-row:active { opacity: 0.55 }
 .k-day:active .k-day-n { transform: scale(0.92) }
 .k-day.is-on .k-day-n { background: var(--fill-key); color: #fff; font-weight: 700 }
 .k-day-dot { width: 5px; height: 5px; border-radius: 50%; background: #F0C701; box-shadow: 0 0 0 1px rgba(122, 97, 0, 0.5) }
+
+/* 下の階層の画面の見出し(components/PageHead.tsx) */
+.k-head { display: flex; align-items: center; gap: 12px; padding: 16px 0 24px; min-width: 0 }
+.k-head h1 { font-size: clamp(19px, 5.6vw, 24px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; color: var(--label) }
+/* 小さい画面で「よ\nう」「す」だけが次の行へ落ちるのを防ぐ(文節で折り、行の長さを揃える) */
+h1, h2, h3 { text-wrap: balance; word-break: auto-phrase }
+p { text-wrap: pretty }
+/* 黄色い板に白い文字で強調する語(以前の光る金文字の代わり) */
+.k-plate { display: inline-block; padding: 4px 12px; border-radius: 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone }
+/* 入力欄の見出し */
+.k-label { display: block; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--label2) }
+/* 内訳(左に名前、右に数字) */
+.k-kv { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; font-size: 13px; color: var(--label2) }
+.k-kv > :last-child { text-align: right; font-family: var(--stack-mono); font-variant-numeric: tabular-nums slashed-zero; font-weight: 600; color: var(--label) }
+.k-kv + .k-kv { border-top: 1px solid var(--hairline) }
 
 /* 画面のいちばん上の看板。文字の大きさは端末の幅で変わる */
 .k-hero-num { font-family: var(--stack-mono); font-variant-numeric: tabular-nums slashed-zero; font-weight: 700; font-size: clamp(46px, 16vw, 68px); line-height: 0.95; letter-spacing: -0.06em; color: #FCF7DD }

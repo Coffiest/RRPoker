@@ -1,7 +1,7 @@
 "use client"
 
+import PageHead from "@/components/PageHead"
 import { useState } from "react"
-import BackButton from "@/components/BackButton"
 import { useRouter } from "next/navigation"
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "firebase/auth"
 import { auth } from "@/lib/firebase"
@@ -48,29 +48,27 @@ export default function PasswordChangePage() {
   }
 
   return (
-    <main className="min-h-screen px-6">
+    <main className="min-h-screen pb-24">
       <HomeHeader homePath="/home" myPagePath="/home/mypage" />
-      <div className="pc-form mx-auto max-w-sm">
-        <div className="pt-[72px] text-center">
-          <h1 className="text-[22px] font-semibold text-label">パスワード変更</h1>
-        </div>
+      <div className="pc-form page-w gutter mx-auto">
+        <PageHead title="パスワード変更" />
 
-        <div className="mt-6 rounded-[24px] border border-gray-200 p-4">
-          <input
+        <div className="section-card">
+          <input aria-label="現在のパスワード"
             type="password"
             placeholder="現在のパスワード"
             value={currentPassword}
             onChange={e => setCurrentPassword(e.target.value)}
             className="mt-2 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
           />
-          <input
+          <input aria-label="新しいパスワード"
             type="password"
             placeholder="新しいパスワード"
             value={newPassword}
             onChange={e => setNewPassword(e.target.value)}
             className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
           />
-          <input
+          <input aria-label="新しいパスワード（確認）"
             type="password"
             placeholder="新しいパスワード（確認）"
             value={confirmPassword}
@@ -78,20 +76,18 @@ export default function PasswordChangePage() {
             className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
           />
 
-          {error && <p className="mt-4 text-center text-[13px] text-red-500">{error}</p>}
-          {success && <p className="mt-4 text-center text-[13px] text-green-600">{success}</p>}
+          {error && <p className="mt-4 text-center text-[13px] text-[#C62828]">{error}</p>}
+          {success && <p className="mt-4 text-center text-[13px] text-[#1E7B34]">{success}</p>}
 
           <button
             type="button"
             onClick={changePassword}
             disabled={loading}
-            className="mt-4 h-[52px] w-full rounded-[24px] fill-key text-[15px] font-semibold disabled:opacity-60"
+            className="mt-4 rr-btn is-solid is-block min-h-[48px] disabled:opacity-60"
           >
             変更する
           </button>
         </div>
-
-        <div className="flex justify-center mt-6"><BackButton /></div>
       </div>
     </main>
   )

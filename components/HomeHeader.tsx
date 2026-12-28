@@ -411,8 +411,8 @@ export default function HomeHeader({
 			{/* 右スライドメニュー(プレイヤー・店舗どちらも) */}
 			{(
 				<aside
-					className={`fixed right-0 top-0 z-[1000] tx-paper h-[100dvh] w-[84%] max-w-sm overflow-y-auto shadow-2xl transition-transform duration-300 ${
-						isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+					className={`fixed right-0 top-0 z-[1000] tx-paper h-[100dvh] w-[84%] max-w-sm overflow-y-auto transition-transform duration-300 ${
+						isMenuOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'
 					}`}
 				>
 					<div className="flex items-center justify-between border-b border-gray-200 px-6 py-4" style={{ paddingTop: "max(16px, env(safe-area-inset-top, 0px))" }}>
@@ -497,7 +497,7 @@ export default function HomeHeader({
 											return (
 												<div
 													key={n.id}
-													className={`px-4 py-4 border-b border-gray-50 transition-colors ${isUnread ? 'bg-[#FCF7DD] active:bg-[#F9E88F]' : 'bg-white'}`}
+													className={`px-4 py-4 border-b border-gray-50 transition-colors ${isUnread ? 'bg-[#FCF7DD] active:bg-[#F9E88F]' : ''}`}
 													onClick={() => { if (isUnread) markStoreNoticeRead(n.id) }}
 												>
 													<div className="flex items-center gap-2 mb-1">
@@ -512,7 +512,7 @@ export default function HomeHeader({
 										{userNotifications.map(n => (
 											<div
 												key={n.id}
-												className={`px-4 py-4 border-b border-gray-50 transition-colors ${!n.read ? 'bg-[#FCF7DD] active:bg-[#F9E88F]' : 'bg-white'}`}
+												className={`px-4 py-4 border-b border-gray-50 transition-colors ${!n.read ? 'bg-[#FCF7DD] active:bg-[#F9E88F]' : ''}`}
 												onClick={() => { if (!n.read) markUserNotifRead(n.id) }}
 											>
 												<div className="flex items-center gap-2 mb-1">

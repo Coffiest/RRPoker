@@ -1,7 +1,7 @@
 "use client"
 
+import PageHead from "@/components/PageHead"
 import { useEffect, useMemo, useState } from "react"
-import BackButton from "@/components/BackButton"
 import { useRouter } from "next/navigation"
 import { auth, db } from "@/lib/firebase"
 import { collection, doc, getDoc, getDocs, query, where } from "firebase/firestore"
@@ -113,13 +113,13 @@ export default function HistoryPage() {
   const getColor = (item: HistoryItem) => {
     switch (item.type) {
       case "deposit":
-        return "text-green-600"
+        return "text-[#1E7B34]"
       case "deposit_pending":
-        return "text-orange-500"
+        return "text-[var(--accent-ink)]"
       case "deposit_rejected":
         return "text-label3"
       case "withdraw":
-        return "text-red-500"
+        return "text-[#C62828]"
       case "manual_adjustment":
         return "text-[#B00020]"
     }
@@ -136,14 +136,14 @@ export default function HistoryPage() {
 
   if (!storeId) {
     return (
-      <main className="min-h-screen px-6">
+      <main className="min-h-screen pb-24">
         <HomeHeader homePath="/home" myPagePath="/home/mypage" />
-        <div className="mx-auto max-w-sm pt-[72px] text-center">
+        <div className="page-w gutter mx-auto pt-[72px] text-center">
           <p className="rr-empty term-comment text-[14px] text-label2">入店中の店舗がありません</p>
           <button
             type="button"
             onClick={() => router.replace("/home")}
-            className="mt-6 h-[48px] w-full rounded-[20px] fill-key text-[14px] font-semibold"
+            className="mt-6 rr-btn is-solid is-block min-h-[48px]"
           >
             ホームへ戻る
           </button>
@@ -153,29 +153,23 @@ export default function HistoryPage() {
   }
 
   return (
-    <main className="min-h-screen px-6">
+    <main className="min-h-screen pb-24">
       <HomeHeader homePath="/home" myPagePath="/home/mypage" />
-      <div className="pc-page mx-auto max-w-sm">
-        <div className="pt-[56px] text-center">
-          <h1 className="font-display term-prompt-arrow text-[22px] font-semibold text-label">チップ移動履歴</h1>
-        </div>
+      <div className="pc-page page-w gutter mx-auto">
+        <PageHead title="チップ移動履歴" className="term-prompt-arrow" />
 
-        <div className="mt-6 space-y-4">
-          {sortedItems.length === 0 ? (
-            <p className="rr-empty term-comment text-center text-[13px] text-label2">履歴がありません</p>
-          ) : (
-            sortedItems.map(item => (
-              <div key={item.id} className="rounded-[20px] border border-gray-200 p-4">
-                <div className="flex items-center justify-between">
+        {sortedItems.length === 0 ? (
+          <p className="rr-empty term-comment text-center text-[13px] text-label2">履歴がありません</p>
+        ) : (
+          <div className="section-card k-rows" style={{ paddingTop: 4, paddingBottom: 4 }}>
+            {sortedItems.map(item => (
+              <div key={item.id} className="k-row justify-between">
                   <p className={`text-[14px] font-semibold ${getColor(item)}`}>{getLabel(item)}</p>
-                  <p className="text-[14px] font-semibold text-label">{getAmountLabel(item)}</p>
+                  <p className="tech-num text-[15px] font-bold text-label">{getAmountLabel(item)}</p>
                 </div>
-              </div>
-            ))
-          )}
-        </div>
-
-        <div className="flex justify-center mt-6"><BackButton /></div>
+            ))}
+          </div>
+        )}
       </div>
     </main>
   )

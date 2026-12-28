@@ -102,9 +102,8 @@ export default function TopPage() {
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold: #F0C701; --gold-dk: #F0C701;
-          --label: #1C1C1E;
-          --sep: rgba(58,50,16,0.12); --fill: rgba(120,106,48,0.12);
+          --gold: #F0C701; --gold-dk: var(--accent-ink);
+           --sep: rgba(58,50,16,0.12); --fill: rgba(120,106,48,0.12);
         }
 
         @keyframes fade-up {
@@ -115,10 +114,6 @@ export default function TopPage() {
           0%  { opacity:0; transform:scale(0.72) rotate(-5deg); }
           65% { transform:scale(1.07) rotate(1.5deg); }
           100%{ opacity:1; transform:scale(1) rotate(0); }
-        }
-        @keyframes shimmer {
-          0%  { background-position:-200% center; }
-          100%{ background-position:200% center; }
         }
         @keyframes float-a {
           0%,100%{ transform:translateY(0) rotate(-2deg); }
@@ -148,11 +143,6 @@ export default function TopPage() {
           from{ opacity:0; transform:translateY(6px); }
           to  { opacity:1; transform:translateY(0); }
         }
-        @keyframes orb-drift {
-          0%,100%{ transform:translate(0,0) scale(1); opacity:0.7; }
-          33%    { transform:translate(20px,-16px) scale(1.1); opacity:1; }
-          66%    { transform:translate(-14px,10px) scale(0.93); opacity:0.6; }
-        }
         @keyframes bounce-x {
           0%,100%{ transform:translateX(0); }
           50%    { transform:translateX(5px); }
@@ -177,16 +167,9 @@ export default function TopPage() {
         .d8{ opacity:0; animation:fade-up .55s cubic-bezier(.22,1,.36,1) .68s forwards; }
         .pop{ animation:pop-in .5s cubic-bezier(.22,1,.36,1) .1s both; }
 
-        .shimmer-text{
-          background:linear-gradient(90deg,#F0C701 0%,#F0C701 35%,#F7DC52 50%,#F0C701 65%,#F0C701 100%);
-          background-size:200% auto;
-          -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-          background-clip:text; animation:shimmer 2.6s linear 3;
-        }
-
         .ios-card{
-          background:#fff; border-radius:20px;
-          box-shadow:0 2px 10px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+          background:var(--paper); border-radius:20px;
+          box-shadow:var(--card-shadow);
         }
 
         .feature-spotlight{
@@ -225,7 +208,7 @@ export default function TopPage() {
 
         .stat-row{
           display:flex; align-items:center; justify-content:space-between;
-          padding:16px 16px; background:#fff; transition:background .12s;
+          padding:16px; transition:background .12s;
         }
         .stat-row:not(:last-child){ border-bottom:1px solid var(--sep); }
         .stat-row:active{ background:#F6F1DE; }
@@ -254,9 +237,7 @@ export default function TopPage() {
       <header
         className="sticky top-0 z-50 border-b border-gray-100"
         style={{
-          background: headerElevated ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.9)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
+          background: 'var(--paper)',
           borderBottomColor: headerElevated ? 'rgba(58,50,16,0.12)' : 'rgba(58,50,16,0.06)',
           transition: 'background .2s, border-color .2s',
         }}
@@ -266,7 +247,7 @@ export default function TopPage() {
           <button type="button" onClick={() => {}}
             style={{ display:'flex', alignItems:'center', gap: 0, background:'none', border:'none', cursor:'default', padding: 0 }}
           >
-            <img src="/logo.png" alt="RRPoker logo" style={{ height:60, width:60 }} />
+            <img src="/logo.png" alt="RRPoker logo" style={{ height:60, width:60, mixBlendMode:'multiply' }} />
             <span className="font-display" style={{ fontSize:18, fontWeight:700, color:'#1C1C1E', letterSpacing:'-0.2px' }}>RRPOKER</span>
           </button>
 
@@ -297,9 +278,9 @@ export default function TopPage() {
         className={menuOpen ? 'menu-slide' : ''}
         style={{
           position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh',
-          width:'80%', maxWidth:360, background:'white',
+          width:'80%', maxWidth:360, background:'var(--paper)',
           borderLeft:'1px solid rgba(58,50,16,0.1)',
-          boxShadow:'-8px 0 32px rgba(0,0,0,0.12)',
+          boxShadow: menuOpen ? '-8px 0 32px rgba(0,0,0,0.12)' : 'none' /* 閉じている間に影が右端へ漏れるのを防ぐ */,
           transform: menuOpen ? 'translateX(0)' : 'translateX(100%)',
           transition: menuOpen ? 'none' : 'transform .25s cubic-bezier(.22,1,.36,1)',
           display:'flex', flexDirection:'column',
@@ -330,14 +311,7 @@ export default function TopPage() {
       <section style={{
         paddingTop: 32, paddingBottom: 40, paddingLeft: 24, paddingRight: 24,
         position:'relative', overflow:'hidden',
-        background:'linear-gradient(180deg,#FCF7DD 0%,#F6F1DE 100%)',
       }}>
-        {/* 方眼オーバーレイ。設計図的な下地を敷く */}
-        <div className="tech-grid" style={{ position:'absolute', inset:0, opacity:0.55, pointerEvents:'none' }}/>
-
-        {/* 背景 orb */}
-        <div style={{ position:'absolute', top:-60, right:-40, width:240, height:240, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.15) 0%,transparent 70%)', animation:'orb-drift 9s ease-in-out 3', pointerEvents:'none' }}/>
-        <div style={{ position:'absolute', bottom:-20, left:-60, width:190, height:190, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.09) 0%,transparent 70%)', animation:'orb-drift 12s ease-in-out 3s 3', pointerEvents:'none' }}/>
 
         <div style={{ maxWidth:480, margin: '0 auto', position:'relative' }}>
 
@@ -372,12 +346,12 @@ export default function TopPage() {
 
           {/* テキスト */}
           <div className="d1" style={{ textAlign:'center', marginBottom: 8 }}>
-            <p className="term-prompt tech-caret" style={{ fontFamily:'var(--stack-mono)', fontSize:11, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'var(--gold)', marginBottom: 8 }}>
+            <p className="term-prompt tech-caret" style={{ fontFamily:'var(--stack-mono)', fontSize:11, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'var(--accent-ink)', marginBottom: 8 }}>
               The Poker Management App
             </p>
-            <h1 className="font-display" style={{ fontSize:33, fontWeight:900, letterSpacing:'-0.8px', color:'var(--label)', lineHeight:1.22, marginBottom: 8 }}>
+            <h1 className="font-display" style={{ fontSize:'clamp(26px, 8.4vw, 33px)', fontWeight:900, letterSpacing:'-0.8px', color:'var(--label)', lineHeight:1.22, marginBottom: 8 }}>
               ポーカーライフを、<br/>
-              <span className="shimmer-text">次のレベルへ。</span>
+              <span className="on-yellow fill-key" style={{ display:'inline-block', padding:'4px 12px', marginTop:4, borderRadius:10 }}>次のレベルへ。</span>
             </h1>
             <p style={{ fontSize:14, color:'var(--label2)', lineHeight:1.72, maxWidth:300, margin: '0 auto' }}>
               チップ管理・ランキング・<br/>トーナメント統計をひとつのアプリで。
@@ -446,7 +420,6 @@ export default function TopPage() {
                     <p style={{ fontSize:11, color:'var(--label2)', marginTop: 4, lineHeight:1.4 }}>{feat.desc}</p>
                   </div>
                 </div>
-                <div style={{ width:8, height:8, borderRadius:'50%', background:feat.accent, flexShrink:0, marginLeft: 8, opacity:0.7 }}/>
               </div>
             ))}
           </div>
@@ -458,22 +431,20 @@ export default function TopPage() {
       ════════════════════════════════ */}
       <section style={{ padding: '0 24px 16px', maxWidth:480, margin: '0 auto' }}>
         <p className="section-hd d5">バンクロール</p>
-        <div className="d5" style={{
+        <div className="d5 on-ink tx-obsidian" style={{
           borderRadius:22, padding: 24, position:'relative', overflow:'hidden',
-          background:'linear-gradient(145deg,#1C1C1E 0%,#2C2C2E 60%,#1C1C1E 100%)',
           boxShadow:'0 8px 32px rgba(0,0,0,0.18)',
         }}>
-          <div style={{ position:'absolute', inset:0, background:'radial-gradient(ellipse at 20% 10%,rgba(240,199,1,0.17) 0%,transparent 60%)', pointerEvents:'none' }}/>
           <div style={{ position:'relative', zIndex:1 }}>
             <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom: 4 }}>
-              <p style={{ fontSize:10, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'rgba(255,255,255,0.4)' }}>Bank Roll</p>
+              <p style={{ fontSize:10, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'var(--label3)' }}>Bank Roll</p>
               <span style={{ background:'rgba(52,199,89,0.2)', borderRadius:99, padding: '4px 8px', fontSize:9, fontWeight:700, color:'rgba(52,199,89,0.9)', letterSpacing:'0.05em' }}>● LIVE</span>
             </div>
-            <p style={{ fontSize:11, color:'rgba(255,255,255,0.32)', marginBottom: 16, fontWeight:500 }}>○○ ポーカークラブ</p>
+            <p style={{ fontSize:11, color:'var(--label3)', marginBottom: 16, fontWeight:500 }}>○○ ポーカークラブ</p>
             <p style={{ fontSize:38, fontWeight:900, color:'white', letterSpacing:'-0.5px', lineHeight:1 }}>24,500</p>
             <p style={{ fontSize:14, fontWeight:700, color:'#6EE7B7', marginTop: 8 }}>+ 4,500</p>
             <div style={{ marginTop: 16, height:1, background:'linear-gradient(90deg,transparent,rgba(240,199,1,0.4),transparent)' }}/>
-            <p style={{ marginTop: 8, fontSize:9, color:'rgba(255,255,255,0.25)', fontWeight:500 }}>※ これはイメージです。実際の残高が表示されます。</p>
+            <p style={{ marginTop: 8, fontSize:9, color:'var(--label3)', fontWeight:500 }}>※ これはイメージです。実際の残高が表示されます。</p>
           </div>
         </div>
       </section>
@@ -484,17 +455,15 @@ export default function TopPage() {
       <section style={{ padding: '0 24px 16px', maxWidth:480, margin: '0 auto' }}>
         <p className="section-hd d5">RR Rating（トナメ偏差値）</p>
         <div className="d6 ios-card" style={{ overflow:'hidden' }}>
-          <div style={{ background:'var(--fill-key)', padding: '24px', position:'relative', overflow:'hidden' }}>
-            <div style={{ position:'absolute', top:'-40%', right:'-10%', width:160, height:160, borderRadius:'50%', background:'radial-gradient(circle,rgba(255,255,255,0.16) 0%,transparent 70%)' }}/>
-            <div style={{ position:'absolute', bottom:'-20px', left:'-20px', width:100, height:100, borderRadius:'50%', background:'radial-gradient(circle,rgba(0,0,0,0.07) 0%,transparent 70%)' }}/>
-            <p style={{ fontSize:10, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'rgba(255,255,255,0.72)', marginBottom: 4, position:'relative', zIndex:1 }}>あなたのトナメ偏差値</p>
+          <div className="on-yellow tx-ripple-yellow" style={{ padding: '24px', position:'relative', overflow:'hidden' }}>
+            <p style={{ fontSize:10, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'#fff', marginBottom: 4, position:'relative', zIndex:1 }}>あなたのトナメ偏差値</p>
             <div style={{ display:'flex', alignItems:'flex-end', gap: 8, position:'relative', zIndex:1 }}>
               <p style={{ fontSize:40, fontWeight:900, color:'white', letterSpacing:'-1px', lineHeight:1 }}>65.75</p>
               <div style={{ background:'rgba(255,255,255,0.22)', borderRadius:99, padding: '4px 8px', marginBottom: 4 }}>
                 <p style={{ fontSize:11, fontWeight:700, color:'white' }}>全国 12位</p>
               </div>
             </div>
-            <p style={{ fontSize:11, color:'rgba(255,255,255,0.65)', marginTop: 4, position:'relative', zIndex:1 }}>ROI: 122.4% · インマネ率: 34.2%</p>
+            <p style={{ fontSize:11, color:'#fff', marginTop: 4, position:'relative', zIndex:1 }}>ROI: 122.4% · インマネ率: 34.2%</p>
           </div>
           <div style={{ padding: '16px 16px' }}>
             <p style={{ fontSize:12, color:'var(--label2)', lineHeight:1.65 }}>
@@ -534,7 +503,7 @@ export default function TopPage() {
             店舗チェックイン・バンクロール管理・RR Rating・<br/>ランキングをすべて無料で。
           </p>
           <button className="cta-primary" onClick={() => router.push('/login')}
-            style={{ width:'100%', height:52, borderRadius:16, fontSize:16, fontWeight:800, color:'#1a1a1a', display:'flex', alignItems:'center', justifyContent:'center', gap: 8 }}
+            style={{ width:'100%', height:52, borderRadius:16, fontSize:16, fontWeight:800, color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', gap: 8 }}
           >
             ログイン / 新規登録
             <span className="arrow-bounce">→</span>

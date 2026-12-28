@@ -51,7 +51,7 @@ export default function WhatsNew({ uid, role, seen, createdAtMs }: Props) {
             <p className="tech-num" style={{ fontSize: 10, color: 'var(--label3)', margin: '4px 0 0' }}>{r.date.replace(/-/g, '.')}</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
               {r.items.map((it, i) => (
-                <div key={i} style={{ padding: 16, borderRadius: 12, background: 'var(--fill)' }}>
+                <div key={i} style={{ padding: '12px 0', borderTop: i ? '1px solid var(--hairline)' : 'none' }}>
                   <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)', margin: 0 }}>{it.title}</p>
                   <p style={{ fontSize: 13, color: 'var(--label2)', margin: '4px 0 0', lineHeight: 1.6 }}>{it.body}</p>
                 </div>

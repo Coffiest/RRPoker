@@ -31,12 +31,12 @@ export default function ConfirmDialog({ request, onClose, zIndex = 2000 }: { req
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '1px solid rgba(58,50,16,0.12)' }}>
           <button type="button" onClick={onClose} className="confirm-btn"
-            style={{ minHeight: 48, border: 'none', background: 'none', fontSize: 14, color: '#1546D9', fontFamily: 'inherit', borderRight: '1px solid rgba(58,50,16,0.12)', cursor: 'pointer' }}>
+            style={{ minHeight: 48, border: 'none', background: 'none', fontSize: 14, color: 'var(--accent-ink)', fontFamily: 'inherit', borderRight: '1px solid rgba(58,50,16,0.12)', cursor: 'pointer' }}>
             Cancel
           </button>
           <button type="button" autoFocus className="confirm-btn"
             onClick={async () => { hapticAction(); onClose(); await run() }}
-            style={{ minHeight: 48, border: 'none', background: 'none', fontSize: 14, fontWeight: 600, color: destructive ? '#D70015' : '#1546D9', fontFamily: 'inherit', cursor: 'pointer' }}>
+            style={{ minHeight: 48, border: 'none', background: 'none', fontSize: 14, fontWeight: 600, color: destructive ? '#C62828' : 'var(--accent-ink)', fontFamily: 'inherit', cursor: 'pointer' }}>
             {action}
           </button>
         </div>

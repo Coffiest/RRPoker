@@ -50,8 +50,8 @@ export function ConsolePanel({
         borderBottom: `1px solid ${line}`,
       }}>
         <svg width="38" height="8" viewBox="0 0 38 8" aria-hidden="true" style={{ flexShrink: 0 }}>
-          <circle cx="4" cy="4" r="4" fill={dark ? '#3A3A40' : '#D8D8DE'} />
-          <circle cx="17" cy="4" r="4" fill={dark ? '#3A3A40' : '#D8D8DE'} />
+          <circle cx="4" cy="4" r="4" fill={dark ? '#3A3A40' : '#E6E0C8'} />
+          <circle cx="17" cy="4" r="4" fill={dark ? '#3A3A40' : '#E6E0C8'} />
           <circle cx="30" cy="4" r="4" fill="var(--accent-ink)" />
         </svg>
         <span className="tech-label" style={{ fontSize: 9.5, color: titleColor, letterSpacing: '0.16em' }}>{title}</span>

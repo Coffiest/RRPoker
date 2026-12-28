@@ -245,7 +245,7 @@ export default function FriendsPage() {
     <main className="min-h-screen pb-24">
       <HomeHeader homePath="/home" myPagePath="/home/mypage" />
 
-      <div className="pc-page mx-auto max-w-sm px-6 pt-6">
+      <div className="pc-page page-w gutter mx-auto pt-6">
         {/* Search Bar */}
         <div className="flex gap-2">
           <input
@@ -254,13 +254,13 @@ export default function FriendsPage() {
             value={searchInput}
             onChange={e => setSearchInput(e.target.value)}
             onKeyPress={e => e.key === 'Enter' && searchPlayers()}
-            className="flex-1 h-12 rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px] text-label outline-none placeholder:text-gray-500 focus:border-gray-300"
+            aria-label="プレイヤーIDで検索" className="min-w-0 flex-1 h-12 rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px] text-label outline-none placeholder:text-gray-500 focus:border-gray-300"
           />
           <button
             type="button"
             onClick={searchPlayers}
             disabled={isSearching}
-            className="h-12 w-12 rounded-2xl fill-key flex items-center justify-center disabled:opacity-60"
+            aria-label="検索" className="h-12 w-12 shrink-0 rounded-2xl fill-key flex items-center justify-center disabled:opacity-60"
           >
             <FiSearch className="text-[16px]" />
           </button>
@@ -273,12 +273,12 @@ export default function FriendsPage() {
               <button
                 key={player.id}
                 onClick={() => setSelectedPlayer(player)}
-                className="w-full rounded-2xl border border-gray-200 bg-white/90 px-4 py-4 text-left hover:border-gray-300 transition-colors"
+                className="w-full a-card px-4 py-4 text-left hover:border-gray-300 transition-colors"
               >
                 <div className="flex items-center gap-4">
                   <PlayerAvatar src={player.iconUrl} size={40} alt={player.name} />
-                  <div className="flex-1">
-                    <p className="text-[14px] font-semibold text-label">{player.name}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] font-semibold text-label">{player.name}</p>
                     <p className="text-[12px] text-label2">{player.playerId}</p>
                   </div>
                   <p className="text-[13px] font-semibold text-label">{player.rating.toLocaleString()}</p>
@@ -291,7 +291,7 @@ export default function FriendsPage() {
         {/* Player Detail Modal */}
         {selectedPlayer && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6">
-            <div className="w-full max-w-sm rounded-[24px] bg-white p-6">
+            <div className="w-full max-w-sm a-card p-6">
               <div className="flex items-center justify-center mb-4">
                 <PlayerAvatar src={selectedPlayer.iconUrl} size={64} alt={selectedPlayer.name} />
               </div>
@@ -304,7 +304,7 @@ export default function FriendsPage() {
                 type="button"
                 onClick={() => sendFriendRequest(selectedPlayer)}
                 disabled={loading}
-                className="mt-6 w-full h-[52px] rounded-[24px] fill-key text-[15px] font-semibold disabled:opacity-60"
+                className="mt-6 rr-btn is-solid is-block min-h-[48px] disabled:opacity-60"
               >
                 フォローする
               </button>
@@ -316,7 +316,7 @@ export default function FriendsPage() {
                   setSearchInput('')
                   setSearchResults([])
                 }}
-                className="mt-2 w-full h-[52px] rounded-[24px] border border-gray-200 text-[15px] font-semibold text-label"
+                className="mt-2 rr-btn is-mute is-block min-h-[48px]"
               >
                 キャンセル
               </button>
@@ -341,7 +341,7 @@ export default function FriendsPage() {
             <h3 className="font-display term-prompt-arrow text-[16px] font-semibold text-label mb-4">フォローリクエスト</h3>
             <div className="space-y-2">
               {friendRequests.map(request => (
-                <div key={request.id} className="rounded-2xl border border-gray-200 bg-white/90 px-4 py-4 flex items-center gap-4">
+                <div key={request.id} className="a-card px-4 py-4 flex items-center gap-4">
                   {request.fromIcon ? (
                     <img src={request.fromIcon} alt={request.fromName} className="h-10 w-10 rounded-full object-cover" />
                   ) : (
@@ -349,8 +349,8 @@ export default function FriendsPage() {
                       P
                     </div>
                   )}
-                  <div className="flex-1">
-                    <p className="text-[14px] font-semibold text-label">{request.fromName}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] font-semibold text-label">{request.fromName}</p>
                     <p className="text-[12px] text-label2">{request.playerId}</p>
                   </div>
                   <div className="flex gap-2">
@@ -358,7 +358,7 @@ export default function FriendsPage() {
                       type="button"
                       onClick={() => acceptFriendRequest(request)}
                       disabled={loading}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-green-500 text-white hover:bg-green-600 transition-colors disabled:opacity-60"
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1E7B34] text-white transition-colors disabled:opacity-60"
                       aria-label="承認"
                     >
                       <FiCheck className="text-[16px]" />
@@ -367,7 +367,7 @@ export default function FriendsPage() {
                       type="button"
                       onClick={() => rejectFriendRequest(request)}
                       disabled={loading}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500 text-white hover:bg-red-600 transition-colors disabled:opacity-60"
+                      className="flex h-11 w-11 items-center justify-center rounded-full text-[#C62828] shadow-[inset_0_0_0_1.5px_#C62828] transition-colors disabled:opacity-60"
                       aria-label="拒否"
                     >
                       <FiX className="text-[16px]" />
@@ -385,7 +385,7 @@ export default function FriendsPage() {
             <button
               type="button"
               onClick={() => setShowFriendsList(!showFriendsList)}
-              className="w-full h-[52px] rounded-[24px] border border-gray-200 text-[15px] font-semibold text-label"
+              className="rr-btn is-mute is-block min-h-[48px]"
             >
               フレンド一覧（{friends.length}）
             </button>
@@ -395,11 +395,11 @@ export default function FriendsPage() {
                 {friends.map(friend => (
                   <div
                     key={friend.id}
-                    className="rounded-2xl border border-gray-200 bg-white/90 px-4 py-4 flex items-center gap-4"
+                    className="a-card px-4 py-4 flex items-center gap-4"
                   >
                     <PlayerAvatar src={friend.iconUrl} size={40} alt={friend.name} />
-                    <div className="flex-1">
-                      <p className="text-[14px] font-semibold text-label">{friend.name}</p>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[14px] font-semibold text-label">{friend.name}</p>
                       <p className="text-[12px] text-label2">{friend.playerId}</p>
                     </div>
                     <p className="text-[13px] font-semibold text-label">{friend.rating.toLocaleString()}</p>
@@ -411,9 +411,7 @@ export default function FriendsPage() {
         )}
 
         {searchResults.length === 0 && friendRequests.length === 0 && friends.length === 0 && !selectedPlayer && (
-          <div className="mt-12 text-center">
-            <p className="text-[14px] text-label2">プレイヤーIDを検索してフレンドを追加しましょう</p>
-          </div>
+          <p className="rr-empty mt-6 text-[13px] text-label2">プレイヤーIDを検索してフレンドを追加しましょう</p>
         )}
       </div>
 

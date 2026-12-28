@@ -121,7 +121,7 @@ export default function QrPlayerSheet({ player, tournaments, entriesLive, storeI
             <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
             <span style={{ flex: 1, textAlign: 'center', fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>Players</span>
             <button className="rr-ok" type="button" onClick={() => void save()} disabled={saving} aria-label="確定"
-              style={{ width: 34, height: 34, borderRadius: '50%', background: saving ? '#E6E0C8' : 'linear-gradient(135deg,#34C759,#2DAD4D)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: saving ? 'default' : 'pointer', boxShadow: saving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1, flexShrink: 0 }}>{saving ? '…' : '✓'}</button>
+              style={{ width: 44, height: 44, borderRadius: '50%', background: saving ? '#E6E0C8' : '#1E7B34', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: saving ? 'default' : 'pointer', boxShadow: saving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1, flexShrink: 0 }}>{saving ? '…' : '✓'}</button>
           </div>
         )}>
         {player && (

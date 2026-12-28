@@ -1,7 +1,7 @@
 'use client'
 
+import PageHead from "@/components/PageHead"
 import { User } from 'lucide-react'
-import BackButton from "@/components/BackButton"
 import { useDragToClose } from "@/lib/useDragToClose"
 import { useEffect, useMemo, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -257,21 +257,17 @@ export default function TransactionsClient() {
         <HomeHeader homePath="/home" myPagePath="/home/mypage" />
         <div style={{ maxWidth: 390, margin: '0 auto', padding: '0 24px' }}>
           {/* Header row */}
-          <div className="tx-slide" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 24, marginBottom: 32 }}>
-            <BackButton />
-            <h1 style={{ fontSize: 18, fontWeight: 700, color: '#1C1C1E' }}>入店QRコード</h1>
-            <div style={{ width: 36 }} />
-          </div>
+          <PageHead title="入店QRコード" />
 
           {/* QR card */}
-          <div className="tx-slide-2" style={{ background: '#fff', borderRadius: 22, padding: '32px 24px 24px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', textAlign: 'center' }}>
+          <div className="tx-slide-2" style={{ background: 'var(--paper)', borderRadius: 22, padding: '32px 24px 24px', boxShadow: 'var(--card-shadow)', textAlign: 'center' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.1)', border: '1px solid rgba(240,199,1,0.25)', borderRadius: 99, padding: '4px 16px', marginBottom: 24 }}>
               <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F0C701', display: 'inline-block' }} />
               <span className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--accent-ink)' }}>入店QRコード</span>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 24 }}>
-              <div style={{ position: 'relative', padding: 16, background: '#fff', borderRadius: 18, border: '1px solid rgba(0,0,0,0.07)', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', display: 'inline-block' }}>
+              <div style={{ position: 'relative', padding: 16, background: 'var(--paper)', borderRadius: 18, border: '1px solid rgba(0,0,0,0.07)', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', display: 'inline-block' }}>
                 {qrValue ? (
                   <QRCodeSVG
                     value={qrValue}
@@ -295,7 +291,7 @@ export default function TransactionsClient() {
               <div style={{ width: 44, height: 44, borderRadius: '50%', border: '2px solid #F0C701', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 {userIconUrl
                   ? <img src={userIconUrl} alt={userName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  : <User size={18} strokeWidth={2} color="#6E6E73" aria-hidden />
+                  : <User size={18} strokeWidth={2} color="var(--label3)" aria-hidden />
                 }
               </div>
               <div>
@@ -325,11 +321,7 @@ export default function TransactionsClient() {
       <div className="pc-page" style={{ maxWidth: 390, margin: '0 auto', padding: '0 16px' }}>
 
         {/* Header row */}
-        <div className="tx-slide" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 24, marginBottom: 24 }}>
-          <BackButton />
-          <h1 className="term-prompt-arrow" style={{ fontSize: 18, fontWeight: 700, color: '#1C1C1E', letterSpacing: '0.04em' }}>チップの預入・引出</h1>
-          <div style={{ width: 36 }} />
-        </div>
+        <PageHead title="チップの預入・引出" className="term-prompt-arrow" />
 
         {/* iOS Segmented Control */}
         <div className="tx-slide-2" style={{ display: 'flex', background: '#E6E0C8', borderRadius: 11, padding: 4, marginBottom: 16 }}>
@@ -343,7 +335,7 @@ export default function TransactionsClient() {
                 background: mode === m ? '#fff' : 'transparent',
                 boxShadow: mode === m ? '0 1px 4px rgba(0,0,0,0.14), 0 0 0 0.5px rgba(0,0,0,0.04)' : 'none',
                 fontSize: 14, fontWeight: 600,
-                color: mode === m ? '#1C1C1E' : '#6C6C70',
+                color: mode === m ? '#1C1C1E' : 'var(--label3)',
                 transition: 'all 0.2s cubic-bezier(0.22,1,0.36,1)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               }}
@@ -354,7 +346,7 @@ export default function TransactionsClient() {
         </div>
 
         {/* Main Card。四隅のトンボと方眼で「計器の面」に見せる。 */}
-        <div className="tx-slide-3 tech-corners" style={{ background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+        <div className="tx-slide-3 tech-corners" style={{ background: 'var(--paper)', borderRadius: 22, overflow: 'hidden', boxShadow: 'var(--card-shadow)' }}>
 
           {/* Amount display */}
           <div className="tech-dots" style={{ padding: '24px 24px 16px', borderBottom: '0.5px solid #F6F1DE', textAlign: 'center', backgroundPosition: 'center' }}>
@@ -409,7 +401,7 @@ export default function TransactionsClient() {
             <button
               type="button"
               onClick={clearAmount}
-              style={{ marginTop: 8, width: '100%', height: 44, borderRadius: 12, background: '#F6F1DE', border: 'none', fontSize: 14, fontWeight: 500, color: '#6C6C70', cursor: 'pointer' }}
+              style={{ marginTop: 8, width: '100%', height: 44, borderRadius: 12, background: '#F6F1DE', border: 'none', fontSize: 14, fontWeight: 500, color: 'var(--label3)', cursor: 'pointer' }}
             >
               <span className="tech-label">CLEAR</span>
             </button>
@@ -417,7 +409,7 @@ export default function TransactionsClient() {
 
           {/* Error / Success */}
           {error && (
-            <div style={{ margin: '0 16px 16px', display: 'flex', alignItems: 'center', gap: 8, background: '#FFF2F2', borderRadius: 12, padding: '8px 16px' }}>
+            <div style={{ margin: '0 16px 16px', display: 'flex', alignItems: 'center', gap: 8, background: '#FBE9E4', borderRadius: 12, padding: '8px 16px' }}>
               <FiAlertCircle color="#FF3B30" size={16} style={{ flexShrink: 0 }} />
               <p style={{ fontSize: 13, fontWeight: 500, color: '#FF3B30' }}>{error}</p>
             </div>
@@ -454,10 +446,10 @@ export default function TransactionsClient() {
           />
           <div ref={withdrawSheetDrag}
             className="tx-sheet"
-            style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 999, background: '#fff', borderRadius: '24px 24px 0 0', padding: '8px 24px 48px' }}
+            style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 999, background: 'var(--paper)', borderRadius: '24px 24px 0 0', padding: '8px 24px 48px' }}
           >
             {/* Handle bar */}
-            <div style={{ width: 36, height: 4, borderRadius: 2, background: '#D1D1D6', margin: '8px auto 24px' }} />
+            <div style={{ width: 36, height: 4, borderRadius: 2, background: '#CFC8AC', margin: '8px auto 24px' }} />
 
             <h2 style={{ fontSize: 18, fontWeight: 700, color: '#1C1C1E', textAlign: 'center', marginBottom: 24 }}>引き出し確認</h2>
 
@@ -469,7 +461,7 @@ export default function TransactionsClient() {
             </div>
 
             {error && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#FFF2F2', borderRadius: 12, padding: '8px 16px', marginBottom: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#FBE9E4', borderRadius: 12, padding: '8px 16px', marginBottom: 16 }}>
                 <FiAlertCircle color="#FF3B30" size={16} style={{ flexShrink: 0 }} />
                 <p style={{ fontSize: 13, fontWeight: 500, color: '#FF3B30' }}>{error}</p>
               </div>

@@ -295,16 +295,15 @@ function PrizeList({ t }: { t: LiveTournament }) {
     return <p style={{ fontSize: 13, color: 'var(--label2)', textAlign: 'center', padding: '24px 0' }}>プライズはまだ決まっていません</p>
   }
   const total = prizes.reduce((s, p) => s + p.amount, 0)
-  const MEDAL: Record<number, string> = { 1: 'var(--fill-key)', 2: 'linear-gradient(135deg,#D4D4D4,#A8A8A8)', 3: 'linear-gradient(135deg,#CD7F32,#9A5E24)' }
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingBottom: 16 }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', padding: '8px 16px', marginBottom: 4, borderRadius: 12, background: 'linear-gradient(135deg,#FCF7DD,#FBEFB0)' }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', padding: '8px 16px', marginBottom: 4, borderBottom: '1px solid var(--hairline)' }}>
         <span className="tech-label" style={{ fontSize: 10, color: 'var(--accent-ink)' }}>PRIZE POOL</span>
         <span className="tech-num" style={{ fontSize: 20, fontWeight: 800, color: 'var(--label)' }}>{total.toLocaleString()}</span>
       </div>
       {prizes.map(p => (
-        <div key={p.place} style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 44, padding: '8px 16px', borderRadius: 10, background: p.place <= 3 ? 'rgba(240,199,1,0.06)' : 'transparent' }}>
-          <span style={{ width: 28, height: 28, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: MEDAL[p.place] ?? '#6E6E73', fontSize: 12, fontWeight: 800, color: '#fff' }}>{p.place}</span>
+        <div key={p.place} style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 44, padding: '8px 16px', borderBottom: '1px solid var(--hairline)' }}>
+          <span className={`k-rank is-${p.place}`}>{p.place}</span>
           <span style={{ flex: 1, minWidth: 0 }}>
             {p.amount > 0 && <span className="tech-num" style={{ display: 'block', fontSize: 16, fontWeight: 800, color: 'var(--label)' }}>{p.amount.toLocaleString()}</span>}
             {p.text && <span style={{ display: 'block', fontSize: 12, color: 'var(--label2)', overflowWrap: 'anywhere' }}>{p.text}</span>}

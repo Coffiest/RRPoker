@@ -1,11 +1,11 @@
 "use client"
 
+import PageHead from "@/components/PageHead"
 import RrCheckbox from "@/components/RrCheckbox"
 import { RingButton } from "@/components/BackButton"
 import TimerBgDefaultSetting from "@/components/TimerBgDefaultSetting"
 import PlayerAvatar from "@/components/PlayerAvatar"
 import StepButton from "@/components/StepButton"
-import BackButton from "@/components/BackButton"
 import Loader from "@/components/Loader"
 import PlayerGuideSettings from "@/components/PlayerGuideSettings"
 import { useEffect, useMemo, useState } from "react"
@@ -61,16 +61,16 @@ const CLR = {
   border:  "#E6E0C8",
   gold:    "#F0C701",
   goldDk:  "var(--accent-ink)",
-  ink:     "#1D1D1F",
-  gray2:   "#545458",
-  gray3:   "#6E6E73",
-  red:     "#E53E3A",
+  ink:     "var(--label)",
+  gray2:   "var(--label2)",
+  gray3:   "var(--label3)",
+  red:     "#C62828",
 }
 
-function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+function Toggle({ on, onToggle, label }: { on: boolean; onToggle: () => void; label: string }) {
   // 見た目と手応えは globals.css の .a-switch が持つ。押している間だけ
   // つまみが横に伸び、離すと縮んで収まる。
-  return <button type="button" role="switch" aria-checked={on} onClick={onToggle} className="a-switch" />
+  return <button type="button" role="switch" aria-label={label} aria-checked={on} onClick={onToggle} className="a-switch" />
 }
 
 function SectionCard({ children }: { children: React.ReactNode }) {
@@ -91,6 +91,7 @@ function FieldInput({ value, onChange, placeholder, type = "text", disabled }: {
 }) {
   return (
     <input
+      aria-label={placeholder}
       type={type}
       value={value}
       onChange={e => onChange(e.target.value)}
@@ -133,7 +134,7 @@ function GhostButton({ onClick, children }: { onClick: () => void; children: Rea
 
 function FeedbackText({ text, color }: { text: string; color: "green" | "red" }) {
   return (
-    <p className="text-[12px] mt-2 font-medium" style={{ color: color === "green" ? "#15803D" : CLR.red }}>
+    <p className="text-[12px] mt-2 font-medium" style={{ color: color === "green" ? "#1E7B34" : CLR.red }}>
       {text}
     </p>
   )
@@ -527,11 +528,9 @@ export default function StoreSettingsPage() {
       />
 
       <div className="pc-wide mx-auto max-w-sm px-6">
-        <div className="flex justify-center mt-6"><BackButton href={"/home/store"} /></div>
+        <PageHead title="設定" onBack={() => router.push("/home/store")} />
 
-        <h1 className="mt-4 text-[22px] font-bold tracking-tight" style={{ color: CLR.ink }}>設定</h1>
-
-        <div className="pc-cols2 mt-6 space-y-4">
+        <div className="pc-cols2 mt-2 space-y-4">
 
           {/* ── 表示言語 ── */}
           <SectionCard>
@@ -571,7 +570,7 @@ export default function StoreSettingsPage() {
             <SectionTitle title="入店ボーナス" subtitle="入店時にスタンプを付与し、一定数でクーポンを配布します" />
             <div className="flex items-center justify-between">
               <span className="text-[14px]" style={{ color: CLR.ink }}>機能を有効にする</span>
-              <Toggle on={checkinBonusEnabled} onToggle={toggleCheckinBonus} />
+              <Toggle on={checkinBonusEnabled} onToggle={toggleCheckinBonus} label="入店ボーナス" />
             </div>
             {checkinBonusEnabled && (
               <div className="mt-4 space-y-4">
@@ -603,7 +602,7 @@ export default function StoreSettingsPage() {
             <SectionTitle title="入店制限" subtitle="ON：承認必要 / OFF：即入店" />
             <div className="flex items-center justify-between">
               <span className="text-[14px]" style={{ color: CLR.ink }}>承認を必要にする</span>
-              <Toggle on={isApprovalRequired} onToggle={toggleApprovalRequired} />
+              <Toggle on={isApprovalRequired} onToggle={toggleApprovalRequired} label="入店の承認" />
             </div>
           </SectionCard>
 
@@ -612,7 +611,7 @@ export default function StoreSettingsPage() {
             <SectionTitle title="退店" subtitle="OFF：プレイヤーのホームに「退店する」を出さない" />
             <div className="flex items-center justify-between">
               <span className="text-[14px]" style={{ color: CLR.ink }}>退店を許可する</span>
-              <Toggle on={allowPlayerCheckout} onToggle={toggleAllowPlayerCheckout} />
+              <Toggle on={allowPlayerCheckout} onToggle={toggleAllowPlayerCheckout} label="退店の許可" />
             </div>
           </SectionCard>
 
@@ -629,7 +628,7 @@ export default function StoreSettingsPage() {
             <SectionTitle title="誕生日クーポン" subtitle="誕生日にクーポンを自動配布" />
             <div className="flex items-center justify-between">
               <span className="text-[14px]" style={{ color: CLR.ink }}>有効にする</span>
-              <Toggle on={birthdayCouponEnabled} onToggle={toggleBirthdayCoupon} />
+              <Toggle on={birthdayCouponEnabled} onToggle={toggleBirthdayCoupon} label="誕生日クーポン" />
             </div>
             {birthdayCouponEnabled && (
               <div className="mt-4 space-y-4">
@@ -670,7 +669,7 @@ export default function StoreSettingsPage() {
           {/* ── お知らせ配信 ── */}
           <SectionCard>
             <SectionTitle title="お知らせ配信" subtitle="お気に入り登録しているプレイヤーに通知が届きます" />
-            <textarea
+            <textarea aria-label="お知らせの本文"
               value={noticeMessage}
               onChange={e => setNoticeMessage(e.target.value)}
               placeholder="メッセージを入力..."
@@ -803,9 +802,9 @@ export default function StoreSettingsPage() {
 
             {chipExpiryError && <FeedbackText text={chipExpiryError} color="red" />}
             {chipExpirySuccess && (
-              <div className="mb-4 rounded-2xl p-4" style={{ background: "#F0FDF4", border: "1px solid #BBF7D0" }}>
-                <p className="text-[12px] font-bold" style={{ color: "#15803D" }}>{chipExpirySuccess}</p>
-                <p className="text-[11px] mt-1" style={{ color: "#16A34A" }}>通知を送信しました</p>
+              <div className="mb-4 rounded-2xl p-4" style={{ background: "#E4F0DC", border: "1px solid rgba(30,123,52,0.25)" }}>
+                <p className="text-[12px] font-bold" style={{ color: "#1E7B34" }}>{chipExpirySuccess}</p>
+                <p className="text-[11px] mt-1" style={{ color: "#1E7B34" }}>通知を送信しました</p>
               </div>
             )}
             <PrimaryButton onClick={saveChipExpiry}>保存する</PrimaryButton>
@@ -840,7 +839,7 @@ export default function StoreSettingsPage() {
             {rakeView === "add" && (
               <div className="space-y-4">
                 <FieldInput type="number" value={rakeAmount} onChange={setRakeAmount} placeholder="レーキ額" />
-                <textarea
+                <textarea aria-label="レーキ総数"
                   value={rakeMemo}
                   onChange={e => setRakeMemo(e.target.value)}
                   placeholder="メモ（任意）"
@@ -941,7 +940,7 @@ export default function StoreSettingsPage() {
               {/* 検索 */}
               <div className="relative mb-4">
                 <FiSearch size={14} color={CLR.gray3} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }} />
-                <input
+                <input aria-label="名前で検索"
                   type="text"
                   value={stampSearch}
                   onChange={e => setStampSearch(e.target.value)}
@@ -1037,7 +1036,7 @@ export default function StoreSettingsPage() {
               <StepButton kind="minus" label="スタンプを減らす" size={48} onClick={() => setEditStampCount(v => String(Math.max(0, parseInt(v || "0", 10) - 1)))} />
 
               <input
-                type="number"
+                type="number" aria-label="スタンプ数"
                 value={editStampCount}
                 onChange={e => setEditStampCount(e.target.value)}
                 min={0}

@@ -7,6 +7,7 @@
  * - 付与の履歴: 誰に・いつ・何枚。使用済みにする・未使用の取り消し。
  * - 作る・付与するのはオーナーと権限のある人。
  */
+import PageHead from "@/components/PageHead"
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
@@ -19,7 +20,7 @@ import { auth, db } from '@/lib/firebase'
 import HomeHeader from '@/components/HomeHeader'
 import StoreBottomNav from '@/components/StoreBottomNav'
 import { getCommonMenuItems } from '@/components/commonMenuItems'
-import BackButton, { RingButton } from '@/components/BackButton'
+import { RingButton } from '@/components/BackButton'
 import AddButton from '@/components/AddButton'
 import AppleSheet from '@/components/AppleSheet'
 import ConfirmDialog, { type ConfirmRequest } from '@/components/ConfirmDialog'
@@ -128,14 +129,7 @@ export default function StoreTicketsPage() {
       <HomeHeader homePath="/home/store" myPagePath="/home/store/mypage" variant="store" menuItems={getCommonMenuItems(router, 'store')} />
 
       <div className="pc-wide mx-auto max-w-sm px-6">
-        <div className="flex justify-center mt-6"><BackButton href="/home/store" /></div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 16 }}>
-          <div>
-            <p className="tech-label" style={{ fontSize: 10, color: 'var(--label2)', letterSpacing: '0.14em' }}>TICKETS</p>
-            <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--label)', margin: '4px 0 0' }}>チケット</h1>
-          </div>
-          {tab === 'tickets' && <AddButton label="チケットを作る" onClick={() => { setEditErr(''); setEditing({ id: null, data: { ...EMPTY, usableStoreIds: storeId ? [storeId] : [] } }) }} />}
-        </div>
+        <PageHead title="チケット" onBack={() => router.push('/home/store')} right={tab === 'tickets' && <AddButton label="チケットを作る" onClick={() => { setEditErr(''); setEditing({ id: null, data: { ...EMPTY, usableStoreIds: storeId ? [storeId] : [] } }) }} />} />
 
         <div className="rr-seg" style={{ marginTop: 16 }}>
           <button type="button" aria-pressed={tab === 'tickets'} onClick={() => setTab('tickets')}>チケット {templates ? templates.length : ''}</button>
@@ -146,7 +140,7 @@ export default function StoreTicketsPage() {
           templates === null ? <div style={{ display: 'flex', justifyContent: 'center', padding: 40 }}><Loader /></div>
           : templates.length === 0 ? (
             <div className="rr-dots" style={{ marginTop: 16, padding: '32px 24px', textAlign: 'center' }}>
-              <Ticket size={32} strokeWidth={2} color="#6E6E73" aria-hidden style={{ margin: '0 auto 8px' }} />
+              <Ticket size={32} strokeWidth={2} color="var(--label3)" aria-hidden style={{ margin: '0 auto 8px' }} />
               <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--label)', margin: 0 }}>チケットはまだありません</p>
               <p style={{ fontSize: 13, color: 'var(--label2)', margin: '8px 0 0' }}>右上の + で作ると、ここから何人にでも付与できます。</p>
             </div>
@@ -361,7 +355,7 @@ function GrantSheet({ template, storeId, storeName, groupIds, usableStoreNames, 
         <div style={{ paddingBottom: 16 }}>
           <div style={{ display: 'flex', gap: 8 }}>
             <div style={{ position: 'relative', flex: 1 }}>
-              <Search size={16} strokeWidth={2} color="#545458" aria-hidden style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 1 }} />
+              <Search size={16} strokeWidth={2} color="var(--label2)" aria-hidden style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 1 }} />
               <input type="search" value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') void search() }}
                 placeholder="名前(前から)・ID で検索" aria-label="名前・ID で検索"
                 style={{ width: '100%', height: 44, paddingLeft: 40, paddingRight: 16, fontSize: 14 }} />

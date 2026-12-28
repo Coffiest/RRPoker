@@ -1,7 +1,7 @@
 "use client"
 
+import PageHead from "@/components/PageHead"
 import { Suspense, useEffect, useState } from "react"
-import BackButton from "@/components/BackButton"
 import Loader from "@/components/Loader"
 import { useRouter, useSearchParams } from "next/navigation"
 import { auth, db } from "@/lib/firebase"
@@ -188,11 +188,11 @@ function BillingContent() {
     const isActive = isSubscriptionActive(subscription) || isFree
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-4">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-10 max-w-sm w-full text-center">
+        <div className="a-card p-10 max-w-sm w-full text-center">
           {isActive ? (
             <>
-              <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-                <FiCheck className="text-green-600" size={32} />
+              <div className="w-16 h-16 rounded-full bg-[#E4F0DC] flex items-center justify-center mx-auto mb-6">
+                <FiCheck className="text-[#1E7B34]" size={32} />
               </div>
               <h2 className="text-xl font-bold text-label mb-2">ご登録ありがとうございます！</h2>
               <p className="text-sm text-label2">RRPokerへ移動します...</p>
@@ -206,7 +206,7 @@ function BillingContent() {
               <p className="text-sm text-label2">お支払いを確認しています</p>
               {syncError && (
                 <>
-                  <p className="text-sm text-red-600 mt-6 mb-4">{syncError}</p>
+                  <p className="text-sm text-[#C62828] mt-6 mb-4">{syncError}</p>
                   <button
                     onClick={handleRecover}
                     disabled={recovering}
@@ -257,11 +257,10 @@ function BillingContent() {
   ]
 
   return (
-    <div className="min-h-screen flex flex-col items-center px-4 py-12">
+    <div className="min-h-screen flex flex-col items-center gutter pb-12">
       <div className="w-full max-w-2xl">
-        <div className="flex mb-4"><BackButton href={"/home/store/mypage"} /></div>
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-label mb-2">プランを選択</h1>
+        <PageHead title="プランを選択" onBack={() => router.push("/home/store/mypage")} />
+        <div className="mb-6">
           <p className="text-sm text-label2">店舗アカウントの利用にはサブスクリプションが必要です</p>
         </div>
 
@@ -277,7 +276,7 @@ function BillingContent() {
             aria-pressed={billingInterval === "yearly"}
           >
             年払い
-            <span className="ml-2 text-[10px] font-bold bg-green-500 text-white rounded-full px-2 py-1">17%OFF</span>
+            <span className="ml-2 text-[10px] font-bold bg-[#1E7B34] text-white rounded-full px-2 py-1">17%OFF</span>
           </button>
         </div>
 
@@ -286,10 +285,11 @@ function BillingContent() {
             <button
               key={p.id}
               onClick={() => setPlan(p.id)}
-              className={`text-left rounded-2xl border-2 p-6 transition-all ${plan === p.id ? "border-[#F0C701] bg-amber-50" : "border-gray-200 bg-white"}`}
+              aria-pressed={plan === p.id}
+              className={`a-card relative text-left p-6 ${plan === p.id ? "outline outline-[3px] outline-[#F0C701]" : ""}`}
             >
               {p.badge && (
-                <span className="inline-block text-[11px] font-bold bg-blue-100 text-blue-700 rounded-full px-2 py-1 mb-4">
+                <span className="k-chip mb-4">
                   {p.badge}
                 </span>
               )}
@@ -301,10 +301,10 @@ function BillingContent() {
               </div>
               <div className="mb-4">
                 {billingInterval === "monthly" ? (
-                  <span className="text-2xl font-bold text-label">¥{p.monthly.toLocaleString()}<span className="text-sm font-normal text-label2">/月</span></span>
+                  <span className="tech-num text-[26px] font-bold tracking-tight text-label">¥{p.monthly.toLocaleString()}<span className="text-sm font-normal text-label2">/月</span></span>
                 ) : (
                   <div>
-                    <span className="text-2xl font-bold text-label">¥{p.yearly.toLocaleString()}<span className="text-sm font-normal text-label2">/年</span></span>
+                    <span className="tech-num text-[26px] font-bold tracking-tight text-label">¥{p.yearly.toLocaleString()}<span className="text-sm font-normal text-label2">/年</span></span>
                     <div className="text-xs text-label2 mt-1">（¥{p.perMonth.toLocaleString()}/月換算）</div>
                     {iosNative && p.id === "standard" && (
                       <span className="inline-block mt-1 text-[10px] font-bold bg-gray-100 text-label2 rounded-full px-2 py-1">App内では取扱なし</span>
@@ -315,7 +315,7 @@ function BillingContent() {
               <ul className="space-y-2">
                 {p.features.map(f => (
                   <li key={f} className="flex items-start gap-2 text-[13px] text-label2">
-                    <FiCheck className="text-green-500 flex-shrink-0 mt-1" size={14} />
+                    <FiCheck className="text-[#1E7B34] flex-shrink-0 mt-1" size={14} />
                     {f}
                   </li>
                 ))}
@@ -325,7 +325,7 @@ function BillingContent() {
         </div>
 
         {plan === "circle" && (
-          <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-6">
+          <div className="section-card mb-6">
             <label className="block text-sm font-semibold text-label mb-2">シリアルコード</label>
             <input
               type="text"
@@ -339,7 +339,7 @@ function BillingContent() {
         )}
 
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-4 mb-4 text-sm text-red-600">
+          <div className="bg-[#FBE9E4] border border-[#C62828]/20 rounded-xl px-4 py-4 mb-4 text-sm text-[#C62828]">
             {error}
           </div>
         )}
@@ -371,7 +371,7 @@ function BillingContent() {
         </p>
 
         {/* すでに決済済みなのに反映されない場合の救済 */}
-        <div className="mt-6 pt-6 border-t border-gray-200 text-center">
+        <div className="mt-6 pt-6 border-t border-[var(--hairline)] text-center">
           <p className="text-xs text-label2 mb-4">お支払い済みなのに反映されない場合</p>
           <button
             onClick={handleRecover}

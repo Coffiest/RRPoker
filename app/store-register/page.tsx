@@ -28,7 +28,6 @@ export default function StoreRegisterPage() {
   const [showCPw, setShowCPw] = useState(false)
   const [success, setSuccess] = useState(false)
   const [step, setStep] = useState<'form' | 'sent'>('form')
-  const orbPhase = 0
 
   const pwStrength = (() => {
     if (!password) return 0
@@ -87,13 +86,6 @@ export default function StoreRegisterPage() {
       setError("Appleサインインに失敗しました")
     } finally { setAppleLoading(false) }
   }
-
-  const orb1x = Math.sin(orbPhase * 0.6) * 40
-  const orb1y = Math.cos(orbPhase * 0.4) * 30
-  const orb2x = Math.cos(orbPhase * 0.5) * 35
-  const orb2y = Math.sin(orbPhase * 0.7) * 25
-  const orb3x = Math.sin(orbPhase * 0.3 + 1) * 28
-  const orb3y = Math.cos(orbPhase * 0.8 + 2) * 22
 
   if (step === 'sent') {
     return (
@@ -164,7 +156,7 @@ export default function StoreRegisterPage() {
           transition: border-color .18s, box-shadow .18s, background .18s;
         }
         .sr-field:focus-within {
-          border-color: #F0C701;
+          border-color: var(--accent-ink);
           box-shadow: 0 0 0 3px rgba(240,199,1,0.18), 0 0 20px rgba(0,0,0,0.08);
           background: #F6F1DE;
         }
@@ -194,7 +186,7 @@ export default function StoreRegisterPage() {
         }
         .sr-btn:active { transform: scale(0.97); opacity: .88; }
         .sr-btn:disabled { opacity: .45; pointer-events: none; }
-        .sr-btn.success-state { background: linear-gradient(135deg,#34C759,#28A745); box-shadow: 0 4px 24px rgba(52,199,89,0.4); }
+        .sr-btn.success-state { background: #1E7B34; box-shadow: 0 4px 24px rgba(52,199,89,0.4); }
         .sr-spinner {
           width: 20px; height: 20px; border: 2.5px solid rgba(10,10,20,0.2);
           border-top-color: #fff; border-radius: 50%;
@@ -206,15 +198,12 @@ export default function StoreRegisterPage() {
 
       {/* 背景 orb */}
       <div style={{ position: 'fixed', inset: 0, zIndex: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-        <div style={{ position: 'absolute', top: `calc(5% + ${orb1y}px)`, right: `calc(0% + ${orb1x}px)`, width: 360, height: 360, borderRadius: '50%', background: 'radial-gradient(circle, rgba(240,199,1,0.14) 0%, transparent 65%)', animation: 'sr-glow-pulse 6s ease-in-out 3' }} />
-        <div style={{ position: 'absolute', bottom: `calc(10% + ${orb2y}px)`, left: `calc(-5% + ${orb2x}px)`, width: 280, height: 280, borderRadius: '50%', background: 'radial-gradient(circle, rgba(240,199,1,0.09) 0%, transparent 65%)', animation: 'sr-glow-pulse 8s ease-in-out 2s 3' }} />
-        <div style={{ position: 'absolute', top: `calc(40% + ${orb3y}px)`, left: `calc(35% + ${orb3x}px)`, width: 200, height: 200, borderRadius: '50%', background: 'radial-gradient(circle, rgba(240,199,1,0.07) 0%, transparent 65%)', animation: 'sr-glow-pulse 10s ease-in-out 4s 3' }} />
         {/* 上部グロー帯 */}
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(240,199,1,0.3), transparent)' }} />
       </div>
 
       {/* ヘッダー */}
-      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(58,50,16,0.14)' }}>
+      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'var(--paper)', borderBottom: '1px solid rgba(58,50,16,0.14)' }}>
         <div style={{ maxWidth: 480, margin: '0 auto', padding: '0 24px', minHeight: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <BackButton />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -254,22 +243,21 @@ export default function StoreRegisterPage() {
           {/* プレイヤー向け案内 */}
           <div style={{ marginTop: 16, display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', border: '1px solid rgba(58,50,16,0.14)', borderRadius: 99, padding: '8px 16px' }}>
             <span style={{ fontSize: 11, color: 'var(--label3)' }}>プレイヤーとして登録する方は</span>
-            <button type="button" onClick={() => router.push('/register')}
+            <button className="hit" type="button" onClick={() => router.push('/register')}
               style={{ fontSize: 11, fontWeight: 700, color: 'var(--label2)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textDecorationColor: 'rgba(255,255,255,0.2)' }}
             >こちら →</button>
           </div>
         </div>
 
         {/* フォームカード */}
-        <div className="sr-appear sr-d2" style={{ background: '#fff', border: '1px solid rgba(58,50,16,0.14)', borderRadius: 24, padding: 24, backdropFilter: 'blur(12px)', marginBottom: 16 }}>
+        <div className="sr-appear sr-d2" style={{ background: 'var(--paper)', border: '1px solid rgba(58,50,16,0.14)', borderRadius: 24, padding: 24, backdropFilter: 'blur(12px)', marginBottom: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24 }}>
-            <div style={{ width: 3, height: 16, borderRadius: 2, background: 'var(--fill-key)' }} />
             <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label2)' }}>アカウント情報</p>
           </div>
 
           {/* ソーシャル登録 — 丸アイコン */}
           <div style={{ display:'flex', justifyContent:'center', gap: 24, marginBottom: 16 }}>
-            <button onClick={handleGoogleRegister} disabled={isLoading || googleLoading}
+            <button aria-label="Googleでログイン" onClick={handleGoogleRegister} disabled={isLoading || googleLoading}
               style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(58,50,16,0.14)', background:'#F6F1DE', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.18)', transition:'transform .13s, opacity .13s', flexShrink:0 }}
             >
               {googleLoading
@@ -282,7 +270,7 @@ export default function StoreRegisterPage() {
                   </svg>
               }
             </button>
-            <button onClick={handleAppleRegister} disabled={isLoading || appleLoading}
+            <button aria-label="Appleでログイン" onClick={handleAppleRegister} disabled={isLoading || appleLoading}
               style={{ width:52, height:52, borderRadius:'50%', border:'none', background:'#000', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.25)', transition:'transform .13s, opacity .13s', flexShrink:0 }}
             >
               {appleLoading
@@ -312,7 +300,7 @@ export default function StoreRegisterPage() {
                   <polyline points="22,6 12,13 2,6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
               </div>
-              <input type="email" value={email} onChange={e => setEmail(e.target.value)}
+              <input aria-label="メールアドレス" type="email" value={email} onChange={e => setEmail(e.target.value)}
                 placeholder="store@example.com" className="sr-input" disabled={isLoading}
               />
             </div>
@@ -333,10 +321,10 @@ export default function StoreRegisterPage() {
                   <path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
               </div>
-              <input type={showPw ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)}
+              <input aria-label="パスワード" type={showPw ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)}
                 placeholder="6文字以上" className="sr-input" disabled={isLoading}
               />
-              <button type="button" onClick={() => setShowPw(v => !v)}
+              <button className="hit" type="button" onClick={() => setShowPw(v => !v)}
                 style={{ position: 'absolute', right: 13, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--label3)', fontSize: 11, fontWeight: 700, transition: 'color .18s' }}
               >{showPw ? '隠す' : '表示'}</button>
             </div>
@@ -362,14 +350,14 @@ export default function StoreRegisterPage() {
                   <path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
               </div>
-              <input type={showCPw ? 'text' : 'password'} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}
+              <input aria-label="パスワード(確認)" type={showCPw ? 'text' : 'password'} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}
                 placeholder="••••••••" className="sr-input" disabled={isLoading}
               />
               <div style={{ position: 'absolute', right: 40, top: '50%', transform: 'translateY(-50%)' }}>
                 {pwMatch && <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#34C759" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                 {pwMismatch && <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="#FF3B30" strokeWidth="2.2" strokeLinecap="round" /></svg>}
               </div>
-              <button type="button" onClick={() => setShowCPw(v => !v)}
+              <button className="hit" type="button" onClick={() => setShowCPw(v => !v)}
                 style={{ position: 'absolute', right: 13, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--label3)', fontSize: 11, fontWeight: 700 }}
               >{showCPw ? '隠す' : '表示'}</button>
             </div>
@@ -408,16 +396,15 @@ export default function StoreRegisterPage() {
 
           <div style={{ marginTop: 16, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
             <span style={{ fontSize: 13, color: 'var(--label3)' }}>既にアカウントをお持ちの方は</span>
-            <button type="button" onClick={() => router.push('/login')}
+            <button className="hit" type="button" onClick={() => router.push('/login')}
               style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-ink)', background: 'none', border: 'none', cursor: 'pointer', padding: '0 4px' }}
             >ログイン →</button>
           </div>
         </div>
 
         {/* 店舗機能紹介 */}
-        <div className="sr-appear sr-d3" style={{ background: '#fff', border: '1px solid rgba(58,50,16,0.14)', borderRadius: 20, padding: '16px 24px', marginBottom: 16 }}>
+        <div className="sr-appear sr-d3" style={{ background: 'var(--paper)', border: '1px solid rgba(58,50,16,0.14)', borderRadius: 20, padding: '16px 24px', marginBottom: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-            <div style={{ width: 3, height: 14, borderRadius: 2, background: 'var(--fill-key)' }} />
             <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label3)' }}>店舗向け機能</p>
           </div>
           {[
@@ -444,7 +431,7 @@ export default function StoreRegisterPage() {
             <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--label3)' }}>RRPOKER</span>
           </div>
           <p style={{ fontSize: 10, color: 'var(--label3)' }}>プレイヤーとして登録する場合は</p>
-          <button type="button" onClick={() => router.push('/register')}
+          <button className="hit" type="button" onClick={() => router.push('/register')}
             style={{ fontSize: 11, color: 'var(--label3)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textDecorationColor: 'rgba(58,50,16,0.14)' }}
           >通常の新規登録はこちら</button>
         </div>

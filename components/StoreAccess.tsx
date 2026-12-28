@@ -58,7 +58,7 @@ export function GrantAccessSheet({ open, onClose, uid }: { open: boolean; onClos
         <button type="button" className="gl-press" style={{ ...goldBtn, opacity: busy || !email || !password ? 0.6 : 1 }} disabled={busy || !email || !password} onClick={submit}>
           {busy ? '確認中…' : 'ログインして権限を追加'}
         </button>
-        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? 'var(--accent-ink)' : '#E53E3A', textAlign: 'center' }}>{msg.text}</p>}
+        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? 'var(--accent-ink)' : '#C62828', textAlign: 'center' }}>{msg.text}</p>}
       </div>
     </AppleSheet>
   )
@@ -113,7 +113,7 @@ export function ManageAccessSheet({ open, onClose, storeId }: { open: boolean; o
             <button type="button" className="gl-press" onClick={() => setConfirm({
               title: '権限を外す', message: `${m.name} の権限を外しますか?`, action: '外す', destructive: true,
               run: async () => { if (storeId) await removeManager(storeId, m.uid) },
-            })} style={{ minHeight: 44, padding: '0 16px', border: 'none', background: 'none', color: '#E53E3A', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
+            })} style={{ minHeight: 44, padding: '0 16px', border: 'none', background: 'none', color: '#C62828', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
               外す
             </button>
           </div>
@@ -124,7 +124,7 @@ export function ManageAccessSheet({ open, onClose, storeId }: { open: boolean; o
           <button type="button" className="gl-press" onClick={add} disabled={!pid.trim()}
             style={{ ...goldBtn, width: 88, opacity: pid.trim() ? 1 : 0.6 }}>付ける</button>
         </div>
-        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? 'var(--accent-ink)' : '#E53E3A', textAlign: 'center' }}>{msg.text}</p>}
+        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? 'var(--accent-ink)' : '#C62828', textAlign: 'center' }}>{msg.text}</p>}
       </div>
     </AppleSheet>
   )

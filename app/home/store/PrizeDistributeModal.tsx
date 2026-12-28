@@ -442,17 +442,11 @@ for (const p of payouts) {
     setSubmitting(false)
   }
 
-  const MEDAL: Record<number, string> = {
-    1: 'var(--fill-key)',
-    2: 'linear-gradient(135deg,#D4D4D4,#A8A8A8)',
-    3: 'linear-gradient(135deg,#CD7F32,#9A5E24)',
-  }
-
   return (
     <div
       style={{ position: 'fixed', inset: 0, zIndex: 400, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', background: 'rgba(0,0,0,0.28)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)' }}
     >
-      <div ref={sheetDrag} style={{ width: '100%', maxWidth: 480, background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(40px) saturate(200%)', WebkitBackdropFilter: 'blur(40px) saturate(200%)', borderRadius: '34px 34px 0 0', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', maxHeight: '92vh', display: 'flex', flexDirection: 'column', paddingBottom: 'max(8px, env(safe-area-inset-bottom, 8px))' }}>
+      <div ref={sheetDrag} style={{ width: '100%', maxWidth: 480, background: 'var(--paper)', borderRadius: '34px 34px 0 0', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', maxHeight: '92vh', display: 'flex', flexDirection: 'column', paddingBottom: 'max(8px, env(safe-area-inset-bottom, 8px))' }}>
 
         {/* ドラッグハンドル */}
         <div className="a-grabber" />
@@ -461,9 +455,9 @@ for (const p of payouts) {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 16px 8px', flexShrink: 0, borderBottom: '1px solid #F6F1DE' }}>
           <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
           <span style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>Pay Out</span>
-          <button className="rr-ok"
+          <button className="rr-ok" aria-label="確定"
             onClick={async () => { await saveDraft(); onClose() }}
-            style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg,#34C759,#2DAD4D)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1 }}
+            style={{ width: 44, height: 44, borderRadius: '50%', background: '#1E7B34', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 18, color: '#fff', lineHeight: 1 }}
           >✓</button>
         </div>
 
@@ -474,7 +468,7 @@ for (const p of payouts) {
           ) : (
             <>
               {/* Prize Pool カード */}
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, background: 'linear-gradient(135deg,#FCF7DD,#FBEFB0)', border: '1px solid rgba(240,199,1,0.22)', borderRadius: 12, padding: '8px 16px', marginBottom: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, borderBottom: '1px solid var(--hairline)', padding: '8px 8px 16px', marginBottom: 8 }}>
                 <p className="tech-label" style={{ fontSize: 10, color: 'var(--accent-ink)' }}>Prize Pool</p>
                 <p className="tech-num" style={{ fontSize: 20, fontWeight: 800, color: '#1C1C1E', letterSpacing: '-0.5px', lineHeight: 1 }}>{fmtChip(totalPrize, chipUnit, chipUnitBefore)}</p>
               </div>
@@ -484,9 +478,7 @@ for (const p of payouts) {
                 {rows.map((r, idx) => (
                   <div key={idx} style={{ background: '#F6F1DE', borderRadius: 12, padding: '8px 8px 8px 8px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <div style={{ width: 24, height: 24, borderRadius: '50%', background: r.rank <= 3 ? MEDAL[r.rank] : '#6E6E73', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <span style={{ fontSize: 11, fontWeight: 800, color: '#fff' }}>{r.rank}</span>
-                      </div>
+                      <span className={`k-rank is-${r.rank}`}>{r.rank}</span>
                       <PlayerPicker
                         participants={participants}
                         value={r.playerId}
@@ -499,12 +491,12 @@ for (const p of payouts) {
                         value={r.amount}
                         onChange={e => setRows(prev => prev.map((x, i) => i === idx ? { ...x, amount: e.target.value } : x))}
                         placeholder="金額" inputMode="numeric" aria-label={`${r.rank}位の金額`}
-                        style={{ width: 92, height: 36, padding: '0 8px', fontSize: 14, color: '#1C1C1E', boxSizing: 'border-box', flexShrink: 0 }}
+                        style={{ width: 88, height: 44, padding: '0 8px', fontSize: 14, color: '#1C1C1E', boxSizing: 'border-box', flexShrink: 0 }}
                       />
                       <button
                         onClick={() => setRows(prev => prev.map((x, i) => i === idx ? { ...x, showText: !x.showText } : x))}
                         aria-label="景品・メモを書く" aria-pressed={r.showText}
-                        style={{ width: 32, height: 36, borderRadius: 10, border: 'none', background: r.showText ? 'rgba(240,199,1,0.15)' : '#fff', color: r.showText ? 'var(--accent-ink)' : 'var(--label3)', fontSize: 18, fontWeight: 700, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                        style={{ width: 36, height: 44, borderRadius: 10, border: 'none', background: r.showText ? 'rgba(240,199,1,0.15)' : '#fff', color: r.showText ? 'var(--accent-ink)' : 'var(--label3)', fontSize: 18, fontWeight: 700, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                       >＋</button>
                     </div>
                     {pickerRow === idx && (
@@ -558,7 +550,7 @@ for (const p of payouts) {
       {/* 確認ダイアログ */}
       {confirmOpen && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 450, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.5)', padding: '0 24px' }}>
-          <div style={{ width: '100%', maxWidth: 320, background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}>
+          <div style={{ width: '100%', maxWidth: 320, background: 'var(--paper)', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}>
             <div style={{ padding: '32px 24px 16px', textAlign: 'center' }}>
               <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(255,59,48,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 26 }}><TriangleAlert size={26} strokeWidth={2} color="#C62828" aria-hidden /></div>
               <p style={{ fontSize: 16, fontWeight: 700, color: '#1C1C1E', marginBottom: 8 }}>プライズを配布しますか？</p>

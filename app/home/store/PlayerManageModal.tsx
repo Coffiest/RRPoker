@@ -541,7 +541,7 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
         </div>
       )}
       <div ref={sheetDrag}
-        style={{ width: '100%', maxWidth: 480, background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(40px) saturate(200%)', WebkitBackdropFilter: 'blur(40px) saturate(200%)', borderRadius: '34px 34px 0 0', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', maxHeight: '94vh', display: 'flex', flexDirection: 'column', paddingBottom: 'max(8px, env(safe-area-inset-bottom, 8px))' }}
+        style={{ width: '100%', maxWidth: 480, background: 'var(--paper)', borderRadius: '34px 34px 0 0', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', maxHeight: '94vh', display: 'flex', flexDirection: 'column', paddingBottom: 'max(8px, env(safe-area-inset-bottom, 8px))' }}
         onClick={e => e.stopPropagation()}
       >
         {/* ドラッグハンドル */}
@@ -551,10 +551,10 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 16px 8px', flexShrink: 0, borderBottom: '1px solid #F6F1DE' }}>
           <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
           <span style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>Players</span>
-          <button className="rr-ok"
+          <button className="rr-ok" aria-label="確定"
             onClick={handleSave}
             disabled={isSaving}
-            style={{ width: 34, height: 34, borderRadius: '50%', background: isSaving ? '#E6E0C8' : 'linear-gradient(135deg,#34C759,#2DAD4D)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: isSaving ? 'default' : 'pointer', boxShadow: isSaving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1 }}
+            style={{ width: 44, height: 44, borderRadius: '50%', background: isSaving ? '#E6E0C8' : '#1E7B34', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: isSaving ? 'default' : 'pointer', boxShadow: isSaving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1 }}
           >{isSaving ? '…' : '✓'}</button>
         </div>
 
@@ -581,7 +581,7 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                   <div style={{ display: 'flex', alignItems: 'stretch', gap: 8, marginBottom: 8 }}>
                     <div style={{ flex: 1, display: 'grid', gridTemplateColumns: `repeat(${cells.length}, 1fr)`, background: '#F6F1DE', borderRadius: 12, padding: '8px 4px' }}>
                       {cells.map((c, i) => (
-                        <div key={c.label} style={{ textAlign: 'center', borderLeft: i ? '1px solid #D1D1D6' : 'none', minWidth: 0 }}>
+                        <div key={c.label} style={{ textAlign: 'center', borderLeft: i ? '1px solid #CFC8AC' : 'none', minWidth: 0 }}>
                           <p className="tech-label" style={{ fontSize: 9, color: 'var(--label3)' }}>{c.label}</p>
                           <p className="tech-num" style={{ fontSize: 15, fontWeight: 800, color: '#1C1C1E', lineHeight: 1.2 }}>{c.now}</p>
                           {originalPlayers.length > 0 && c.before !== c.now && <p className="tech-num" style={{ fontSize: 9, fontWeight: 700, color: '#C62828', lineHeight: 1.1 }}>{c.before}→{c.now}</p>}
@@ -693,7 +693,7 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
         {insufficientAlert && (
           <div style={{ position: 'fixed', inset: 0, zIndex: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.5)', padding: '0 24px' }}
             onClick={() => setInsufficientAlert(null)}>
-            <div style={{ width: '100%', maxWidth: 320, background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}
+            <div style={{ width: '100%', maxWidth: 320, background: 'var(--paper)', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}
               onClick={e => e.stopPropagation()}>
               <div style={{ padding: '32px 24px 16px', textAlign: 'center' }}>
                 <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(255,59,48,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 26 }}><TriangleAlert size={26} strokeWidth={2} color="#C62828" aria-hidden /></div>

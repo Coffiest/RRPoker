@@ -42,7 +42,7 @@ export default function PlayerQRModal({ uid, name, iconUrl, onClose }: Props) {
       {/* Sheet — stop click propagation so tapping inside doesn't close */}
       <div
         className="qr-sheet"
-        style={{ background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(40px) saturate(200%)', WebkitBackdropFilter: 'blur(40px) saturate(200%)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', borderRadius: '34px 34px 0 0', padding: '16px 24px 48px' }}
+        style={{ background: 'var(--paper)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', borderRadius: '34px 34px 0 0', padding: '16px 24px 48px' }}
         onClick={e => e.stopPropagation()}
       >
         <div className="a-grabber" style={{ marginTop: 0, marginBottom: 16 }} />
@@ -66,7 +66,7 @@ export default function PlayerQRModal({ uid, name, iconUrl, onClose }: Props) {
 
         {/* QR */}
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 24 }}>
-          <div style={{ position: 'relative', padding: 16, background: '#fff', borderRadius: 18, border: '1px solid rgba(0,0,0,0.07)', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
+          <div style={{ position: 'relative', padding: 16, background: 'var(--paper)', borderRadius: 18, border: '1px solid rgba(0,0,0,0.07)', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
             <QRCodeSVG
               value={value}
               size={220}
@@ -84,7 +84,7 @@ export default function PlayerQRModal({ uid, name, iconUrl, onClose }: Props) {
           <div style={{ width: 44, height: 44, borderRadius: '50%', border: '2px solid #F0C701', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             {iconUrl
               ? <img src={iconUrl} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              : <User size={18} strokeWidth={2} color="#6E6E73" aria-hidden />
+              : <User size={18} strokeWidth={2} color="var(--label3)" aria-hidden />
             }
           </div>
           <div>

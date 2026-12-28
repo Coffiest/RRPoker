@@ -1,5 +1,6 @@
 "use client"
 
+import PageHead from "@/components/PageHead"
 import Loader from "@/components/Loader"
 import { useDragToClose } from "@/lib/useDragToClose"
 import BackButton from "@/components/BackButton"
@@ -258,7 +259,7 @@ export default function TournamentHistoryPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 pb-12">
+    <main className="min-h-screen pb-12">
       <style>{`
         @keyframes slideUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
         @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
@@ -267,48 +268,31 @@ export default function TournamentHistoryPage() {
         .animate-slideUp { animation: slideUp 0.3s ease-out; }
         .animate-fadeIn  { animation: fadeIn 0.4s ease-out; }
         .tour-sheet { animation: sheetUp .38s cubic-bezier(.22,1,.36,1) both; }
-        .history-card {
-          background: linear-gradient(145deg, #ffffff 0%, #fefefe 100%);
-          box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
-        }
-        .tour-card-tap { cursor: pointer; transition: transform .15s, box-shadow .15s; }
+        .tour-card-tap { display: block; width: 100%; text-align: left; border: 0; font-family: inherit; cursor: pointer; transition: transform .15s; }
         .tour-card-tap:active { transform: scale(0.98); }
       `}</style>
 
-      <div className="pc-page mx-auto max-w-sm">
-        {/* Header */}
-        <div className="flex items-center justify-between pt-6 mb-6">
-          <BackButton />
-          <h1 className="text-[20px] font-semibold text-label">Tournament History</h1>
-          <div className="w-10" />
-        </div>
+      <div className="pc-page page-w gutter mx-auto">
+        <PageHead title="Tournament History" />
 
-        {/* Stats Summary */}
+        {/* サマリー */}
         {history.length > 0 && (
-          <div className="history-card rounded-3xl p-6 mb-6 animate-slideUp">
-            <div className="flex items-center gap-2 mb-4">
+          <div className="section-card mb-6 animate-slideUp">
+            <div className="mb-4 flex items-center gap-2">
               <FiTrendingUp className="text-[var(--accent-ink)]" size={18} />
               <p className="text-[14px] font-semibold text-label">サマリー</p>
             </div>
-            <div className="grid grid-cols-3 gap-4">
-              <div className="text-center">
-                <p className="text-[11px] text-label2">参加数</p>
-                <p className="text-[20px] font-bold text-label">{history.length}</p>
-              </div>
-              <div className="text-center">
-                <p className="text-[11px] text-label2">インマネ回数</p>
-                <p className="text-[20px] font-bold text-[var(--accent-ink)]">
-                  {history.filter(h => h.rank && h.rank !== "-").length}
-                </p>
-              </div>
-              <div className="text-center">
-                <p className="text-[11px] text-label2">インマネ率</p>
-                <p className="text-[20px] font-bold text-[var(--accent-ink)]">
-                  {history.length > 0
-                    ? `${Math.round((history.filter(h => h.rank && h.rank !== "-").length / history.length) * 100)}%`
-                    : "0%"}
-                </p>
-              </div>
+            <div className="k-stats">
+              {[
+                { label: '参加数', value: history.length },
+                { label: 'インマネ回数', value: history.filter(h => h.rank && h.rank !== "-").length },
+                { label: 'インマネ率', value: `${Math.round((history.filter(h => h.rank && h.rank !== "-").length / history.length) * 100)}%` },
+              ].map(st => (
+                <div key={st.label}>
+                  <p className="k-stat-l">{st.label}</p>
+                  <p className="k-stat-v is-lg">{st.value}</p>
+                </div>
+              ))}
             </div>
           </div>
         )}
@@ -319,105 +303,54 @@ export default function TournamentHistoryPage() {
             const { entryCount, reentryCount, addonCount, entryFee, reentryFee, addonFee, prize, rank, buyin, cost, reward, roi } = computeStats(item)
 
             return (
-              <div key={item.id}
-                className="history-card rounded-2xl p-4 hover:shadow-lg transition-all animate-fadeIn tour-card-tap"
-                style={{ animationDelay: `${index * 0.05}s` }}
+              <button type="button" key={item.id}
+                className="section-card animate-fadeIn tour-card-tap"
+                style={{ animationDelay: `${Math.min(index, 8) * 0.05}s` }}
                 onClick={() => setSelectedItem(item)}>
 
-                {/* Tournament Header */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex-1">
-                    <p className="text-[14px] font-semibold text-label leading-tight mb-1">
-                      {item.tournamentName ?? ""}
-                    </p>
-                    <p className="text-[11px] text-label2">
-                      {formatDateTime(item.startedAt?.seconds)} • {item.storeName ?? ""}
-                    </p>
-                  </div>
+                <span className="flex items-start gap-3">
+                  <span className="min-w-0 flex-1">
+                    <span className="mb-1 block text-[15px] font-semibold leading-tight text-label">{item.tournamentName ?? ""}</span>
+                    <span className="block text-[11px] text-label2">{formatDateTime(item.startedAt?.seconds)} • {item.storeName ?? ""}</span>
+                  </span>
                   {rank !== "-" && (
-                    <div className="ml-4 flex h-10 w-10 items-center justify-center rounded-full fill-key shadow-sm flex-shrink-0">
-                      <span className="text-[13px] font-bold text-white">{rank}位</span>
-                    </div>
+                    <span className={`k-rank is-${rank}`} style={{ width: 'auto', minWidth: 40, height: 28, padding: '0 8px', borderRadius: 14 }}>{rank}位</span>
                   )}
-                </div>
+                </span>
 
-                {/* Stats Grid */}
-                <div className="grid grid-cols-2 gap-2 mb-4">
-                  <div className="col-span-2 rounded-xl bg-gray-50 p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="h-1.5 w-1.5 rounded-full bg-[#F0C701]"></div>
-                      <p className="text-[11px] font-semibold text-label2">Buy-in</p>
-                    </div>
-                    <div className="space-y-1 text-[12px] text-label2">
-                      {entryCount > 0 && (
-                        <p className="flex justify-between">
-                          <span>Entry:</span>
-                          <span className="font-medium">{entryFee} × {entryCount}回</span>
-                        </p>
-                      )}
-                      {reentryCount > 0 && (
-                        <p className="flex justify-between">
-                          <span>Re-entry:</span>
-                          <span className="font-medium">{reentryFee} × {reentryCount}回</span>
-                        </p>
-                      )}
-                      {addonCount > 0 && (
-                        <p className="flex justify-between">
-                          <span>Add-on:</span>
-                          <span className="font-medium">{addonFee} × {addonCount}回</span>
-                        </p>
-                      )}
-                      <div className="h-px bg-gray-200 my-2"></div>
-                      <p className="flex justify-between text-[13px] font-semibold text-label">
-                        <span>合計出費:</span>
-                        <span>{buyin.toLocaleString()}</span>
-                      </p>
-                    </div>
-                  </div>
+                <span className="k-stats mt-4" style={{ ['--n' as string]: 2 } as React.CSSProperties}>
+                  <span>
+                    <span className="k-stat-l block">獲得チップ</span>
+                    <span className="k-stat-v is-lg block">{rank !== "-" ? prize.toLocaleString() : "-"}</span>
+                  </span>
+                  <span>
+                    <span className="k-stat-l block">ROI</span>
+                    <span className={`k-stat-v is-lg block ${reward > cost ? "net-positive" : reward < cost ? "net-negative" : "net-neutral"}`} style={{ color: reward > cost ? '#1E7B34' : reward < cost ? '#C62828' : undefined }}>
+                      {cost > 0 ? `${roi.toFixed(1)}%` : "-"}
+                    </span>
+                  </span>
+                </span>
 
-                  <div className={`rounded-xl p-4 ${rank !== "-" ? "bg-gradient-to-br from-[#FFF6E5] to-[#FCF7DD] border border-[#F0C701]/20" : "bg-gray-50"}`}>
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className={`h-1.5 w-1.5 rounded-full ${rank !== "-" ? "bg-[#F0C701]" : "bg-gray-400"}`}></div>
-                      <p className="text-[11px] font-semibold text-label2">獲得チップ</p>
-                    </div>
-                    {rank !== "-" ? (
-                      <p className="text-[16px] font-bold text-[var(--accent-ink)]">{prize.toLocaleString()}</p>
-                    ) : (
-                      <p className="text-[14px] text-label3">-</p>
-                    )}
-                  </div>
+                <span className="mt-4 block" style={{ borderTop: '1px solid var(--hairline)', paddingTop: 4 }}>
+                  {entryCount > 0 && <span className="k-kv" style={{ border: 0, padding: '4px 0', fontSize: 12 }}><span>Entry</span><span>{entryFee} × {entryCount}回</span></span>}
+                  {reentryCount > 0 && <span className="k-kv" style={{ border: 0, padding: '4px 0', fontSize: 12 }}><span>Re-entry</span><span>{reentryFee} × {reentryCount}回</span></span>}
+                  {addonCount > 0 && <span className="k-kv" style={{ border: 0, padding: '4px 0', fontSize: 12 }}><span>Add-on</span><span>{addonFee} × {addonCount}回</span></span>}
+                  <span className="k-kv" style={{ border: 0, padding: '4px 0', color: 'var(--label)', fontWeight: 600 }}><span>合計出費</span><span>{buyin.toLocaleString()}</span></span>
+                </span>
 
-                  <div className="rounded-xl bg-gray-50 p-4">
-                    <p className="text-[11px] font-semibold text-label2 mb-2">ROI</p>
-                    <p className={`text-[16px] font-bold ${reward > cost ? "text-green-600" : reward < cost ? "text-red-600" : "text-label2"}`}>
-                      {cost > 0 ? `${(((reward - cost) / cost) * 100).toFixed(1)}%` : "-"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 pt-2 border-t border-gray-100">
-                  <div className="flex items-center gap-2 text-[11px]">
-                    <span className="text-label2">Cost:</span>
-                    <span className="font-semibold text-label">{cost.toFixed(1)}</span>
-                  </div>
-                  <div className="h-3 w-px bg-gray-200"></div>
-                  <div className="flex items-center gap-2 text-[11px]">
-                    <span className="text-label2">Reward:</span>
-                    <span className="font-semibold text-label">{reward.toFixed(1)}</span>
-                  </div>
-                  <div style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--label3)' }}>タップで詳細 →</div>
-                </div>
-              </div>
+                <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-label2">
+                  <span>Cost: <b className="tech-num text-label">{cost.toFixed(1)}</b></span>
+                  <span>Reward: <b className="tech-num text-label">{reward.toFixed(1)}</b></span>
+                  <span className="ml-auto text-label3">タップで詳細 →</span>
+                </span>
+              </button>
             )
           })}
 
           {history.length === 0 && (
-            <div className="text-center py-16 animate-fadeIn">
-              <div className="h-20 w-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
-                <FiAward className="text-label3" size={36} />
-              </div>
-              <p className="term-comment text-[16px] font-semibold text-label mb-1">トーナメント履歴がありません</p>
-              <p className="text-[14px] text-label2">トーナメントに参加すると履歴が表示されます</p>
+            <div className="rr-empty animate-fadeIn">
+              <p className="term-comment mb-1 text-[15px] font-semibold text-label">トーナメント履歴がありません</p>
+              <p className="text-[13px] text-label2">トーナメントに参加すると履歴が表示されます</p>
             </div>
           )}
         </div>
@@ -429,9 +362,9 @@ export default function TournamentHistoryPage() {
         const roi = cost > 0 ? ((reward - cost) / cost * 100) : 0
         const isITM = rank !== '-' && rank !== ''
         return (
-          <div style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
+          <div style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
             onClick={() => setSelectedItem(null)}>
-            <div ref={detailSheetDrag} className="tour-sheet" style={{ background: '#fff', borderRadius: '28px 28px 0 0', width: '100%', maxWidth: 480, padding: '16px 24px 48px', maxHeight: '88dvh', overflowY: 'auto' }}
+            <div ref={detailSheetDrag} className="tour-sheet" style={{ background: 'var(--paper)', borderRadius: '28px 28px 0 0', width: '100%', maxWidth: 480, padding: '16px clamp(16px, 5vw, 24px) calc(24px + env(safe-area-inset-bottom, 0px))', maxHeight: '88dvh', overflowY: 'auto' }}
               onClick={e => e.stopPropagation()}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: 'rgba(58,50,16,0.18)', margin: '0 auto 24px' }} />
 
@@ -442,71 +375,36 @@ export default function TournamentHistoryPage() {
                   <p style={{ fontSize: 12, color: 'var(--label3)' }}>{formatDateTime(selectedItem.startedAt?.seconds)} · {selectedItem.storeName ?? ""}</p>
                 </div>
                 {isITM && (
-                  <div style={{ marginLeft: 16, width: 52, height: 52, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: '0 4px 16px rgba(0,0,0,0.16)' }}>
-                    <span style={{ fontSize: 14, fontWeight: 800, color: '#fff' }}>{rank}位</span>
-                  </div>
+                  <span className={`k-rank is-${rank}`} style={{ marginLeft: 16, width: 'auto', minWidth: 48, height: 32, padding: '0 12px', borderRadius: 16, fontSize: 15 }}>{rank}位</span>
                 )}
               </div>
 
-              {/* Buy-in breakdown */}
-              <div style={{ background: '#F6F1DE', borderRadius: 16, padding: '16px 16px', marginBottom: 16 }}>
-                <p className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--label3)', marginBottom: 8 }}>Buy-in 内訳</p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  {entryCount > 0 && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: 13, color: '#3C3C43' }}>Entry</span>
-                      <span style={{ fontSize: 13, fontWeight: 600, color: '#1C1C1E' }}>{entryFee.toLocaleString()} × {entryCount}回</span>
-                    </div>
-                  )}
-                  {reentryCount > 0 && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: 13, color: '#3C3C43' }}>Re-entry</span>
-                      <span style={{ fontSize: 13, fontWeight: 600, color: '#1C1C1E' }}>{reentryFee.toLocaleString()} × {reentryCount}回</span>
-                    </div>
-                  )}
-                  {addonCount > 0 && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: 13, color: '#3C3C43' }}>Add-on</span>
-                      <span style={{ fontSize: 13, fontWeight: 600, color: '#1C1C1E' }}>{addonFee.toLocaleString()} × {addonCount}回</span>
-                    </div>
-                  )}
-                  <div style={{ height: 1, background: 'rgba(0,0,0,0.08)', margin: '4px 0' }} />
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: '#1C1C1E' }}>合計出費</span>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: '#1C1C1E' }}>{buyin.toLocaleString()}</span>
-                  </div>
+              <div className="k-stats mb-4" style={{ ['--n' as string]: 2 } as React.CSSProperties}>
+                <div>
+                  <p className="k-stat-l">獲得チップ</p>
+                  <p className="k-stat-v is-lg">{isITM ? prize.toLocaleString() : '-'}</p>
                 </div>
-              </div>
-
-              {/* Result stats row */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 16 }}>
-                <div style={{ background: isITM ? 'rgba(240,199,1,0.08)' : '#F6F1DE', borderRadius: 16, padding: '16px 16px', border: isITM ? '1px solid rgba(240,199,1,0.2)' : 'none' }}>
-                  <p className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--label3)', marginBottom: 8 }}>獲得チップ</p>
-                  <p style={{ fontSize: 22, fontWeight: 800, color: isITM ? 'var(--accent-ink)' : 'var(--label3)' }}>{isITM ? prize.toLocaleString() : '-'}</p>
-                </div>
-                <div style={{ background: roi > 0 ? 'rgba(52,199,89,0.08)' : roi < 0 ? 'rgba(255,59,48,0.08)' : '#F6F1DE', borderRadius: 16, padding: '16px 16px' }}>
-                  <p className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--label3)', marginBottom: 8 }}>ROI</p>
-                  <p style={{ fontSize: 22, fontWeight: 800, color: roi > 0 ? '#34C759' : roi < 0 ? '#FF3B30' : 'var(--label3)' }}>
+                <div>
+                  <p className="k-stat-l">ROI</p>
+                  <p className="k-stat-v is-lg" style={{ color: roi > 0 ? '#1E7B34' : roi < 0 ? '#C62828' : 'var(--label3)' }}>
                     {cost > 0 ? `${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%` : '-'}
                   </p>
                 </div>
               </div>
 
-              <div style={{ background: '#F6F1DE', borderRadius: 16, padding: '16px 16px', display: 'flex', gap: 24, marginBottom: 24 }}>
-                <div>
-                  <p style={{ fontSize: 11, color: 'var(--label3)', marginBottom: 4 }}>Cost</p>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: '#1C1C1E' }}>{cost.toFixed(2)}</p>
-                </div>
-                <div style={{ width: 1, background: 'rgba(0,0,0,0.08)' }} />
-                <div>
-                  <p style={{ fontSize: 11, color: 'var(--label3)', marginBottom: 4 }}>Reward</p>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: '#1C1C1E' }}>{reward.toFixed(2)}</p>
-                </div>
+              <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: 16, marginBottom: 24 }}>
+                <p className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--label3)', marginBottom: 4 }}>Buy-in 内訳</p>
+                {entryCount > 0 && <p className="k-kv"><span>Entry</span><span>{entryFee.toLocaleString()} × {entryCount}回</span></p>}
+                {reentryCount > 0 && <p className="k-kv"><span>Re-entry</span><span>{reentryFee.toLocaleString()} × {reentryCount}回</span></p>}
+                {addonCount > 0 && <p className="k-kv"><span>Add-on</span><span>{addonFee.toLocaleString()} × {addonCount}回</span></p>}
+                <p className="k-kv" style={{ color: 'var(--label)', fontWeight: 700 }}><span>合計出費</span><span>{buyin.toLocaleString()}</span></p>
+                <p className="k-kv"><span>Cost</span><span>{cost.toFixed(2)}</span></p>
+                <p className="k-kv"><span>Reward</span><span>{reward.toFixed(2)}</span></p>
               </div>
 
               {/* Share button */}
               <button type="button" onClick={() => shareTournamentCard(selectedItem)} disabled={sharingCard}
-                style={{ width: '100%', height: 52, borderRadius: 16, background: 'var(--fill-key)', border: 'none', fontSize: 15, fontWeight: 700, color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, opacity: sharingCard ? 0.7 : 1 }}>
+                className="rr-btn is-solid is-block min-h-[48px]">
                 {sharingCard
                   ? <Loader size={24} light />
                   : <FiShare2 size={17} />
