@@ -41,6 +41,7 @@
     "node_modules",
     "fire-tv",
     "ios-app",
+    "android-app",
     "functions",
     "meta-poker"
   ]
