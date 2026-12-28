@@ -24,9 +24,9 @@
 - **タイマー画面本体(`app/home/store/timer/`・`lib/timerTheme.ts`・`components/LiveTournamentTimer.tsx`)は一切リデザインしない(オーナー指示 2026-12-28)。** 全体の決まりが及ばないよう `app/home/store/timer/layout.tsx` の `.timer-original` で元の値に戻している。全体の CSS を変えたらタイマーが変わっていないか確かめる。
 - **元の色の役割を変えない(オーナー指摘「かってにいろかえるな」)。** 黄色だった面・ボタン・丸は黄色のまま、白だった面はアイボリーのまま。黒い面はバンクロールの端末だけ。読みやすさのためでも黄色を黒に置き換えない。
 - **模様は「何の面か」の印。1 つの役割に 1 つの模様、1 つの模様に 1 つの役割(オーナー指示 2026-12-28「同じ偏差値のカードは同じ模様を使う」)。** `test/surfaceRoles.test.ts` が守る。
-  - 画面の地 = 波 `.app-bg`(`TechBackdrop` だけ)/ トナメ偏差値 = 黄色い波紋 `.face-rating`(**必ず `components/RatingFace.tsx` を使う**。題・数字の大きさ・並びも同じになる)/ 残高・バンクロール = 黒曜石 `.face-balance` / 店の看板(店名とアイコンを大きく出す面)= アイボリーの稲妻 `.face-store` / 空の状態 = 水玉 `.rr-dots` `.rr-empty` / 主なボタン = 革の粒 `.fill-key` / それ以外のカード = 紙。
+  - 画面の地 = アイボリーの革の粒+上からの光 `.app-bg`(`TechBackdrop` だけ。**方眼・波など、くり返しの形が見える柄に戻さない**。オーナー指示 2026-12-28「なみなみはダサい」)/ トナメ偏差値 = 黄色い革の粒に偏差値の山 `.face-rating`(山の形は `lib/ratingCurve.ts`。自分の偏差値までが濃い棒。波紋は「ダサい」でやめた)(**必ず `components/RatingFace.tsx` を使う**。題・数字の大きさ・並びも同じになる)/ 残高・バンクロール = 黒曜石 `.face-balance` / 店の看板(店名とアイコンを大きく出す面)= アイボリーの稲妻 `.face-store` / 空の状態 = 水玉 `.rr-dots` `.rr-empty` / 主なボタン = 革の粒 `.fill-key` / それ以外のカード = 紙。
   - 新しいカードは、役割に当てはまらなければ紙にする。見た目の変化のためだけに模様を足さない。長い文章は模様の上に直接置かず紙に載せる。
-- トナメ偏差値のカードは黄色の波紋に白い文字。黄色い面の白文字は `.on-yellow` / `.fill-key` の影で輪郭を出す。
+- トナメ偏差値のカードは黄色に白い文字。黄色い面の白文字は `.on-yellow` / `.fill-key` の影で輪郭を出す。
 - ただの黄色・ただの白のカードを作らない。質感の部品(`.face-*`・`.tx-paper`・`--fill-key`)と使い分けは `app/globals.css` の「質感」の見出しにある。重い模様は `scripts/render-textures.cjs` で先に画像にする。SVG フィルターを画面に直接置かない。
 - 白地の上の「黄色の文字」は `var(--accent-ink)`(#D4910A)。黒い面には `.on-ink` を付ける(灰 3 段が明るい色に替わる)。
 - **ポップアップは 4 種類だけ(2026-12-28)。** 下から出る `components/AppleSheet.tsx`(左に ×、2 枚目なら左に戻る `onBack`・右に ×、決定は右の緑の ✓ = `confirm`)、中央の短い確認 `AppleDialog` / `ConfirmDialog`、吹き出し `Popover`、右から出る `MenuDrawer`。その場限りの `fixed inset-0` のモーダルを作らない。重なりと Esc は `lib/overlayStack.ts` が持つ。

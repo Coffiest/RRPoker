@@ -9,9 +9,8 @@
  *
  * From Uiverse.io by 3pple10 - https://uiverse.io/3pple10/stale-emu-55            → obsidian
  * MIT License, Copyright (c) chase2k25 (chandu.exe), 3pple10
- * From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/modern-goat-58       → paper / grain-ink / grain-yellow
+ * From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/modern-goat-58       → paper / grain-ink / grain-yellow / grain-ivory
  * From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/lovely-jellyfish-59  → pulse
- * From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/proud-husky-30       → ripple
  * MIT License, Copyright (c) chase2k25 (chandu.exe)
  */
 const { chromium } = require('playwright')
@@ -55,11 +54,11 @@ const T = {
       <feBlend in="SourceGraphic" in2="lit" mode="screen"/>`,
   },
   // 明るい面の質感。元の色(黄色・アイボリー)は変えず、光の当たり方だけで凹凸を出す
-  'ripple-yellow': relief('0.0022 0.0062', 1, 5, 'turbulence', 120, ['#C98600', '#DE9900', '#F2A900', '#FFD066'], 120),
   'pulse-ivory': relief('0.0022 0.0062', 1, 11, 'turbulence', 110, ['#E3D6A0', '#F1E8C2', '#FAF5DD', '#FFFFFF'], 120),
   // 紙(白いカード)・黒いボタン・黄色い面の粒
   paper: grain('#FBF9F0', { scale: 2.2, k: 0.8, mode: 'soft-light', op: 0.55 }),
   'grain-ink': grain('#12110c', { scale: 2, k: 0.8, mode: 'screen', op: 0.13 }),
+  'grain-ivory': grain('#F8F2D6', { scale: 2, k: 0.8, mode: 'soft-light', op: 0.8 }), // 画面の地
   'grain-yellow': grain('#F2A900', { scale: 2, k: 0.8, mode: 'soft-light', op: 0.5 }),
 }
 

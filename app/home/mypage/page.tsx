@@ -1,6 +1,7 @@
 "use client"
 
 import RatingFace from '@/components/RatingFace'
+import { CURVE, CURVE_BARS, litBars } from '@/lib/ratingCurve'
 import Loader from "@/components/Loader"
 import { Clock, MapPin, Spade, Users } from 'lucide-react'
 import PlayerAvatar from "@/components/PlayerAvatar"
@@ -183,16 +184,20 @@ async function generateProfileCard(opts: {
   ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1
   ctx.beginPath(); ctx.moveTo(24, 294); ctx.lineTo(W - 24, 294); ctx.stroke()
 
-  // トナメ偏差値。画面と同じ黄色い波紋の面(RatingFace)に白い文字
+  // トナメ偏差値。画面と同じ黄色い面(RatingFace)と偏差値の山に、白い文字
   ctx.save()
   roundRectCanvas(ctx, 20, 298, W - 40, 108, 16); ctx.clip()
-  ctx.fillStyle = '#DE9A00'; ctx.fillRect(20, 298, W - 40, 108)
+  ctx.fillStyle = '#F2A900'; ctx.fillRect(20, 298, W - 40, 108)
   try {
     const tex = new Image()
-    await new Promise<void>((res, rej) => { tex.onload = () => res(); tex.onerror = () => rej(new Error('img')); tex.src = '/textures/ripple-yellow.webp' })
-    const k = Math.max((W - 40) / tex.width, 108 / tex.height)
-    ctx.drawImage(tex, 20 - (tex.width * k - (W - 40)) * 0.4, 298 - (tex.height * k - 108) * 0.3, tex.width * k, tex.height * k)
+    await new Promise<void>((res, rej) => { tex.onload = () => res(); tex.onerror = () => rej(new Error('img')); tex.src = '/textures/grain-yellow.webp' })
+    for (let x = 20; x < W - 20; x += 128) ctx.drawImage(tex, x, 298, 128, 128)
   } catch { /* 画像が読めないときは無地の黄色 */ }
+  const lit = litBars(opts.rrRating), bw = (W - 40) / CURVE_BARS
+  CURVE.forEach((h, i) => {
+    ctx.fillStyle = i < lit ? 'rgba(150, 88, 0, 0.34)' : 'rgba(255, 255, 255, 0.24)'
+    ctx.fillRect(20 + (i + 0.2) * bw, 406 - h * 84, bw * 0.6, h * 84)
+  })
   ctx.shadowColor = 'rgba(104, 66, 0, 0.55)'; ctx.shadowBlur = 3 * dpr; ctx.shadowOffsetY = dpr
   ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'
   ctx.font = `600 11px ${FONT}`
@@ -512,8 +517,8 @@ export default function MyPage() {
           <RatingFace
             overlap
             right={
-              <button type="button" onClick={shareProfileCard} disabled={sharingProfile} className="fill-key pressable"
-                style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, border: 'none', borderRadius: 999, padding: '0 16px', cursor: 'pointer', flexShrink: 0 }}>
+              <button type="button" onClick={shareProfileCard} disabled={sharingProfile} className="pressable"
+                style={{ background: 'rgba(120, 70, 0, 0.28)', color: '#fff', display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, border: 'none', borderRadius: 999, padding: '0 16px', cursor: 'pointer', flexShrink: 0 }}>
                 {sharingProfile ? <Loader size={20} light /> : <FiShare2 size={15} style={{ color: '#fff' }} />}
                 <span className="tech-label" style={{ fontSize: 10, color: '#fff' }}>SHARE</span>
               </button>
