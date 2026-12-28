@@ -46,13 +46,13 @@ export default function Page() {
 
   if (!storeIdParam) {
     return (
-      <main className="min-h-screen px-6">
+      <main className="min-h-screen">
         <HomeHeader
           homePath="/home"
           myPagePath="/home/mypage"
           menuItems={getCommonMenuItems(router, 'user')}
         />
-        <div className="mx-auto max-w-sm pt-[72px] text-center">
+        <div className="gutter mx-auto max-w-sm pt-[72px] text-center">
           <p className="text-[14px] text-label2">店舗が選択されていません</p>
           <div className="flex justify-center mt-6"><BackButton /></div>
         </div>
@@ -61,13 +61,13 @@ export default function Page() {
   }
 
   return (
-    <main className="min-h-screen px-6">
+    <main className="min-h-screen">
       <HomeHeader
         homePath="/home"
         myPagePath="/home/mypage"
         menuItems={getCommonMenuItems(router, 'user')}
       />
-      <div className="pc-page mx-auto max-w-sm">
+      <div className="gutter pc-page mx-auto max-w-sm">
         <div className="pt-[56px] text-center">
           <h1 className="text-[22px] font-semibold text-label">入店中プレイヤー</h1>
         </div>
@@ -77,7 +77,7 @@ export default function Page() {
             <p className="text-center text-[13px] text-label2">入店中のプレイヤーがいません</p>
           ) : (
             players.map(player => (
-              <div key={player.id} className="flex items-center gap-4 rounded-[20px] border border-gray-200 p-4">
+              <div key={player.id} className="flex items-center gap-4 section-card">
                 <PlayerAvatar src={player.iconUrl} size={40} alt={player.name} />
                 <p className="text-[14px] font-semibold text-label">{player.name ?? player.id}</p>
               </div>

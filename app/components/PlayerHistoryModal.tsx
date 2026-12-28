@@ -143,7 +143,7 @@ export default function PlayerHistoryModal({ playerId, storeId, storeIds, player
       onClick={onClose}
     >
       <div ref={sheetDrag}
-        style={{ width: '100%', maxWidth: 480, background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(40px) saturate(200%)', WebkitBackdropFilter: 'blur(40px) saturate(200%)', borderRadius: '34px 34px 0 0', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', maxHeight: '80vh', display: 'flex', flexDirection: 'column', paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))' }}
+        style={{ width: '100%', maxWidth: 480, background: 'var(--paper)', borderRadius: '34px 34px 0 0', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', maxHeight: '80vh', display: 'flex', flexDirection: 'column', paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))' }}
         onClick={e => e.stopPropagation()}
       >
         {/* Drag handle */}
@@ -236,7 +236,7 @@ export default function PlayerHistoryModal({ playerId, storeId, storeIds, player
           onClick={e => { e.stopPropagation(); if (!wiping) setWipeConfirmOpen(false) }}
         >
           <div
-            style={{ width: '100%', maxWidth: 320, background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}
+            style={{ width: '100%', maxWidth: 320, background: 'var(--paper)', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}
             onClick={e => e.stopPropagation()}
           >
             <div style={{ padding: '32px 24px 16px', textAlign: 'center' }}>

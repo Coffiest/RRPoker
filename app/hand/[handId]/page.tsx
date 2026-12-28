@@ -15,9 +15,9 @@ const ACT_JP: Record<string, string> = {
   fold: "fold", check: "check", call: "call", bet: "bet", raise: "raise", allin: "All-in",
 }
 const CLR = {
-  bg: "#FCF7DD", white: "#FFFFFF", surface: "#F6F1DE", border: "#E6E0C8",
-  gold: "#F0C701", goldDk: "var(--accent-ink)", ink: "#1D1D1F", gray2: "#545458", gray3: "#6E6E73",
-  red: "#E53E3A",
+  bg: "#FCF7DD", white: "var(--paper)", surface: "#F6F1DE", border: "rgba(58,50,16,0.14)",
+  gold: "#F0C701", goldDk: "var(--accent-ink)", ink: "var(--label)", gray2: "var(--label2)", gray3: "var(--label3)",
+  red: "#C62828",
 }
 
 type HAction = { street: string; position: string; action: string; amount?: number }
@@ -87,7 +87,7 @@ export default function HandPage() {
   if (!hand) return (
     <div className="min-h-screen flex items-center justify-center" style={{ background: "transparent" }}>
       <div className="text-center px-6">
-        <div className="mb-4 flex justify-center"><Spade size={40} strokeWidth={2} color="#6E6E73" aria-hidden /></div>
+        <div className="mb-4 flex justify-center"><Spade size={40} strokeWidth={2} color="var(--label3)" aria-hidden /></div>
         <p className="term-comment text-[18px] font-semibold" style={{ color: CLR.ink }}>ハンドが見つかりません</p>
         <p className="text-[13px] mt-1" style={{ color: CLR.gray3 }}>このリンクは無効です</p>
       </div>
@@ -119,12 +119,12 @@ export default function HandPage() {
 
   return (
     <main className="min-h-screen pb-12" style={{ background: "transparent" }}>
-      <div className="mx-auto max-w-sm px-4 pt-6">
+      <div className="page-w gutter mx-auto pt-6">
 
         {/* Header */}
         <div className="flex items-start justify-between mb-4 gap-4">
           <div className="flex-1 min-w-0">
-            <h1 className="text-[20px] font-bold truncate" style={{ color: CLR.ink }}>
+            <h1 className="font-display text-[22px] font-bold truncate" style={{ color: CLR.ink }}>
               {hand.title || "ハンドレビュー"}
             </h1>
             <p className="text-[12px] mt-1" style={{ color: CLR.gray3 }}>
@@ -132,7 +132,7 @@ export default function HandPage() {
             </p>
           </div>
           <button onClick={share}
-            className="shrink-0 flex items-center gap-2 rounded-2xl px-4 py-2 text-[13px] font-semibold text-white shadow-md active:scale-95 transition-all"
+            className="shrink-0 flex items-center gap-2 min-h-[44px] rounded-full px-4 text-[13px] font-semibold text-white active:scale-95 transition-all"
             style={{ background: 'var(--fill-key)' }}>
             <FiShare2 size={14} />
             {copied ? "コピー完了" : "シェア"}
@@ -172,29 +172,29 @@ export default function HandPage() {
         </div>
 
         {/* Replay controls */}
-        <div className="flex items-center justify-center gap-4 mb-4">
-          <button onClick={() => { setReplayStep(0); setReplayPlaying(false) }}
-            className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <button aria-label="最初へ" onClick={() => { setReplayStep(0); setReplayPlaying(false) }}
+            className="hit relative w-9 h-9 rounded-full flex items-center justify-center active:scale-95"
             style={{ background: CLR.surface, color: CLR.gray2, fontSize: 13 }}>⟪</button>
-          <button onClick={() => setReplayStep(s => Math.max(0, s - 1))}
-            className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
+          <button aria-label="ひとつ戻る" onClick={() => setReplayStep(s => Math.max(0, s - 1))}
+            className="hit relative w-9 h-9 rounded-full flex items-center justify-center active:scale-95"
             style={{ background: CLR.surface, color: CLR.gray2, fontSize: 14 }}>‹</button>
-          <button onClick={() => setReplayPlaying(p => !p)}
-            className="w-10 h-10 rounded-full flex items-center justify-center active:scale-95"
-            style={{ background: 'var(--fill-key)', color: "#fff", fontSize: 16, boxShadow: "0 3px 12px rgba(0,0,0,0.16)" }}>
+          <button aria-label={replayPlaying ? "止める" : "再生"} onClick={() => setReplayPlaying(p => !p)}
+            className="w-12 h-12 rounded-full flex items-center justify-center active:scale-95"
+            style={{ background: 'var(--fill-key)', color: "#fff", fontSize: 16 }}>
             {replayPlaying ? <Pause size={16} strokeWidth={2} aria-hidden /> : <Play size={16} strokeWidth={2} aria-hidden />}
           </button>
-          <button onClick={() => setReplayStep(s => Math.min(s + 1, totalSteps))}
-            className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
+          <button aria-label="ひとつ進む" onClick={() => setReplayStep(s => Math.min(s + 1, totalSteps))}
+            className="hit relative w-9 h-9 rounded-full flex items-center justify-center active:scale-95"
             style={{ background: CLR.surface, color: CLR.gray2, fontSize: 14 }}>›</button>
-          <button onClick={() => { setReplayStep(totalSteps); setReplayPlaying(false) }}
-            className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
+          <button aria-label="最後へ" onClick={() => { setReplayStep(totalSteps); setReplayPlaying(false) }}
+            className="hit relative w-9 h-9 rounded-full flex items-center justify-center active:scale-95"
             style={{ background: CLR.surface, color: CLR.gray2, fontSize: 13 }}>⟫</button>
           <span className="text-[11px] ml-1" style={{ color: CLR.gray3 }}>{replayStep}/{totalSteps}</span>
         </div>
 
         {/* Action text list — all shown, current highlighted */}
-        <div className="space-y-4">
+        <div className="section-card space-y-4">
           {streets.map(st => {
             const stActs  = allActs.filter(a => a.street === st)
             const stLabel = { preflop: "プリフロップ", flop: "フロップ", turn: "ターン", river: "リバー" }[st]
@@ -208,17 +208,16 @@ export default function HandPage() {
                     const isFuture  = globalIdx > replayStep - 1
                     const isHeroAct = a.position === hand.heroPosition
                     return (
-                      <div key={i} className="flex items-center gap-2 rounded-2xl px-4 py-2 transition-all"
+                      <div key={i} className="flex items-center gap-2 rounded-lg px-2 min-h-[36px]"
                         style={{
-                          background: isCurrent ? "#FCF7DD" : CLR.white,
-                          border: isCurrent ? `1.5px solid ${CLR.gold}` : `1px solid ${CLR.surface}`,
-                          opacity: isCurrent ? 1 : isFuture ? 0.28 : 0.65,
+                          background: isCurrent ? "#FBF1C0" : "transparent",
+                          opacity: isFuture ? 0.45 : 1,
                         }}>
                         <span className="text-[11px] font-bold shrink-0"
                           style={{ color: isHeroAct ? CLR.goldDk : CLR.gray2 }}>{a.position}</span>
                         <span className="text-[11px]" style={{ color:
                           a.action === "fold" ? CLR.gray3 :
-                          a.action === "bet" || a.action === "raise" ? "#F0C701" :
+                          a.action === "bet" || a.action === "raise" ? "var(--accent-ink)" :
                           a.action === "allin" ? CLR.red : CLR.ink }}>
                           {ACT_JP[a.action]}{a.amount != null ? ` ${a.amount} BB` : ""}
                         </span>
@@ -241,7 +240,7 @@ export default function HandPage() {
           <p className="text-[12px] mb-4" style={{ color: CLR.gray2 }}>ポーカーのハンドを記録・共有しよう</p>
           <a href="/home"
             className="inline-flex items-center gap-2 h-11 px-6 rounded-full text-[14px] font-bold active:scale-95 transition-all"
-            style={{ background: 'var(--fill-key)', color: "#fff", textDecoration: "none", boxShadow: "0 3px 14px rgba(0,0,0,0.16)" }}>
+            style={{ background: 'var(--fill-key)', color: "#fff", textDecoration: "none" }}>
             RRPOKERを使ってみる ›
           </a>
         </div>

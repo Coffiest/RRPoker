@@ -118,10 +118,6 @@ export default function UserWelcomePage() {
           70%  { transform:scale(1.06); }
           100% { opacity:1; transform:scale(1); }
         }
-        @keyframes shimmer {
-          0%   { background-position: -200% center; }
-          100% { background-position:  200% center; }
-        }
         @keyframes tipFade {
           from { opacity:0; transform:translateY(5px); }
           to   { opacity:1; transform:translateY(0); }
@@ -140,16 +136,8 @@ export default function UserWelcomePage() {
         .pop { animation: popIn 0.55s cubic-bezier(0.22,1,0.36,1) 0.08s both; }
 
         .profile-card {
-          background: linear-gradient(145deg,#fff 0%,#fefefe 100%);
+          background: var(--paper);
           box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
-        }
-        .shimmer-text {
-          background: linear-gradient(90deg, #F0C701 0%, #F0C701 40%, #ffe066 55%, #F0C701 70%, #F0C701 100%);
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          animation: shimmer 2.4s linear 3;
         }
         .btn-primary {
           background: var(--fill-key);
@@ -163,7 +151,7 @@ export default function UserWelcomePage() {
           transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
         }
         .feature-item.active {
-          background: linear-gradient(135deg,#FCF7DD 0%,#FCF7DD 100%);
+          background: #FBF1C0;
           border-color: rgba(240,199,1,0.35);
           box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
@@ -198,7 +186,7 @@ export default function UserWelcomePage() {
             className="pop mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-[28px]"
             style={{
               background: 'var(--fill-key)',
-              boxShadow: '0 8px 28px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.25)',
+              boxShadow: 'var(--card-shadow)',
             }}
           >
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
@@ -213,7 +201,7 @@ export default function UserWelcomePage() {
               Welcome
             </p>
             <h1 className="font-display text-[26px] font-bold tracking-[-0.4px] text-label leading-tight">
-              <span className="shimmer-text">{name || 'プレイヤー'}</span>
+              <span className="on-yellow fill-key k-plate">{name || 'プレイヤー'}</span>
               <span className="text-label"> さん、</span>
               <br />ようこそ！
             </h1>
@@ -236,7 +224,7 @@ export default function UserWelcomePage() {
                 key={i}
                 className={`feature-item flex items-start gap-4 rounded-2xl border px-4 py-4 ${
                   i === featureIndex
-                    ? 'active border-[rgba(240,199,1,0.35)]'
+                    ? 'active border-[#F0C701]'
                     : 'border-transparent'
                 }`}
               >
@@ -244,8 +232,8 @@ export default function UserWelcomePage() {
                   className="mt-1 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl"
                   style={{
                     background: i === featureIndex
-                      ? 'linear-gradient(135deg,#FBEFB0,#FCF7DD)'
-                      : '#f3f4f6',
+                      ? '#FBEFB0'
+                      : '#F6F1DE',
                   }}
                 >
                   {f.icon}
@@ -271,7 +259,7 @@ export default function UserWelcomePage() {
           <div
             className="rounded-2xl px-4 py-4 flex items-start gap-2"
             style={{
-              background: 'linear-gradient(135deg,#FCF7DD,#FCF7DD)',
+              background: '#FBF1C0',
               border: '1px solid rgba(240,199,1,0.2)',
             }}
           >
@@ -288,15 +276,15 @@ export default function UserWelcomePage() {
         </div>
 
         {/* Stats teaser */}
-        <div className="mt-6 grid grid-cols-3 gap-2 d5">
+        <div className="section-card k-stats mt-6 d5">
           {[
             { label: 'チップ残高', value: '0', unit: '' },
             { label: 'RR Rating', value: '1000', unit: 'pt' },
             { label: 'トナメ参加', value: '0', unit: '回' },
           ].map((s, i) => (
-            <div key={i} className="profile-card rounded-2xl p-4 text-center">
-              <p className="text-[10px] text-label3 mb-1">{s.label}</p>
-              <p className="text-[18px] font-bold text-label">
+            <div key={i}>
+              <p className="k-stat-l">{s.label}</p>
+              <p className="k-stat-v is-lg" style={{ whiteSpace: 'nowrap', fontSize: 'clamp(16px, 5.4vw, 22px)' }}>
                 {s.value}
                 <span className="text-[11px] font-medium text-label3 ml-1">{s.unit}</span>
               </p>
@@ -313,10 +301,10 @@ export default function UserWelcomePage() {
               if (user) await setDoc(doc(db, 'users', user.uid), { profileCompleted: true }, { merge: true })
               router.replace('/home')
             }}
-            className="btn-primary flex h-[54px] w-full items-center justify-center gap-2 rounded-[20px] text-[16px] font-semibold text-label"
+            className="btn-primary flex h-[54px] w-full items-center justify-center gap-2 rounded-[27px] text-[16px] font-semibold text-white"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             はじめる
           </button>

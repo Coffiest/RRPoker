@@ -45,8 +45,6 @@ export default function StoreOnboardingPage() {
     icon: false,
   })
 
-  const orbPhase = 0
-
   // 背景のにじみは動かさない(電池対策・2026-12-23)。以前は毎コマ(rAF)状態を書き換え、
   // 画面全体を 1 秒に 60 回作り直して配置し直していた(docs/BATTERY.md)。
 
@@ -196,18 +194,12 @@ export default function StoreOnboardingPage() {
     }
   }
 
-  const orb1x = Math.sin(orbPhase * 0.7) * 30
-  const orb1y = Math.cos(orbPhase * 0.5) * 20
-  const orb2x = Math.cos(orbPhase * 0.6) * 24
-  const orb2y = Math.sin(orbPhase * 0.8) * 18
-
   return (
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold: #F0C701; --gold-dk: #F0C701;
-          --label: #1C1C1E;
-          --sep: rgba(58,50,16,0.12); --red: #FF3B30;
+          --gold: #F0C701; --gold-dk: var(--accent-ink);
+           --sep: rgba(58,50,16,0.12); --red: #FF3B30;
         }
         @keyframes so-fade-up {
           from { opacity: 0; transform: translateY(14px); }
@@ -244,14 +236,14 @@ export default function StoreOnboardingPage() {
         input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
         .so-field:focus-within {
-          border-color: var(--gold);
+          border-color: var(--accent-ink);
           box-shadow: 0 0 0 3px rgba(240,199,1,0.12);
           background: white;
         }
         .so-field.field-error {
           border-color: var(--red) !important;
           box-shadow: 0 0 0 3px rgba(255,59,48,0.09) !important;
-          background: #FFF5F5 !important;
+          background: #FBE9E4 !important;
         }
         .so-input {
           flex: 1; background: transparent; border: none; outline: none;
@@ -262,7 +254,7 @@ export default function StoreOnboardingPage() {
         .so-btn {
           width: 100%; height: 54px; border-radius: 16px; border: none; cursor: pointer;
           background: var(--fill-key);
-          font-size: 16px; font-weight: 800; color: #1a1a1a;
+          font-size: 16px; font-weight: 800; color: #fff;
           display: flex; align-items: center; justify-content: center; gap: 8px;
           box-shadow: 0 4px 18px rgba(0,0,0,0.16);
           transition: transform .13s, opacity .13s;
@@ -272,13 +264,13 @@ export default function StoreOnboardingPage() {
         .so-btn:disabled { opacity: .55; pointer-events: none; }
         .so-spinner {
           width: 20px; height: 20px; border: 2.5px solid rgba(0,0,0,0.15);
-          border-top-color: #1a1a1a; border-radius: 50%;
+          border-top-color: #fff; border-radius: 50%;
           animation: spin .7s linear infinite;
         }
       `}</style>
 
       {/* ヘッダー */}
-      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(242,242,247,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(58,50,16,0.08)' }}>
+      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'var(--paper)', borderBottom: '1px solid rgba(58,50,16,0.08)' }}>
         <div style={{ maxWidth: 480, margin: '0 auto', padding: '0 24px', minHeight: 56, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
           <img src="/logo.png" alt="RRPoker" style={{ width: 26, height: 26, borderRadius: 8, objectFit: 'cover' }} />
           <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)' }}>RRPOKER</span>
@@ -296,8 +288,6 @@ export default function StoreOnboardingPage() {
 
         {/* Hero */}
         <div className="so-appear so-d1" style={{ textAlign: 'center', padding: '32px 0 24px', position: 'relative' }}>
-          <div style={{ position: 'absolute', top: 10, left: '50%', transform: `translate(calc(-50% + ${orb1x}px), ${orb1y}px)`, width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle,rgba(240,199,1,0.13) 0%,transparent 70%)', pointerEvents: 'none', animation: 'so-orb 6s ease-in-out 3' }} />
-          <div style={{ position: 'absolute', top: 40, left: '50%', transform: `translate(calc(-50% + ${orb2x}px), ${orb2y}px)`, width: 150, height: 150, borderRadius: '50%', background: 'radial-gradient(circle,rgba(240,199,1,0.08) 0%,transparent 70%)', pointerEvents: 'none', animation: 'so-orb 8s ease-in-out 2s 3' }} />
 
           <div className="so-badge" style={{ width: 68, height: 68, borderRadius: 22, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', position: 'relative', zIndex: 1 }}>
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
@@ -328,21 +318,21 @@ export default function StoreOnboardingPage() {
             style={{
               width: 90, height: 90, borderRadius: '50%',
               background: previewUrl ? 'transparent' : 'rgba(240,199,1,0.1)',
-              border: 'none', cursor: 'pointer', overflow: 'hidden',
+              border: 'none', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               position: 'relative',
             }}
             aria-label="店舗アイコンを選択"
           >
             {previewUrl ? (
-              <img src={previewUrl} alt="store icon" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={previewUrl} alt="store icon" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
             ) : (
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
                 <path d="M7 7L9 5H15L17 7H20C21.1046 7 22 7.89543 22 9V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V9C2 7.89543 2.89543 7 4 7H7Z" stroke="var(--accent-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M12 16C13.6569 16 15 14.6569 15 13C15 11.3431 13.6569 10 12 10C10.3431 10 9 11.3431 9 13C9 14.6569 10.3431 16 12 16Z" stroke="var(--accent-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
-            <div style={{ position: 'absolute', bottom: -3, right: -3, width: 26, height: 26, borderRadius: 10, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.16)' }}>
+            <div style={{ position: 'absolute', bottom: -3, right: -3, width: 28, height: 28, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.16)' }}>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -354,7 +344,7 @@ export default function StoreOnboardingPage() {
         </div>
 
         {/* 基本情報カード */}
-        <div className="so-appear so-d3" style={{ background: 'white', borderRadius: 24, padding: 24, boxShadow: '0 2px 12px rgba(0,0,0,0.06)', marginBottom: 16 }}>
+        <div className="so-appear so-d3" style={{ background: 'var(--paper)', borderRadius: 24, padding: 24, boxShadow: 'var(--card-shadow)', marginBottom: 16 }}>
           <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label2)', marginBottom: 16 }}>基本情報</p>
 
           {/* 店舗名 */}
@@ -369,7 +359,7 @@ export default function StoreOnboardingPage() {
                   <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="例: RRポーカークラブ" className="so-input" />
+              <input aria-label="店舗名（正式名称）" type="text" value={name} onChange={e => setName(e.target.value)} placeholder="例: RRポーカークラブ" className="so-input" />
             </div>
           </div>
 
@@ -390,7 +380,7 @@ export default function StoreOnboardingPage() {
                   <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </div>
-              <input type="text" value={postalCode} onChange={e => setPostalCode(e.target.value)} placeholder="例: 100-0001" className="so-input" />
+              <input aria-label="郵便番号" type="text" value={postalCode} onChange={e => setPostalCode(e.target.value)} placeholder="例: 100-0001" className="so-input" />
             </div>
           </div>
 
@@ -405,7 +395,7 @@ export default function StoreOnboardingPage() {
                   <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <input type="text" value={addressLine} onChange={e => setAddressLine(e.target.value)} placeholder="例: 東京都千代田区丸の内1丁目" className="so-input" />
+              <input aria-label="住所、丁目" type="text" value={addressLine} onChange={e => setAddressLine(e.target.value)} placeholder="例: 東京都千代田区丸の内1丁目" className="so-input" />
             </div>
           </div>
 
@@ -421,20 +411,20 @@ export default function StoreOnboardingPage() {
                   <path d="M9 7h6M9 12h6M9 17h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                 </svg>
               </div>
-              <input type="text" value={addressDetail} onChange={e => setAddressDetail(e.target.value)} placeholder="例: 1-1 OOビル 201" className="so-input" />
+              <input aria-label="番地・マンション名など" type="text" value={addressDetail} onChange={e => setAddressDetail(e.target.value)} placeholder="例: 1-1 OOビル 201" className="so-input" />
             </div>
           </div>
         </div>
 
         {/* 詳細情報カード */}
-        <div className="so-appear so-d4" style={{ background: 'white', borderRadius: 24, padding: 24, boxShadow: '0 2px 12px rgba(0,0,0,0.06)', marginBottom: 16 }}>
+        <div className="so-appear so-d4" style={{ background: 'var(--paper)', borderRadius: 24, padding: 24, boxShadow: 'var(--card-shadow)', marginBottom: 16 }}>
           <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label2)', marginBottom: 16 }}>詳細情報</p>
 
           {/* 説明 */}
           <div style={{ marginBottom: 16 }}>
             <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'var(--label2)', letterSpacing: '0.04em', marginBottom: 8 }}>店舗の説明</label>
             <div className="so-field" style={{ height: 'auto', alignItems: 'flex-start', padding: '16px 16px' }}>
-              <textarea
+              <textarea aria-label="店舗の説明"
                 value={description}
                 onChange={e => setDescription(e.target.value)}
                 placeholder="定休日や、どんなお店なのかなど"
@@ -453,14 +443,14 @@ export default function StoreOnboardingPage() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--label3)', letterSpacing: '0.08em', marginBottom: 4, textAlign: 'center' }}>SB</div>
                 <div className="so-field" style={{ height: 48 }}>
-                  <input type="number" min={0} value={ringBlindSb} onChange={e => setRingBlindSb(e.target.value)} placeholder="5" className="so-input" style={{ textAlign: 'center', minWidth: 0 }} />
+                  <input aria-label="スモールブラインド" type="number" min={0} value={ringBlindSb} onChange={e => setRingBlindSb(e.target.value)} placeholder="5" className="so-input" style={{ textAlign: 'center', minWidth: 0 }} />
                 </div>
               </div>
               <div style={{ color: 'var(--label3)', fontSize: 18, marginTop: 16, flexShrink: 0 }}>—</div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--label3)', letterSpacing: '0.08em', marginBottom: 4, textAlign: 'center' }}>BB</div>
                 <div className="so-field" style={{ height: 48 }}>
-                  <input type="number" min={0} value={ringBlindBb} onChange={e => setRingBlindBb(e.target.value)} placeholder="10" className="so-input" style={{ textAlign: 'center', minWidth: 0 }} />
+                  <input aria-label="ビッグブラインド" type="number" min={0} value={ringBlindBb} onChange={e => setRingBlindBb(e.target.value)} placeholder="10" className="so-input" style={{ textAlign: 'center', minWidth: 0 }} />
                 </div>
               </div>
             </div>
@@ -482,7 +472,7 @@ export default function StoreOnboardingPage() {
             ) : (
               <>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12h14M12 5l7 7-7 7" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 次へ進む
               </>

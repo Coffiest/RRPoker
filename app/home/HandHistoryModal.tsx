@@ -23,15 +23,15 @@ const ACT_JP: Record<string,string> = {
 }
 const CLR = {
   bg:      "#FCF7DD",
-  white:   "#FFFFFF",
+  white:   "var(--paper)",
   surface: "#F6F1DE",
   border:  "#E6E0C8",
   gold:    "#F0C701",
   goldDk:  "var(--accent-ink)",
-  ink:     "#1D1D1F",
-  gray2:   "#545458",
-  gray3:   "#6E6E73",
-  red:     "#E53E3A",
+  ink:     "var(--label)",
+  gray2:   "var(--label2)",
+  gray3:   "var(--label3)",
+  red:     "#C62828",
 }
 
 // ── Pure helpers ────────────────────────────────────────────────────────────
@@ -502,7 +502,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
 
                 {/* Action panel */}
                 {htSeat!==null && !permFolded.has(htSeat) && !currFolded.has(htSeat) && (
-                  <div className="mx-4 mb-4 rounded-3xl p-4" style={{background:'rgba(255,255,255,0.68)',backdropFilter:'blur(26px) saturate(190%)',WebkitBackdropFilter:'blur(26px) saturate(190%)',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(255,255,255,0.42), 0 2px 10px rgba(0,0,0,0.05)'}}>
+                  <div className="mx-4 mb-4 rounded-3xl p-4" style={{background: 'var(--paper)',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(255,255,255,0.42), 0 2px 10px rgba(0,0,0,0.05)'}}>
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-2">
                         <span className="text-[15px] font-bold" style={{color:CLR.ink}}>{htSeat}</span>
@@ -556,9 +556,9 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                             onClick={() => isInstant ? confirm(act) : setHtActType(isSel ? "" : act)}
                             className="flex-1 min-w-[70px] h-10 rounded-2xl text-[11px] font-bold active:scale-95 transition-all"
                             style={{
-                              background: isSel ? (isFold?"#FFF0F0":CLR.gold) : CLR.surface,
+                              background: isSel ? (isFold?"#FBE9E4":CLR.gold) : CLR.surface,
                               color:      isSel ? (isFold?CLR.red:CLR.ink)     : CLR.gray2,
-                              border:     isSel ? (isFold?`1px solid #FCA5A5`:`1px solid ${CLR.gold}`) : "1px solid transparent",
+                              border:     isSel ? (isFold?`1px solid rgba(198,40,40,0.35)`:`1px solid ${CLR.gold}`) : "1px solid transparent",
                             }}>
                             {ACT_JP[act]}
                           </button>
@@ -616,8 +616,8 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                   )}
                   {htSavedId ? (
                     <div className="flex-1 space-y-2">
-                      <div className="rounded-2xl p-4 text-center" style={{background:"#F0FDF4",border:"1px solid #BBF7D0"}}>
-                        <p className="text-[13px] font-bold" style={{color:"#15803D"}}>✓ 保存しました！</p>
+                      <div className="rounded-2xl p-4 text-center" style={{background:"#E4F0DC",border:"1px solid rgba(30,123,52,0.25)"}}>
+                        <p className="text-[13px] font-bold" style={{color:"#1E7B34"}}>✓ 保存しました！</p>
                       </div>
                       <button type="button" onClick={() => share(htSavedId!,htTitle)}
                         className="w-full h-11 rounded-2xl text-[13px] font-bold flex items-center justify-center gap-2 active:scale-95"
@@ -649,7 +649,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                     <Loader />
                   </div>
                 ) : histError ? (
-                  <div className="mx-auto mt-8 rounded-2xl p-4" style={{background:"#FFF5F5",border:"1px solid #FCA5A5"}}>
+                  <div className="mx-auto mt-8 rounded-2xl p-4" style={{background:"#FBE9E4",border:"1px solid rgba(198,40,40,0.35)"}}>
                     <p className="text-[12px] font-bold mb-1" style={{color:CLR.red}}>読み込みエラー</p>
                     <p className="text-[10px] break-all" style={{color:CLR.red}}>{histError}</p>
                   </div>
@@ -675,7 +675,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                         ...(h.board?.river ? [h.board.river] : []),
                       ]
                       return (
-                        <div key={h.id} className="rounded-3xl overflow-hidden" style={{background:'rgba(255,255,255,0.68)',backdropFilter:'blur(26px) saturate(190%)',WebkitBackdropFilter:'blur(26px) saturate(190%)',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(255,255,255,0.42), 0 2px 10px rgba(0,0,0,0.05)'}}>
+                        <div key={h.id} className="rounded-3xl overflow-hidden" style={{background: 'var(--paper)',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(255,255,255,0.42), 0 2px 10px rgba(0,0,0,0.05)'}}>
                           {/* Header row — tap to expand */}
                           <button type="button"
                             onClick={() => setExpandedHandId(isExp ? null : h.id)}
@@ -777,7 +777,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
             {showTitlePopup && (
               <div className="absolute inset-0 z-10 flex items-end justify-center"
                 style={{background:"rgba(0,0,0,0.4)",backdropFilter:"blur(4px)",borderRadius:"28px 28px 0 0"}}>
-                <div className="w-full p-6" style={{background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(40px) saturate(200%)', WebkitBackdropFilter: 'blur(40px) saturate(200%)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', borderRadius: '34px 34px 0 0'}}><div className="a-grabber" style={{ marginTop: -8, marginBottom: 16 }} />
+                <div className="w-full p-6" style={{background: 'var(--paper)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', borderRadius: '34px 34px 0 0'}}><div className="a-grabber" style={{ marginTop: -8, marginBottom: 16 }} />
                   <p className="text-[16px] font-bold mb-1" style={{color:CLR.ink}}>タイトルをつける</p>
                   <p className="text-[12px] mb-4" style={{color:CLR.gray2}}>後から履歴で探しやすくなります</p>
                   <input value={htTitle} onChange={e=>setHtTitle(e.target.value)}
@@ -809,7 +809,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
             {delConfirmId && (
               <div className="absolute inset-0 z-10 flex items-end justify-center"
                 style={{background:"rgba(0,0,0,0.4)",backdropFilter:"blur(4px)",borderRadius:"28px 28px 0 0"}}>
-                <div className="w-full p-6" style={{background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(40px) saturate(200%)', WebkitBackdropFilter: 'blur(40px) saturate(200%)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', borderRadius: '34px 34px 0 0'}}><div className="a-grabber" style={{ marginTop: -8, marginBottom: 16 }} />
+                <div className="w-full p-6" style={{background: 'var(--paper)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', borderRadius: '34px 34px 0 0'}}><div className="a-grabber" style={{ marginTop: -8, marginBottom: 16 }} />
                   <p className="text-[16px] font-bold mb-1" style={{color:CLR.ink}}>ハンドを削除しますか？</p>
                   <p className="text-[12px] mb-6" style={{color:CLR.gray2}}>この操作は取り消せません。</p>
                   <div className="flex gap-2">
@@ -836,7 +836,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                 style={{background:"rgba(0,0,0,0.28)",backdropFilter:"blur(3px)",WebkitBackdropFilter:"blur(3px)"}}
                 onClick={() => setHtPick(null)} />
               <div className="fixed bottom-1/2 left-1/2 z-[210] -translate-x-1/2 translate-y-1/2 rounded-3xl flex flex-col w-[88%] max-w-sm max-h-[70vh]"
-                style={{background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(40px) saturate(200%)', WebkitBackdropFilter: 'blur(40px) saturate(200%)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)'}}>
+                style={{background: 'var(--paper)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)'}}>
                 <div className="flex items-center justify-between px-6 pt-4 pb-4 shrink-0" style={{borderBottom:`1px solid ${CLR.border}`}}>
                   <p className="text-[14px] font-bold" style={{color:CLR.ink}}>カードを選択</p>
                   <button type="button" onClick={() => setHtPick(null)}
@@ -1033,7 +1033,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
             style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
             onClick={() => setItmOpen(false)} />
           <div ref={itmSheetDrag} className="fixed bottom-0 left-0 right-0 z-[201] mx-auto max-w-sm flex flex-col"
-            style={{ maxHeight: "94vh", background: "#F6F1DE", borderRadius: "28px 28px 0 0", boxShadow: "0 -2px 32px rgba(0,0,0,0.18)" }}>
+            style={{ maxHeight: "94vh", background: "#FCF7DD", borderRadius: "28px 28px 0 0", boxShadow: "0 -2px 32px rgba(0,0,0,0.18)" }}>
 
             <div className="flex justify-center pt-2 pb-1 shrink-0">
               <div className="w-9 h-[3px] rounded-full bg-gray-300" />
@@ -1042,8 +1042,8 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
             <div className="shrink-0 px-6 pt-2 pb-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-display term-prompt-arrow text-[17px] font-bold" style={{ color: CLR.ink }}>インマネ確率計算機</h2>
-                <button type="button" onClick={() => setItmOpen(false)}
-                  className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
+                <button type="button" aria-label="閉じる" onClick={() => setItmOpen(false)}
+                  className="w-11 h-11 rounded-full flex items-center justify-center active:scale-95"
                   style={{ background: "rgba(120,106,48,0.16)", color: CLR.ink }}>
                   <FiX size={15} />
                 </button>
@@ -1051,13 +1051,13 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 pb-10 space-y-4">
-              <div className="rounded-2xl px-4 py-4" style={{ background: "#FCF7DD", border: '1px solid rgba(240,199,1,0.5)' }}>
+              <div className="rounded-2xl px-4 py-4" style={{ background: "#FBF1C0" }}>
                 <p className="text-[12px] leading-relaxed" style={{ color: CLR.goldDk }}>
                   あなたの現在のチップ数から、インマネ確率を推定します。あくまで目安であり、スキル差などは考慮していません。
                 </p>
               </div>
 
-              <div className="rounded-2xl px-4 py-4 space-y-4" style={{ background: CLR.white, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+              <div className="rounded-2xl px-4 py-4 space-y-4" style={{ background: CLR.white, boxShadow: 'var(--card-shadow)' }}>
                 {([
                   { label: "残りプレイヤー数",   value: itmRemaining, setter: setItmRemaining, placeholder: "例: 20" },
                   { label: "インマネ人数",       value: itmSpots,     setter: setItmSpots,     placeholder: "例: 15" },
@@ -1066,7 +1066,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                 ] as { label:string; value:string; setter:(v:string)=>void; placeholder:string }[]).map(({ label, value, setter, placeholder }) => (
                   <div key={label}>
                     <p className="text-[11px] font-medium mb-1" style={{ color: CLR.gray2 }}>{label}</p>
-                    <input type="number" value={value} onChange={e => setter(e.target.value)}
+                    <input aria-label={label} type="number" value={value} onChange={e => setter(e.target.value)}
                       placeholder={placeholder}
                       className="w-full h-11 rounded-2xl px-4 text-[14px] outline-none transition-all"
                       style={{ background: "#F6F1DE", color: CLR.ink, border: "1.5px solid transparent" }}
@@ -1077,7 +1077,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
               </div>
 
               {itmResult && (
-                <div className="rounded-2xl px-4 py-4" style={{ background: CLR.white, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+                <div className="rounded-2xl px-4 py-4" style={{ background: CLR.white, boxShadow: 'var(--card-shadow)' }}>
                   <p className="text-[11px] font-medium mb-2" style={{ color: CLR.gray2 }}>推定インマネ確率</p>
                   <p className="text-[52px] font-black leading-none mb-4" style={{ color: CLR.gold }}>
                     {itmResult.probability.toFixed(1)}<span className="text-[22px]">%</span>

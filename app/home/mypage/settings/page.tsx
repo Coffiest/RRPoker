@@ -1,7 +1,7 @@
 "use client"
 
+import PageHead from "@/components/PageHead"
 import { useEffect, useState } from "react"
-import BackButton from "@/components/BackButton"
 import { useRouter } from "next/navigation"
 import { auth, db } from "@/lib/firebase"
 import { doc, getDoc, setDoc } from "firebase/firestore"
@@ -89,16 +89,14 @@ export default function UserSettingsPage() {
   }
 
   return (
-    <main className="min-h-screen px-6">
+    <main className="min-h-screen pb-24">
       <HomeHeader homePath="/home" myPagePath="/home/mypage" />
-      <div className="pc-form mx-auto max-w-sm">
-        <div className="pt-[56px] text-center">
-          <h1 className="text-[24px] font-semibold text-label">プロフィール編集</h1>
-        </div>
+      <div className="pc-form page-w gutter mx-auto">
+        <PageHead title="プロフィール編集" />
 
-        <div className="mt-6 rounded-[24px] border border-gray-200 p-4">
-          <label className="text-[12px] text-label2">ユーザー名</label>
-          <input
+        <div className="section-card">
+          <label className="k-label">ユーザー名</label>
+          <input aria-label="ユーザー名"
             type="text"
             value={name}
             onChange={e => setName(e.target.value)}
@@ -106,7 +104,7 @@ export default function UserSettingsPage() {
           />
 
           <div className="mt-4" />
-          <label className="text-[12px] text-label2">アイコン画像</label>
+          <label className="k-label">アイコン画像</label>
           <input
             type="file"
             accept="image/*"
@@ -117,29 +115,25 @@ export default function UserSettingsPage() {
           <button
             type="button"
             onClick={saveProfile}
-            className="mt-4 h-[48px] w-full rounded-[20px] fill-key text-[14px] font-semibold"
+            className="mt-4 rr-btn is-solid is-block min-h-[48px]"
           >
             プロフィールを保存
           </button>
         </div>
 
-        {error && <p className="mt-4 text-center text-[13px] text-red-500">{error}</p>}
-        {success && <p className="mt-4 text-center text-[13px] text-green-600">{success}</p>}
+        {error && <p className="mt-4 text-center text-[13px] text-[#C62828]">{error}</p>}
+        {success && <p className="mt-4 text-center text-[13px] text-[#1E7B34]">{success}</p>}
 
-        <div className="mt-6 rounded-[24px] border border-gray-200 p-4">
-          <label className="text-[12px] text-label2">{t('settings.language')}</label>
+        <div className="mt-6 section-card">
+          <label className="k-label">{t('settings.language')}</label>
           <p className="mt-1 text-[11px] text-label3">{t('settings.languageNote')}</p>
-          <div className="mt-4 flex gap-2">
+          <div className="rr-seg mt-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
             {([{ v: 'ja' as Language, label: t('common.japanese') }, { v: 'en' as Language, label: t('common.english') }]).map(opt => (
               <button
                 key={opt.v}
                 type="button"
                 onClick={() => setLanguage(opt.v)}
-                className="flex-1 h-10 rounded-2xl text-[13px] font-semibold transition-all"
-                style={{
-                  background: language === opt.v ? '#F0C701' : '#F3F4F6',
-                  color: language === opt.v ? '#1a1a1a' : '#6b7280',
-                }}
+                aria-pressed={language === opt.v}
               >
                 {opt.label}
               </button>
@@ -147,23 +141,21 @@ export default function UserSettingsPage() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-[24px] border border-gray-200 p-4">
-          <label className="text-[12px] text-label2">位置情報の利用</label>
+        <div className="mt-4 section-card">
+          <label className="k-label">位置情報の利用</label>
           <p className="mt-1 text-[11px] text-label3">近くの店舗を距離順に表示するために使用します</p>
-          <div className="mt-4 flex gap-2">
+          <div className="rr-seg mt-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
             <button
               type="button"
               onClick={() => updateGeoConsent("granted")}
-              className="flex-1 h-10 rounded-2xl text-[13px] font-semibold transition-all"
-              style={{ background: geoConsent === "granted" ? '#F0C701' : '#F3F4F6', color: geoConsent === "granted" ? '#1a1a1a' : '#6b7280' }}
+              aria-pressed={geoConsent === "granted"}
             >
               使う
             </button>
             <button
               type="button"
               onClick={() => updateGeoConsent("declined")}
-              className="flex-1 h-10 rounded-2xl text-[13px] font-semibold transition-all"
-              style={{ background: geoConsent === "declined" ? '#F0C701' : '#F3F4F6', color: geoConsent === "declined" ? '#1a1a1a' : '#6b7280' }}
+              aria-pressed={geoConsent === "declined"}
             >
               使わない
             </button>
@@ -173,7 +165,7 @@ export default function UserSettingsPage() {
         <button
           type="button"
           onClick={() => router.push('/home/mypage/password')}
-          className="mt-6 h-[48px] w-full rounded-[20px] fill-key text-[14px] font-semibold"
+          className="mt-6 rr-btn is-solid is-block min-h-[48px]"
         >
           パスワード変更
         </button>
@@ -181,14 +173,12 @@ export default function UserSettingsPage() {
         <button
           type="button"
           onClick={() => window.open('/privacy', '_blank')}
-          className="mt-4 h-[48px] w-full rounded-[20px] border border-gray-200 text-[14px] font-semibold text-label"
+          className="mt-4 rr-btn is-mute is-block min-h-[48px]"
         >
           {t('common.privacyPolicy')}
         </button>
 
         {/* アカウント連携ボタン削除済み */}
-
-        <div className="flex justify-center mt-4"><BackButton /></div>
       </div>
     </main>
   )

@@ -70,14 +70,14 @@ export default function WithdrawalsClient({ storeId }: { storeId: string }) {
   }
 
   return (
-    <main className="min-h-screen px-6 pb-28">
+    <main className="min-h-screen pb-28">
       <HomeHeader
         homePath="/home/store"
         myPagePath="/home/store/mypage"
         variant="store"
         menuItems={getCommonMenuItems(router, "store")}
       />
-      <div className="pc-page mx-auto max-w-sm mt-6">
+      <div className="gutter pc-page mx-auto max-w-sm mt-6">
         <h2 className="text-[16px] font-semibold text-label mb-1">チップ引出申請一覧</h2>
         <ChipDisclaimer className="mb-4" />
         {withdrawals.length === 0 ? (

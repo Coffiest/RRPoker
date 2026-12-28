@@ -130,7 +130,7 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
       <div ref={sheetDrag}
         style={{
           width: '100%', maxWidth: 440,
-          background: '#fff',
+          background: 'var(--paper)',
           borderRadius: '24px 24px 0 0',
           maxHeight: '88vh',
           display: 'flex', flexDirection: 'column',
@@ -139,7 +139,7 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
         onClick={e => e.stopPropagation()}
       >
         {/* ドラッグハンドル */}
-        <div style={{ width: 36, height: 4, borderRadius: 99, background: '#D1D1D6', margin: '16px auto 0', flexShrink: 0 }} />
+        <div style={{ width: 36, height: 4, borderRadius: 99, background: '#CFC8AC', margin: '16px auto 0', flexShrink: 0 }} />
 
         <div style={{ overflowY: 'auto', flex: 1, padding: '24px 24px 8px' }}>
           {loading ? (
@@ -178,7 +178,7 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
 
               {/* ── RR Rating カード */}
               <div style={{
-                background: 'linear-gradient(135deg, #FCF7DD, #FBEFB0)',
+                background: '#FBF1C0',
                 border: '1px solid rgba(240,199,1,0.25)',
                 borderRadius: 20,
                 padding: '16px 24px',

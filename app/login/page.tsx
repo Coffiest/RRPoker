@@ -30,7 +30,6 @@ export default function LoginPage() {
   const [success, setSuccess] = useState(false)
   const [scrollY, setScrollY] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
-  const orbPhase = 0
   const [adminModalOpen, setAdminModalOpen] = useState(false)
   const [adminPw, setAdminPw] = useState("")
   const [adminError, setAdminError] = useState("")
@@ -162,23 +161,14 @@ export default function LoginPage() {
     } finally { setAppleLoading(false) }
   }
 
-  // ── Ambient orb positions ──
-  const orb1x = Math.sin(orbPhase * 0.7) * 30
-  const orb1y = Math.cos(orbPhase * 0.5) * 20
-  const orb2x = Math.cos(orbPhase * 0.6) * 25
-  const orb2y = Math.sin(orbPhase * 0.8) * 18
-  const orb3x = Math.sin(orbPhase * 0.4 + 1) * 20
-  const orb3y = Math.cos(orbPhase * 0.9 + 2) * 22
-
   const headerElevated = scrollY > 8
 
   return (
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold:#F0C701; --gold-dk:#F0C701; --gold-lt:#F7DC52;
-          --label:#1C1C1E;
-          --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
+          --gold:#F0C701; --gold-dk: var(--accent-ink); --gold-lt:#F7DC52;
+           --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
           --green:#34C759; --red:#FF3B30;
         }
 
@@ -191,10 +181,6 @@ export default function LoginPage() {
           0%   { opacity:0; transform:scale(0.6) rotate(-8deg); }
           60%  { transform:scale(1.08) rotate(2deg); }
           100% { opacity:1; transform:scale(1) rotate(0); }
-        }
-        @keyframes shimmer {
-          0%   { background-position:-300% center; }
-          100% { background-position:300% center; }
         }
         @keyframes spin {
           to { transform:rotate(360deg); }
@@ -246,17 +232,11 @@ export default function LoginPage() {
         .logo-wrap { animation:logo-drop .55s cubic-bezier(.22,1,.36,1) .06s both; }
 
         /* ── Shimmer text ── */
-        .shimmer-text {
-          background: linear-gradient(90deg,#F0C701 0%,#F0C701 30%,#F7DC52 48%,#F0C701 66%,#F0C701 100%);
-          background-size:300% auto;
-          -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-          background-clip:text; animation:shimmer 3s linear 3;
-        }
 
         /* ── Cards ── */
         .ios-card {
-          background:#fff; border-radius:20px;
-          box-shadow:0 2px 12px rgba(0,0,0,0.065), 0 1px 2px rgba(0,0,0,0.04);
+          background:var(--paper); border-radius:20px;
+          box-shadow:var(--card-shadow);
         }
 
         /* ── Form fields ── */
@@ -268,12 +248,12 @@ export default function LoginPage() {
           overflow:hidden;
         }
         .field-wrap.focused {
-          border-color:var(--gold);
+          border-color:var(--accent-ink);
           background:#FCF7DD;
           box-shadow:0 0 0 3.5px rgba(240,199,1,0.15);
           animation:field-focus-in .18s ease-out;
         }
-        .field-wrap.has-error { border-color:var(--red); background:#FFF5F5; }
+        .field-wrap.has-error { border-color:var(--red); background:#FBE9E4; }
         .field-input-bare {
           width:100%; height:50px; background:transparent;
           border:none; outline:none; padding: 0 48px 0 16px;
@@ -285,7 +265,7 @@ export default function LoginPage() {
         .btn-gold {
           width:100%; height:54px; border-radius:16px; border:none; cursor:pointer;
           background:var(--fill-key);
-          color:#1a1a1a; font-size:16px; font-weight:800; letter-spacing:-.2px;
+          color:#fff; font-size:16px; font-weight:800; letter-spacing:-.2px;
           box-shadow:0 4px 18px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.08);
           display:flex; align-items:center; justify-content:center; gap:8px;
           transition:transform .13s ease, opacity .13s ease, box-shadow .13s ease;
@@ -294,14 +274,14 @@ export default function LoginPage() {
         .btn-gold::before {
           content:"";
           position:absolute; inset:0;
-          background:linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+          background:none;
           pointer-events:none;
         }
         .btn-gold:active  { transform:scale(0.97); opacity:.88; }
         .btn-gold:hover   { box-shadow:0 6px 24px rgba(0,0,0,0.16); }
         .btn-gold:disabled{ opacity:.5; pointer-events:none; }
         .btn-gold.success-state {
-          background:linear-gradient(135deg,#34C759,#28A745) !important;
+          background:#1E7B34 !important;
           box-shadow:0 4px 18px rgba(52,199,89,0.35) !important;
         }
 
@@ -339,8 +319,8 @@ export default function LoginPage() {
         /* ── Spinner ── */
         .spinner {
           width:20px; height:20px; border-radius:50%;
-          border:2.5px solid rgba(26,26,26,0.18);
-          border-top-color:#1a1a1a;
+          border:2.5px solid rgba(255,255,255,0.4);
+          border-top-color:#fff;
           animation:spin .65s linear infinite;
         }
         .spinner-white {
@@ -385,10 +365,6 @@ export default function LoginPage() {
       ════════════════════════════════════ */}
       <div style={{ position:'fixed', inset:0, zIndex:0, overflow:'hidden', pointerEvents:'none' }}>
         {/* 方眼の下地 */}
-        <div className="tech-grid" style={{ position:'absolute', inset:0, opacity:0.6 }}/>
-        <div style={{ position:'absolute', top:`calc(8% + ${orb1y}px)`, right:`calc(5% + ${orb1x}px)`, width:280, height:280, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.11) 0%,transparent 70%)', transition:'transform .1s linear' }}/>
-        <div style={{ position:'absolute', bottom:`calc(15% + ${orb2y}px)`, left:`calc(2% + ${orb2x}px)`, width:220, height:220, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.07) 0%,transparent 70%)' }}/>
-        <div style={{ position:'absolute', top:`calc(45% + ${orb3y}px)`, left:`calc(40% + ${orb3x}px)`, width:160, height:160, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.06) 0%,transparent 70%)' }}/>
       </div>
 
       {/* ════════════════════════════════════
@@ -397,8 +373,7 @@ export default function LoginPage() {
       <header
         className="sticky top-0 z-50 border-b"
         style={{
-          background: headerElevated ? 'rgba(255,255,255,0.96)' : 'rgba(255,255,255,0.88)',
-          backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)',
+          background: 'var(--paper)',
           borderBottomColor: headerElevated ? 'rgba(58,50,16,0.12)' : 'rgba(58,50,16,0.05)',
           transition:'background .2s, border-color .2s',
           position:'relative', zIndex:50,
@@ -409,7 +384,7 @@ export default function LoginPage() {
           <button type="button" onClick={() => router.push('/')}
             style={{ display:'flex', alignItems:'center', gap: 0, background:'none', border:'none', cursor:'pointer', padding: 0 }}
           >
-            <img src="/logo.png" alt="RRPoker" style={{ height:60, width:60 }}/>
+            <img src="/logo.png" alt="RRPoker" style={{ height:60, width:60, mixBlendMode:'multiply' }}/>
             <span className="font-display" style={{ fontSize:18, fontWeight:700, color:'#1C1C1E', letterSpacing:'-0.2px' }}>RRPOKER</span>
           </button>
 
@@ -425,11 +400,11 @@ export default function LoginPage() {
       {menuOpen && <div className="fixed inset-0 z-[999]" style={{ background:'rgba(0,0,0,0.3)', backdropFilter:'blur(3px)' }} onClick={() => setMenuOpen(false)}/>}
       <aside
         className={menuOpen ? 'drawer' : ''}
-        style={{ position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh', width:'80%', maxWidth:340, background:'white', borderLeft:'1px solid rgba(58,50,16,0.1)', boxShadow:'-8px 0 32px rgba(0,0,0,0.12)', transform:menuOpen?'translateX(0)':'translateX(100%)', transition:menuOpen?'none':'transform .25s cubic-bezier(.22,1,.36,1)', display:'flex', flexDirection:'column' }}
+        style={{ position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh', width:'80%', maxWidth:340, background:'var(--paper)', borderLeft:'1px solid rgba(58,50,16,0.1)', boxShadow: menuOpen ? '-8px 0 32px rgba(0,0,0,0.12)' : 'none' /* 閉じている間に影が右端へ漏れるのを防ぐ */, transform:menuOpen?'translateX(0)':'translateX(100%)', transition:menuOpen?'none':'transform .25s cubic-bezier(.22,1,.36,1)', display:'flex', flexDirection:'column' }}
       >
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding: '16px 24px', borderBottom:'1px solid rgba(58,50,16,0.08)' }}>
           <p style={{ fontSize:14, fontWeight:700, color:'var(--label)' }}>メニュー</p>
-          <button onClick={() => setMenuOpen(false)} style={{ fontSize:13, color:'var(--label2)', background:'none', border:'none', cursor:'pointer', padding: '4px 8px' }}>閉じる</button>
+          <button className="hit" onClick={() => setMenuOpen(false)} style={{ fontSize:13, color:'var(--label2)', background:'none', border:'none', cursor:'pointer', padding: '4px 8px' }}>閉じる</button>
         </div>
         <div style={{ padding: '16px 24px', display:'flex', flexDirection:'column', gap: 8 }}>
           {[
@@ -453,8 +428,6 @@ export default function LoginPage() {
         <div style={{ paddingTop: 48, paddingBottom: 32, textAlign:'center' }}>
           <div className="logo-wrap" style={{ display:'inline-block', marginBottom: 16 }}>
             <div style={{ position:'relative', display:'inline-block' }}>
-              {/* グロー */}
-              <div style={{ position:'absolute', inset:-12, borderRadius:30, background:'radial-gradient(circle,rgba(240,199,1,0.2) 0%,transparent 70%)', filter:'blur(8px)' }}/>
               <img src="/logo.png" alt="RRPoker"
                 style={{ width:80, height:80, borderRadius:24, objectFit:'cover', position:'relative', zIndex:1, boxShadow:'0 8px 28px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.1)', display:'block' }}
               />
@@ -463,7 +436,7 @@ export default function LoginPage() {
 
           <div className="appear d0">
             <h1 className="font-display" style={{ fontSize:30, fontWeight:900, letterSpacing:'-0.6px', color:'var(--label)', lineHeight:1.2, marginBottom: 8 }}>
-              <span className="shimmer-text">RRPoker</span>
+              <span className="on-yellow fill-key k-plate">RRPoker</span>
             </h1>
             <p className="term-comment" style={{ fontSize:13, color:'var(--label2)', lineHeight:1.6 }}>
               Redefine Poker. As a Sport. For the World.
@@ -486,7 +459,7 @@ export default function LoginPage() {
 
             {/* ソーシャルログイン — 丸アイコン */}
             <div style={{ display:'flex', justifyContent:'center', gap: 24, marginBottom: 16 }}>
-              <button onClick={handleGoogleLogin} disabled={loading || googleLoading}
+              <button aria-label="Googleでログイン" onClick={handleGoogleLogin} disabled={loading || googleLoading}
                 style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(58,50,16,0.15)', background:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.07)', transition:'transform .13s, box-shadow .13s', flexShrink:0 }}
               >
                 {googleLoading
@@ -499,7 +472,7 @@ export default function LoginPage() {
                     </svg>
                 }
               </button>
-              <button onClick={handleAppleLogin} disabled={loading || appleLoading}
+              <button aria-label="Appleでログイン" onClick={handleAppleLogin} disabled={loading || appleLoading}
                 style={{ width:52, height:52, borderRadius:'50%', border:'none', background:'#000', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.18)', transition:'transform .13s, opacity .13s', flexShrink:0 }}
               >
                 {appleLoading
@@ -531,7 +504,7 @@ export default function LoginPage() {
                     <polyline points="22,6 12,13 2,6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
                   </svg>
                 </div>
-                <input
+                <input aria-label="メールアドレス"
                   type="email" value={email}
                   onChange={e => setEmail(e.target.value)}
                   onFocus={() => setEmailFocus(true)}
@@ -556,7 +529,7 @@ export default function LoginPage() {
                     <path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
                   </svg>
                 </div>
-                <input
+                <input aria-label="パスワード"
                   type={showPw ? 'text' : 'password'} value={password}
                   onChange={e => setPassword(e.target.value)}
                   onFocus={() => setPwFocus(true)}
@@ -566,7 +539,7 @@ export default function LoginPage() {
                   className="field-input-bare"
                   style={{ paddingLeft: 40 }}
                 />
-                <button type="button" onClick={() => setShowPw(v => !v)}
+                <button className="hit" type="button" onClick={() => setShowPw(v => !v)}
                   style={{ position:'absolute', right:14, top:'50%', transform:'translateY(-50%)', background:'none', border:'none', cursor:'pointer', color:pwFocus?'var(--gold-dk)':'var(--label3)', fontSize:11, fontWeight:700, padding: '4px 4px', transition:'color .18s' }}
                 >{showPw ? '隠す' : '表示'}</button>
               </div>
@@ -574,7 +547,7 @@ export default function LoginPage() {
 
             {/* パスワード忘れ */}
             <div style={{ textAlign:'right', marginBottom: 16 }}>
-              <button type="button" onClick={() => router.push('/forgot-password')}
+              <button className="hit" type="button" onClick={() => router.push('/forgot-password')}
                 style={{ fontSize:12, fontWeight:600, color:'var(--gold-dk)', background:'none', border:'none', cursor:'pointer', padding: '4px 0', opacity:0.85 }}
               >Forgot Password?</button>
             </div>
@@ -602,7 +575,7 @@ export default function LoginPage() {
               ) : (
                 <>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                   Login
                 </>
@@ -612,7 +585,7 @@ export default function LoginPage() {
             {/* 新規登録 */}
             <div style={{ marginTop: 16, textAlign:'center', display:'flex', alignItems:'center', justifyContent:'center', gap: 4, flexWrap:'wrap' }}>
               <span style={{ fontSize:13, color:'var(--label2)' }}>{t('login.noAccount')}</span>
-              <button type="button" onClick={() => router.push('/register')}
+              <button className="hit" type="button" onClick={() => router.push('/register')}
                 style={{ fontSize:13, fontWeight:700, color:'var(--gold-dk)', background:'none', border:'none', cursor:'pointer', padding: '0 4px' }}
               >{t('login.signUp')}</button>
             </div>
@@ -621,7 +594,7 @@ export default function LoginPage() {
 
         {/* 店舗向け(カードの外に控えめに) */}
         <div className="appear d4" style={{ marginTop: 16, textAlign:'center' }}>
-          <button type="button" onClick={() => router.push('/store-register')}
+          <button className="hit" type="button" onClick={() => router.push('/store-register')}
             style={{ fontSize:11, color:'var(--label3)', background:'none', border:'none', cursor:'pointer', padding: '4px 8px', display:'inline-flex', alignItems:'center', gap: 4 }}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -635,29 +608,27 @@ export default function LoginPage() {
           {/* 実際のホーム(app/home/page.tsx の統合カード)と同じ金の面・同じ並び。
               以前は黒いバンクロールのカードで、ログイン後の画面と違っていた。 */}
           <div className="section-card" style={{ padding: 0, overflow:'hidden', animation:'card-float 4.5s ease-in-out 3' }}>
-            <div style={{ background:'var(--fill-key)', padding: '16px 24px 24px', position:'relative', overflow:'hidden' }}>
-              <div className="tech-grid" style={{ position:'absolute', inset:0, opacity:0.14, pointerEvents:'none' }} />
-              <div className="tech-dots" style={{ position:'absolute', inset:0, opacity:0.10, pointerEvents:'none' }} />
+            <div className="on-yellow tx-ripple-yellow" style={{ padding: '16px clamp(16px, 5vw, 24px) 24px', position:'relative', overflow:'hidden' }}>
               <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom: 16, position:'relative', zIndex:1 }}>
-                <span className="tech-label" style={{ fontSize:9, color:'rgba(255,255,255,0.62)', letterSpacing:'0.20em' }}>RATING / TOURNAMENT</span>
+                <span className="tech-label" style={{ fontSize:9, color:'#fff', letterSpacing:'0.20em' }}>RATING / TOURNAMENT</span>
                 <span style={{ display:'flex', alignItems:'center', gap: 8 }}>
                   <span className="tech-status-dot" style={{ background:'#fff' }} />
-                  <span className="tech-label" style={{ fontSize:9, color:'rgba(255,255,255,0.62)' }}>ONLINE</span>
+                  <span className="tech-label" style={{ fontSize:9, color:'#fff' }}>ONLINE</span>
                 </span>
               </div>
-              <p className="term-prompt-arrow" style={{ fontFamily:'var(--stack-mono)', fontSize:11, fontWeight:700, letterSpacing:'0.14em', color:'rgba(255,255,255,0.72)', marginBottom: 8, position:'relative', zIndex:1 }}>トナメ偏差値</p>
+              <p className="term-prompt-arrow" style={{ fontFamily:'var(--stack-mono)', fontSize:11, fontWeight:700, letterSpacing:'0.14em', color:'#fff', marginBottom: 8, position:'relative', zIndex:1 }}>トナメ偏差値</p>
               <div style={{ display:'flex', alignItems:'flex-end', gap: 8, position:'relative', zIndex:1 }}>
-                <p className="tech-num" style={{ fontSize:48, fontWeight:800, lineHeight:1, letterSpacing:'-1px', color:'#fff', textShadow:'0 2px 18px rgba(0,0,0,0.18)' }}>58.20</p>
-                <div style={{ marginBottom: 8, background:'rgba(0,0,0,0.20)', border:'1px solid rgba(255,255,255,0.22)', borderRadius:8, padding: '4px 8px' }}>
+                <p className="tech-num" style={{ fontSize:'clamp(46px, 16vw, 60px)', fontWeight:700, lineHeight:0.95, letterSpacing:'-0.06em', color:'#fff' }}>58.20</p>
+                <div style={{ marginBottom: 8, padding: '0 0 0 4px' }}>
                   <p className="tech-num" style={{ fontSize:11.5, fontWeight:700, color:'#fff' }}><span className="tech-label" style={{ fontSize:9, opacity:0.6, marginRight: 4 }}>RANK</span>12</p>
                 </div>
               </div>
             </div>
-            <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap: 8, padding: '16px 16px' }}>
+            <div className="k-stats" style={{ padding: '16px clamp(16px, 5vw, 24px)' }}>
               {[['参加数','14回'],['インマネ率','35.71%'],['ROI','122.4%']].map(([k,v]) => (
-                <div key={k} style={{ background:'var(--fill)', borderRadius:10, padding: '8px 4px', textAlign:'center' }}>
-                  <p className="tech-label tech-label-bracket" style={{ fontSize:9, color:'var(--label3)' }}>{k}</p>
-                  <p className="tech-num" style={{ fontSize:13, fontWeight:700, color:'var(--label)', marginTop: 4 }}>{v}</p>
+                <div key={k}>
+                  <p className="k-stat-l">{k}</p>
+                  <p className="k-stat-v">{v}</p>
                 </div>
               ))}
             </div>
@@ -694,7 +665,7 @@ export default function LoginPage() {
           >
             <p style={{ fontSize:15, fontWeight:700, color:'#fff', marginBottom: 4 }}>管理者認証</p>
             <p style={{ fontSize:12, color:'#888' /* contrast-ok: 暗いモーダルの上 */, marginBottom: 24 }}>パスワードを入力してください</p>
-            <input
+            <input aria-label="管理者パスワード"
               type="password"
               value={adminPw}
               onChange={e => setAdminPw(e.target.value)}

@@ -58,14 +58,14 @@ export function actionBadge(a: { action: string; amount?: number }): { text: str
 }
 
 const GOLD = "#F0C701"
-const GOLD_DK = "#F0C701"
+const GOLD_DK = "var(--accent-ink)"
 
 const BADGE_STYLE: Record<SeatBadgeTone, CSSProperties> = {
   raise: { background: "#FCF7DD", color: "var(--accent-ink)", border: "1px solid rgba(240,199,1,0.45)" },
   call: { background: "#FFFFFF", color: "#1C1C1E", border: "1px solid rgba(58,50,16,0.18)" },
-  fold: { background: "#F6F1DE", color: "#545458", border: "1px solid rgba(58,50,16,0.12)" },
+  fold: { background: "#F6F1DE", color: "var(--label2)", border: "1px solid rgba(58,50,16,0.12)" },
   allin: { background: "#FFF1F0", color: "#C62828", border: "1px solid rgba(229,62,58,0.45)" },
-  blind: { background: "#FFFFFF", color: "#545458", border: "1px solid rgba(58,50,16,0.18)" },
+  blind: { background: "#FFFFFF", color: "var(--label2)", border: "1px solid rgba(58,50,16,0.18)" },
 }
 
 /** 卓の上での席の位置(%)。rel=0 が一番下で、時計回り。 */

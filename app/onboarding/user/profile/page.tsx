@@ -289,7 +289,7 @@ export default function UserProfileOnboardingPage() {
         .animate-slideUp-d4 { opacity:0; animation: slideUp 0.4s ease-out 0.28s forwards; }
 
         .profile-card {
-          background: linear-gradient(145deg, #ffffff 0%, #fefefe 100%);
+          background: var(--paper);
           box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
         }
         .field-input {
@@ -297,30 +297,30 @@ export default function UserProfileOnboardingPage() {
           width: 100%;
           border-radius: 16px;
           border: 1.5px solid #e5e7eb;
-          background: #f9fafb;
+          background: #F6F1DE;
           padding: 0 16px;
           font-size: 16px;
-          color: #111827;
+          color: var(--label);
           outline: none;
           transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
         }
         .field-input::placeholder { color: var(--label3); }
         .field-input:focus {
-          border-color: #F0C701;
+          border-color: var(--accent-ink);
           background: #fffdf7;
           box-shadow: 0 0 0 3px rgba(240,199,1,0.12);
         }
         .field-input.has-error {
           border-color: #f87171;
-          background: #fff5f5;
+          background: #FBE9E4;
         }
         .field-input.is-ok {
           border-color: #34d399;
-          background: #f0fdf9;
+          background: #E4F0DC;
         }
         .field-input.is-taken {
           border-color: #f87171;
-          background: #fff5f5;
+          background: #FBE9E4;
         }
         .divider-line {
           height: 1px;
@@ -335,7 +335,7 @@ export default function UserProfileOnboardingPage() {
           width: 100%;
           font-size: 16px;
           font-weight: 600;
-          color: #1a1a1a;
+          color: #fff;
         }
         .btn-primary:active { transform: scale(0.977); opacity: 0.88; }
         .btn-primary:disabled { opacity: 0.45; pointer-events: none; }
@@ -344,7 +344,6 @@ export default function UserProfileOnboardingPage() {
           width: 96px;
           height: 96px;
           border-radius: 9999px;
-          overflow: hidden;
           border: 2.5px dashed #F0C701;
           background: #FCF7DD;
           cursor: pointer;
@@ -354,17 +353,18 @@ export default function UserProfileOnboardingPage() {
           justify-content: center;
         }
         .icon-ring:hover, .icon-ring.hovered {
-          border-color: #F0C701;
+          border-color: var(--accent-ink);
           box-shadow: 0 0 0 4px rgba(240,199,1,0.12);
           transform: scale(1.03);
         }
         .icon-ring.has-image {
           border-style: solid;
-          border-color: #F0C701;
+          border-color: var(--accent-ink);
         }
         .icon-overlay {
           position: absolute;
           inset: 0;
+          border-radius: 9999px;
           background: rgba(0,0,0,0.38);
           display: flex;
           flex-direction: column;
@@ -421,7 +421,7 @@ export default function UserProfileOnboardingPage() {
             aria-label="アイコン画像を選択"
           >
             {previewUrl ? (
-              <img src={previewUrl} alt="プレビュー" className="h-full w-full object-cover" />
+              <img src={previewUrl} alt="プレビュー" className="h-full w-full rounded-full object-cover" />
             ) : (
               <div className="flex flex-col items-center gap-2">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
@@ -469,7 +469,7 @@ export default function UserProfileOnboardingPage() {
               <label className="text-[14px] font-medium text-label">ポーカーネーム</label>
               <span className="text-[11px] font-semibold text-[var(--accent-ink)]">必須</span>
             </div>
-            <input
+            <input aria-label="ポーカーネーム"
               type="text"
               value={name}
               onChange={e => setName(e.target.value)}
@@ -521,28 +521,28 @@ export default function UserProfileOnboardingPage() {
               className="rr-input-shell flex items-stretch overflow-hidden transition-all"
               style={{
                 height: 48, borderRadius: 16,
-                border: `1.5px solid ${idError ? '#f87171' : idStatus === 'available' ? '#34d399' : idStatus === 'unavailable' ? '#f87171' : '#e5e7eb'}`,
-                background: idError || idStatus === 'unavailable' ? '#fff5f5' : idStatus === 'available' ? '#f0fdf9' : '#f9fafb',
+                border: `1.5px solid ${idError ? '#f87171' : idStatus === 'available' ? '#34d399' : idStatus === 'unavailable' ? '#f87171' : 'rgba(58,50,16,0.14)'}`,
+                background: idError || idStatus === 'unavailable' ? '#FBE9E4' : idStatus === 'available' ? '#E4F0DC' : '#F6F1DE',
               }}
             >
               <div className="flex items-center justify-center select-none flex-shrink-0"
                 style={{ width: 44, background: 'rgba(0,0,0,0.04)', borderRight: '1.5px solid rgba(0,0,0,0.07)' }}>
-                <span style={{ fontSize: 17, fontWeight: 700, color: '#6b7280', lineHeight: 1 }}>@</span>
+                <span style={{ fontSize: 17, fontWeight: 700, color: 'var(--label2)', lineHeight: 1 }}>@</span>
               </div>
-              <input
+              <input aria-label="プレイヤーID"
                 type="text"
                 value={playerId.replace(/^@/, '')}
                 onChange={e => handlePlayerIdChange(e.target.value)}
                 placeholder="例: naoyuki"
-                style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', fontSize: 16, color: '#111827', padding: '0 16px', minWidth: 0 }}
+                style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', fontSize: 16, color: 'var(--label)', padding: '0 16px', minWidth: 0 }}
               />
               <div className="flex items-center pr-4 flex-shrink-0">
                 {idStatus === 'checking' && <span style={{ fontSize: 12, color: 'var(--label3)' }}>確認中…</span>}
-                {idStatus === 'available' && !idError && <span style={{ fontSize: 12, fontWeight: 600, color: '#10b981' }}>✓ 利用可</span>}
+                {idStatus === 'available' && !idError && <span style={{ fontSize: 12, fontWeight: 600, color: '#1E7B34' }}>✓ 利用可</span>}
                 {idStatus === 'unavailable' && <span style={{ fontSize: 12, fontWeight: 600, color: '#f87171' }}>✗ 使用中</span>}
               </div>
             </div>
-            {idError && <p className="mt-2 text-[12px] text-red-400">{idError}</p>}
+            {idError && <p className="mt-2 text-[12px] text-[#C62828]">{idError}</p>}
 
             {/* おすすめ + 自動取得 */}
             <div className="mt-4">
@@ -552,7 +552,7 @@ export default function UserProfileOnboardingPage() {
                   type="button"
                   onClick={handleAutoGet}
                   disabled={autoGetLoading}
-                  className="flex items-center gap-1 transition-opacity"
+                  className="hit flex items-center gap-1 transition-opacity"
                   style={{ fontSize: 11, fontWeight: 600, color: 'var(--accent-ink)', opacity: autoGetLoading ? 0.5 : 1, cursor: autoGetLoading ? 'default' : 'pointer', background: 'none', border: 'none', padding: 0 }}
                 >
                   {autoGetLoading ? (
@@ -579,14 +579,12 @@ export default function UserProfileOnboardingPage() {
                       type="button"
                       onClick={() => applyId(s)}
                       style={{
-                        padding: '4px 16px', borderRadius: 99,
+                        minHeight: 44, padding: '0 16px', borderRadius: 99,
                         fontSize: 12, fontWeight: 500,
-                        background: '#f3f4f6', color: '#374151',
+                        background: '#F6F1DE', color: 'var(--label2)',
                         border: '1px solid #e5e7eb',
                         cursor: 'pointer', transition: 'all 0.15s',
                       }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = '#FCF7DD'; (e.currentTarget as HTMLButtonElement).style.borderColor = '#F0C701'; (e.currentTarget as HTMLButtonElement).style.color = '#F0C701' }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = '#f3f4f6'; (e.currentTarget as HTMLButtonElement).style.borderColor = '#e5e7eb'; (e.currentTarget as HTMLButtonElement).style.color = '#374151' }}
                     >
                       @{s}
                     </button>
@@ -605,13 +603,13 @@ export default function UserProfileOnboardingPage() {
               <label className="text-[14px] font-medium text-label">誕生日</label>
               <span className="text-[11px] text-label3">任意</span>
             </div>
-            <input
+            <input aria-label="誕生日"
               type="date"
               value={birthday}
               onChange={e => setBirthday(e.target.value)}
               className="field-input"
             />
-            <p className="mt-2 text-[11px] text-amber-500 flex items-center gap-1">
+            <p className="mt-2 text-[11px] text-[var(--accent-ink)] flex items-center gap-1">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
                 <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
                 <path d="M12 8v4M12 16h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
@@ -633,14 +631,14 @@ export default function UserProfileOnboardingPage() {
               <label className="text-[14px] font-medium text-label">地域</label>
               <span className="text-[11px] text-label3">任意</span>
             </div>
-            <input type="text" value={region} onChange={e => setRegion(e.target.value)} placeholder="例: 東京都" maxLength={30} className="field-input" />
+            <input aria-label="地域" type="text" value={region} onChange={e => setRegion(e.target.value)} placeholder="例: 東京都" maxLength={30} className="field-input" />
           </div>
           <div className="mt-6">
             <div className="flex items-center justify-between mb-2">
               <label className="text-[14px] font-medium text-label">好きなハンド</label>
               <span className="text-[11px] text-label3">任意</span>
             </div>
-            <input type="text" value={favoriteHand} onChange={e => setFavoriteHand(e.target.value)} placeholder="例: AA, KK, AKs" maxLength={20} className="field-input" />
+            <input aria-label="好きなハンド" type="text" value={favoriteHand} onChange={e => setFavoriteHand(e.target.value)} placeholder="例: AA, KK, AKs" maxLength={20} className="field-input" />
           </div>
           <div className="mt-6">
             <div className="flex items-center justify-between mb-2">
@@ -659,8 +657,8 @@ export default function UserProfileOnboardingPage() {
 
           {/* Error */}
           {error && (
-            <div className="mt-4 rounded-2xl bg-red-50 border border-red-200 px-4 py-4">
-              <p className="text-[13px] text-red-500 text-center">{error}</p>
+            <div className="mt-4 rounded-2xl bg-[#FBE9E4] border border-[#C62828]/20 px-4 py-4">
+              <p className="text-[13px] text-[#C62828] text-center">{error}</p>
             </div>
           )}
 

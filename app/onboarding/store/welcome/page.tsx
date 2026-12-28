@@ -23,7 +23,6 @@ function hexToRgb(hex: string): string {
 export default function StoreWelcomePage() {
   const router = useRouter()
   const [name, setName] = useState('')
-  const orbPhase = 0
 
   useEffect(() => {
     const fetchName = async () => {
@@ -38,13 +37,6 @@ export default function StoreWelcomePage() {
 
   // 背景のにじみは動かさない(電池対策・2026-12-23)。以前は毎コマ(rAF)状態を書き換え、
   // 画面全体を 1 秒に 60 回作り直して配置し直していた(docs/BATTERY.md)。
-
-  const orb1x = Math.sin(orbPhase * 0.5) * 40
-  const orb1y = Math.cos(orbPhase * 0.4) * 30
-  const orb2x = Math.cos(orbPhase * 0.6) * 35
-  const orb2y = Math.sin(orbPhase * 0.7) * 25
-  const orb3x = Math.sin(orbPhase * 0.3 + 2) * 28
-  const orb3y = Math.cos(orbPhase * 0.5 + 1) * 22
 
   return (
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
@@ -110,13 +102,6 @@ export default function StoreWelcomePage() {
         button { -webkit-tap-highlight-color:transparent; }
       `}</style>
 
-      {/* 背景 orb */}
-      <div style={{ position:'fixed', inset:0, zIndex:0, overflow:'hidden', pointerEvents:'none' }}>
-        <div style={{ position:'absolute', top:`calc(4% + ${orb1y}px)`, right:`calc(-5% + ${orb1x}px)`, width:400, height:400, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.14) 0%,transparent 65%)', animation:'sw-glow-pulse 6s ease-in-out 3' }}/>
-        <div style={{ position:'absolute', bottom:`calc(12% + ${orb2y}px)`, left:`calc(-8% + ${orb2x}px)`, width:320, height:320, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.09) 0%,transparent 65%)', animation:'sw-glow-pulse 8s ease-in-out 2s 3' }}/>
-        <div style={{ position:'absolute', top:`calc(42% + ${orb3y}px)`, left:`calc(28% + ${orb3x}px)`, width:240, height:240, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.07) 0%,transparent 65%)', animation:'sw-glow-pulse 10s ease-in-out 4s 3' }}/>
-      </div>
-
       <div style={{ position:'relative', zIndex:1, maxWidth:440, margin: '0 auto', padding: '0 24px 80px' }}>
 
         {/* ─── Hero ─── */}
@@ -126,7 +111,7 @@ export default function StoreWelcomePage() {
           <div style={{ position:'relative', display:'inline-block', marginBottom: 32 }}>
             <div className="sw-ring1"/>
             <div className="sw-ring2"/>
-            <div className="sw-badge-anim" style={{ width:90, height:90, borderRadius:28, background:'var(--fill-key)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 0 0 18px rgba(240,199,1,0.06), 0 0 56px rgba(0,0,0,0.16)', position:'relative', zIndex:1 }}>
+            <div className="sw-badge-anim" style={{ width:90, height:90, borderRadius:28, background:'var(--fill-key)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'var(--card-shadow)', position:'relative', zIndex:1 }}>
               <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
                 <path d="M12 24l8 8 16-16" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"
                   style={{ strokeDasharray:50, strokeDashoffset:50, animation:'sw-check-draw .5s ease-out .55s forwards' }}
@@ -136,9 +121,9 @@ export default function StoreWelcomePage() {
           </div>
 
           {/* 完了バッジ */}
-          <div className="sw-appear sw-d1" style={{ display:'inline-flex', alignItems:'center', gap: 8, background:'rgba(52,199,89,0.1)', border:'1px solid rgba(52,199,89,0.25)', borderRadius:99, padding: '4px 16px', marginBottom: 16 }}>
-            <span className="sw-live-dot" style={{ width:7, height:7, borderRadius:'50%', background:'#34C759', display:'inline-block', boxShadow:'0 0 6px rgba(52,199,89,0.9)' }}/>
-            <span style={{ fontSize:11, fontWeight:800, color:'#34C759', letterSpacing: '0.16em', textTransform:'uppercase' }}>店舗登録完了</span>
+          <div className="sw-appear sw-d1" style={{ display:'flex', width:'fit-content', margin:'0 auto 16px', alignItems:'center', gap: 8, background:'#E4F0DC', borderRadius:99, padding: '4px 16px' }}>
+            <span className="sw-live-dot" style={{ width:7, height:7, borderRadius:'50%', background:'#1E7B34', display:'inline-block' }}/>
+            <span style={{ fontSize:11, fontWeight:800, color:'#1E7B34', letterSpacing: '0.16em', textTransform:'uppercase' }}>店舗登録完了</span>
           </div>
 
           <h1 className="font-display sw-name-anim" style={{ fontSize:30, fontWeight:900, color: 'var(--label)', letterSpacing:'-0.5px', lineHeight:1.3, marginBottom: 8 }}>
@@ -153,13 +138,12 @@ export default function StoreWelcomePage() {
         {/* ─── 機能グリッド ─── */}
         <div className="sw-appear sw-d3" style={{ marginBottom: 16 }}>
           <div style={{ display:'flex', alignItems:'center', gap: 8, marginBottom: 16 }}>
-            <div style={{ width:3, height:14, borderRadius:2, background:'var(--fill-key)' }}/>
             <p style={{ fontSize:11, fontWeight:800, letterSpacing: '0.16em', textTransform:'uppercase', color:'var(--label3)' }}>店舗でできること</p>
           </div>
 
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap: 8 }}>
             {STORE_FEATURES.map((f, i) => (
-              <div key={i} className="sw-appear" style={{ animationDelay:`${0.8 + i * 0.1}s`, background:'#fff', border:'1px solid rgba(58,50,16,0.14)', borderRadius:18, padding: '16px 16px', backdropFilter:'blur(8px)' }}>
+              <div key={i} className="sw-appear" style={{ animationDelay:`${0.8 + i * 0.1}s`, background:'var(--paper)', boxShadow:'var(--card-shadow)', borderRadius:18, padding: '16px 16px' }}>
                 <div style={{ width:40, height:40, borderRadius:13, background:`rgba(${hexToRgb(f.color)},0.12)`, border:`1px solid rgba(${hexToRgb(f.color)},0.2)`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:20, marginBottom: 8 }}>
                   {f.icon}
                 </div>
@@ -171,14 +155,14 @@ export default function StoreWelcomePage() {
         </div>
 
         {/* ─── ヒントカード ─── */}
-        <div className="sw-appear sw-d8" style={{ background:'rgba(240,199,1,0.07)', border:'1px solid rgba(240,199,1,0.15)', borderRadius:16, padding: '16px 16px', marginBottom: 8 }}>
-          <p style={{ fontSize:12, color:'rgba(240,199,1,0.85)', fontWeight:600, lineHeight:1.75 }}>
+        <div className="sw-appear sw-d8" style={{ padding: '16px 4px', borderBottom:'1px solid var(--hairline)' }}>
+          <p style={{ fontSize:12, color:'var(--label2)', fontWeight:600, lineHeight:1.75 }}>
             <Lightbulb size={12} strokeWidth={2} color="var(--accent-ink)" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />プレイヤーに<strong style={{ color:'var(--accent-ink)' }}>6桁の店舗コード</strong>を共有するだけで、すぐにチェックインしてもらえます。コードは店舗管理画面で確認できます。
           </p>
         </div>
 
-        <div className="sw-appear sw-d8" style={{ background:'rgba(0,122,255,0.06)', border:'1px solid rgba(0,122,255,0.12)', borderRadius:16, padding: '16px 16px', marginBottom: 32 }}>
-          <p style={{ fontSize:12, color:'rgba(100,180,255,0.85)', fontWeight:600, lineHeight:1.75 }}>
+        <div className="sw-appear sw-d8" style={{ padding: '16px 4px', marginBottom: 24 }}>
+          <p style={{ fontSize:12, color:'var(--label2)', fontWeight:600, lineHeight:1.75 }}>
             <Store size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />設定画面からチップ単位・店舗情報・リングブラインドをいつでも変更できます。
           </p>
         </div>

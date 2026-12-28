@@ -22,6 +22,22 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: '2026-12-28-redesign-2',
+    date: '2026-12-28',
+    audience: 'all',
+    title: '残りの画面も新しい見た目に',
+    items: [
+      {
+        title: '全部の画面をそろえました',
+        body: 'ログイン・チケット・フレンド・履歴・設定・ランキングなども同じ色と質感にしました。使い方は今までと同じです。',
+      },
+      {
+        title: '戻るボタンは左上',
+        body: '画面ごとに違っていた「戻る」の場所を、左上にそろえました。',
+      },
+    ],
+  },
+  {
     id: '2026-12-28-redesign',
     date: '2026-12-28',
     audience: 'all',

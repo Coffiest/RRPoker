@@ -15,7 +15,6 @@ export default function VerifyEmailPage() {
   const [messageType, setMessageType] = useState<"ok" | "err" | "">("")
   const [checking, setChecking] = useState(false)
   const [resending, setResending] = useState(false)
-  const orbPhase = 0
 
   useEffect(() => {
     const user = auth.currentUser
@@ -27,8 +26,6 @@ export default function VerifyEmailPage() {
     const t = setInterval(() => setCooldown(p => p - 1), 1000)
     return () => clearInterval(t)
   }, [cooldown])
-
-  // ambient orb
   // 背景のにじみは動かさない(電池対策・2026-12-23)。以前は毎コマ(rAF)状態を書き換え、
   // 画面全体を 1 秒に 60 回作り直して配置し直していた(docs/BATTERY.md)。
 
@@ -58,27 +55,17 @@ export default function VerifyEmailPage() {
     } finally { setChecking(false) }
   }
 
-  const orb1x = Math.sin(orbPhase * 0.7) * 28
-  const orb1y = Math.cos(orbPhase * 0.5) * 18
-  const orb2x = Math.cos(orbPhase * 0.6) * 22
-  const orb2y = Math.sin(orbPhase * 0.8) * 16
-
   return (
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold:#F0C701; --gold-dk:#F0C701;
-          --label:#1C1C1E;
-          --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
+          --gold:#F0C701; --gold-dk: var(--accent-ink);
+           --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
           --green:#34C759; --red:#FF3B30;
         }
         @keyframes page-in {
           from { opacity:0; transform:translateY(20px) scale(0.97); }
           to   { opacity:1; transform:translateY(0) scale(1); }
-        }
-        @keyframes shimmer {
-          0%  { background-position:-300% center; }
-          100%{ background-position:300% center; }
         }
         @keyframes spin { to{ transform:rotate(360deg); } }
         @keyframes envelope-float {
@@ -116,22 +103,16 @@ export default function VerifyEmailPage() {
         .d4{ animation-delay:.36s; }
         .d5{ animation-delay:.44s; }
 
-        .shimmer-text {
-          background:linear-gradient(90deg,#F0C701 0%,#F0C701 30%,#F7DC52 48%,#F0C701 66%,#F0C701 100%);
-          background-size:300% auto;
-          -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-          background-clip:text; animation:shimmer 3s linear 3;
-        }
         .ios-card {
-          background:#fff; border-radius:20px;
-          box-shadow:0 2px 12px rgba(0,0,0,0.065), 0 1px 2px rgba(0,0,0,0.04);
+          background:var(--paper); border-radius:20px;
+          box-shadow:var(--card-shadow);
         }
         .envelope-anim { animation:envelope-float 3.6s ease-in-out 3; }
         .pop { animation:pop-in .55s cubic-bezier(.22,1,.36,1) .08s both; }
         .btn-gold {
           width:100%; height:54px; border-radius:16px; border:none; cursor:pointer;
           background:var(--fill-key);
-          color:#1a1a1a; font-size:15px; font-weight:800; letter-spacing:-.1px;
+          color:#fff; font-size:15px; font-weight:800; letter-spacing:-.1px;
           box-shadow:0 4px 18px rgba(0,0,0,0.16);
           display:flex; align-items:center; justify-content:center; gap:8px;
           transition:transform .13s ease, opacity .13s ease;
@@ -140,7 +121,7 @@ export default function VerifyEmailPage() {
         }
         .btn-gold::before {
           content:""; position:absolute; inset:0;
-          background:linear-gradient(135deg,rgba(255,255,255,0.15) 0%,transparent 60%);
+          background:none;
           pointer-events:none;
         }
         .btn-gold:active { transform:scale(0.97); opacity:.88; }
@@ -158,7 +139,7 @@ export default function VerifyEmailPage() {
         .btn-outline:disabled{ opacity:.45; pointer-events:none; }
         .spinner {
           width:18px; height:18px; border-radius:50%;
-          border:2.5px solid rgba(26,26,26,0.18); border-top-color:#1a1a1a;
+          border:2.5px solid rgba(255,255,255,0.4); border-top-color:#fff;
           animation:spin .65s linear infinite;
         }
         .check-path { stroke-dasharray:30; stroke-dashoffset:30; animation:check-draw .3s ease-out .05s forwards; }
@@ -175,13 +156,11 @@ export default function VerifyEmailPage() {
 
       {/* ── Ambient Orbs ── */}
       <div style={{ position:'fixed', inset:0, zIndex:0, overflow:'hidden', pointerEvents:'none' }}>
-        <div style={{ position:'absolute', top:`calc(6% + ${orb1y}px)`, right:`calc(4% + ${orb1x}px)`, width:240, height:240, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.1) 0%,transparent 70%)' }}/>
-        <div style={{ position:'absolute', bottom:`calc(10% + ${orb2y}px)`, left:`calc(2% + ${orb2x}px)`, width:190, height:190, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.07) 0%,transparent 70%)' }}/>
       </div>
 
       {/* ── Header（ロゴのみ・HomeHeader準拠） ── */}
       <header className="sticky top-0 z-50 border-b"
-        style={{ background:'rgba(255,255,255,0.9)', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', borderBottomColor:'rgba(58,50,16,0.07)', position:'relative', zIndex:50 }}
+        style={{ background: 'var(--paper)', borderBottomColor:'rgba(58,50,16,0.07)', position:'relative', zIndex:50 }}
       >
         <div style={{ maxWidth:480, margin: '0 auto', padding: '0 24px', minHeight:64, display:'flex', alignItems:'center' }}>
           <button type="button" onClick={() => router.push('/')}
@@ -202,7 +181,6 @@ export default function VerifyEmailPage() {
           {/* アニメーション封筒アイコン */}
           <div className="pop" style={{ display:'inline-block', marginBottom: 24 }}>
             <div style={{ position:'relative', display:'inline-block' }}>
-              <div style={{ position:'absolute', inset:-14, borderRadius:9999, background:'radial-gradient(circle,rgba(240,199,1,0.18) 0%,transparent 70%)', filter:'blur(10px)' }}/>
               <div className="envelope-anim" style={{ position:'relative', zIndex:1, width:80, height:80, borderRadius:24, background:'var(--fill-key)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 8px 28px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.1)' }}>
                 <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
@@ -219,10 +197,10 @@ export default function VerifyEmailPage() {
           </div>
 
           <div className="appear d0">
-            <p style={{ fontSize:11, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'var(--gold)', marginBottom: 8 }}>Email Verification</p>
+            <p style={{ fontSize:11, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'var(--accent-ink)', marginBottom: 8 }}>Email Verification</p>
             <h1 className="font-display" style={{ fontSize:24, fontWeight:900, letterSpacing:'-0.5px', color:'var(--label)', lineHeight:1.25, marginBottom: 8 }}>
               確認メールを<br/>
-              <span className="shimmer-text">送信しました</span>
+              <span className="on-yellow fill-key k-plate">送信しました</span>
             </h1>
             {email && (
               <div style={{ display:'inline-flex', alignItems:'center', gap: 8, background:'rgba(240,199,1,0.08)', border:'1px solid rgba(240,199,1,0.2)', borderRadius:99, padding: '4px 16px', marginTop: 4 }}>
@@ -255,7 +233,7 @@ export default function VerifyEmailPage() {
               ) : (
                 <>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                   認証完了後はこちら
                 </>

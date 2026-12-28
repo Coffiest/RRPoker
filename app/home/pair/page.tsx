@@ -11,11 +11,11 @@ import { getCommonMenuItems } from '@/components/commonMenuItems'
 
 const COLORS = {
   gold: 'var(--accent-ink)',
-  dark: '#1C1C1E',
+  dark: 'var(--label)',
   light: '#FAFAFA',
   lightGray: '#F6F1DE',
   border: '#E6E0C8',
-  red: '#d32f2f',
+  red: '#C62828',
 }
 
 function PairPageInner() {
@@ -99,7 +99,7 @@ function PairPageInner() {
             <span className="tech-status-dot" />
             <span className="tech-label" style={{ color: 'var(--label3)' }}>DEVICE LINK</span>
           </div>
-          <p className="font-display" style={{ fontSize: 20, fontWeight: 700, color: COLORS.dark, marginBottom: 8, textAlign: 'center' }}>
+          <p className="font-display" style={{ fontSize: 24, fontWeight: 700, color: COLORS.dark, marginBottom: 8, textAlign: 'center' }}>
             TVと連携
           </p>
           <p className="term-comment" style={{ fontSize: 14, color: COLORS.dark, marginBottom: 24, lineHeight: 1.6 }}>
@@ -122,6 +122,7 @@ function PairPageInner() {
                 PAIRING CODE
               </label>
               <input
+                aria-label="6桁の連携コード"
                 className="tech-num"
                 value={code}
                 onChange={e => setCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
@@ -130,8 +131,8 @@ function PairPageInner() {
                 maxLength={6}
                 style={{
                   width: '100%',
-                  fontSize: 32,
-                  letterSpacing: 8,
+                  fontSize: 'clamp(24px, 8vw, 32px)',
+                  letterSpacing: '0.22em',
                   textAlign: 'center',
                   fontWeight: 700,
                   padding: '16px 16px',
@@ -152,18 +153,7 @@ function PairPageInner() {
               <button
                 onClick={() => handleConfirm()}
                 disabled={loading || code.length !== 6}
-                style={{
-                  width: '100%',
-                  background: COLORS.gold,
-                  border: 'none',
-                  borderRadius: 12,
-                  padding: '16px 0',
-                  fontSize: 16,
-                  fontWeight: 700,
-                  color: COLORS.dark,
-                  opacity: loading || code.length !== 6 ? 0.6 : 1,
-                  cursor: loading || code.length !== 6 ? 'default' : 'pointer',
-                }}
+                className="rr-btn is-solid is-block min-h-[52px]"
               >
                 {loading ? '接続中...' : '連携する'}
               </button>

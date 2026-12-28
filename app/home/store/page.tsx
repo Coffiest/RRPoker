@@ -1930,7 +1930,7 @@ export default function StorePage() {
 
                 {/* Drag Handle */}
                 <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 16, paddingBottom: 0, flexShrink: 0 }}>
-                  <div style={{ width: 36, height: 4, borderRadius: 99, background: '#D1D1D6' }} />
+                  <div style={{ width: 36, height: 4, borderRadius: 99, background: '#CFC8AC' }} />
                 </div>
 
                 {/* Header */}
@@ -2373,7 +2373,7 @@ export default function StorePage() {
                   </div>
                   {merged.length === 0 && (
                     <div className="rr-dots" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '40px 24px', gap: 8, margin: 8 }}>
-                      <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#fff', boxShadow: 'var(--card-shadow)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <FiUsers size={24} style={{ color: 'var(--label2)' }}/>
                       </div>
                       <p style={{ fontSize: 14, color: 'var(--label)', margin: 0, fontWeight: 600 }}>
@@ -2416,7 +2416,7 @@ export default function StorePage() {
         <div style={{ position: 'fixed', inset: 0, zIndex: 999, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', background: 'rgba(0,0,0,0.3)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}
           onClick={() => { setAdjustModalPlayer(null); setAdjustValue(""); setAdjustError(""); setManualComment("") }}>
 
-          <div style={{ width: '100%', maxWidth: 480, background: '#fff', borderRadius: '24px 24px 0 0', maxHeight: '92vh', display: 'flex', flexDirection: 'column', boxShadow: '0 -4px 24px rgba(0,0,0,0.1)', paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))' }}
+          <div style={{ width: '100%', maxWidth: 480, background: 'var(--paper)', borderRadius: '24px 24px 0 0', maxHeight: '92vh', display: 'flex', flexDirection: 'column', boxShadow: '0 -4px 24px rgba(0,0,0,0.1)', paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))' }}
             onClick={e => e.stopPropagation()}>
 
             {/* Drag handle */}
@@ -2430,7 +2430,7 @@ export default function StorePage() {
                 {adjustModalPlayer.iconUrl
                   ? <img src={adjustModalPlayer.iconUrl} alt="" style={{ width: 38, height: 38, borderRadius: '50%', objectFit: 'cover' }}/>
                   : <div style={{ width: 38, height: 38, borderRadius: 10, background: 'rgba(240,199,1,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <FiUser size={16} style={{ color: 'var(--gold)' }}/>
+                      <FiUser size={16} style={{ color: 'var(--accent-ink)' }}/>
                     </div>
                 }
                 <div>

@@ -64,12 +64,12 @@ function StampGrid({ count, iconUrl }: { count: number; iconUrl?: string }) {
             <div
               key={i}
               style={{
-                width: 32, height: 32, borderRadius: "50%",
+                width: "100%", maxWidth: 44, aspectRatio: "1", flex: "1 1 0", borderRadius: "50%",
                 background: "transparent",
-                border: filled ? "none" : "1.5px solid #D1D1D6",
+                border: filled ? "none" : "1.5px dashed #A8A18A",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 boxShadow: filled ? "0 2px 6px rgba(0,0,0,0.18)" : "none",
-                flexShrink: 0, overflow: "hidden",
+                overflow: "hidden",
                 transition: "all 0.15s ease",
               }}
             >
@@ -94,27 +94,22 @@ function CouponCard({ coupon, onUse, isUsed }: { coupon: Coupon; onUse: () => vo
     <div
       style={{
         position: "relative",
-        background: isUsed ? "#F6F1DE" : "#fff",
+        background: isUsed ? "#F6F1DE" : "var(--paper)",
         borderRadius: 16,
         overflow: "hidden",
-        boxShadow: isUsed ? "none" : "0 2px 12px rgba(0,0,0,0.08)",
-        opacity: isUsed ? 0.6 : 1,
-        display: "flex",
+        boxShadow: isUsed ? "none" : "var(--card-shadow)",
+                display: "flex",
       }}
     >
-      {/* 左側ゴールドストライプ */}
-      <div style={{
-        width: 8,
-        background: isUsed ? "#C7C7CC" : "var(--fill-key)",
-        flexShrink: 0,
-      }} />
+      {/* 半券。黄色い面にチケットの印 */}
+      <div className={isUsed ? '' : 'fill-key'} style={{ width: 48, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: isUsed ? '#E6E0C8' : undefined, color: isUsed ? 'var(--label3)' : '#fff' }}>
+        <Ticket size={20} strokeWidth={2} aria-hidden />
+      </div>
 
       {/* ミシン目区切り */}
       <div style={{
-        width: 1,
-        background: "repeating-linear-gradient(180deg, transparent 0px, transparent 6px, #E6E0C8 6px, #E6E0C8 10px)",
-        flexShrink: 0,
-        margin: "0 0",
+        width: 0, flexShrink: 0,
+        borderLeft: "2px dashed rgba(122,97,0,0.3)",
       }} />
 
       {/* コンテンツ */}
@@ -151,7 +146,7 @@ function CouponCard({ coupon, onUse, isUsed }: { coupon: Coupon; onUse: () => vo
             <button
               onClick={onUse}
               style={{
-                height: 36, padding: "0 16px", borderRadius: 99, border: "none",
+                height: 44, padding: "0 16px", borderRadius: 99, border: "none",
                 background: "var(--fill-key)",
                 color: "#fff", fontSize: 12, fontWeight: 700, /* 金の面の上の文字は白(CLAUDE.md) */
                 cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap",
@@ -251,7 +246,7 @@ export default function TicketsPage() {
         menuItems={getCommonMenuItems(router, "user")}
       />
 
-      <div className="pc-page mx-auto max-w-sm px-4 pt-6 space-y-6">
+      <div className="pc-page page-w gutter mx-auto pt-6 space-y-6">
 
         {/* ── スタンプカード ──────────────────────────────────── */}
         <section>
@@ -260,12 +255,12 @@ export default function TicketsPage() {
           </h2>
 
           {loading ? (
-            <div style={{ background: "#fff", borderRadius: 20, padding: "24px 0", textAlign: "center" }}>
+            <div style={{ background: 'var(--paper)', borderRadius: 20, padding: "24px 0", textAlign: "center" }}>
               <div style={{ display: "flex", justifyContent: "center" }}><Loader /></div>
             </div>
           ) : stampCards.length === 0 ? (
-            <div style={{ background: "#fff", borderRadius: 20, padding: "32px 24px", textAlign: "center" }}>
-              <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><Ticket size={36} strokeWidth={2} color="#6E6E73" aria-hidden /></div>
+            <div className="rr-dots" style={{ borderRadius: 20, padding: "32px 24px", textAlign: "center" }}>
+              <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><Ticket size={36} strokeWidth={2} color="var(--label3)" aria-hidden /></div>
               <p style={{ fontSize: 14, fontWeight: 600, color: "#1C1C1E", marginBottom: 4 }}>スタンプカードがありません</p>
               <p style={{ fontSize: 12, color: "var(--label3)", lineHeight: 1.5 }}>店舗に入店するとスタンプが貯まります</p>
             </div>
@@ -275,7 +270,7 @@ export default function TicketsPage() {
                 const pct = Math.min(card.stampCount / STAMP_GOAL, 1)
                 const done = card.stampCount >= STAMP_GOAL
                 return (
-                  <div key={card.storeId} style={{ background: "#fff", borderRadius: 20, padding: "16px 16px", boxShadow: "0 1px 4px rgba(0,0,0,0.07)" }}>
+                  <div key={card.storeId} style={{ background: 'var(--paper)', borderRadius: 20, padding: "16px 16px", boxShadow: 'var(--card-shadow)' }}>
                     {/* 店舗名 + バッジ/カウント */}
                     <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 16 }}>
                       <div style={{ flex: 1, minWidth: 0, marginRight: 16 }}>
@@ -295,7 +290,7 @@ export default function TicketsPage() {
                           style={{
                             background: "var(--fill-key)",
                             borderRadius: 10, border: "none", cursor: "pointer",
-                            paddingLeft: 16, paddingRight: 16, paddingTop: 8, paddingBottom: 8,
+                            minHeight: 44, padding: "0 16px",
                             flexShrink: 0, opacity: claiming === card.storeId ? 0.6 : 1,
                           }}
                         >
@@ -320,9 +315,9 @@ export default function TicketsPage() {
                     <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 8 }}>
                       <div style={{ flex: 1, height: 4, borderRadius: 99, background: "#F6F1DE", overflow: "hidden" }}>
                         <div style={{
-                          height: "100%", width: `${pct * 100}%`, borderRadius: 99,
+                          height: "100%", width: "100%", transform: `scaleX(${pct})`, transformOrigin: "left", borderRadius: 99,
                           background: "var(--fill-key)",
-                          transition: "width 0.4s ease",
+                          transition: "transform 0.4s ease",
                         }} />
                       </div>
                       {card.lastStampAt && (
@@ -346,19 +341,9 @@ export default function TicketsPage() {
             </h2>
 
             {/* タブ */}
-            <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+            <div className="rr-seg mb-4" role="tablist" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
               {([{ key: "active", label: `未使用 ${activeCoupons.length > 0 ? `(${activeCoupons.length})` : ""}` }, { key: "used", label: "使用済み" }] as const).map(tab => (
-                <button
-                  key={tab.key}
-                  onClick={() => setCouponTab(tab.key)}
-                  style={{
-                    flex: 1, height: 36, borderRadius: 99, border: "none", cursor: "pointer",
-                    background: couponTab === tab.key ? "#1C1C1E" : "#E6E0C8",
-                    color: couponTab === tab.key ? "#fff" : "var(--label3)",
-                    fontSize: 13, fontWeight: 600,
-                    transition: "all 0.15s",
-                  }}
-                >
+                <button key={tab.key} type="button" role="tab" aria-selected={couponTab === tab.key} onClick={() => setCouponTab(tab.key)}>
                   {tab.label}
                 </button>
               ))}
@@ -366,9 +351,7 @@ export default function TicketsPage() {
 
             {couponTab === "active" ? (
               activeCoupons.length === 0 ? (
-                <div style={{ background: "#fff", borderRadius: 20, padding: "24px 24px", textAlign: "center" }}>
-                  <p className="rr-empty" style={{ fontSize: 13, color: "var(--label3)" }}>未使用のクーポンはありません</p>
-                </div>
+                <p className="rr-empty" style={{ fontSize: 13, color: "var(--label3)" }}>未使用のクーポンはありません</p>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {activeCoupons.map(coupon => (
@@ -383,9 +366,7 @@ export default function TicketsPage() {
               )
             ) : (
               usedCoupons.length === 0 ? (
-                <div style={{ background: "#fff", borderRadius: 20, padding: "24px 24px", textAlign: "center" }}>
-                  <p className="rr-empty" style={{ fontSize: 13, color: "var(--label3)" }}>使用済みのクーポンはありません</p>
-                </div>
+                <p className="rr-empty" style={{ fontSize: 13, color: "var(--label3)" }}>使用済みのクーポンはありません</p>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {usedCoupons.map(coupon => (
@@ -406,16 +387,16 @@ export default function TicketsPage() {
         <div
           style={{
             position: "fixed", inset: 0, zIndex: 200,
-            background: "rgba(0,0,0,0.45)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)",
+            background: "rgba(0,0,0,0.45)", 
             display: "flex", alignItems: "flex-end", justifyContent: "center",
           }}
           onClick={() => setSelectedCoupon(null)}
         >
           <div
-            style={{ background: "#fff", borderRadius: "24px 24px 0 0", padding: "32px 24px 40px", width: "100%", maxWidth: 420 }}
+            style={{ background: 'var(--paper)', borderRadius: "24px 24px 0 0", padding: "16px clamp(16px, 5vw, 24px) calc(24px + env(safe-area-inset-bottom, 0px))", width: "100%", maxWidth: 420 }}
             onClick={e => e.stopPropagation()}
           >
-            <div style={{ width: 36, height: 4, borderRadius: 99, background: "#D1D1D6", margin: "0 auto 24px" }} />
+            <div style={{ width: 36, height: 4, borderRadius: 99, background: "#CFC8AC", margin: "0 auto 24px" }} />
 
             <div style={{ width: 56, height: 56, borderRadius: 16, background: "rgba(240,199,1,0.12)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
               <FiCreditCard size={26} color="var(--accent-ink)" />
@@ -455,7 +436,7 @@ export default function TicketsPage() {
                 background: isChecked ? "var(--fill-key)" : "#E6E0C8",
                 color: isChecked ? "#fff" : "var(--label3)",
                 fontSize: 16, fontWeight: 700,
-                boxShadow: isChecked ? "0 4px 14px rgba(200,130,10,0.30)" : "none",
+                boxShadow: isChecked ? "none" : "none",
                 transition: "all 0.2s ease",
               }}
             >
