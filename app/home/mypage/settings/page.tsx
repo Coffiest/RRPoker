@@ -117,7 +117,7 @@ export default function UserSettingsPage() {
           <button
             type="button"
             onClick={saveProfile}
-            className="mt-4 h-[48px] w-full rounded-[20px] bg-[#F2A900] text-[14px] font-semibold text-label"
+            className="mt-4 h-[48px] w-full rounded-[20px] fill-key text-[14px] font-semibold"
           >
             プロフィールを保存
           </button>
@@ -137,7 +137,7 @@ export default function UserSettingsPage() {
                 onClick={() => setLanguage(opt.v)}
                 className="flex-1 h-10 rounded-2xl text-[13px] font-semibold transition-all"
                 style={{
-                  background: language === opt.v ? '#F2A900' : '#F3F4F6',
+                  background: language === opt.v ? '#F0C701' : '#F3F4F6',
                   color: language === opt.v ? '#1a1a1a' : '#6b7280',
                 }}
               >
@@ -155,7 +155,7 @@ export default function UserSettingsPage() {
               type="button"
               onClick={() => updateGeoConsent("granted")}
               className="flex-1 h-10 rounded-2xl text-[13px] font-semibold transition-all"
-              style={{ background: geoConsent === "granted" ? '#F2A900' : '#F3F4F6', color: geoConsent === "granted" ? '#1a1a1a' : '#6b7280' }}
+              style={{ background: geoConsent === "granted" ? '#F0C701' : '#F3F4F6', color: geoConsent === "granted" ? '#1a1a1a' : '#6b7280' }}
             >
               使う
             </button>
@@ -163,7 +163,7 @@ export default function UserSettingsPage() {
               type="button"
               onClick={() => updateGeoConsent("declined")}
               className="flex-1 h-10 rounded-2xl text-[13px] font-semibold transition-all"
-              style={{ background: geoConsent === "declined" ? '#F2A900' : '#F3F4F6', color: geoConsent === "declined" ? '#1a1a1a' : '#6b7280' }}
+              style={{ background: geoConsent === "declined" ? '#F0C701' : '#F3F4F6', color: geoConsent === "declined" ? '#1a1a1a' : '#6b7280' }}
             >
               使わない
             </button>
@@ -173,7 +173,7 @@ export default function UserSettingsPage() {
         <button
           type="button"
           onClick={() => router.push('/home/mypage/password')}
-          className="mt-6 h-[48px] w-full rounded-[20px] bg-[#F2A900] text-[14px] font-semibold text-label"
+          className="mt-6 h-[48px] w-full rounded-[20px] fill-key text-[14px] font-semibold"
         >
           パスワード変更
         </button>

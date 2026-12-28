@@ -5,7 +5,7 @@ import Loader from '@/components/Loader'
 /**
  * 読み込み画面。
  * 起動シーケンスを流すコンソールに見立て、方眼＋走査線＋シェルプロンプトで構成する。
- * 配色は既存テーマ（白基調・グレー階層・#F2A900）のみ。
+ * 配色は既存テーマ（白基調・グレー階層・#F0C701）のみ。
  */
 export default function Loading() {
   return (
@@ -34,7 +34,7 @@ export default function Loading() {
 
         <div className="mt-4 flex items-center justify-between">
           <span className="tech-label text-label3">STATUS</span>
-          <span className="tech-label text-[#D4910A]">RUNNING</span>
+          <span className="tech-label text-[var(--accent-ink)]">RUNNING</span>
         </div>
       </div>
     </div>

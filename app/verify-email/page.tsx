@@ -67,9 +67,9 @@ export default function VerifyEmailPage() {
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold:#F2A900; --gold-dk:#D4910A;
+          --gold:#F0C701; --gold-dk:#F0C701;
           --label:#1C1C1E;
-          --sep:rgba(60,60,67,0.12); --fill:rgba(120,120,128,0.12);
+          --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
           --green:#34C759; --red:#FF3B30;
         }
         @keyframes page-in {
@@ -95,9 +95,9 @@ export default function VerifyEmailPage() {
           to  { stroke-dashoffset:0; }
         }
         @keyframes pulse-ring {
-          0%  { box-shadow:0 0 0 0 rgba(242,169,0,0.4); }
-          70% { box-shadow:0 0 0 14px rgba(242,169,0,0); }
-          100%{ box-shadow:0 0 0 0 rgba(242,169,0,0); }
+          0%  { box-shadow:0 0 0 0 rgba(240,199,1,0.4); }
+          70% { box-shadow:0 0 0 14px rgba(240,199,1,0); }
+          100%{ box-shadow:0 0 0 0 rgba(240,199,1,0); }
         }
         @keyframes msg-in {
           from{ opacity:0; transform:translateY(6px); }
@@ -117,7 +117,7 @@ export default function VerifyEmailPage() {
         .d5{ animation-delay:.44s; }
 
         .shimmer-text {
-          background:linear-gradient(90deg,#D4910A 0%,#F2A900 30%,#FFE07A 48%,#F2A900 66%,#D4910A 100%);
+          background:linear-gradient(90deg,#F0C701 0%,#F0C701 30%,#F7DC52 48%,#F0C701 66%,#F0C701 100%);
           background-size:300% auto;
           -webkit-background-clip:text; -webkit-text-fill-color:transparent;
           background-clip:text; animation:shimmer 3s linear 3;
@@ -130,9 +130,9 @@ export default function VerifyEmailPage() {
         .pop { animation:pop-in .55s cubic-bezier(.22,1,.36,1) .08s both; }
         .btn-gold {
           width:100%; height:54px; border-radius:16px; border:none; cursor:pointer;
-          background:linear-gradient(135deg,#F2A900 0%,#D4910A 100%);
+          background:var(--fill-key);
           color:#1a1a1a; font-size:15px; font-weight:800; letter-spacing:-.1px;
-          box-shadow:0 4px 18px rgba(242,169,0,0.32);
+          box-shadow:0 4px 18px rgba(0,0,0,0.16);
           display:flex; align-items:center; justify-content:center; gap:8px;
           transition:transform .13s ease, opacity .13s ease;
           animation:pulse-ring 2.6s ease-in-out 1s 3;
@@ -147,13 +147,13 @@ export default function VerifyEmailPage() {
         .btn-gold:disabled{ opacity:.5; pointer-events:none; animation:none; }
         .btn-outline {
           width:100%; height:50px; border-radius:14px; cursor:pointer;
-          background:#fff; border:1.5px solid rgba(60,60,67,0.15);
+          background:#fff; border:1.5px solid rgba(58,50,16,0.15);
           color:var(--label); font-size:15px; font-weight:600;
           display:flex; align-items:center; justify-content:center; gap:8px;
           box-shadow:0 1px 4px rgba(0,0,0,0.05);
           transition:transform .13s ease, border-color .13s, background .13s;
         }
-        .btn-outline:hover { border-color:rgba(60,60,67,0.28); background:#fafafa; }
+        .btn-outline:hover { border-color:rgba(58,50,16,0.28); background:#fafafa; }
         .btn-outline:active{ transform:scale(0.97); }
         .btn-outline:disabled{ opacity:.45; pointer-events:none; }
         .spinner {
@@ -175,13 +175,13 @@ export default function VerifyEmailPage() {
 
       {/* ── Ambient Orbs ── */}
       <div style={{ position:'fixed', inset:0, zIndex:0, overflow:'hidden', pointerEvents:'none' }}>
-        <div style={{ position:'absolute', top:`calc(6% + ${orb1y}px)`, right:`calc(4% + ${orb1x}px)`, width:240, height:240, borderRadius:'50%', background:'radial-gradient(circle,rgba(242,169,0,0.1) 0%,transparent 70%)' }}/>
-        <div style={{ position:'absolute', bottom:`calc(10% + ${orb2y}px)`, left:`calc(2% + ${orb2x}px)`, width:190, height:190, borderRadius:'50%', background:'radial-gradient(circle,rgba(242,169,0,0.07) 0%,transparent 70%)' }}/>
+        <div style={{ position:'absolute', top:`calc(6% + ${orb1y}px)`, right:`calc(4% + ${orb1x}px)`, width:240, height:240, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.1) 0%,transparent 70%)' }}/>
+        <div style={{ position:'absolute', bottom:`calc(10% + ${orb2y}px)`, left:`calc(2% + ${orb2x}px)`, width:190, height:190, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.07) 0%,transparent 70%)' }}/>
       </div>
 
       {/* ── Header（ロゴのみ・HomeHeader準拠） ── */}
       <header className="sticky top-0 z-50 border-b"
-        style={{ background:'rgba(255,255,255,0.9)', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', borderBottomColor:'rgba(60,60,67,0.07)', position:'relative', zIndex:50 }}
+        style={{ background:'rgba(255,255,255,0.9)', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', borderBottomColor:'rgba(58,50,16,0.07)', position:'relative', zIndex:50 }}
       >
         <div style={{ maxWidth:480, margin: '0 auto', padding: '0 24px', minHeight:64, display:'flex', alignItems:'center' }}>
           <button type="button" onClick={() => router.push('/')}
@@ -202,8 +202,8 @@ export default function VerifyEmailPage() {
           {/* アニメーション封筒アイコン */}
           <div className="pop" style={{ display:'inline-block', marginBottom: 24 }}>
             <div style={{ position:'relative', display:'inline-block' }}>
-              <div style={{ position:'absolute', inset:-14, borderRadius:9999, background:'radial-gradient(circle,rgba(242,169,0,0.18) 0%,transparent 70%)', filter:'blur(10px)' }}/>
-              <div className="envelope-anim" style={{ position:'relative', zIndex:1, width:80, height:80, borderRadius:24, background:'linear-gradient(135deg,#F2A900,#D4910A)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 8px 28px rgba(242,169,0,0.32), 0 2px 8px rgba(0,0,0,0.1)' }}>
+              <div style={{ position:'absolute', inset:-14, borderRadius:9999, background:'radial-gradient(circle,rgba(240,199,1,0.18) 0%,transparent 70%)', filter:'blur(10px)' }}/>
+              <div className="envelope-anim" style={{ position:'relative', zIndex:1, width:80, height:80, borderRadius:24, background:'var(--fill-key)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 8px 28px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.1)' }}>
                 <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
                   <polyline points="22,6 12,13 2,6" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
@@ -225,12 +225,12 @@ export default function VerifyEmailPage() {
               <span className="shimmer-text">送信しました</span>
             </h1>
             {email && (
-              <div style={{ display:'inline-flex', alignItems:'center', gap: 8, background:'rgba(242,169,0,0.08)', border:'1px solid rgba(242,169,0,0.2)', borderRadius:99, padding: '4px 16px', marginTop: 4 }}>
+              <div style={{ display:'inline-flex', alignItems:'center', gap: 8, background:'rgba(240,199,1,0.08)', border:'1px solid rgba(240,199,1,0.2)', borderRadius:99, padding: '4px 16px', marginTop: 4 }}>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#D4910A" strokeWidth="2" strokeLinecap="round"/>
-                  <polyline points="22,6 12,13 2,6" stroke="#D4910A" strokeWidth="2" strokeLinecap="round"/>
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="var(--accent-ink)" strokeWidth="2" strokeLinecap="round"/>
+                  <polyline points="22,6 12,13 2,6" stroke="var(--accent-ink)" strokeWidth="2" strokeLinecap="round"/>
                 </svg>
-                <span style={{ fontSize:12, fontWeight:600, color:'#D4910A', letterSpacing:'-0.1px' }}>{email}</span>
+                <span style={{ fontSize:12, fontWeight:600, color:'var(--accent-ink)', letterSpacing:'-0.1px' }}>{email}</span>
               </div>
             )}
           </div>
@@ -301,10 +301,10 @@ export default function VerifyEmailPage() {
           <div style={{ padding: '16px 24px' }}>
             <p style={{ fontSize:11, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'var(--label2)', marginBottom: 16 }}>メールが届かない場合</p>
             {[
-              { icon:<FolderOpen size={18} strokeWidth={2} color="#D4910A" aria-hidden />, text:'迷惑メールフォルダを確認する' },
-              { icon:<Mail size={18} strokeWidth={2} color="#D4910A" aria-hidden />, text:'入力したメールアドレスが正しいか確認する' },
-              { icon:<Timer size={18} strokeWidth={2} color="#D4910A" aria-hidden />, text:'数分待ってから再送する' },
-              { icon:<AtSign size={18} strokeWidth={2} color="#D4910A" aria-hidden />, text:'GmailなどiCloud以外のアドレスを使う' },
+              { icon:<FolderOpen size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, text:'迷惑メールフォルダを確認する' },
+              { icon:<Mail size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, text:'入力したメールアドレスが正しいか確認する' },
+              { icon:<Timer size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, text:'数分待ってから再送する' },
+              { icon:<AtSign size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, text:'GmailなどiCloud以外のアドレスを使う' },
             ].map((item, i) => (
               <div key={i} style={{ display:'flex', alignItems:'center', gap: 16, padding: '8px 0', borderBottom:i<3?'1px solid var(--sep)':'none' }}>
                 <span style={{ fontSize:18, flexShrink:0 }}>{item.icon}</span>
@@ -317,8 +317,8 @@ export default function VerifyEmailPage() {
         {/* ── iCloud注意 ── */}
         <div className="appear d3" style={{ marginTop: 8 }}>
           <div style={{ borderRadius:14, padding: '16px 16px', background:'rgba(255,149,0,0.07)', border:'1px solid rgba(255,149,0,0.2)', display:'flex', alignItems:'flex-start', gap: 8 }}>
-            <TriangleAlert size={16} strokeWidth={2} color="#A05000" aria-hidden style={{ flexShrink: 0, marginTop: 4 }} />
-            <p style={{ fontSize:12, color:'#A05000', fontWeight:500, lineHeight:1.65 }}>
+            <TriangleAlert size={16} strokeWidth={2} color="var(--accent-ink)" aria-hidden style={{ flexShrink: 0, marginTop: 4 }} />
+            <p style={{ fontSize:12, color:'var(--accent-ink)', fontWeight:500, lineHeight:1.65 }}>
               <strong>iCloudメールは確認メールが届かない</strong>または遅延する場合があります。Gmail、または別のメールアドレスの使用を推奨します。
             </p>
           </div>

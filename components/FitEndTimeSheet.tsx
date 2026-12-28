@@ -193,7 +193,7 @@ export default function FitEndTimeSheet({ open, onClose, storeId, t, levels, get
                 均等なら 1 レベル <span className="tech-num">{ok.perLevel > 0 ? ok.perLevel.toFixed(1) : '0'}</span> 分 → 基準 <b className="tech-num">{ok.base}</b> 分(序盤を長く・終盤を短く)
               </p>
               <p style={{ fontSize: 13, color: 'var(--label)', margin: 0 }}>
-                終了予定 <b className="tech-num" style={{ fontSize: 15, color: late ? '#C62828' : '#D4910A' }}>{endAtMs !== null ? msToClock(endAtMs, t.date) : '-'}</b>
+                終了予定 <b className="tech-num" style={{ fontSize: 15, color: late ? '#C62828' : 'var(--accent-ink)' }}>{endAtMs !== null ? msToClock(endAtMs, t.date) : '-'}</b>
               </p>
               {ok.impossible && (
                 <p style={{ fontSize: 12, color: '#C62828', margin: 0 }}>全部 3 分にしても間に合いません。最速の案(全部 3 分)を出しています。</p>
@@ -217,7 +217,7 @@ export default function FitEndTimeSheet({ open, onClose, storeId, t, levels, get
                     <div style={{ minWidth: 0 }}>
                       <p className="tech-num" style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {isBreak ? (l.rc ? 'RC BREAK' : 'BREAK') : `Lv${lv} ${fmt(l.smallBlind)}/${fmt(l.bigBlind)}`}
-                        {isEnd && <span className="tech-label" style={{ fontSize: 9, color: '#D4910A', marginLeft: 8 }}>END</span>}
+                        {isEnd && <span className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)', marginLeft: 8 }}>END</span>}
                       </p>
                       <p style={{ fontSize: 11, color: 'var(--label3)', margin: '4px 0 0' }}>{old ? `${old.duration ?? 0} 分` : '新しく足す'}</p>
                     </div>
@@ -231,7 +231,7 @@ export default function FitEndTimeSheet({ open, onClose, storeId, t, levels, get
                           else setEdits(p => ({ ...p, [i]: v }))
                         }}
                         className="tech-num"
-                        style={{ width: 64, height: 40, textAlign: 'center', fontSize: 16, fontWeight: 800, color: changed ? '#D4910A' : 'var(--label)' }} />
+                        style={{ width: 64, height: 40, textAlign: 'center', fontSize: 16, fontWeight: 800, color: changed ? 'var(--accent-ink)' : 'var(--label)' }} />
                       <span style={{ fontSize: 12, color: 'var(--label2)' }}>分</span>
                     </label>
                   </div>

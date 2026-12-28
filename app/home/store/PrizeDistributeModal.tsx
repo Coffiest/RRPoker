@@ -443,7 +443,7 @@ for (const p of payouts) {
   }
 
   const MEDAL: Record<number, string> = {
-    1: 'linear-gradient(135deg,#FFD700,#E8A000)',
+    1: 'var(--fill-key)',
     2: 'linear-gradient(135deg,#D4D4D4,#A8A8A8)',
     3: 'linear-gradient(135deg,#CD7F32,#9A5E24)',
   }
@@ -458,7 +458,7 @@ for (const p of payouts) {
         <div className="a-grabber" />
 
         {/* ヘッダー */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 16px 8px', flexShrink: 0, borderBottom: '1px solid #F2F2F7' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 16px 8px', flexShrink: 0, borderBottom: '1px solid #F6F1DE' }}>
           <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
           <span style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>Pay Out</span>
           <button className="rr-ok"
@@ -474,15 +474,15 @@ for (const p of payouts) {
           ) : (
             <>
               {/* Prize Pool カード */}
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, background: 'linear-gradient(135deg,#FFFBF0,#FFF3CC)', border: '1px solid rgba(242,169,0,0.22)', borderRadius: 12, padding: '8px 16px', marginBottom: 8 }}>
-                <p className="tech-label" style={{ fontSize: 10, color: '#D4910A' }}>Prize Pool</p>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, background: 'linear-gradient(135deg,#FCF7DD,#FBEFB0)', border: '1px solid rgba(240,199,1,0.22)', borderRadius: 12, padding: '8px 16px', marginBottom: 8 }}>
+                <p className="tech-label" style={{ fontSize: 10, color: 'var(--accent-ink)' }}>Prize Pool</p>
                 <p className="tech-num" style={{ fontSize: 20, fontWeight: 800, color: '#1C1C1E', letterSpacing: '-0.5px', lineHeight: 1 }}>{fmtChip(totalPrize, chipUnit, chipUnitBefore)}</p>
               </div>
 
               {/* 順位行(1 行に順位・入賞者・金額・景品の切り替え。2026-11-09) */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 8 }}>
                 {rows.map((r, idx) => (
-                  <div key={idx} style={{ background: '#F2F2F7', borderRadius: 12, padding: '8px 8px 8px 8px' }}>
+                  <div key={idx} style={{ background: '#F6F1DE', borderRadius: 12, padding: '8px 8px 8px 8px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <div style={{ width: 24, height: 24, borderRadius: '50%', background: r.rank <= 3 ? MEDAL[r.rank] : '#6E6E73', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <span style={{ fontSize: 11, fontWeight: 800, color: '#fff' }}>{r.rank}</span>
@@ -504,7 +504,7 @@ for (const p of payouts) {
                       <button
                         onClick={() => setRows(prev => prev.map((x, i) => i === idx ? { ...x, showText: !x.showText } : x))}
                         aria-label="景品・メモを書く" aria-pressed={r.showText}
-                        style={{ width: 32, height: 36, borderRadius: 10, border: 'none', background: r.showText ? 'rgba(242,169,0,0.15)' : '#fff', color: r.showText ? '#D4910A' : 'var(--label3)', fontSize: 18, fontWeight: 700, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                        style={{ width: 32, height: 36, borderRadius: 10, border: 'none', background: r.showText ? 'rgba(240,199,1,0.15)' : '#fff', color: r.showText ? 'var(--accent-ink)' : 'var(--label3)', fontSize: 18, fontWeight: 700, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                       >＋</button>
                     </div>
                     {pickerRow === idx && (
@@ -536,7 +536,7 @@ for (const p of payouts) {
                 onChange={e => setComment(e.target.value)}
                 placeholder="コメント（タイマー画面に表示）"
                 rows={2}
-                style={{ width: '100%', borderRadius: 14, border: '1.5px solid #E5E5EA', background: '#F2F2F7', padding: '16px 16px', fontSize: 14, color: '#1C1C1E', resize: 'none', outline: 'none', boxSizing: 'border-box', marginBottom: 4 }}
+                style={{ width: '100%', borderRadius: 14, border: '1.5px solid #E6E0C8', background: '#F6F1DE', padding: '16px 16px', fontSize: 14, color: '#1C1C1E', resize: 'none', outline: 'none', boxSizing: 'border-box', marginBottom: 4 }}
               />
 
               {error && <p style={{ color: '#FF3B30', fontSize: 13, marginTop: 8, textAlign: 'center' }}>{error}</p>}
@@ -545,7 +545,7 @@ for (const p of payouts) {
         </div>
 
         {/* フッター: Pay Out ボタン */}
-        <div style={{ padding: '16px 16px', paddingBottom: 'max(20px, env(safe-area-inset-bottom, 20px))', borderTop: '1px solid #F2F2F7', flexShrink: 0 }}>
+        <div style={{ padding: '16px 16px', paddingBottom: 'max(20px, env(safe-area-inset-bottom, 20px))', borderTop: '1px solid #F6F1DE', flexShrink: 0 }}>
           <ChipDisclaimer className="pb-2" />
           <button className="rr-btn is-solid is-block" style={{ minHeight: 52, fontSize: 14 }}
             type="button"
@@ -595,7 +595,7 @@ function PlayerPicker({ participants, value, open, onOpen }: {
       <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: sel ? 700 : 500, color: sel ? '#1C1C1E' : 'var(--label2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {sel ? sel.name : value ? '(対象外のプレイヤー)' : 'プレイヤーを選択'}
       </span>
-      {sel?.isTemp && <span className="tech-label" style={{ fontSize: 9, color: '#D4910A' }}>TEMP</span>}
+      {sel?.isTemp && <span className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)' }}>TEMP</span>}
       <span aria-hidden style={{ fontSize: 10, color: 'var(--label2)' }}>{open ? '▲' : '▼'}</span>
     </button>
   )
@@ -621,10 +621,10 @@ function PlayerPickerList({ participants, taken, value, onPick }: {
           const used = taken.includes(p.id)
           return (
             <button key={p.id} type="button" disabled={used} onClick={() => onPick(p.id)}
-              style={{ width: '100%', minHeight: 36, display: 'flex', alignItems: 'center', gap: 8, padding: '0 8px', border: 'none', borderRadius: 8, background: p.id === value ? 'rgba(242,169,0,0.12)' : 'none', textAlign: 'left', cursor: used ? 'default' : 'pointer', fontFamily: 'inherit', opacity: used ? 0.45 : 1 }}>
+              style={{ width: '100%', minHeight: 36, display: 'flex', alignItems: 'center', gap: 8, padding: '0 8px', border: 'none', borderRadius: 8, background: p.id === value ? 'rgba(240,199,1,0.12)' : 'none', textAlign: 'left', cursor: used ? 'default' : 'pointer', fontFamily: 'inherit', opacity: used ? 0.45 : 1 }}>
               <PlayerAvatar src={p.iconUrl} size={22} />
               <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: '#1C1C1E', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
-              {p.isTemp && <span className="tech-label" style={{ fontSize: 9, color: '#D4910A' }}>TEMP</span>}
+              {p.isTemp && <span className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)' }}>TEMP</span>}
               {used && <span style={{ fontSize: 10, color: 'var(--label2)' }}>選択済み</span>}
             </button>
           )

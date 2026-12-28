@@ -29,9 +29,9 @@ export default function ConfirmDialog({ request, onClose, zIndex = 2000 }: { req
           <p style={{ fontSize: 14, fontWeight: 600, margin: 0, color: 'var(--label)' }}>{title}</p>
           <p style={{ fontSize: 13, color: 'var(--label2)', margin: '8px 0 0', lineHeight: 1.4 }}>{message}</p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '1px solid rgba(60,60,67,0.12)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '1px solid rgba(58,50,16,0.12)' }}>
           <button type="button" onClick={onClose} className="confirm-btn"
-            style={{ minHeight: 48, border: 'none', background: 'none', fontSize: 14, color: '#1546D9', fontFamily: 'inherit', borderRight: '1px solid rgba(60,60,67,0.12)', cursor: 'pointer' }}>
+            style={{ minHeight: 48, border: 'none', background: 'none', fontSize: 14, color: '#1546D9', fontFamily: 'inherit', borderRight: '1px solid rgba(58,50,16,0.12)', cursor: 'pointer' }}>
             Cancel
           </button>
           <button type="button" autoFocus className="confirm-btn"

@@ -121,9 +121,9 @@ export default function RegisterPage() {
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold:#F2A900; --gold-dk:#D4910A; --gold-lt:#FFE07A;
+          --gold:#F0C701; --gold-dk:#F0C701; --gold-lt:#F7DC52;
           --label:#1C1C1E;
-          --sep:rgba(60,60,67,0.12); --fill:rgba(120,120,128,0.12);
+          --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
           --green:#34C759; --red:#FF3B30;
         }
         @keyframes page-in {
@@ -160,8 +160,8 @@ export default function RegisterPage() {
           to  { transform:scaleX(1); }
         }
         @keyframes field-focus-in {
-          from{ box-shadow:0 0 0 0 rgba(242,169,0,0); }
-          to  { box-shadow:0 0 0 3.5px rgba(242,169,0,0.15); }
+          from{ box-shadow:0 0 0 0 rgba(240,199,1,0); }
+          to  { box-shadow:0 0 0 3.5px rgba(240,199,1,0.15); }
         }
         @keyframes success-bounce {
           0%  { transform:scale(0.7) rotate(-5deg); opacity:0; }
@@ -185,7 +185,7 @@ export default function RegisterPage() {
         .logo-wrap{ animation:logo-drop .55s cubic-bezier(.22,1,.36,1) .05s both; }
 
         .shimmer-text{
-          background:linear-gradient(90deg,#D4910A 0%,#F2A900 30%,#FFE07A 48%,#F2A900 66%,#D4910A 100%);
+          background:linear-gradient(90deg,#F0C701 0%,#F0C701 30%,#F7DC52 48%,#F0C701 66%,#F0C701 100%);
           background-size:300% auto;
           -webkit-background-clip:text; -webkit-text-fill-color:transparent;
           background-clip:text; animation:shimmer 3s linear 3;
@@ -197,13 +197,13 @@ export default function RegisterPage() {
         }
 
         .field-wrap{
-          position:relative; border-radius:14px; background:#F2F2F7;
+          position:relative; border-radius:14px; background:#F6F1DE;
           border:1.5px solid transparent;
           transition:border-color .18s, background .18s, box-shadow .18s; overflow:hidden;
         }
         .field-wrap.focused{
-          border-color:var(--gold); background:#FFFBF5;
-          box-shadow:0 0 0 3.5px rgba(242,169,0,0.15);
+          border-color:var(--gold); background:#FCF7DD;
+          box-shadow:0 0 0 3.5px rgba(240,199,1,0.15);
           animation:field-focus-in .18s ease-out;
         }
         .field-wrap.has-error{ border-color:var(--red); background:#FFF5F5; }
@@ -218,9 +218,9 @@ export default function RegisterPage() {
 
         .btn-gold{
           width:100%; height:54px; border-radius:16px; border:none; cursor:pointer;
-          background:linear-gradient(135deg,#F2A900 0%,#D4910A 100%);
+          background:var(--fill-key);
           color:#1a1a1a; font-size:16px; font-weight:800; letter-spacing:-.2px;
-          box-shadow:0 4px 18px rgba(242,169,0,0.32), 0 1px 3px rgba(0,0,0,0.08);
+          box-shadow:0 4px 18px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.08);
           display:flex; align-items:center; justify-content:center; gap:8px;
           transition:transform .13s ease, opacity .13s ease, box-shadow .13s ease;
           position:relative; overflow:hidden;
@@ -231,7 +231,7 @@ export default function RegisterPage() {
           pointer-events:none;
         }
         .btn-gold:active { transform:scale(0.97); opacity:.88; }
-        .btn-gold:hover  { box-shadow:0 6px 24px rgba(242,169,0,0.42); }
+        .btn-gold:hover  { box-shadow:0 6px 24px rgba(0,0,0,0.16); }
         .btn-gold:disabled{ opacity:.5; pointer-events:none; }
         .btn-gold.success-state{
           background:linear-gradient(135deg,#34C759,#28A745) !important;
@@ -240,7 +240,7 @@ export default function RegisterPage() {
 
         .btn-google{
           width:100%; height:50px; border-radius:14px;
-          border:1.5px solid rgba(60,60,67,0.14); background:#fff;
+          border:1.5px solid rgba(58,50,16,0.14); background:#fff;
           display:flex; align-items:center; justify-content:center; gap:8px;
           font-size:15px; font-weight:600; color:var(--label); cursor:pointer;
           box-shadow:0 1px 4px rgba(0,0,0,0.06);
@@ -250,10 +250,10 @@ export default function RegisterPage() {
         .btn-google:disabled{ opacity:.5; pointer-events:none; }
 
         .header-cta{
-          background:linear-gradient(135deg,#F2A900,#D4910A);
+          background:var(--fill-key);
           border:none; border-radius:20px; padding:8px 16px;
           color:white; font-size:13px; font-weight:700; cursor:pointer;
-          box-shadow:0 2px 8px rgba(242,169,0,0.28); white-space:nowrap;
+          box-shadow:0 2px 8px rgba(0,0,0,0.16); white-space:nowrap;
           display:flex; align-items:center; gap:4px;
           transition:transform .12s, opacity .12s;
         }
@@ -284,14 +284,14 @@ export default function RegisterPage() {
 
       {/* ── Ambient Orbs ── */}
       <div style={{ position:'fixed', inset:0, zIndex:0, overflow:'hidden', pointerEvents:'none' }}>
-        <div style={{ position:'absolute', top:`calc(8% + ${orb1y}px)`, right:`calc(5% + ${orb1x}px)`, width:260, height:260, borderRadius:'50%', background:'radial-gradient(circle,rgba(242,169,0,0.11) 0%,transparent 70%)' }}/>
-        <div style={{ position:'absolute', bottom:`calc(15% + ${orb2y}px)`, left:`calc(2% + ${orb2x}px)`, width:200, height:200, borderRadius:'50%', background:'radial-gradient(circle,rgba(242,169,0,0.07) 0%,transparent 70%)' }}/>
-        <div style={{ position:'absolute', top:`calc(50% + ${orb3y}px)`, left:`calc(38% + ${orb3x}px)`, width:150, height:150, borderRadius:'50%', background:'radial-gradient(circle,rgba(242,169,0,0.06) 0%,transparent 70%)' }}/>
+        <div style={{ position:'absolute', top:`calc(8% + ${orb1y}px)`, right:`calc(5% + ${orb1x}px)`, width:260, height:260, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.11) 0%,transparent 70%)' }}/>
+        <div style={{ position:'absolute', bottom:`calc(15% + ${orb2y}px)`, left:`calc(2% + ${orb2x}px)`, width:200, height:200, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.07) 0%,transparent 70%)' }}/>
+        <div style={{ position:'absolute', top:`calc(50% + ${orb3y}px)`, left:`calc(38% + ${orb3x}px)`, width:150, height:150, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.06) 0%,transparent 70%)' }}/>
       </div>
 
       {/* ── Header ── */}
       <header className="sticky top-0 z-50 border-b"
-        style={{ background:headerElevated?'rgba(255,255,255,0.96)':'rgba(255,255,255,0.88)', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', borderBottomColor:headerElevated?'rgba(60,60,67,0.12)':'rgba(60,60,67,0.05)', transition:'background .2s, border-color .2s', position:'relative', zIndex:50 }}
+        style={{ background:headerElevated?'rgba(255,255,255,0.96)':'rgba(255,255,255,0.88)', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', borderBottomColor:headerElevated?'rgba(58,50,16,0.12)':'rgba(58,50,16,0.05)', transition:'background .2s, border-color .2s', position:'relative', zIndex:50 }}
       >
         <div style={{ maxWidth:480, margin: '0 auto', padding: '0 24px', minHeight:64, display:'flex', alignItems:'center', justifyContent:'space-between' }}>
           <button type="button" onClick={() => router.push('/')}
@@ -308,8 +308,8 @@ export default function RegisterPage() {
 
       {/* ドロワー */}
       {menuOpen && <div className="fixed inset-0 z-[999]" style={{ background:'rgba(0,0,0,0.3)', backdropFilter:'blur(3px)' }} onClick={() => setMenuOpen(false)}/>}
-      <aside className={menuOpen?'drawer':''} style={{ position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh', width:'80%', maxWidth:340, background:'white', borderLeft:'1px solid rgba(60,60,67,0.1)', boxShadow:'-8px 0 32px rgba(0,0,0,0.12)', transform:menuOpen?'translateX(0)':'translateX(100%)', transition:menuOpen?'none':'transform .25s cubic-bezier(.22,1,.36,1)', display:'flex', flexDirection:'column' }}>
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding: '16px 24px', borderBottom:'1px solid rgba(60,60,67,0.08)' }}>
+      <aside className={menuOpen?'drawer':''} style={{ position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh', width:'80%', maxWidth:340, background:'white', borderLeft:'1px solid rgba(58,50,16,0.1)', boxShadow:'-8px 0 32px rgba(0,0,0,0.12)', transform:menuOpen?'translateX(0)':'translateX(100%)', transition:menuOpen?'none':'transform .25s cubic-bezier(.22,1,.36,1)', display:'flex', flexDirection:'column' }}>
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding: '16px 24px', borderBottom:'1px solid rgba(58,50,16,0.08)' }}>
           <p style={{ fontSize:14, fontWeight:700, color:'var(--label)' }}>メニュー</p>
           <button onClick={() => setMenuOpen(false)} style={{ fontSize:13, color:'var(--label2)', background:'none', border:'none', cursor:'pointer', padding: '4px 8px' }}>閉じる</button>
         </div>
@@ -320,7 +320,7 @@ export default function RegisterPage() {
             { label:'パスワードを忘れた方', action:() => { setMenuOpen(false); router.push('/forgot-password') }, gold:false },
           ].map(item => (
             <button key={item.label} onClick={item.action}
-              style={{ width:'100%', borderRadius:14, border:item.gold?'1.5px solid rgba(242,169,0,0.4)':'1px solid rgba(60,60,67,0.12)', background:item.gold?'rgba(242,169,0,0.06)':'none', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:600, color:item.gold?'#D4910A':'var(--label)', cursor:'pointer' }}
+              style={{ width:'100%', borderRadius:14, border:item.gold?'1.5px solid rgba(240,199,1,0.4)':'1px solid rgba(58,50,16,0.12)', background:item.gold?'rgba(240,199,1,0.06)':'none', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:600, color:item.gold?'var(--accent-ink)':'var(--label)', cursor:'pointer' }}
             >{item.label}</button>
           ))}
         </div>
@@ -333,9 +333,9 @@ export default function RegisterPage() {
         <div style={{ paddingTop: 40, paddingBottom: 24, textAlign:'center' }}>
           <div className="logo-wrap" style={{ display:'inline-block', marginBottom: 16 }}>
             <div style={{ position:'relative', display:'inline-block' }}>
-              <div style={{ position:'absolute', inset:-12, borderRadius:30, background:'radial-gradient(circle,rgba(242,169,0,0.2) 0%,transparent 70%)', filter:'blur(8px)' }}/>
+              <div style={{ position:'absolute', inset:-12, borderRadius:30, background:'radial-gradient(circle,rgba(240,199,1,0.2) 0%,transparent 70%)', filter:'blur(8px)' }}/>
               <img src="/logo.png" alt="RRPoker"
-                style={{ width:76, height:76, borderRadius:22, objectFit:'cover', position:'relative', zIndex:1, boxShadow:'0 8px 28px rgba(242,169,0,0.28), 0 2px 8px rgba(0,0,0,0.1)', display:'block' }}
+                style={{ width:76, height:76, borderRadius:22, objectFit:'cover', position:'relative', zIndex:1, boxShadow:'0 8px 28px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.1)', display:'block' }}
               />
             </div>
           </div>
@@ -360,7 +360,7 @@ export default function RegisterPage() {
               <span key={i} style={{ fontSize:11, color:'var(--label3)', fontWeight:600 }}>→</span>
             ) : (
               <div key={i} style={{ display:'flex', flexDirection:'column', alignItems:'center', gap: 4 }}>
-                <div style={{ width:26, height:26, borderRadius:'50%', background:s.active?'linear-gradient(135deg,#F2A900,#D4910A)':'var(--fill)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:800, color:s.active?'white':'var(--label3)', boxShadow:s.active?'0 2px 8px rgba(242,169,0,0.35)':'none' }}>{s.n}</div>
+                <div style={{ width:26, height:26, borderRadius:'50%', background:s.active?'var(--fill-key)':'var(--fill)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:800, color:s.active?'white':'var(--label3)', boxShadow:s.active?'0 2px 8px rgba(0,0,0,0.16)':'none' }}>{s.n}</div>
                 <span style={{ fontSize:9, fontWeight:600, color:s.active?'var(--gold-dk)':'var(--label3)', whiteSpace:'nowrap' }}>{s.t}</span>
               </div>
             ))}
@@ -379,7 +379,7 @@ export default function RegisterPage() {
             {/* ソーシャル登録 — 丸アイコン */}
             <div style={{ display:'flex', justifyContent:'center', gap: 24, marginBottom: 16 }}>
               <button onClick={handleGoogleRegister} disabled={isLoading || googleLoading}
-                style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(60,60,67,0.15)', background:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.07)', transition:'transform .13s, box-shadow .13s', flexShrink:0 }}
+                style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(58,50,16,0.15)', background:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.07)', transition:'transform .13s, box-shadow .13s', flexShrink:0 }}
               >
                 {googleLoading
                   ? <Loader size={24} />
@@ -549,8 +549,8 @@ export default function RegisterPage() {
         {/* ── iCloud注意書き（カード外） ── */}
         <div className="appear d4" style={{ marginTop: 16 }}>
           <div style={{ borderRadius:14, padding: '16px 16px', background:'rgba(255,149,0,0.07)', border:'1px solid rgba(255,149,0,0.2)', display:'flex', alignItems:'flex-start', gap: 8 }}>
-            <TriangleAlert size={16} strokeWidth={2} color="#A05000" aria-hidden style={{ flexShrink: 0, marginTop: 4 }} />
-            <p style={{ fontSize:12, color:'#A05000', fontWeight:500, lineHeight:1.6 }}>
+            <TriangleAlert size={16} strokeWidth={2} color="var(--accent-ink)" aria-hidden style={{ flexShrink: 0, marginTop: 4 }} />
+            <p style={{ fontSize:12, color:'var(--accent-ink)', fontWeight:500, lineHeight:1.6 }}>
               <strong>iCloudメールは確認メールが届かない場合があります。</strong><br/>
               Gmailなどのメールアドレスのご利用を推奨します。
             </p>

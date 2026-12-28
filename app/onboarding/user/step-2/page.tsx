@@ -9,8 +9,8 @@ const FEATURES = [
   {
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#F2A900" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-        <polyline points="9,22 9,12 15,12 15,22" stroke="#F2A900" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="var(--accent-ink)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        <polyline points="9,22 9,12 15,12 15,22" stroke="var(--accent-ink)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
     title: '店舗チェックイン',
@@ -19,7 +19,7 @@ const FEATURES = [
   {
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" stroke="#F2A900" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" stroke="var(--accent-ink)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
     title: 'RR Rating',
@@ -28,8 +28,8 @@ const FEATURES = [
   {
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="8" r="4" stroke="#F2A900" strokeWidth="1.8"/>
-        <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="#F2A900" strokeWidth="1.8" strokeLinecap="round"/>
+        <circle cx="12" cy="8" r="4" stroke="var(--accent-ink)" strokeWidth="1.8"/>
+        <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="var(--accent-ink)" strokeWidth="1.8" strokeLinecap="round"/>
       </svg>
     ),
     title: 'ランキング',
@@ -38,8 +38,8 @@ const FEATURES = [
   {
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <rect x="2" y="5" width="20" height="14" rx="3" stroke="#F2A900" strokeWidth="1.8"/>
-        <path d="M2 10h20" stroke="#F2A900" strokeWidth="1.8"/>
+        <rect x="2" y="5" width="20" height="14" rx="3" stroke="var(--accent-ink)" strokeWidth="1.8"/>
+        <path d="M2 10h20" stroke="var(--accent-ink)" strokeWidth="1.8"/>
       </svg>
     ),
     title: 'チップ管理',
@@ -48,7 +48,7 @@ const FEATURES = [
   {
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="#F2A900" strokeWidth="1.8" strokeLinecap="round"/>
+        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="var(--accent-ink)" strokeWidth="1.8" strokeLinecap="round"/>
       </svg>
     ),
     title: 'トーナメント履歴',
@@ -127,9 +127,9 @@ export default function UserWelcomePage() {
           to   { opacity:1; transform:translateY(0); }
         }
         @keyframes pulse-ring {
-          0%   { box-shadow: 0 0 0 0 rgba(242,169,0,0.35); }
-          70%  { box-shadow: 0 0 0 14px rgba(242,169,0,0); }
-          100% { box-shadow: 0 0 0 0 rgba(242,169,0,0); }
+          0%   { box-shadow: 0 0 0 0 rgba(240,199,1,0.35); }
+          70%  { box-shadow: 0 0 0 14px rgba(240,199,1,0); }
+          100% { box-shadow: 0 0 0 0 rgba(240,199,1,0); }
         }
         .d1 { opacity:0; animation: slideUp 0.5s ease-out 0.05s forwards; }
         .d2 { opacity:0; animation: slideUp 0.5s ease-out 0.18s forwards; }
@@ -141,10 +141,10 @@ export default function UserWelcomePage() {
 
         .profile-card {
           background: linear-gradient(145deg,#fff 0%,#fefefe 100%);
-          box-shadow: 0 2px 8px rgba(242,169,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+          box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
         }
         .shimmer-text {
-          background: linear-gradient(90deg, #D4910A 0%, #F2A900 40%, #ffe066 55%, #F2A900 70%, #D4910A 100%);
+          background: linear-gradient(90deg, #F0C701 0%, #F0C701 40%, #ffe066 55%, #F0C701 70%, #F0C701 100%);
           background-size: 200% auto;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -152,8 +152,8 @@ export default function UserWelcomePage() {
           animation: shimmer 2.4s linear 3;
         }
         .btn-primary {
-          background: linear-gradient(135deg,#F2A900 0%,#D4910A 100%);
-          box-shadow: 0 4px 18px rgba(242,169,0,0.32), 0 1px 3px rgba(0,0,0,0.08);
+          background: var(--fill-key);
+          box-shadow: 0 4px 18px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.08);
           transition: transform 0.13s ease, box-shadow 0.13s ease;
           animation: pulse-ring 2s ease-out 1.2s 3;
         }
@@ -163,9 +163,9 @@ export default function UserWelcomePage() {
           transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
         }
         .feature-item.active {
-          background: linear-gradient(135deg,#FFF8ED 0%,#FFFBF5 100%);
-          border-color: rgba(242,169,0,0.35);
-          box-shadow: 0 2px 10px rgba(242,169,0,0.1);
+          background: linear-gradient(135deg,#FCF7DD 0%,#FCF7DD 100%);
+          border-color: rgba(240,199,1,0.35);
+          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         .tip-box {
           transition: opacity 0.3s ease, transform 0.3s ease;
@@ -179,14 +179,14 @@ export default function UserWelcomePage() {
         }
         .divider-line {
           height:1px;
-          background: linear-gradient(90deg, transparent, rgba(242,169,0,0.18), transparent);
+          background: linear-gradient(90deg, transparent, rgba(240,199,1,0.18), transparent);
         }
         .dot {
           width:6px; height:6px; border-radius:9999px;
-          background: rgba(242,169,0,0.25);
+          background: rgba(240,199,1,0.25);
           transition: background 0.25s, transform 0.25s;
         }
-        .dot.active { background:#F2A900; transform:scale(1.3); }
+        .dot.active { background:#F0C701; transform:scale(1.3); }
       `}</style>
 
       <div className="mx-auto max-w-sm">
@@ -197,8 +197,8 @@ export default function UserWelcomePage() {
           <div
             className="pop mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-[28px]"
             style={{
-              background: 'linear-gradient(135deg,#F2A900 0%,#D4910A 100%)',
-              boxShadow: '0 8px 28px rgba(242,169,0,0.32), inset 0 1px 0 rgba(255,255,255,0.25)',
+              background: 'var(--fill-key)',
+              boxShadow: '0 8px 28px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.25)',
             }}
           >
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
@@ -209,7 +209,7 @@ export default function UserWelcomePage() {
           </div>
 
           <div className="d1">
-            <p className="text-[13px] font-semibold uppercase tracking-[1px] text-[#F2A900] mb-2">
+            <p className="text-[13px] font-semibold uppercase tracking-[1px] text-[var(--accent-ink)] mb-2">
               Welcome
             </p>
             <h1 className="font-display text-[26px] font-bold tracking-[-0.4px] text-label leading-tight">
@@ -236,7 +236,7 @@ export default function UserWelcomePage() {
                 key={i}
                 className={`feature-item flex items-start gap-4 rounded-2xl border px-4 py-4 ${
                   i === featureIndex
-                    ? 'active border-[rgba(242,169,0,0.35)]'
+                    ? 'active border-[rgba(240,199,1,0.35)]'
                     : 'border-transparent'
                 }`}
               >
@@ -244,7 +244,7 @@ export default function UserWelcomePage() {
                   className="mt-1 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl"
                   style={{
                     background: i === featureIndex
-                      ? 'linear-gradient(135deg,#FFF0C0,#FFF8E7)'
+                      ? 'linear-gradient(135deg,#FBEFB0,#FCF7DD)'
                       : '#f3f4f6',
                   }}
                 >
@@ -271,16 +271,16 @@ export default function UserWelcomePage() {
           <div
             className="rounded-2xl px-4 py-4 flex items-start gap-2"
             style={{
-              background: 'linear-gradient(135deg,#FFF8ED,#FFFBF5)',
-              border: '1px solid rgba(242,169,0,0.2)',
+              background: 'linear-gradient(135deg,#FCF7DD,#FCF7DD)',
+              border: '1px solid rgba(240,199,1,0.2)',
             }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="mt-1 flex-shrink-0">
-              <circle cx="12" cy="12" r="10" stroke="#F2A900" strokeWidth="2"/>
-              <path d="M12 8v4M12 16h.01" stroke="#F2A900" strokeWidth="2" strokeLinecap="round"/>
+              <circle cx="12" cy="12" r="10" stroke="var(--accent-ink)" strokeWidth="2"/>
+              <path d="M12 8v4M12 16h.01" stroke="var(--accent-ink)" strokeWidth="2" strokeLinecap="round"/>
             </svg>
             <p
-              className={`text-[12px] text-[#8a6200] leading-relaxed tip-box ${tipVisible ? 'shown-tip' : 'hidden-tip'}`}
+              className={`text-[12px] text-[var(--accent-ink)] leading-relaxed tip-box ${tipVisible ? 'shown-tip' : 'hidden-tip'}`}
             >
               {TIPS[tipIndex]}
             </p>

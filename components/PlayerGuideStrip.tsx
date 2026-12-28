@@ -29,7 +29,7 @@ export default function PlayerGuideStrip({ storeId }: { storeId: string }) {
   return (
     <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--sep)', display: 'flex', alignItems: 'center', gap: 16 }}>
       <p style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, margin: 0, fontSize: 12, fontWeight: 700, color: 'var(--label)' }}>
-        <BookOpen size={14} strokeWidth={2} color="#D4910A" aria-hidden style={{ flexShrink: 0 }} />
+        <BookOpen size={14} strokeWidth={2} color="var(--accent-ink)" aria-hidden style={{ flexShrink: 0 }} />
         プレイヤーズガイドはこちら
       </p>
       <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
@@ -50,7 +50,7 @@ export default function PlayerGuideStrip({ storeId }: { storeId: string }) {
               <ExternalLink size={16} strokeWidth={2} aria-hidden /> 全画面で開く
             </a>
             <a href={guideDownloadHref(open)} download={open.name} 
-              style={{ height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, background: 'linear-gradient(135deg,#F2A900,#D4910A)', color: '#fff', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
+              style={{ height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, background: 'var(--fill-key)', color: '#fff', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
               <Download size={16} strokeWidth={2} aria-hidden /> 保存
             </a>
           </div>
@@ -59,7 +59,7 @@ export default function PlayerGuideStrip({ storeId }: { storeId: string }) {
           <div>
             <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--label)', margin: '0 0 16px', overflowWrap: 'anywhere' }}>{open.name}</p>
             {isPdf(open)
-              ? <iframe src={open.url} title={open.name} style={{ width: '100%', height: '62vh', border: 'none', borderRadius: 12, background: '#F2F2F7' }} />
+              ? <iframe src={open.url} title={open.name} style={{ width: '100%', height: '62vh', border: 'none', borderRadius: 12, background: '#F6F1DE' }} />
               // eslint-disable-next-line @next/next/no-img-element -- Storage の画像
               : <img src={open.url} alt={open.name} style={{ width: '100%', height: 'auto', borderRadius: 12, display: 'block' }} />}
           </div>

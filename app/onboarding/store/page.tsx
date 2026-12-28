@@ -205,9 +205,9 @@ export default function StoreOnboardingPage() {
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold: #F2A900; --gold-dk: #D4910A;
+          --gold: #F0C701; --gold-dk: #F0C701;
           --label: #1C1C1E;
-          --sep: rgba(60,60,67,0.12); --red: #FF3B30;
+          --sep: rgba(58,50,16,0.12); --red: #FF3B30;
         }
         @keyframes so-fade-up {
           from { opacity: 0; transform: translateY(14px); }
@@ -218,12 +218,12 @@ export default function StoreOnboardingPage() {
           50%     { opacity: 1; }
         }
         @keyframes so-badge-pulse {
-          0%,100% { box-shadow: 0 6px 24px rgba(242,169,0,0.35); }
-          50%     { box-shadow: 0 6px 36px rgba(242,169,0,0.55); }
+          0%,100% { box-shadow: 0 6px 24px rgba(0,0,0,0.16); }
+          50%     { box-shadow: 0 6px 36px rgba(0,0,0,0.16); }
         }
         @keyframes so-icon-ring {
-          0%,100% { box-shadow: 0 0 0 3px rgba(242,169,0,0.25), 0 4px 20px rgba(242,169,0,0.18); }
-          50%     { box-shadow: 0 0 0 4px rgba(242,169,0,0.4),  0 4px 28px rgba(242,169,0,0.28); }
+          0%,100% { box-shadow: 0 0 0 3px rgba(240,199,1,0.25), 0 4px 20px rgba(0,0,0,0.16); }
+          50%     { box-shadow: 0 0 0 4px rgba(240,199,1,0.4),  0 4px 28px rgba(0,0,0,0.16); }
         }
         @keyframes spin { to { transform: rotate(360deg); } }
         .so-appear { opacity: 0; animation: so-fade-up .5s cubic-bezier(.22,1,.36,1) forwards; }
@@ -245,7 +245,7 @@ export default function StoreOnboardingPage() {
         input[type=number] { -moz-appearance: textfield; }
         .so-field:focus-within {
           border-color: var(--gold);
-          box-shadow: 0 0 0 3px rgba(242,169,0,0.12);
+          box-shadow: 0 0 0 3px rgba(240,199,1,0.12);
           background: white;
         }
         .so-field.field-error {
@@ -261,10 +261,10 @@ export default function StoreOnboardingPage() {
         .so-input::placeholder { color: var(--label3); }
         .so-btn {
           width: 100%; height: 54px; border-radius: 16px; border: none; cursor: pointer;
-          background: linear-gradient(135deg, #F2A900 0%, #D4910A 100%);
+          background: var(--fill-key);
           font-size: 16px; font-weight: 800; color: #1a1a1a;
           display: flex; align-items: center; justify-content: center; gap: 8px;
-          box-shadow: 0 4px 18px rgba(242,169,0,0.32);
+          box-shadow: 0 4px 18px rgba(0,0,0,0.16);
           transition: transform .13s, opacity .13s;
           font-family: inherit;
         }
@@ -278,7 +278,7 @@ export default function StoreOnboardingPage() {
       `}</style>
 
       {/* ヘッダー */}
-      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(242,242,247,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(60,60,67,0.08)' }}>
+      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(242,242,247,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(58,50,16,0.08)' }}>
         <div style={{ maxWidth: 480, margin: '0 auto', padding: '0 24px', minHeight: 56, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
           <img src="/logo.png" alt="RRPoker" style={{ width: 26, height: 26, borderRadius: 8, objectFit: 'cover' }} />
           <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)' }}>RRPOKER</span>
@@ -296,19 +296,19 @@ export default function StoreOnboardingPage() {
 
         {/* Hero */}
         <div className="so-appear so-d1" style={{ textAlign: 'center', padding: '32px 0 24px', position: 'relative' }}>
-          <div style={{ position: 'absolute', top: 10, left: '50%', transform: `translate(calc(-50% + ${orb1x}px), ${orb1y}px)`, width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle,rgba(242,169,0,0.13) 0%,transparent 70%)', pointerEvents: 'none', animation: 'so-orb 6s ease-in-out 3' }} />
-          <div style={{ position: 'absolute', top: 40, left: '50%', transform: `translate(calc(-50% + ${orb2x}px), ${orb2y}px)`, width: 150, height: 150, borderRadius: '50%', background: 'radial-gradient(circle,rgba(242,169,0,0.08) 0%,transparent 70%)', pointerEvents: 'none', animation: 'so-orb 8s ease-in-out 2s 3' }} />
+          <div style={{ position: 'absolute', top: 10, left: '50%', transform: `translate(calc(-50% + ${orb1x}px), ${orb1y}px)`, width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle,rgba(240,199,1,0.13) 0%,transparent 70%)', pointerEvents: 'none', animation: 'so-orb 6s ease-in-out 3' }} />
+          <div style={{ position: 'absolute', top: 40, left: '50%', transform: `translate(calc(-50% + ${orb2x}px), ${orb2y}px)`, width: 150, height: 150, borderRadius: '50%', background: 'radial-gradient(circle,rgba(240,199,1,0.08) 0%,transparent 70%)', pointerEvents: 'none', animation: 'so-orb 8s ease-in-out 2s 3' }} />
 
-          <div className="so-badge" style={{ width: 68, height: 68, borderRadius: 22, background: 'linear-gradient(135deg,#F2A900 0%,#D4910A 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', position: 'relative', zIndex: 1 }}>
+          <div className="so-badge" style={{ width: 68, height: 68, borderRadius: 22, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', position: 'relative', zIndex: 1 }}>
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
               <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               <polyline points="9,22 9,12 15,12 15,22" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
 
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(242,169,0,0.1)', border: '1px solid rgba(242,169,0,0.25)', borderRadius: 99, padding: '4px 16px', marginBottom: 16, position: 'relative', zIndex: 1 }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#F2A900', display: 'inline-block' }} />
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#D4910A', letterSpacing: '0.16em', textTransform: 'uppercase' }}>店舗プロフィール設定</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.1)', border: '1px solid rgba(240,199,1,0.25)', borderRadius: 99, padding: '4px 16px', marginBottom: 16, position: 'relative', zIndex: 1 }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#F0C701', display: 'inline-block' }} />
+            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-ink)', letterSpacing: '0.16em', textTransform: 'uppercase' }}>店舗プロフィール設定</span>
           </div>
 
           <h1 style={{ fontSize: 23, fontWeight: 900, color: 'var(--label)', letterSpacing: '-0.5px', lineHeight: 1.3, position: 'relative', zIndex: 1 }}>
@@ -327,7 +327,7 @@ export default function StoreOnboardingPage() {
             className="so-icon-ring"
             style={{
               width: 90, height: 90, borderRadius: '50%',
-              background: previewUrl ? 'transparent' : 'rgba(242,169,0,0.1)',
+              background: previewUrl ? 'transparent' : 'rgba(240,199,1,0.1)',
               border: 'none', cursor: 'pointer', overflow: 'hidden',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               position: 'relative',
@@ -338,11 +338,11 @@ export default function StoreOnboardingPage() {
               <img src={previewUrl} alt="store icon" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : (
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-                <path d="M7 7L9 5H15L17 7H20C21.1046 7 22 7.89543 22 9V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V9C2 7.89543 2.89543 7 4 7H7Z" stroke="#F2A900" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M12 16C13.6569 16 15 14.6569 15 13C15 11.3431 13.6569 10 12 10C10.3431 10 9 11.3431 9 13C9 14.6569 10.3431 16 12 16Z" stroke="#F2A900" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M7 7L9 5H15L17 7H20C21.1046 7 22 7.89543 22 9V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V9C2 7.89543 2.89543 7 4 7H7Z" stroke="var(--accent-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M12 16C13.6569 16 15 14.6569 15 13C15 11.3431 13.6569 10 12 10C10.3431 10 9 11.3431 9 13C9 14.6569 10.3431 16 12 16Z" stroke="var(--accent-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
-            <div style={{ position: 'absolute', bottom: -3, right: -3, width: 26, height: 26, borderRadius: 10, background: 'linear-gradient(135deg,#F2A900,#D4910A)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(242,169,0,0.4)' }}>
+            <div style={{ position: 'absolute', bottom: -3, right: -3, width: 26, height: 26, borderRadius: 10, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.16)' }}>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -374,7 +374,7 @@ export default function StoreOnboardingPage() {
           </div>
 
           {/* 住所は任意 */}
-          <p style={{ fontSize: 11, color: 'var(--label2)', lineHeight: 1.6, marginBottom: 16, background: 'rgba(242,169,0,0.08)', border: '1px solid rgba(242,169,0,0.25)', borderRadius: 12, padding: '8px 16px' }}>
+          <p style={{ fontSize: 11, color: 'var(--label2)', lineHeight: 1.6, marginBottom: 16, background: 'rgba(240,199,1,0.08)', border: '1px solid rgba(240,199,1,0.25)', borderRadius: 12, padding: '8px 16px' }}>
             {t('storeOnboarding.addressOptionalNote')}
           </p>
 

@@ -286,7 +286,7 @@ function BillingContent() {
             <button
               key={p.id}
               onClick={() => setPlan(p.id)}
-              className={`text-left rounded-2xl border-2 p-6 transition-all ${plan === p.id ? "border-[#F2A900] bg-amber-50" : "border-gray-200 bg-white"}`}
+              className={`text-left rounded-2xl border-2 p-6 transition-all ${plan === p.id ? "border-[#F0C701] bg-amber-50" : "border-gray-200 bg-white"}`}
             >
               {p.badge && (
                 <span className="inline-block text-[11px] font-bold bg-blue-100 text-blue-700 rounded-full px-2 py-1 mb-4">
@@ -295,7 +295,7 @@ function BillingContent() {
               )}
               <div className="flex items-start justify-between mb-1">
                 <h3 className="font-bold text-label text-[15px]">{p.name}</h3>
-                <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-1 ${plan === p.id ? "border-[#F2A900] bg-[#F2A900]" : "border-gray-300"}`}>
+                <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-1 ${plan === p.id ? "border-[#F0C701] bg-[#F0C701]" : "border-gray-300"}`}>
                   {plan === p.id && <FiCheck size={11} color="#fff" strokeWidth={3} />}
                 </div>
               </div>
@@ -332,7 +332,7 @@ function BillingContent() {
               value={circleCode}
               onChange={e => setCircleCode(e.target.value)}
               placeholder="発行されたシリアルコードを入力"
-              className="w-full rounded-xl px-4 py-4 text-sm text-label border border-gray-200 outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/15 transition-all"
+              className="w-full rounded-xl px-4 py-4 text-sm text-label border border-gray-200 outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/15 transition-all"
             />
             <p className="text-xs text-label3 mt-2">管理者から発行されたコードを入力してください</p>
           </div>

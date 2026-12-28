@@ -533,7 +533,7 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                 onChange={e => setRenaming(r => r && { ...r, name: e.target.value })}
                 style={{ width: '100%', height: 44, marginTop: 16, borderRadius: 12, border: '1px solid var(--sep)', padding: '0 16px', fontSize: 16, color: 'var(--label)', background: '#fff', fontFamily: 'inherit', boxSizing: 'border-box' }} />
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '1px solid rgba(60,60,67,0.12)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '1px solid rgba(58,50,16,0.12)' }}>
               <button className="rr-btn is-mute is-sm" style={{ margin: 8 }} type="button" onClick={() => setRenaming(null)}>キャンセル</button>
               <button className="rr-btn is-solid is-sm" style={{ margin: 8 }} type="submit" disabled={!renaming.name.trim()}>保存</button>
             </div>
@@ -548,13 +548,13 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
         <div className="a-grabber" />
 
         {/* ヘッダー */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 16px 8px', flexShrink: 0, borderBottom: '1px solid #F2F2F7' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 16px 8px', flexShrink: 0, borderBottom: '1px solid #F6F1DE' }}>
           <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
           <span style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>Players</span>
           <button className="rr-ok"
             onClick={handleSave}
             disabled={isSaving}
-            style={{ width: 34, height: 34, borderRadius: '50%', background: isSaving ? '#E5E5EA' : 'linear-gradient(135deg,#34C759,#2DAD4D)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: isSaving ? 'default' : 'pointer', boxShadow: isSaving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1 }}
+            style={{ width: 34, height: 34, borderRadius: '50%', background: isSaving ? '#E6E0C8' : 'linear-gradient(135deg,#34C759,#2DAD4D)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: isSaving ? 'default' : 'pointer', boxShadow: isSaving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1 }}
           >{isSaving ? '…' : '✓'}</button>
         </div>
 
@@ -579,7 +579,7 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                 ]
                 return (
                   <div style={{ display: 'flex', alignItems: 'stretch', gap: 8, marginBottom: 8 }}>
-                    <div style={{ flex: 1, display: 'grid', gridTemplateColumns: `repeat(${cells.length}, 1fr)`, background: '#F2F2F7', borderRadius: 12, padding: '8px 4px' }}>
+                    <div style={{ flex: 1, display: 'grid', gridTemplateColumns: `repeat(${cells.length}, 1fr)`, background: '#F6F1DE', borderRadius: 12, padding: '8px 4px' }}>
                       {cells.map((c, i) => (
                         <div key={c.label} style={{ textAlign: 'center', borderLeft: i ? '1px solid #D1D1D6' : 'none', minWidth: 0 }}>
                           <p className="tech-label" style={{ fontSize: 9, color: 'var(--label3)' }}>{c.label}</p>
@@ -589,7 +589,7 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                       ))}
                     </div>
                     {/* Bust */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 0, background: '#F2F2F7', borderRadius: 12, padding: '0 4px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 0, background: '#F6F1DE', borderRadius: 12, padding: '0 4px' }}>
                       <StepButton kind="minus" label="バストを減らす" size={24} hit={32} disabled={localBust <= 0} onClick={() => handleTournamentBustChange(-1)} />
                       <div style={{ textAlign: 'center', minWidth: 34 }}>
                         <p className="tech-label" style={{ fontSize: 9, color: 'var(--label3)' }}>Bust</p>
@@ -624,12 +624,12 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                     const before = originalPlayers.find(p => p.id === player.id)
                     const entered = ((player.entryCount ?? 0) + (player.reentryCount ?? 0)) > 0
                     return (
-                      <div key={player.id} style={{ background: player.isTemp ? 'rgba(242,169,0,0.06)' : entered ? '#fff' : '#F2F2F7', borderRadius: 12, padding: '8px 8px 8px', boxShadow: entered || player.isTemp ? '0 1px 3px rgba(0,0,0,0.08)' : 'none', position: 'relative', minWidth: 0 }}>
+                      <div key={player.id} style={{ background: player.isTemp ? 'rgba(240,199,1,0.06)' : entered ? '#fff' : '#F6F1DE', borderRadius: 12, padding: '8px 8px 8px', boxShadow: entered || player.isTemp ? '0 1px 3px rgba(0,0,0,0.08)' : 'none', position: 'relative', minWidth: 0 }}>
                         {/* 名前の行 */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 24 }}>
                           {!player.isTemp && <PlayerAvatar src={player.iconUrl} size={20} />}
                           <span style={{ fontSize: 12, fontWeight: 700, color: entered || player.isTemp ? '#1C1C1E' : 'var(--label2)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{player.name}</span>
-                          {player.isTemp && <span className="tech-label" style={{ fontSize: 9, color: '#D4910A' }}>TEMP</span>}
+                          {player.isTemp && <span className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)' }}>TEMP</span>}
                           {player.isTemp && (
                             <button onClick={() => setTempMenuId(id => id === player.id ? null : player.id)} aria-label="仮プレイヤーの操作"
                               style={{ width: 28, height: 24, margin: '-4px -4px -4px 0', borderRadius: 8, background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--label2)' }}>
@@ -637,13 +637,13 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                             </button>
                           )}
                           {player.isTemp && tempMenuId === player.id && (
-                            <div style={{ position: 'absolute', top: 30, right: 4, zIndex: 5, background: '#fff', borderRadius: 12, boxShadow: '0 8px 24px rgba(0,0,0,0.16)', border: '1px solid #E5E5EA', overflow: 'hidden', minWidth: 132 }}>
+                            <div style={{ position: 'absolute', top: 30, right: 4, zIndex: 5, background: '#fff', borderRadius: 12, boxShadow: '0 8px 24px rgba(0,0,0,0.16)', border: '1px solid #E6E0C8', overflow: 'hidden', minWidth: 132 }}>
                               <button onClick={() => { setTempMenuId(null); renameTempPlayer(player.id) }}
                                 style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 16px', background: 'none', border: 'none', fontSize: 13, fontWeight: 600, color: '#1C1C1E', cursor: 'pointer', textAlign: 'left' }}>
                                 <FiEdit2 size={14} /> 名前を変更
                               </button>
                               <button onClick={() => { setTempMenuId(null); deleteTempPlayer(player.id) }}
-                                style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 16px', background: 'none', border: 'none', borderTop: '1px solid #F2F2F7', fontSize: 13, fontWeight: 600, color: '#C62828', cursor: 'pointer', textAlign: 'left' }}>
+                                style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 16px', background: 'none', border: 'none', borderTop: '1px solid #F6F1DE', fontSize: 13, fontWeight: 600, color: '#C62828', cursor: 'pointer', textAlign: 'left' }}>
                                 <FiTrash2 size={14} /> 削除
                               </button>
                             </div>
@@ -653,7 +653,7 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                         {/* 残高(1 行・小さく)。変わるときは → のあとに確定後の残高 */}
                         {!player.isTemp && extra && (
                           <p className="tech-num" style={{ display: 'flex', alignItems: 'baseline', gap: 4, flexWrap: 'wrap', fontSize: 10, color: 'var(--label2)', margin: '4px 0 4px', lineHeight: 1.3 }}>
-                            <span style={{ fontWeight: 700, color: '#D4910A' }}>BR</span>
+                            <span style={{ fontWeight: 700, color: 'var(--accent-ink)' }}>BR</span>
                             <span style={{ fontWeight: 700, color: '#1C1C1E' }}>{fmtChip(extra.currentBalance, chipUnit, chipUnitBefore)}</span>
                             {preview && preview.totalPurchase > 0 && <span style={{ fontWeight: 700, color: '#1E7B34' }}>+{fmtChip(preview.totalPurchase, chipUnit, chipUnitBefore)}</span>}
                             {preview && preview.netFee !== 0 && <span style={{ fontWeight: 700, color: preview.netFee > 0 ? '#1E7B34' : '#C62828' }}>{preview.netFee > 0 ? '+' : ''}{fmtChip(preview.netFee, chipUnit, chipUnitBefore)}</span>}

@@ -67,7 +67,7 @@ const numInput: React.CSSProperties = {
 }
 const menuItem: React.CSSProperties = {
   display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 48,
-  padding: '0 16px', background: 'transparent', border: 'none', borderTop: '1px solid rgba(60,60,67,0.12)',
+  padding: '0 16px', background: 'transparent', border: 'none', borderTop: '1px solid rgba(58,50,16,0.12)',
   fontSize: 14, color: 'var(--label)', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit',
 }
 
@@ -137,7 +137,7 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
           − は全部の数が 10 で割り切れるときだけ押せるので、逆のボタンで必ず元に戻る。時間・ブレイク・スタックは変えない */}
       {hasBlinds && (
         <div style={{ marginBottom: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 16px', borderRadius: 16, background: '#fff', boxShadow: '0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 16px', borderRadius: 16, background: '#F6F1DE' }}>
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--label)' }}>ブラインドの単位</p>
               <p className="tech-num" style={{ margin: '4px 0 0', fontSize: 11, color: 'var(--label2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -146,7 +146,7 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
             </div>
             <StepButton kind="minus" label="0 を 1 つ外す(10 分の 1)" disabled={!shrinkOk} onClick={() => scale(-1)} />
             <span key={shift} className="tech-num ble-pop" aria-live="polite"
-              style={{ minWidth: 64, textAlign: 'center', fontSize: 12, fontWeight: 700, color: shift === 0 ? 'var(--label2)' : '#995C00' }}>
+              style={{ minWidth: 64, textAlign: 'center', fontSize: 12, fontWeight: 700, color: shift === 0 ? 'var(--label2)' : 'var(--accent-ink)' }}>
               {shiftLabel(shift)}
             </span>
             <StepButton kind="plus" label="0 を 1 つ付ける(10 倍)" disabled={!growOk} onClick={() => scale(1)} />
@@ -171,18 +171,18 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
         <p style={{ textAlign: 'center', fontSize: 13, color: 'var(--label2)', padding: '24px 0' }}>ブラインドが設定されていません</p>
       )}
 
-      <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
+      <ol style={{ listStyle: 'none', margin: 0, padding: 0, marginBottom: 16, background: 'url(/textures/paper.webp) 0 0 / 128px 128px #fff', borderRadius: 16, overflow: 'hidden', boxShadow: '0 0 0 1px var(--hairline)' }}>
         {levels.map((lv, idx) => (
-          <li key={idx} style={{ background: lv.type === 'break' && lv.rc ? 'rgba(242,169,0,0.18)' : idx === endIdx ? 'rgba(249,179,24,0.12)' : lv.type === 'break' ? 'rgba(10,108,214,0.06)' : '#fff', borderRadius: 16, padding: 8, boxShadow: lv.type === 'break' && lv.rc ? 'inset 0 0 0 2px #D4910A' : idx === endIdx ? 'inset 0 0 0 2px #F9B318' : '0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04)' }}>
+          <li key={idx} style={{ padding: '6px 8px', borderTop: idx ? '1px solid var(--hairline)' : 'none', background: (lv.type === 'break' && lv.rc) || idx === endIdx ? 'rgba(240,199,1,0.2)' : lv.type === 'break' ? '#FCF7DD' : 'transparent' }}>
             {idx === endIdx && (
-              <p style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '0 0 8px 4px', fontSize: 11, fontWeight: 700, color: '#995C00' }}>
+              <p style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '0 0 8px 4px', fontSize: 11, fontWeight: 700, color: 'var(--accent-ink)' }}>
                 <FlagIcon size={14} /> 終了予定(ヘッズアップのアベレージが 10BB を切る)
               </p>
             )}
             <div style={{ display: 'grid', gridTemplateColumns: GRID, gap: 8, alignItems: 'center' }}>
               {lv.type === 'level' ? (
                 <>
-                  <span style={{ textAlign: 'center', fontSize: 13, fontWeight: 700, color: '#995C00', fontVariantNumeric: 'tabular-nums' }}>{levelNo(idx)}</span>
+                  <span style={{ textAlign: 'center', fontSize: 13, fontWeight: 700, color: 'var(--accent-ink)', fontVariantNumeric: 'tabular-nums' }}>{levelNo(idx)}</span>
                   {(['smallBlind', 'bigBlind', 'ante', 'duration'] as const).map(key => (
                     <input key={key} type="number" inputMode="numeric" min={0} value={lv[key] ?? ''} placeholder="—"
                       aria-label={`レベル${levelNo(idx)} ${{ smallBlind: 'SB', bigBlind: 'BB', ante: 'アンティ', duration: '分' }[key]}`}
@@ -191,15 +191,15 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
                 </>
               ) : (
                 <>
-                  <span style={{ display: 'flex', justifyContent: 'center', color: lv.rc ? '#995C00' : '#1546D9' }}><CoffeeIcon size={20} /></span>
+                  <span style={{ display: 'flex', justifyContent: 'center', color: 'var(--accent-ink)' }}><CoffeeIcon size={20} /></span>
                   {lv.rc ? (
-                    <span style={{ gridColumn: '2 / span 3', display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 800, color: '#995C00', paddingLeft: 8 }}>
+                    <span style={{ gridColumn: '2 / span 3', display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 800, color: 'var(--accent-ink)', paddingLeft: 8 }}>
                       {/* 金の面の上の文字は白(CLAUDE.md) */}
-                      <span style={{ background: '#F2A900', color: '#fff', borderRadius: 6, padding: '4px 8px', fontSize: 11, fontWeight: 800, letterSpacing: '0.06em' }}>RC</span>
+                      <span style={{ background: 'var(--fill-key)', color: '#fff', borderRadius: 6, padding: '4px 8px', fontSize: 11, fontWeight: 800, letterSpacing: '0.06em' }}>RC</span>
                       RC ブレイク
                     </span>
                   ) : (
-                    <span style={{ gridColumn: '2 / span 3', fontSize: 13, fontWeight: 600, color: '#1546D9', paddingLeft: 8 }}>ブレイク</span>
+                    <span style={{ gridColumn: '2 / span 3', fontSize: 13, fontWeight: 600, color: 'var(--accent-ink)', paddingLeft: 8 }}>ブレイク</span>
                   )}
                   <input type="number" inputMode="numeric" min={0} value={lv.duration ?? ''} placeholder="—" aria-label="ブレイクの分"
                     onChange={e => setField(idx, 'duration', e.target.value)} className="no-spin ble-input" style={numInput} />
@@ -248,10 +248,10 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
       )}
 
       <style>{`
-        .ble-input:focus { box-shadow: inset 0 0 0 2px #F9B318; background: #fff; }
+        .ble-input:focus { box-shadow: inset 0 0 0 2px #F0C701; background: #fff; }
         .ble-press { -webkit-tap-highlight-color: transparent; transition: transform 100ms ease-out, background-color 100ms ease-out; }
         .ble-press:active { transform: scale(0.97); }
-        .ble-row:active { background: rgba(60,60,67,0.06); }
+        .ble-row:active { background: rgba(58,50,16,0.06); }
         .no-spin::-webkit-inner-spin-button, .no-spin::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         .no-spin { -moz-appearance: textfield; }
       `}</style>
@@ -274,7 +274,7 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
         return (
           <div role="dialog" aria-modal="true" aria-label="行の操作" style={{ position: 'fixed', inset: 0, zIndex: 20000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '0 8px calc(8px + env(safe-area-inset-bottom, 0px))' }}>
             <div className="a-scrim" onClick={() => setMenuIdx(null)} style={{ position: 'absolute', inset: 0 }} />
-            <div className="a-sheet" style={{ position: 'relative', width: '100%', maxWidth: 420, background: 'transparent', boxShadow: 'none', borderRadius: 0 }}>
+            <div className="a-sheet is-bare" style={{ position: 'relative', width: '100%', maxWidth: 420, background: 'transparent', boxShadow: 'none', borderRadius: 0 }}>
               <div role="menu" style={{ background: '#fff', borderRadius: 16, overflow: 'hidden' }}>
                 <p style={{ fontSize: 11, color: 'var(--label2)', textAlign: 'center', margin: 0, padding: '16px 16px 8px' }}>
                   {lv.type === 'level' ? `レベル ${levelNo(idx)}` : lv.rc ? 'RC ブレイク' : 'ブレイク'}
@@ -284,11 +284,11 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
                     <span style={{ flex: 1 }}>{label}</span>{icon}
                   </button>
                 ))}
-                <button type="button" role="menuitem" onClick={() => run(() => remove(idx))} className="ble-row" style={{ ...menuItem, color: '#D70015' }}>
+                <button type="button" role="menuitem" onClick={() => run(() => remove(idx))} className="ble-row" style={{ ...menuItem, color: '#C62828' }}>
                   <span style={{ flex: 1 }}>削除</span><Trash2Icon size={20} />
                 </button>
               </div>
-              <button type="button" onClick={() => setMenuIdx(null)} className="ble-press" style={{ width: '100%', minHeight: 56, marginTop: 8, borderRadius: 16, border: 'none', background: '#fff', fontSize: 14, fontWeight: 600, color: '#1546D9', fontFamily: 'inherit', cursor: 'pointer' }}>
+              <button type="button" onClick={() => setMenuIdx(null)} className="ble-press" style={{ width: '100%', minHeight: 56, marginTop: 8, borderRadius: 16, border: 'none', background: '#fff', fontSize: 14, fontWeight: 600, color: 'var(--label)', fontFamily: 'inherit', cursor: 'pointer' }}>
                 Cancel
               </button>
             </div>
@@ -301,6 +301,6 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
 
 const addBtn: React.CSSProperties = {
   flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-  minHeight: 48, borderRadius: 999, border: 'none', background: '#fff', color: 'var(--label)',
-  boxShadow: 'inset 0 0 0 1px rgba(60,60,67,0.12)', fontSize: 14, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
+  minHeight: 48, borderRadius: 14, border: 'none', background: 'transparent', color: 'var(--label)',
+  boxShadow: 'inset 0 0 0 1px #A8A18A', fontSize: 14, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
 }

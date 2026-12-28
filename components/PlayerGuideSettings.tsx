@@ -19,7 +19,7 @@ import {
 
 export function GuideThumb({ f, size = 48 }: { f: GuideFile; size?: number }) {
   return (
-    <span style={{ width: size, height: size, borderRadius: 10, overflow: 'hidden', flexShrink: 0, background: '#F2F2F7', boxShadow: 'inset 0 0 0 1px rgba(60,60,67,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 4 }}>
+    <span style={{ width: size, height: size, borderRadius: 10, overflow: 'hidden', flexShrink: 0, background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px rgba(58,50,16,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 4 }}>
       {isPdf(f)
         ? <>
             <FileText size={Math.round(size * 0.42)} strokeWidth={2} color="#C62828" aria-hidden />
@@ -141,11 +141,11 @@ export default function PlayerGuideSettings({ storeId }: { storeId: string }) {
           onClick={() => !progress && inputRef.current?.click()}
           role="button" tabIndex={0} aria-label="プレイヤーズガイドのファイルを追加"
           onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click() }}
-          style={{ marginTop: 16, minHeight: 96, borderRadius: 14, border: `1.5px dashed ${over ? '#D4910A' : 'rgba(60,60,67,0.25)'}`, background: over ? 'rgba(242,169,0,0.08)' : 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 16, cursor: progress ? 'default' : 'pointer', textAlign: 'center' }}>
+          style={{ marginTop: 16, minHeight: 96, borderRadius: 14, border: `1.5px dashed ${over ? '#F0C701' : 'rgba(58,50,16,0.25)'}`, background: over ? 'rgba(240,199,1,0.08)' : 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 16, cursor: progress ? 'default' : 'pointer', textAlign: 'center' }}>
           {progress
             ? <span className="con-mono" style={{ fontSize: 12, color: 'var(--label2)' }}>アップロード中 {progress.pct}% · {progress.name}</span>
             : <>
-                <Upload size={20} strokeWidth={2} color="#D4910A" aria-hidden />
+                <Upload size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />
                 <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--label)' }}>ファイルを選ぶ / ここにドラッグ</span>
                 <span style={{ fontSize: 11, color: 'var(--label3)' }}>PDF・画像 / 1 つ 20MB まで / あと {GUIDE_MAX_FILES - files.length} つ</span>
               </>}

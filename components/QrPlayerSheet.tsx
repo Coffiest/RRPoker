@@ -121,7 +121,7 @@ export default function QrPlayerSheet({ player, tournaments, entriesLive, storeI
             <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
             <span style={{ flex: 1, textAlign: 'center', fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>Players</span>
             <button className="rr-ok" type="button" onClick={() => void save()} disabled={saving} aria-label="確定"
-              style={{ width: 34, height: 34, borderRadius: '50%', background: saving ? '#E5E5EA' : 'linear-gradient(135deg,#34C759,#2DAD4D)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: saving ? 'default' : 'pointer', boxShadow: saving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1, flexShrink: 0 }}>{saving ? '…' : '✓'}</button>
+              style={{ width: 34, height: 34, borderRadius: '50%', background: saving ? '#E6E0C8' : 'linear-gradient(135deg,#34C759,#2DAD4D)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: saving ? 'default' : 'pointer', boxShadow: saving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1, flexShrink: 0 }}>{saving ? '…' : '✓'}</button>
           </div>
         )}>
         {player && (
@@ -133,7 +133,7 @@ export default function QrPlayerSheet({ player, tournaments, entriesLive, storeI
                 <p style={{ fontSize: 13, fontWeight: 700, color: '#1C1C1E', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{player.loading ? '読み込み中' : player.name || '名前未設定'}</p>
                 <p className="tech-num" style={{ display: 'flex', alignItems: 'baseline', gap: 4, flexWrap: 'wrap', fontSize: 10, color: 'var(--label2)' }}>
                   <span className="tech-label" style={{ fontSize: 9, color: player.inStore ? '#1E7B34' : 'var(--label2)' }}>{player.loading ? 'LOADING' : player.inStore ? 'IN STORE' : 'NOT CHECKED IN'}</span>
-                  <span style={{ fontWeight: 700, color: '#D4910A' }}>BR</span>
+                  <span style={{ fontWeight: 700, color: 'var(--accent-ink)' }}>BR</span>
                   <span style={{ fontWeight: 700, color: '#1C1C1E' }}>{fmt(player.balance, chipUnit, chipUnitBefore)}</span>
                   {purchase > 0 && <span style={{ fontWeight: 700, color: '#1E7B34' }}>+{fmt(purchase, chipUnit, chipUnitBefore)}</span>}
                   {delta - purchase !== 0 && <span style={{ fontWeight: 700, color: delta - purchase > 0 ? '#1E7B34' : '#C62828' }}>{delta - purchase > 0 ? '+' : ''}{fmt(delta - purchase, chipUnit, chipUnitBefore)}</span>}

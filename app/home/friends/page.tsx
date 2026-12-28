@@ -260,7 +260,7 @@ export default function FriendsPage() {
             type="button"
             onClick={searchPlayers}
             disabled={isSearching}
-            className="h-12 w-12 rounded-2xl bg-[#F2A900] flex items-center justify-center text-label disabled:opacity-60"
+            className="h-12 w-12 rounded-2xl fill-key flex items-center justify-center disabled:opacity-60"
           >
             <FiSearch className="text-[16px]" />
           </button>
@@ -304,7 +304,7 @@ export default function FriendsPage() {
                 type="button"
                 onClick={() => sendFriendRequest(selectedPlayer)}
                 disabled={loading}
-                className="mt-6 w-full h-[52px] rounded-[24px] bg-[#F2A900] text-[15px] font-semibold text-label disabled:opacity-60"
+                className="mt-6 w-full h-[52px] rounded-[24px] fill-key text-[15px] font-semibold disabled:opacity-60"
               >
                 フォローする
               </button>

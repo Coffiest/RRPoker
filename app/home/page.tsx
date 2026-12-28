@@ -127,7 +127,7 @@ function GraphShelf({
     const noData = points.length < 2
     if (noData) {
       return (
-        <div key={page.key} className="flex h-[260px] flex-shrink-0 flex-col rounded-3xl border border-gray-100 bg-white p-4 shadow-sm" style={{ flex: "0 0 88%", scrollSnapAlign: "start" }}>
+        <div key={page.key} className="flex h-[260px] flex-shrink-0 flex-col a-card p-4" style={{ flex: "0 0 88%", scrollSnapAlign: "start" }}>
           <p className="text-[13px] font-semibold text-label">{page.label}</p>
           <div className="flex flex-1 items-center justify-center">
             <p className="rr-empty term-comment text-center text-[12px] text-label3">この期間のデータがありません</p>
@@ -151,7 +151,7 @@ function GraphShelf({
     const zeroY = PT + ((maxV - 0) / range) * (H - PT - PB)
 
     return (
-      <div key={page.key} className="flex h-[260px] flex-shrink-0 flex-col rounded-3xl border border-gray-100 bg-white p-4 shadow-sm" style={{ flex: "0 0 88%", scrollSnapAlign: "start" }}>
+      <div key={page.key} className="flex h-[260px] flex-shrink-0 flex-col a-card p-4" style={{ flex: "0 0 88%", scrollSnapAlign: "start" }}>
         {/* ヘッダー：種別ラベル + 最終値（ヒーロー数値） */}
         <div className="flex items-end justify-between">
           <p className="text-[13px] font-semibold text-label2">{page.label}</p>
@@ -194,13 +194,13 @@ function GraphShelf({
         </div>
 
         {/* 関連情報：件数・最高値・最安値 */}
-        <div className="mt-2 grid grid-cols-3 gap-2">
+        <div className="k-stats mt-2 pt-2" style={{ borderTop: "1px solid var(--hairline)" }}>
           {[
             { label: "件数", value: `${points.length - 1}回` },
             { label: "最高", value: peak.toLocaleString() },
             { label: "最安", value: trough.toLocaleString() },
           ].map(s => (
-            <div key={s.label} className="rounded-lg bg-gray-50 py-2 text-center">
+            <div key={s.label} className="text-center">
               <p className="text-[8px] font-semibold text-label3">{s.label}</p>
               <p className="text-[11px] font-bold text-label">{s.value}</p>
             </div>
@@ -213,15 +213,15 @@ function GraphShelf({
   return (
     <div data-tutorial="chip-graph">
       {/* セクションタイトル：カード化せず、ページの背景に直接置く */}
-      <div className="flex items-center justify-between mb-2">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2">
         <div className="flex items-center gap-2">
-          <FiBarChart2 className="text-[15px] text-[#F2A900]" />
+          <FiBarChart2 className="text-[15px] text-[var(--accent-ink)]" />
           <p className="text-[15px] font-bold text-label">{sectionTitle}</p>
         </div>
         <div className="flex gap-1">
           {(["7", "1m", "all"] as const).map(tab => (
             <button key={tab} type="button" onClick={() => { onPeriodChange(tab); closeTooltip() }}
-              className={`px-2 py-1 rounded-full text-[11px] font-semibold transition-all ${periodTab === tab ? "bg-[#F2A900] text-label" : "bg-gray-100 text-label2"}`}>
+              className={`hit min-h-[36px] whitespace-nowrap rounded-full px-3 text-[11px] font-semibold ${periodTab === tab ? "fill-key" : "text-label2"}`}>
               {tab === "7" ? "直近7回" : tab === "1m" ? "1ヶ月" : "全期間"}
             </button>
           ))}
@@ -1435,7 +1435,7 @@ const medalClass = (rank: number) => {
         }
         @keyframes deltaGlow {
           0%,100% { box-shadow: none; }
-          30%  { box-shadow: 0 0 0 3px rgba(242,169,0,0.35); }
+          30%  { box-shadow: 0 0 0 3px rgba(240,199,1,0.35); }
         }
         @keyframes countFlip {
           0%   { transform:translateY(6px); opacity:0; }
@@ -1452,12 +1452,8 @@ const medalClass = (rank: number) => {
         .delta-glow { animation: deltaGlow 2s ease-in-out 2; }
         .count-flip { animation: countFlip 0.28s cubic-bezier(0.22,1,0.36,1) both; }
         @keyframes pulseGlow {
-          0%,100% { box-shadow:0 0 0 0 rgba(242,169,0,0.3); }
-          50%      { box-shadow:0 0 0 8px rgba(242,169,0,0); }
-        }
-        @keyframes shimmer {
-          0%   { background-position:-200% center; }
-          100% { background-position: 200% center; }
+          0%,100% { box-shadow:0 0 0 0 rgba(240,199,1,0.3); }
+          50%      { box-shadow:0 0 0 8px rgba(240,199,1,0); }
         }
         @keyframes spin { to { transform:rotate(360deg); } }
         @keyframes sheetUp {
@@ -1483,29 +1479,29 @@ const medalClass = (rank: number) => {
         /* ── カード共通 ── */
         .profile-card {
           background: linear-gradient(145deg,#fff 0%,#fefefe 100%);
-          box-shadow: 0 2px 8px rgba(242,169,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+          box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
         }
         /* .section-card は globals.css へ移した(店舗側でも同じ面を使うため) */
 
         /* ── ストアバッジ ── */
         .store-badge {
-          background: linear-gradient(145deg,rgba(242,169,0,0.08) 0%,rgba(242,169,0,0.03) 100%);
-          border: 1.5px solid rgba(242,169,0,0.2);
+          background: linear-gradient(145deg,rgba(240,199,1,0.08) 0%,rgba(240,199,1,0.03) 100%);
+          border: 1.5px solid rgba(240,199,1,0.2);
         }
 
         /* ── RR ── */
         .rr-board {
           position:relative;
-          background: linear-gradient(145deg,#FFFBF5 0%,#FFF8ED 100%);
-          border: 1px solid rgba(242,169,0,0.15);
+          background: linear-gradient(145deg,#FCF7DD 0%,#FCF7DD 100%);
+          border: 1px solid rgba(240,199,1,0.15);
           border-radius: 28px;
           padding: 24px;
-          box-shadow: 0 2px 8px rgba(242,169,0,0.08), 0 12px 32px rgba(242,169,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9);
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9);
         }
         .rr-rate-card {
-          background: linear-gradient(135deg,#F2A900 0%,#D4910A 100%);
+          background: var(--fill-key);
           border-radius: 20px; padding:24px;
-          box-shadow: 0 4px 16px rgba(242,169,0,0.3), 0 1px 3px rgba(0,0,0,0.1);
+          box-shadow: 0 4px 16px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.1);
           position:relative; overflow:hidden;
         }
         .rr-rate-card::before {
@@ -1518,134 +1514,38 @@ const medalClass = (rank: number) => {
         }
         .rr-ranking-item {
           background:rgba(255,255,255,0.85); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-          border:1px solid rgba(242,169,0,0.1); border-radius:16px; padding:16px 16px;
-          box-shadow:0 1px 3px rgba(242,169,0,0.08),inset 0 1px 0 rgba(255,255,255,1);
+          border:1px solid rgba(240,199,1,0.1); border-radius:16px; padding:16px 16px;
+          box-shadow:0 1px 3px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,1);
           transition:all 0.2s cubic-bezier(0.4,0,0.2,1);
         }
-        .rr-ranking-item:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(242,169,0,0.15),inset 0 1px 0 rgba(255,255,255,1); border-color:rgba(242,169,0,0.2); }
+        .rr-ranking-item:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.15),inset 0 1px 0 rgba(255,255,255,1); border-color:rgba(240,199,1,0.2); }
         .rr-my-entry {
-          background:linear-gradient(135deg,#FFFBF5 0%,#FFF4E0 100%);
-          border:1.5px solid rgba(242,169,0,0.3); border-radius:16px; padding:16px 16px;
-          box-shadow:0 2px 8px rgba(242,169,0,0.12),inset 0 1px 0 rgba(255,255,255,0.9);
+          background:linear-gradient(135deg,#FCF7DD 0%,#FCF3C4 100%);
+          border:1.5px solid rgba(240,199,1,0.3); border-radius:16px; padding:16px 16px;
+          box-shadow:0 2px 8px rgba(0,0,0,0.12),inset 0 1px 0 rgba(255,255,255,0.9);
         }
 
         /* ── メダル ── */
-        .medal-gold   { background:linear-gradient(135deg,#FFD700 0%,#FFA500 100%); box-shadow:0 2px 8px rgba(255,215,0,0.5),inset 0 1px 0 rgba(255,255,255,0.6); }
-        .medal-silver { background:linear-gradient(135deg,#E8E8E8 0%,#C0C0C0 100%); box-shadow:0 2px 8px rgba(192,192,192,0.4),inset 0 1px 0 rgba(255,255,255,0.7); }
-        .medal-bronze { background:linear-gradient(135deg,#F4A460 0%,#CD7F32 100%); box-shadow:0 2px 8px rgba(205,127,50,0.4),inset 0 1px 0 rgba(255,255,255,0.4); }
+        .medal-gold   { background:var(--fill-key); color:#fff !important; }
+        .medal-silver { background:#fff; box-shadow:inset 0 0 0 1.5px var(--label); color:var(--label) !important; }
+        .medal-bronze { background:#fff; box-shadow:inset 0 0 0 1px #8C8772; color:var(--label) !important; }
 
         /* ── バンクカード ── */
-        @keyframes cardEntrance {
-          from { opacity:0; transform:translateY(22px) scale(0.93); filter:blur(3px); }
-          to   { opacity:1; transform:translateY(0)    scale(1);    filter:blur(0); }
-        }
-        @keyframes breatheGold {
-          0%,100% { opacity:0.55; transform:translate(-50%,-52%) scale(1); }
-          50%      { opacity:1;   transform:translate(-50%,-52%) scale(1.18); }
-        }
-        @keyframes goldDotPulse {
-          0%,100% { box-shadow:0 0 0 0 rgba(242,169,0,0); }
-          50%      { box-shadow:0 0 0 4px rgba(242,169,0,0.25); }
-        }
-        .bank-card {
-          perspective:1600px;
-          animation:cardEntrance 0.65s cubic-bezier(0.22,1,0.36,1) both;
-        }
-        .bank-card-inner {
-          position:relative; height:256px;
-          transform-style:preserve-3d; -webkit-transform-style:preserve-3d;
-          transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);
-          will-change:transform;
-        }
-        .bank-card.is-flipped .bank-card-inner { transform:rotateY(180deg); }
-        .bank-card.is-flipped .bank-card-front { pointer-events:none; }
-        .bank-card:not(.is-flipped) .bank-card-back { pointer-events:none; }
-        .bank-card-face {
-          position:absolute; inset:0;
-          backface-visibility:hidden; -webkit-backface-visibility:hidden;
-          border-radius:28px; overflow:hidden;
-          transform:rotateY(0deg) translateZ(1px);
-        }
-        .bank-card-front {
-          background:#09090B;
-          box-shadow:
-            0 0 0 1px rgba(255,255,255,0.07),
-            0 36px 72px rgba(0,0,0,0.72),
-            0 8px 24px rgba(242,169,0,0.04);
-        }
-        .bank-card-front::before {
-          content:""; position:absolute; inset:0; pointer-events:none;
-          background-image:
-            radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
-            radial-gradient(rgba(255,255,255,0.02)  1px, transparent 1px);
-          background-size:22px 22px, 11px 11px;
-          background-position:0 0, 5.5px 5.5px;
-        }
-        .bank-card-front::after {
-          display:none; /* カード上端の線は禁止(CLAUDE.md・オーナー確定) */ content:""; position:absolute; top:0; left:0; right:0; height:2px;
-          background:linear-gradient(90deg,transparent 0%,#E09000 15%,#F2A900 40%,#FFD060 50%,#F2A900 60%,#E09000 85%,transparent 100%);
-        }
-        .bank-card-glow {
-          position:absolute; top:50%; left:50%;
-          width:64%; padding-top:40%;
-          background:radial-gradient(ellipse at center,rgba(242,169,0,0.2) 0%,rgba(242,169,0,0.06) 45%,transparent 70%);
-          transform:translate(-50%,-52%);
-          animation:breatheGold 3.6s ease-in-out infinite;
-          pointer-events:none;
-        }
-        .bank-card-back {
-          background:#0C0D12;
-          box-shadow:
-            0 0 0 1px rgba(255,255,255,0.06),
-            0 36px 72px rgba(0,0,0,0.68);
-          transform:rotateY(180deg) translateZ(1px);
-        }
-        .bank-card-back::before {
-          content:""; position:absolute; inset:0; pointer-events:none;
-          background-image:radial-gradient(rgba(255,255,255,0.035) 1px,transparent 1px);
-          background-size:22px 22px;
-        }
-        .bank-card-back::after {
-          display:none; /* カード上端の線は禁止(CLAUDE.md・オーナー確定) */ content:""; position:absolute; top:0; left:0; right:0; height:2px;
-          background:linear-gradient(90deg,transparent 0%,rgba(80,140,255,0.7) 20%,rgba(140,190,255,0.9) 50%,rgba(80,140,255,0.7) 80%,transparent 100%);
-          opacity:0.75;
-        }
-        .bank-gold-dot { animation:goldDotPulse 3s ease-in-out infinite; }
-        .bank-card-history { max-height:172px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
-        .bank-card-history::-webkit-scrollbar { display:none; }
 
         /* ── ティッカー ── */
         .ticker { font-variant-numeric:tabular-nums; letter-spacing:0.02em; }
 
         /* ── モーダル ── */
-        .glass-card { background:rgba(255,255,255,0.7); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
         .a-scrim { background:rgba(0,0,0,0.3); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
 
         /* ── 追加ユーティリティ ── */
-        .divider-gold { height:1px; background:linear-gradient(90deg,transparent,rgba(242,169,0,0.2),transparent); }
-        .stat-chip {
-          background:#fff; border:1px solid rgba(242,169,0,0.18);
-          border-radius:16px; padding:16px 16px;
-          box-shadow:0 1px 4px rgba(242,169,0,0.06);
-        }
+        .divider-gold { height:1px; background:linear-gradient(90deg,transparent,rgba(240,199,1,0.2),transparent); }
         /* .gold-btn / .outline-gold-btn は globals.css へ移した */
         .section-label {
           font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:var(--label3);
         }
         /* 入店中の緑の点。以前は影(box-shadow)をずっと動かして毎コマ描き直していたので止めた(電池対策・2026-11-16) */
         .pulse-dot { }
-        .shimmer-num {
-          background:linear-gradient(90deg,#D4910A 0%,#F2A900 40%,#ffe577 55%,#F2A900 70%,#D4910A 100%);
-          background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-          animation:shimmer 2.4s linear infinite;
-        }
-        .checkin-banner {
-          background:linear-gradient(135deg,#1f1b16 0%,#3b2f22 100%);
-          border-radius:20px; padding:16px 16px;
-          box-shadow:0 4px 18px rgba(0,0,0,0.15);
-        }
-        .net-positive { color:#10b981; }
-        .net-negative { color:#ef4444; }
         .net-neutral  { color:#6b7280; }
 
         /* ── チップグラフ ── */
@@ -1660,7 +1560,7 @@ const medalClass = (rank: number) => {
         }
 
         /* ── カレンダー ── */
-        .cal-day-dot { width:5px; height:5px; border-radius:50%; background:#F2A900; margin: 0 auto; }
+        .cal-day-dot { width:5px; height:5px; border-radius:50%; background:#F0C701; margin: 0 auto; }
 
         /* ── スタンプ ── */
         @keyframes stampPress {
@@ -1690,14 +1590,14 @@ const medalClass = (rank: number) => {
       {/* ヘッダー（変更なし） */}
       <HomeHeader homePath="/home" myPagePath="/home/mypage" showNotifications menuItems={getCommonMenuItems(router, 'user')} />
 
-      <div className={`pc-wide pc-dash mx-auto max-w-sm px-4 space-y-6 ${currentStoreId && currentStore ? "pd-checked" : ""}`}>
+      <div className={`pc-wide pc-dash page-w gutter mx-auto space-y-6 ${currentStoreId && currentStore ? "pd-checked" : ""}`}>
 
         {/* ════ 入店中(オーナー指定: ホームの最上段、偏差値カードの上) ════
              上下のカードと重ならないよう、自分の上下に余白を持つ */}
         {currentStoreId && currentStore && (
           <div className="pd-full" style={{ marginTop: 24, marginBottom: 0, position: 'relative', zIndex: 1 }}>
           {/* 入店中の店舗カード。下にプレイヤーズガイド(店舗が ON のとき。components/PlayerGuideStrip.tsx) */}
-          <div className="rounded-2xl bg-white px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_20px_-12px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04]">
+          <div className="section-card" style={{ padding: 16 }}>
           <div className="flex items-center gap-4">
             <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full bg-gray-100">
               {currentStore.iconUrl
@@ -1715,22 +1615,13 @@ const medalClass = (rank: number) => {
             {(currentStore.snsInstagram || currentStore.snsX || currentStore.snsWeb) && (
               <div className="flex flex-shrink-0 items-center gap-2">
                 {currentStore.snsInstagram && (
-                  <a href={currentStore.snsInstagram} target="_blank" rel="noopener noreferrer"
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#f09433] via-[#e6683c] to-[#bc1888] text-white shadow-sm transition-transform active:scale-90">
-                    <FaInstagram size={16} />
-                  </a>
+                  <a href={currentStore.snsInstagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="k-ico"><span><FaInstagram size={16} /></span></a>
                 )}
                 {currentStore.snsX && (
-                  <a href={currentStore.snsX} target="_blank" rel="noopener noreferrer"
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-900 text-white shadow-sm transition-transform active:scale-90">
-                    <FaXTwitter size={15} />
-                  </a>
+                  <a href={currentStore.snsX} target="_blank" rel="noopener noreferrer" aria-label="X" className="k-ico"><span><FaXTwitter size={15} /></span></a>
                 )}
                 {currentStore.snsWeb && (
-                  <a href={currentStore.snsWeb} target="_blank" rel="noopener noreferrer"
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-500 text-white shadow-sm transition-transform active:scale-90">
-                    <FiGlobe size={15} />
-                  </a>
+                  <a href={currentStore.snsWeb} target="_blank" rel="noopener noreferrer" aria-label="Webサイト" className="k-ico"><span><FiGlobe size={15} /></span></a>
                 )}
               </div>
             )}
@@ -1742,49 +1633,41 @@ const medalClass = (rank: number) => {
 
         {/* ════ 統合カード（常時表示） ════ */}
         <div className={`pd-full mt-6 section-card home-boot${showStatsDelta ? ' delta-glow' : ''}`} style={{ padding: 0, overflow: 'hidden', ['--tech-reveal-delay' as string]: '0.02s' } as React.CSSProperties}>
-          {/* 計器盤。金一色の面をやめ、黒地に金の数値だけを光らせる。
-              いちばん見たい数字(偏差値)だけが明るく、他はすべて沈む。 */}
-          {/* 面の色は元のテーマ(金)のまま。変えたのは意匠だけ:
-              方眼と基板のドットを薄く重ね、端末のタイトル行を足している。 */}
-          <div data-tutorial="rr-card-hero" style={{ background: 'linear-gradient(135deg,#F2A900 0%,#C97D00 100%)', padding: '16px 24px 24px', position: 'relative', overflow: 'hidden' }}>
-            {/* 金の面に、方眼と基板のドットを黒で薄く敷く(色は足さない) */}
-            <div className="tech-grid" style={{ position: 'absolute', inset: 0, opacity: 0.14, pointerEvents: 'none' }} />
-            <div className="tech-dots" style={{ position: 'absolute', inset: 0, opacity: 0.10, pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', top: -40, right: -30, width: 160, height: 160, borderRadius: '50%', background: 'radial-gradient(circle,rgba(255,255,255,0.18) 0%,transparent 70%)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', bottom: -20, left: -20, width: 100, height: 100, borderRadius: '50%', background: 'radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 70%)', pointerEvents: 'none' }} />
+          {/* 計器盤。黄色い波紋の面(.tx-ripple-yellow)に白い文字。黄色はオーナー確定なので変えない */}
+          <div data-tutorial="rr-card-hero" className="on-yellow tx-ripple-yellow" style={{ padding: '16px clamp(16px, 5vw, 24px) 24px', position: 'relative', overflow: 'hidden' }}>
 
             {/* 端末のタイトル行 */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, position: 'relative', zIndex: 1 }}>
-              <span className="tech-label" style={{ fontSize: 9, color: 'rgba(255,255,255,0.62)', letterSpacing: '0.20em' }}>RATING / TOURNAMENT</span>
+              <span className="tech-label" style={{ fontSize: 9, color: 'var(--label2)', letterSpacing: '0.20em' }}>RATING / TOURNAMENT</span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span className="tech-status-dot" style={{ background: '#fff', boxShadow: '0 0 0 0 rgba(255,255,255,0.55)' }} />
-                <span className="tech-label" style={{ fontSize: 9, color: 'rgba(255,255,255,0.62)' }}>{currentStoreId ? 'ONLINE' : 'IDLE'}</span>
+                <span className="tech-status-dot" style={{ background: '#fff' }} />
+                <span className="tech-label" style={{ fontSize: 9, color: 'var(--label2)' }}>{currentStoreId ? 'ONLINE' : 'IDLE'}</span>
               </span>
             </div>
 
             {/* アイデンティティ行 + ? */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, position: 'relative', zIndex: 1 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                 <div style={{ position: 'relative', flexShrink: 0 }}>
-                  <div style={{ width: 30, height: 30, borderRadius: '50%', overflow: 'hidden', border: `1.5px solid ${currentStoreId ? 'rgba(52,199,89,0.85)' : 'rgba(255,255,255,0.55)'}`, background: 'rgba(255,255,255,0.18)' }}>
+                  <div style={{ width: 36, height: 36, borderRadius: '50%', overflow: 'hidden', border: `1.5px solid ${currentStoreId ? 'rgba(52,199,89,0.85)' : 'rgba(255,255,255,0.55)'}`, background: 'rgba(255,255,255,0.18)' }}>
                     {profile.iconUrl
                       ? <img src={profile.iconUrl} alt={profile.name ?? ''} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      : <PlayerAvatar size={27} radius={0} />
+                      : <PlayerAvatar size={33} radius={0} />
                     }
                   </div>
                   {currentStoreId && (
-                    <div className="pulse-dot" style={{ position: 'absolute', bottom: -1, right: -1, width: 9, height: 9, borderRadius: '50%', background: '#34C759', border: '1.5px solid #C97D00' }} />
+                    <div className="pulse-dot" style={{ position: 'absolute', bottom: -1, right: -1, width: 9, height: 9, borderRadius: '50%', background: '#34C759', border: '1.5px solid #fff' }} />
                   )}
                 </div>
-                <div>
-                  <p style={{ fontFamily: 'var(--stack-mono)', fontSize: 13.5, fontWeight: 600, color: '#fff', lineHeight: 1.2, letterSpacing: '0.02em' }}>{profile.name || ''}</p>
+                <div style={{ minWidth: 0 }}>
+                  <p className="truncate" style={{ fontFamily: 'var(--stack-mono)', fontSize: 14, fontWeight: 600, color: '#fff', lineHeight: 1.3 }}>{profile.name || ''}</p>
                   {currentStoreId && currentStore ? (
                     <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 4 }}>
-                      <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#34C759', flexShrink: 0 }} />
-                      <p className="tech-label" style={{ fontSize: 9, color: 'rgba(255,255,255,0.88)', letterSpacing: '0.10em' }}>{currentStore.name}</p>
+                      <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#fff', flexShrink: 0 }} />
+                      <p className="tech-label truncate" style={{ fontSize: 9, color: 'var(--label2)', letterSpacing: '0.08em' }}>{currentStore.name}</p>
                     </div>
                   ) : (
-                    <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 9.5, color: 'rgba(255,255,255,0.55)', marginTop: 4 }}>not checked in</p>
+                    <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 9.5, color: 'var(--label3)', marginTop: 4 }}>not checked in</p>
                   )}
                 </div>
               </div>
@@ -1801,24 +1684,20 @@ const medalClass = (rank: number) => {
             </div>
 
             {/* ラベル */}
-            <p className="term-prompt-arrow" style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', color: 'rgba(255,255,255,0.72)', marginBottom: 8, position: 'relative', zIndex: 1 }}>トナメ偏差値</p>
+            <p className="term-prompt-arrow" style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', color: 'var(--label2)', marginBottom: 8, position: 'relative', zIndex: 1 }}>トナメ偏差値</p>
 
             {/* メイン数値 */}
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, position: 'relative', zIndex: 1 }}>
               {tournamentStats.plays === 0 ? (
                 <div>
-                  <p className="tech-num tech-caret" style={{ fontSize: 34, fontWeight: 800, color: 'rgba(255,255,255,0.78)', lineHeight: 1, letterSpacing: '-0.5px' }}>集計中</p>
-                  <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 10, color: 'rgba(255,255,255,0.58)', marginTop: 8, lineHeight: 1.6, maxWidth: 240 }}>
+                  <p className="tech-num tech-caret" style={{ fontSize: 34, fontWeight: 800, color: '#fff', lineHeight: 1, letterSpacing: '-0.5px' }}>集計中</p>
+                  <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 10, color: 'var(--label3)', marginTop: 8, lineHeight: 1.6, maxWidth: 240 }}>
                     {t('tourneyStat.pendingNote')}
                   </p>
                 </div>
               ) : (
-                <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 8 }}>
-                  <p className="tech-num" style={{
-                    fontSize: 54, fontWeight: 800, lineHeight: 1, letterSpacing: '-1px',
-                    color: '#fff',
-                    textShadow: '0 2px 18px rgba(0,0,0,0.18)',
-                  }}>
+                <div style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: 12 }}>
+                  <p className="k-hero-num" style={{ color: "#fff" }}>
                     {(animRrRating ?? displayRrRating).toFixed(2)}
                   </p>
                   {showStatsDelta && statsDelta && Math.abs(statsDelta.rrRating) > 0.001 && (
@@ -1827,11 +1706,9 @@ const medalClass = (rank: number) => {
                     </span>
                   )}
                   {rrMyEntry && (
-                    <div style={{ marginBottom: 8, background: 'rgba(0,0,0,0.20)', border: '1px solid rgba(255,255,255,0.22)', borderRadius: 8, padding: '4px 8px' }}>
-                      <p className="tech-num" style={{ fontSize: 11.5, fontWeight: 700, color: '#fff' }}>
-                        <span className="tech-label" style={{ fontSize: 9, opacity: 0.6, marginRight: 4 }}>RANK</span>{rrMyEntry.rank}
-                      </p>
-                    </div>
+                    <p className="tech-num" style={{ marginBottom: 4, fontSize: 14, fontWeight: 700, color: '#fff', whiteSpace: 'nowrap' }}>
+                      <span className="tech-label" style={{ fontSize: 9, color: 'var(--label3)', marginRight: 8 }}>RANK</span>{rrMyEntry.rank}
+                    </p>
                   )}
                 </div>
               )}
@@ -1839,20 +1716,19 @@ const medalClass = (rank: number) => {
           </div>
 
           {/* スタッツグリッド */}
-          <div data-tutorial="stats-grid" style={{ padding: '16px 16px' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 8 }}>
+          <div data-tutorial="stats-grid" style={{ padding: '20px clamp(16px, 5vw, 24px) 16px' }}>
+            <div className="k-stats" style={{ ['--n' as string]: 2, marginBottom: 16 } as React.CSSProperties}>
               {[
-                { label: 'トナメ参加数', value: `${tournamentStats.plays}回`, deltaVal: null },
-                { label: 'コスト合計', value: `${tournamentStats.totalCost}pt`, deltaVal: showStatsDelta && statsDelta ? statsDelta.totalCost : null, deltaFmt: (v: number) => Number.isInteger(v) ? `${v >= 0 ? '+' : ''}${v}` : `${v >= 0 ? '+' : ''}${v.toFixed(1)}` },
-                { label: 'リターン', value: `${tournamentStats.totalReward.toFixed(2)}pt`, deltaVal: showStatsDelta && statsDelta ? statsDelta.totalReward : null, deltaFmt: (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+                { label: 'インマネ率', value: `${tournamentStats.itmRate}%`, deltaVal: showStatsDelta && statsDelta ? statsDelta.itmRate : null, deltaFmt: (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` },
+                { label: 'ROI', value: tournamentStats.roi === '集計中' ? '—' : `${tournamentStats.roi}%`, deltaVal: showStatsDelta && statsDelta ? statsDelta.roi : null, deltaFmt: (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` },
               ].map((s, i) => (
                 <div
                   key={i}
                   className="tech-reveal"
-                  style={{ background: '#F2F2F7', borderRadius: 12, padding: '8px 4px', textAlign: 'center', position: 'relative', ['--tech-reveal-delay' as string]: `${0.06 + i * 0.05}s` } as React.CSSProperties}
+                  style={{ ['--tech-reveal-delay' as string]: `${0.21 + i * 0.05}s` } as React.CSSProperties}
                 >
-                  <p className="tech-label tech-label-bracket" style={{ fontSize: 8.5, color: 'var(--label3)', marginBottom: 4, letterSpacing: '0.12em' }}>{s.label}</p>
-                  <p className="tech-num" style={{ fontSize: 13, fontWeight: 700, color: '#1C1C1E', lineHeight: 1 }}>{s.value}</p>
+                  <p className="k-stat-l">{s.label}</p>
+                  <p className="k-stat-v is-lg">{s.value}</p>
                   {s.deltaVal !== null && s.deltaFmt && Math.abs(s.deltaVal) > 0.001 && (
                     <span className="delta-badge" style={{ fontSize: 10, fontWeight: 800, color: '#fff', background: s.deltaVal >= 0 ? '#16A34A' : '#DC2626', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
                       {s.deltaFmt(s.deltaVal)}
@@ -1861,18 +1737,19 @@ const medalClass = (rank: number) => {
                 </div>
               ))}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 16 }}>
+            <div className="k-stats" style={{ ['--n' as string]: 3, marginBottom: 20 } as React.CSSProperties}>
               {[
-                { label: 'インマネ率', value: `${tournamentStats.itmRate}%`, deltaVal: showStatsDelta && statsDelta ? statsDelta.itmRate : null, deltaFmt: (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` },
-                { label: 'ROI', value: tournamentStats.roi === '集計中' ? '—' : `${tournamentStats.roi}%`, deltaVal: showStatsDelta && statsDelta ? statsDelta.roi : null, deltaFmt: (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` },
+                { label: 'トナメ参加数', value: `${tournamentStats.plays}回`, deltaVal: null },
+                { label: 'コスト合計', value: `${tournamentStats.totalCost}pt`, deltaVal: showStatsDelta && statsDelta ? statsDelta.totalCost : null, deltaFmt: (v: number) => Number.isInteger(v) ? `${v >= 0 ? '+' : ''}${v}` : `${v >= 0 ? '+' : ''}${v.toFixed(1)}` },
+                { label: 'リターン', value: `${tournamentStats.totalReward.toFixed(2)}pt`, deltaVal: showStatsDelta && statsDelta ? statsDelta.totalReward : null, deltaFmt: (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
               ].map((s, i) => (
                 <div
                   key={i}
                   className="tech-reveal"
-                  style={{ background: 'linear-gradient(135deg,#FFF8ED,#FFFBF5)', border: '1px solid rgba(242,169,0,0.2)', borderRadius: 12, padding: '8px 4px', textAlign: 'center', position: 'relative', ['--tech-reveal-delay' as string]: `${0.21 + i * 0.05}s` } as React.CSSProperties}
+                  style={{ ['--tech-reveal-delay' as string]: `${0.06 + i * 0.05}s` } as React.CSSProperties}
                 >
-                  <p className="tech-label tech-label-bracket" style={{ fontSize: 8.5, color: 'rgba(212,145,10,0.6)', marginBottom: 4, letterSpacing: '0.12em' }}>{s.label}</p>
-                  <p className="tech-num" style={{ fontSize: 16, fontWeight: 800, color: '#D4910A', lineHeight: 1 }}>{s.value}</p>
+                  <p className="k-stat-l">{s.label}</p>
+                  <p className="k-stat-v">{s.value}</p>
                   {s.deltaVal !== null && s.deltaFmt && Math.abs(s.deltaVal) > 0.001 && (
                     <span className="delta-badge" style={{ fontSize: 10, fontWeight: 800, color: '#fff', background: s.deltaVal >= 0 ? '#16A34A' : '#DC2626', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
                       {s.deltaFmt(s.deltaVal)}
@@ -1891,14 +1768,14 @@ const medalClass = (rank: number) => {
             </LineButton>
 
             {/* ── Tournament History（コンパクト埋め込み） ── */}
-            <div data-tutorial="tournament-history" style={{ borderTop: '1px solid rgba(0,0,0,0.06)', marginTop: 16, marginLeft: -16, marginRight: -16 }}>
+            <div data-tutorial="tournament-history" style={{ borderTop: '1px solid var(--hairline)', marginTop: 16, marginLeft: 'calc(clamp(16px, 5vw, 24px) * -1)', marginRight: 'calc(clamp(16px, 5vw, 24px) * -1)' }}>
               {/* ヘッダー行 */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 16px 8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <FiAward size={14} style={{ color: '#F2A900' }} />
+                  <FiAward size={14} style={{ color: 'var(--accent-ink)' }} />
                   <p className="tech-label" style={{ fontSize: 11, color: '#1C1C1E', letterSpacing: '0.16em' }}>TOURNAMENT HISTORY</p>
                 </div>
-                <button type="button" onClick={() => router.push("/home/tournaments")} style={{ fontSize: 12, fontWeight: 600, color: '#F2A900', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', padding: 0 }}>もっと見る</button>
+                <button type="button" onClick={() => router.push("/home/tournaments")} style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent-ink)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', padding: 0 }} className="hit">もっと見る</button>
               </div>
 
               {tnChartData.length === 0 ? (
@@ -1926,7 +1803,7 @@ const medalClass = (rank: number) => {
                         {n > 1 && (
                           <polyline
                             points={tnChartData.map((d, i) => `${PL + i * STEP},${yOf(d.pnl)}`).join(' ')}
-                            fill="none" stroke="#F2A900" strokeWidth={1.5} strokeLinejoin="round"
+                            fill="none" stroke="#16150F" strokeWidth={1.5} strokeLinejoin="round"
                           />
                         )}
                         {tnChartData.map((d, i) => {
@@ -1959,7 +1836,7 @@ const medalClass = (rank: number) => {
                               {d.rank !== '-' && (
                                 <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle" fill="#fff" fontSize={5} fontWeight={700}>{d.rank}</text>
                               )}
-                              <text x={cx} y={svgH - 4} textAnchor="middle" fill="rgba(60,60,67,0.40)" fontSize={8} fontWeight={500}>{dateStr}</text>
+                              <text x={cx} y={svgH - 4} textAnchor="middle" fill="rgba(58,50,16,0.40)" fontSize={8} fontWeight={500}>{dateStr}</text>
                             </g>
                           )
                         })}
@@ -1986,7 +1863,7 @@ const medalClass = (rank: number) => {
             {/* 外枠の縦の間隔(space-y-6)は、以前クラス名の直後に ${ が続いて Tailwind に拾われず、カード同士がくっついていた。
                  クラス名の後ろに空白を入れて効くようにした(2026-11-10)。退店ボタン等の 24px はそのまま */}
             {checkoutAllowed && <button data-tutorial="checkout-btn" type="button" onClick={() => setIsLeaveConfirmOpen(true)} style={{ marginTop: 24 }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-red-200 bg-white py-4 text-[14px] font-medium text-red-500 transition-all hover:bg-red-50 active:scale-[0.98]"
+              className="rr-btn is-danger is-block"
             >
               <FiLogOut className="text-[15px]" />退店する
             </button>}
@@ -1994,10 +1871,8 @@ const medalClass = (rank: number) => {
             {/* バンクロールカード(オーナー指定・2026-11-05)。
                  以前は裏返し(3D)のために固定の高さ・濃い影・光の反射を持ち、上下のカードに食い込んでいた。
                  黒い端末の面はそのまま、影・反射・裏返しをやめて平らにし、履歴はカードの中で下に開く。 */}
-            <div data-tutorial="balance-card" style={{ position: 'relative', marginTop: 24, borderRadius: 24, background: '#0B0B0D', overflow: 'hidden', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
-              {/* ドットマトリクス。基板・計器のテクスチャ */}
-              <div className="tech-dots" aria-hidden style={{ position: 'absolute', inset: 0, opacity: 0.18, pointerEvents: 'none' }} />
-              <div style={{ position: 'relative', padding: '16px 24px 24px' }}>
+            <div data-tutorial="balance-card" className="on-ink tx-obsidian" style={{ position: 'relative', marginTop: 24, borderRadius: 20, overflow: 'hidden' }}>
+              <div style={{ position: 'relative', padding: '16px clamp(16px, 5vw, 24px) 24px' }}>
 
                 {/* 端末のタイトルバー */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
@@ -2005,57 +1880,57 @@ const medalClass = (rank: number) => {
                     <svg width="38" height="8" viewBox="0 0 38 8" aria-hidden="true" style={{ flexShrink: 0 }}>
                       <circle cx="4" cy="4" r="4" fill="rgba(255,255,255,0.16)" />
                       <circle cx="17" cy="4" r="4" fill="rgba(255,255,255,0.16)" />
-                      <circle cx="30" cy="4" r="4" fill="#F2A900" />
+                      <circle cx="30" cy="4" r="4" fill="var(--accent-ink)" />
                     </svg>
-                    <p className="tech-label" style={{ fontSize: 9, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.18em', whiteSpace: 'nowrap' }}>BANKROLL.SH</p>
+                    <p className="tech-label" style={{ fontSize: 9, color: 'var(--label2)', letterSpacing: '0.18em', whiteSpace: 'nowrap' }}>BANKROLL.SH</p>
                   </div>
                   <button type="button" onClick={() => { setIsHistoryFlipped(v => !v); setHistoryLimit(10) }} aria-expanded={isHistoryFlipped}
-                    style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 36, padding: '0 16px', borderRadius: 8, background: isHistoryFlipped ? 'rgba(242,169,0,0.16)' : 'rgba(255,255,255,0.06)', border: `1px solid ${isHistoryFlipped ? 'rgba(242,169,0,0.45)' : 'rgba(255,255,255,0.14)'}`, cursor: 'pointer', fontFamily: 'inherit' }}>
-                    <FiClock style={{ fontSize: 11, color: isHistoryFlipped ? '#F2A900' : 'rgba(255,255,255,0.75)' }} />
-                    <span className="tech-label" style={{ fontSize: 9, color: isHistoryFlipped ? '#F2A900' : 'rgba(255,255,255,0.75)' }}>LOG</span>
-                    <FiChevronDown style={{ fontSize: 12, color: isHistoryFlipped ? '#F2A900' : 'rgba(255,255,255,0.75)', transform: isHistoryFlipped ? 'rotate(180deg)' : 'none', transition: 'transform 160ms ease-out' }} />
+                    style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, padding: '0 16px', borderRadius: 10, background: isHistoryFlipped ? 'rgba(240,199,1,0.16)' : 'rgba(255,255,255,0.06)', border: `1px solid ${isHistoryFlipped ? 'rgba(240,199,1,0.45)' : 'rgba(255,255,255,0.14)'}`, cursor: 'pointer', fontFamily: 'inherit' }}>
+                    <FiClock style={{ fontSize: 11, color: isHistoryFlipped ? 'var(--accent-ink)' : 'rgba(255,255,255,0.75)' }} />
+                    <span className="tech-label" style={{ fontSize: 9, color: isHistoryFlipped ? 'var(--accent-ink)' : 'rgba(255,255,255,0.75)' }}>LOG</span>
+                    <FiChevronDown style={{ fontSize: 12, color: isHistoryFlipped ? 'var(--accent-ink)' : 'rgba(255,255,255,0.75)', transform: isHistoryFlipped ? 'rotate(180deg)' : 'none', transition: 'transform 160ms ease-out' }} />
                   </button>
                 </div>
 
                 {/* 打ち込んだ命令。どの店の残高かをそのまま見せる */}
-                <p style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, color: 'rgba(255,255,255,0.6)', marginTop: 16, display: 'flex', gap: 8, minWidth: 0 }}>
-                  <span style={{ color: '#F2A900', flexShrink: 0 }}>$</span>
+                <p style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, color: 'var(--label2)', marginTop: 16, display: 'flex', gap: 8, minWidth: 0 }}>
+                  <span style={{ color: 'var(--accent-ink)', flexShrink: 0 }}>$</span>
                   <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>balance --store {currentStore.name}</span>
                 </p>
 
                 {/* 残高(タップで chips ⇄ bb) */}
                 <button type="button" onClick={() => setShowBB(v => !v)} aria-label="チップ数と bb の表示を切り替える"
                   style={{ display: 'block', width: '100%', textAlign: 'left', marginTop: 16, padding: 0, border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>
-                  <span style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, color: 'rgba(255,255,255,0.6)', display: 'flex', gap: 8 }}>
+                  <span style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, color: 'var(--label2)', display: 'flex', gap: 8 }}>
                     <span>&gt;</span><span>{showBB && blindBb ? 'bb' : 'chips'}</span>
                   </span>
-                  <span className="tech-num" style={{ display: 'block', marginTop: 4, fontSize: 44, fontWeight: 800, color: '#fff', lineHeight: 1.05, letterSpacing: '-1px' }}>
+                  <span className="tech-num" style={{ display: 'block', marginTop: 4, fontSize: 'clamp(30px, 11.5vw, 46px)', fontWeight: 700, color: '#FCF7DD', lineHeight: 1.05, letterSpacing: '-0.05em', overflowWrap: 'anywhere' }}>
                     <span key={balance} className="ticker-animate">{formatChipValue(displayBalance)}</span>
                   </span>
                 </button>
                 {displayNetGain !== 0 && (
                   <p className="tech-num" style={{ marginTop: 8, fontSize: 13, fontWeight: 700, color: displayNetGain > 0 ? '#34C759' : '#FF6B6B', display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span className="tech-label" style={{ fontSize: 9, color: 'rgba(255,255,255,0.6)' }}>NET</span>
+                    <span className="tech-label" style={{ fontSize: 9, color: 'var(--label2)' }}>NET</span>
                     <span key={netGain} className="ticker-animate">{formatSignedChipValue(displayNetGain)}</span>
                   </p>
                 )}
                 <p style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 16, minWidth: 0 }}>
                   {typeof currentStore.ringBlindSb === "number" && typeof currentStore.ringBlindBb === "number" && (
-                    <span className="tech-num" style={{ fontSize: 10, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.06em' }}>
+                    <span className="tech-num" style={{ fontSize: 10, color: 'var(--label2)', letterSpacing: '0.06em' }}>
                       <span className="tech-label" style={{ fontSize: 9, marginRight: 4 }}>RATE</span>{currentStore.ringBlindSb}/{currentStore.ringBlindBb}
                     </span>
                   )}
-                  <span className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 9, color: 'rgba(255,255,255,0.55)' }}>tap to switch bb</span>
+                  <span className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 9, color: 'var(--label2)' }}>tap to switch bb</span>
                 </p>
 
                 {/* 履歴(LOG を押すとカードの中で下に開く。新しい順に 10 件ずつ) */}
                 {isHistoryFlipped && (
                   <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px dashed rgba(255,255,255,0.18)' }}>
-                    <p style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, color: 'rgba(255,255,255,0.6)', display: 'flex', gap: 8, marginBottom: 8 }}>
-                      <span style={{ color: '#F2A900' }}>$</span><span>log --limit {historyLimit}</span>
+                    <p style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, color: 'var(--label2)', display: 'flex', gap: 8, marginBottom: 8 }}>
+                      <span style={{ color: 'var(--accent-ink)' }}>$</span><span>log --limit {historyLimit}</span>
                     </p>
                     {sortedTransactionItems.length === 0 ? (
-                      <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 12, color: 'rgba(255,255,255,0.6)', padding: '8px 0' }}>履歴がありません</p>
+                      <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 12, color: 'var(--label2)', padding: '8px 0' }}>履歴がありません</p>
                     ) : (
                       <>
                         <div>
@@ -2067,7 +1942,7 @@ const medalClass = (rank: number) => {
                               <div key={item.id} style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 48, padding: '8px 0', borderTop: i ? '1px solid rgba(255,255,255,0.08)' : 'none' }}>
                                 <span style={{ flex: 1, minWidth: 0 }}>
                                   <span style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.9)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{getHistoryLabel(item.type, item.comment)}</span>
-                                  <span className="tech-num" style={{ display: 'block', fontSize: 10, color: 'rgba(255,255,255,0.55)', marginTop: 4 }}>{formatDateTime(item.createdAt)}</span>
+                                  <span className="tech-num" style={{ display: 'block', fontSize: 10, color: 'var(--label2)', marginTop: 4 }}>{formatDateTime(item.createdAt)}</span>
                                 </span>
                                 <span className="tech-num" style={{ fontSize: 13, fontWeight: 700, color: isPlus ? '#34C759' : isMinus ? '#FF6B6B' : 'rgba(255,255,255,0.85)', flexShrink: 0 }}>{amtStr}</span>
                               </div>
@@ -2120,28 +1995,18 @@ const medalClass = (rank: number) => {
                 </div>
                 {(rankingTab === 'all' ? ranking : monthlyRanking).length > 3 && (
                   <button type="button" onClick={() => setIsDetailedRankingModalOpen(true)}
-                    className="rounded-full bg-[#F2A900]/10 px-4 py-2 text-[12px] font-semibold text-[#F2A900]">もっと見る</button>
+                    className="min-h-[44px] shrink-0 px-1 text-[13px] font-semibold text-[var(--accent-ink)]">もっと見る</button>
                 )}
               </div>
 
               {/* タブ */}
-              <div style={{ display: 'flex', gap: 8, marginBottom: (rankingTab === 'monthly' || rankingTab === 'yearly') ? 10 : 14, background: '#F2F2F7', borderRadius: 12, padding: 4 }}>
+              <div className="rr-seg" role="tablist" style={{ marginBottom: 16 }}>
                 {([
                   { key: 'all', label: '全期間' },
                   { key: 'monthly', label: '月別' },
                   { key: 'yearly', label: '年別' },
                 ] as const).map(tab => (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setRankingTab(tab.key)}
-                    style={{
-                      flex: 1, height: 32, borderRadius: 9, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 700, fontFamily: 'inherit', transition: 'all .15s',
-                      background: rankingTab === tab.key ? '#fff' : 'transparent',
-                      color: rankingTab === tab.key ? '#D4910A' : 'var(--label3)',
-                      boxShadow: rankingTab === tab.key ? '0 1px 4px rgba(0,0,0,0.1)' : 'none',
-                    }}
-                  >
+                  <button key={tab.key} type="button" role="tab" aria-selected={rankingTab === tab.key} onClick={() => setRankingTab(tab.key)}>
                     {tab.label}
                   </button>
                 ))}
@@ -2163,7 +2028,7 @@ const medalClass = (rank: number) => {
                           return next
                         })
                       }}
-                      className={`rounded-full px-2 py-1 text-[11px] font-semibold transition-all ${rankingMultiSelectMode ? "bg-[#F2A900] text-label" : "bg-[#F2A900]/10 text-[#F2A900]"}`}
+                      className={`rounded-full px-2 py-1 text-[11px] font-semibold transition-all ${rankingMultiSelectMode ? "fill-key" : "bg-[#F0C701]/10 text-[var(--accent-ink)]"}`}
                     >
                       {rankingMultiSelectMode ? "完了" : "複数月を選択"}
                     </button>
@@ -2197,13 +2062,13 @@ const medalClass = (rank: number) => {
                           style={{
                             flexShrink: 0, minWidth: 56, padding: '8px 4px', borderRadius: 12, border: 'none', cursor: 'pointer',
                             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
-                            background: selected ? 'linear-gradient(135deg,#F2A900,#C97D00)' : '#F2F2F7',
-                            boxShadow: selected ? '0 3px 10px rgba(242,169,0,0.35)' : 'none',
+                            background: selected ? 'var(--fill-key)' : 'transparent',
+                            boxShadow: selected ? 'none' : 'inset 0 0 0 1px var(--hairline)',
                             transition: 'all 0.18s cubic-bezier(0.22,1,0.36,1)',
                           }}
                         >
                           <span style={{ fontSize: 9, fontWeight: 700, color: selected ? 'rgba(255,255,255,0.8)' : 'var(--label3)' }}>{m.year}</span>
-                          <span style={{ fontSize: 13, fontWeight: 800, color: selected ? '#fff' : '#1C1C1E' }}>{m.label}</span>
+                          <span style={{ fontSize: 13, fontWeight: 800, color: selected ? '#fff' : 'var(--label)' }}>{m.label}</span>
                         </button>
                       )
                     })}
@@ -2217,7 +2082,7 @@ const medalClass = (rank: number) => {
                       }}
                       style={{
                         flexShrink: 0, minWidth: 44, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4,
-                        padding: '8px 4px', borderRadius: 12, border: '1.5px dashed #D1C9BD', cursor: 'pointer', background: 'transparent',
+                        padding: '8px 4px', borderRadius: 12, border: '1.5px dashed #CFC8AC', cursor: 'pointer', background: 'transparent',
                       }}
                     >
                       <span style={{ fontSize: 14, color: 'var(--label3)', lineHeight: 1 }}>›</span>
@@ -2246,12 +2111,12 @@ const medalClass = (rank: number) => {
                         style={{
                           flexShrink: 0, minWidth: 64, padding: '8px 4px', borderRadius: 12, border: 'none', cursor: 'pointer',
                           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
-                          background: selected ? 'linear-gradient(135deg,#F2A900,#C97D00)' : '#F2F2F7',
-                          boxShadow: selected ? '0 3px 10px rgba(242,169,0,0.35)' : 'none',
+                          background: selected ? 'var(--fill-key)' : 'transparent',
+                          boxShadow: selected ? 'none' : 'inset 0 0 0 1px var(--hairline)',
                           transition: 'all 0.18s cubic-bezier(0.22,1,0.36,1)',
                         }}
                       >
-                        <span style={{ fontSize: 13, fontWeight: 800, color: selected ? '#fff' : '#1C1C1E' }}>{yr.label}</span>
+                        <span style={{ fontSize: 13, fontWeight: 800, color: selected ? '#fff' : 'var(--label)' }}>{yr.label}</span>
                       </button>
                     )
                   })}
@@ -2265,7 +2130,7 @@ const medalClass = (rank: number) => {
                     }}
                     style={{
                       flexShrink: 0, minWidth: 44, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4,
-                      padding: '8px 4px', borderRadius: 12, border: '1.5px dashed #D1C9BD', cursor: 'pointer', background: 'transparent',
+                      padding: '8px 4px', borderRadius: 12, border: '1.5px dashed #CFC8AC', cursor: 'pointer', background: 'transparent',
                     }}
                   >
                     <span style={{ fontSize: 14, color: 'var(--label3)', lineHeight: 1 }}>›</span>
@@ -2279,11 +2144,9 @@ const medalClass = (rank: number) => {
                 const myRank = rankingTab === 'all' ? userRank : monthlyUserRank
                 if (!myRank) return null
                 return (
-                  <div className="mb-4 rounded-2xl p-4 flex items-center justify-between" style={{ background: 'linear-gradient(135deg,#FFF8ED,#FFFBF5)', border: '1.5px solid rgba(242,169,0,0.25)' }}>
+                  <div className="mb-2 flex items-center justify-between gap-2" style={{ borderRadius: 12, padding: '12px 16px', background: '#FCF7DD', boxShadow: 'inset 0 0 0 1.5px #F0C701' }}>
                     <div className="flex items-center gap-2">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F2A900]/15">
-                        <FiUser className="text-[13px] text-[#D4910A]" />
-                      </div>
+                      <FiUser size={16} style={{ color: "var(--label)", flexShrink: 0 }} />
                       <div>
                         <p className="text-[11px] text-label2">あなたの順位</p>
                         <p className="text-[14px] font-bold text-label">{myRank.rank}位</p>
@@ -2297,7 +2160,7 @@ const medalClass = (rank: number) => {
               })()}
 
               {/* リスト */}
-              <div className="space-y-2">
+              <div className="k-rows">
                 {(() => {
                   const loading = rankingTab === 'all' ? rankingLoading : monthlyRankingLoading
                   const list = rankingTab === 'all' ? ranking : monthlyRanking
@@ -2311,14 +2174,14 @@ const medalClass = (rank: number) => {
                   )
                   if (list.length === 0) return <p className="rr-empty term-comment text-center text-[13px] text-label3 py-4">データがありません</p>
                   return list.slice(0, 5).map((player, index) => (
-                    <div key={player.id} className="flex items-center justify-between rounded-2xl bg-gray-50 px-4 py-2 hover:bg-gray-100 transition-colors">
-                      <div className="flex items-center gap-4">
-                        <div className={`flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-bold ${index === 0 ? "medal-gold text-white" : index === 1 ? "medal-silver text-label" : index === 2 ? "medal-bronze text-white" : "bg-white border border-gray-200 text-label2"}`}>
+                    <div key={player.id} className="k-row" style={{ justifyContent: "space-between" }}>
+                      <div className="flex min-w-0 items-center gap-2">
+                        <div className={`k-rank ${index < 3 ? `is-${index + 1}` : ""}`}>
                           {index + 1}
                         </div>
-                        <span className="text-[13px] font-medium text-label">{player.name || "プレイヤー"}</span>
+                        <span className="truncate text-[14px] font-medium text-label">{player.name || "プレイヤー"}</span>
                       </div>
-                      <span className={`text-[13px] font-bold ${player.netGain >= 0 ? "net-positive" : "net-negative"}`}>{formatSignedChipValue(player.netGain)}</span>
+                      <span className={`tech-num shrink-0 text-[13px] font-bold ${player.netGain >= 0 ? "net-positive" : "net-negative"}`}>{formatSignedChipValue(player.netGain)}</span>
                     </div>
                   ))
                 })()}
@@ -2349,7 +2212,7 @@ const medalClass = (rank: number) => {
                       <button key={storeId} type="button" onClick={() => store && setSelectedStore(store)}
                         className={`flex-shrink-0 flex flex-col items-center gap-2 group`}
                       >
-                        <div className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 bg-white shadow-sm transition-all active:scale-95 ${isFav ? "border-[#F2A900]" : "border-gray-200"}`}>
+                        <div className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 bg-white shadow-sm transition-all active:scale-95 ${isFav ? "border-[#F0C701]" : "border-gray-200"}`}>
                           {store?.iconUrl ? <img src={store.iconUrl} alt={store.name} className="h-12 w-12 rounded-full object-cover" /> : <span className="text-[12px] text-label3">店</span>}
                         </div>
                         <span className="text-[10px] text-label2 max-w-[56px] truncate">{store?.name ?? ""}</span>
@@ -2366,41 +2229,21 @@ const medalClass = (rank: number) => {
             <div data-tutorial="schedule-section" className="section-card a-rise" style={{ padding: 0, overflow: 'hidden' }}>
                 {/* ── セクションヘッダー */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '16px 16px 16px' }}>
-                  <FiCalendar color="#F2A900" size={15} />
+                  <FiCalendar color="var(--accent-ink)" size={15} />
                   <p style={{ fontSize: 13, fontWeight: 700, color: '#1C1C1E' }}>Events</p>
                 </div>
 
-                {/* ── 日付タブ（スクロール可） */}
-                <div
-                  ref={scheduleTabScrollRef}
-                  style={{ display: 'flex', gap: 8, padding: '0 16px 16px', overflowX: 'auto', scrollbarWidth: 'none' }}
-                >
+                {/* ── 日付の帯(横にスクロール) */}
+                <div ref={scheduleTabScrollRef} className="k-days" style={{ padding: '0 8px 8px', borderBottom: '1px solid var(--hairline)' }}>
                   {scheduleDays.map(({ ds, day, dow, isSun, isSat }) => {
                     const entries = scheduleEntries[ds] ?? []
                     const selected = calScheduleTab === ds
-                    const dowColor = selected ? 'rgba(255,255,255,0.8)' : isSun ? '#8B2A2A' : isSat ? '#2A4A7A' : 'var(--label3)'
-                    const numColor = selected ? '#fff' : isSun ? '#8B2A2A' : isSat ? '#2A4A7A' : '#1C1C1E'
+                    const tint = isSun ? '#8B2A2A' : isSat ? '#2A4A7A' : undefined
                     return (
-                      <button
-                        key={ds}
-                        type="button"
-                        onClick={() => setCalScheduleTab(ds)}
-                        style={{
-                          flexShrink: 0, flexBasis: 'calc((100% - 6px * 4) / 5)',
-                          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
-                          padding: '8px 0 8px', borderRadius: 14, border: 'none', cursor: 'pointer',
-                          background: selected ? 'linear-gradient(135deg,#F2A900,#C97D00)' : '#F2F2F7',
-                          boxShadow: selected ? '0 3px 10px rgba(242,169,0,0.35)' : 'none',
-                          transition: 'all 0.18s cubic-bezier(0.22,1,0.36,1)',
-                        }}
-                      >
-                        <span style={{ fontSize: 9, fontWeight: 700, color: dowColor, letterSpacing: '0.04em' }}>{dow}</span>
-                        <span style={{ fontSize: 20, fontWeight: 800, color: numColor, lineHeight: 1.1 }}>{day}</span>
-                        <div style={{ height: 5, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          {entries.length > 0 && (
-                            <div style={{ width: 5, height: 5, borderRadius: '50%', background: selected ? 'rgba(255,255,255,0.6)' : '#F2A900' }} />
-                          )}
-                        </div>
+                      <button key={ds} type="button" aria-pressed={selected} onClick={() => setCalScheduleTab(ds)} className={`k-day${selected ? ' is-on' : ''}`}>
+                        <span className="k-day-w" style={{ color: tint }}>{dow}</span>
+                        <span className="k-day-n" style={{ color: selected ? undefined : tint }}>{day}</span>
+                        <span style={{ height: 5 }}>{entries.length > 0 && <span className="k-day-dot" style={{ display: 'block' }} />}</span>
                       </button>
                     )
                   })}
@@ -2408,6 +2251,7 @@ const medalClass = (rank: number) => {
                   {/* もっと見るボタン */}
                   <button
                     type="button"
+                    className="k-day"
                     onClick={() => {
                       setScheduleDaysCount(c => c + 7)
                       setTimeout(() => {
@@ -2415,82 +2259,58 @@ const medalClass = (rank: number) => {
                           scheduleTabScrollRef.current.scrollLeft = scheduleTabScrollRef.current.scrollWidth
                       }, 50)
                     }}
-                    style={{
-                      flexShrink: 0, flexBasis: 'calc((100% - 6px * 4) / 5)',
-                      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4,
-                      padding: '8px 0 8px', borderRadius: 14, border: '1.5px dashed #D1C9BD', cursor: 'pointer',
-                      background: 'transparent',
-                    }}
                   >
-                    <span style={{ fontSize: 16, color: 'var(--label3)', lineHeight: 1 }}>›</span>
-                    <span style={{ fontSize: 9, fontWeight: 700, color: 'var(--label3)', letterSpacing: '0.02em' }}>もっと見る</span>
+                    <span className="k-day-w" style={{ whiteSpace: 'nowrap' }}>もっと見る</span>
+                    <span className="k-day-n"><FiChevronRight size={18} /></span>
                   </button>
                 </div>
 
-                {/* ── 区切り */}
-                <div style={{ height: '0.5px', background: 'rgba(60,60,67,0.1)', margin: '0 16px' }} />
-
                 {/* ── トーナメントカードリスト */}
-                <div style={{ padding: '16px 16px 16px', minHeight: 100 }}>
+                <div style={{ padding: '4px 16px 8px', minHeight: 100 }}>
                   {(scheduleEntries[calScheduleTab] ?? []).length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '24px 0 16px' }}>
                       <p className="rr-empty term-comment" style={{ fontSize: 13, color: 'var(--label3)', fontWeight: 500 }}>この日のトーナメント情報はありません</p>
                     </div>
                   ) : (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div className="k-rows">
                       {(scheduleEntries[calScheduleTab] ?? []).map((entry: any, idx: number) => (
                         <button
                           key={idx}
                           type="button"
                           onClick={() => setCalDetailTournament({ date: calScheduleTab, entries: [entry] })}
-                          style={{ width: '100%', textAlign: 'left', background: '#fff', borderRadius: 16, border: '0.5px solid rgba(60,60,67,0.1)', boxShadow: '0 1px 6px rgba(0,0,0,0.05)', padding: 0, overflow: 'hidden', cursor: 'pointer', display: 'block' }}
+                          className="k-row" style={{ display: 'block', padding: '12px 0' }}
                         >
                           {/* チラシ(店舗がトナメ作成で入れた画像)。入店前でも一覧で見られるように(オーナー指定) */}
                           {entry.flyerUrl && (
                             // eslint-disable-next-line @next/next/no-img-element -- data URL / 外部 URL のチラシ
                             <img src={entry.flyerUrl} alt={`${entry.name || 'トーナメント'}のチラシ`} loading="lazy"
-                              style={{ display: 'block', width: '100%', maxHeight: 220, objectFit: 'cover', background: '#F2F2F7' }} />
+                              style={{ display: 'block', width: '100%', maxHeight: 220, objectFit: 'cover', background: '#F6F1DE', borderRadius: 12, marginBottom: 12 }} />
                           )}
-                          <div style={{ display: 'flex', alignItems: 'stretch', gap: 0 }}>
-                            {/* ゴールドサイドバー */}
-                            <div style={{ width: 4, background: 'linear-gradient(180deg,#F2A900,#C97D00)', flexShrink: 0, borderRadius: '0 0 0 0' }} />
-
-                            {/* コンテンツ */}
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '16px 16px', flex: 1 }}>
-                              {/* 店舗アイコン */}
-                              <div style={{ width: 44, height: 44, borderRadius: '50%', overflow: 'hidden', background: '#F2F2F7', flexShrink: 0, border: '2px solid rgba(242,169,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                {entry.storeIconUrl
-                                  ? <img src={entry.storeIconUrl} alt={entry.storeName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                  : <Store size={18} strokeWidth={2} color="#6E6E73" aria-hidden />
-                                }
+                          {/* 時刻表の形: 左に開始時刻、右に大会 */}
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+                            <span className="tech-num" style={{ width: 52, flexShrink: 0, fontSize: 17, fontWeight: 700, lineHeight: 1.25, letterSpacing: '-0.04em', color: 'var(--label)' }}>
+                              {entry.startTime ? formatDateTime(entry.startTime) : '--:--'}
+                            </span>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                                <p className="line-clamp-2" style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, lineHeight: 1.4, color: 'var(--label)' }}>{entry.name || 'トーナメント'}</p>
+                                {entry.repeatWeekly && <span className="k-chip" style={{ marginTop: 2 }}>毎週</span>}
                               </div>
-
-                              {/* テキスト */}
-                              <div style={{ flex: 1, minWidth: 0 }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                                  <p style={{ fontSize: 14, fontWeight: 700, color: '#1C1C1E', letterSpacing: '-0.2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>
-                                    {entry.name || 'トーナメント'}
-                                  </p>
-                                  {entry.repeatWeekly && (
-                                    <span style={{ fontSize: 9, fontWeight: 800, color: '#D4910A', background: 'rgba(242,169,0,0.12)', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', flexShrink: 0 }}>毎週</span>
-                                  )}
-                                </div>
-                                <p style={{ fontSize: 11, color: 'var(--label3)', fontWeight: 500 }}>{entry.storeName}</p>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
-                                  {entry.startTime && (
-                                    <span style={{ fontSize: 11, fontWeight: 600, color: '#3C3C43', display: 'inline-flex', alignItems: 'center', gap: 4 }}><Clock size={11} strokeWidth={2} color="currentColor" aria-hidden />{formatDateTime(entry.startTime)}</span>
-                                  )}
-                                  {entry.entryFee != null && (
-                                    <span style={{ fontSize: 12, fontWeight: 800, color: '#D4910A' }}>{fmtChip(Number(entry.entryFee))}</span>
-                                  )}
-                                </div>
-                                {/* 開始・RC・終了を 1 行に横並び(components/ClockRow.tsx)。RC 後は再計算した終了 */}
-                                {entry.clocks && <ClockRow clocks={entry.clocks} fontSize={10.5} style={{ marginTop: 4 }} />}
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4, minWidth: 0 }}>
+                                <span style={{ width: 20, height: 20, borderRadius: '50%', overflow: 'hidden', background: '#F6F1DE', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                  {entry.storeIconUrl
+                                    ? <img src={entry.storeIconUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                    : <Store size={12} strokeWidth={2} color="var(--label3)" aria-hidden />}
+                                </span>
+                                <span className="truncate" style={{ fontSize: 12, color: 'var(--label2)' }}>{entry.storeName}</span>
                               </div>
-
-                              {/* 矢印 */}
-                              <FiChevronRight size={16} color="var(--label3)" style={{ flexShrink: 0 }} />
+                              {/* 開始・RC・終了を 1 行に横並び(components/ClockRow.tsx)。RC 後は再計算した終了 */}
+                              {entry.clocks && <ClockRow clocks={entry.clocks} fontSize={11} style={{ marginTop: 6 }} />}
                             </div>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+                              {entry.entryFee != null && <span className="tech-num" style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)' }}>{fmtChip(Number(entry.entryFee))}</span>}
+                              <FiChevronRight size={16} color="var(--label3)" />
+                            </span>
                           </div>
                         </button>
                       ))}
@@ -2506,21 +2326,21 @@ const medalClass = (rank: number) => {
              見た目は Poker ART の濃い緑の面と青緑の差し色に寄せ、書体と角丸は RRPoker に合わせる */}
         <a href="https://web-pearl-chi-34.vercel.app/" target="_blank" rel="noopener noreferrer" className="pd-full"
           aria-label="Poker ART を開く(別のタブ)"
-          style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 72, padding: '16px 24px', marginTop: 24, borderRadius: 24, textDecoration: 'none',
-            background: 'linear-gradient(135deg,#0B1F1E 0%,#0E2A28 100%)', border: '1px solid rgba(38,194,163,0.45)', boxShadow: '0 10px 30px rgba(0,0,0,0.14)' }}>
+          style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 72, padding: '16px 24px', marginTop: 24, borderRadius: 20, textDecoration: 'none',
+            background: 'linear-gradient(135deg,#0B1F1E 0%,#0E2A28 100%)', border: '1px solid rgba(38,194,163,0.45)' }}>
           <span style={{ flex: 1, minWidth: 0 }}>
             <span className="tech-label" style={{ display: 'block', fontSize: 9, color: '#26C2A3', letterSpacing: '0.18em' }}>PLAY</span>
             <span style={{ display: 'block', fontFamily: 'var(--stack-mono)', fontSize: 18, fontWeight: 700, color: '#FFFFFF', marginTop: 4 }}>
               Poker <span style={{ color: '#26C2A3' }}>ART</span>
             </span>
-            <span style={{ display: 'block', fontSize: 11, color: '#E5E5EA' /* contrast-ok: 濃い緑の面の上 */, marginTop: 4, lineHeight: 1.5 }}>純粋なトナメの実力を競う競技ポーカー</span>
+            <span style={{ display: 'block', fontSize: 11, color: '#E6E0C8' /* contrast-ok: 濃い緑の面の上 */, marginTop: 4, lineHeight: 1.5 }}>純粋なトナメの実力を競う競技ポーカー</span>
           </span>
           <ExternalLink size={20} strokeWidth={2} color="#26C2A3" aria-hidden style={{ flexShrink: 0 }} />
         </a>
 
         {/* フッター（バージョン・製作者情報） */}
         <footer className="pd-full" style={{ padding: '24px 0 8px', textAlign: 'center' }}>
-          <div style={{ height: 1, background: 'rgba(60,60,67,0.1)', marginBottom: 16 }} />
+          <div style={{ height: 1, background: 'rgba(58,50,16,0.1)', marginBottom: 16 }} />
           <p style={{ fontSize: 10, color: 'var(--label3)', marginBottom: 4 }}>ver 1.11.0</p>
           <p style={{ fontSize: 10, color: 'var(--label3)', marginBottom: 4 }}>RRPoker by Runner Runner</p>
           <p style={{ fontSize: 10, color: 'var(--label3)' }}>製作者 : なおゆき</p>
@@ -2539,7 +2359,7 @@ const medalClass = (rank: number) => {
               style={{ height: 50, borderRadius: 14, border: 'none', background: '#FF3B30', color: '#fff', fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
             >退店する</button>
             <button type="button" onClick={() => setIsLeaveConfirmOpen(false)}
-              style={{ height: 46, borderRadius: 14, border: 'none', background: '#F2F2F7', color: '#1C1C1E', fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
+              style={{ height: 46, borderRadius: 14, border: 'none', background: '#F6F1DE', color: '#1C1C1E', fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
             >キャンセル</button>
           </div>
         }
@@ -2573,7 +2393,7 @@ const medalClass = (rank: number) => {
                     <p style={{ fontSize: 10, color: 'var(--label3)', marginTop: 4 }}>{d.item.storeName ?? ''}</p>
                   </div>
                   {d.rank !== '-' && (
-                    <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg,#F2A900,#D4910A)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       <span style={{ fontSize: 11, fontWeight: 800, color: '#fff' }}>{d.rank}位</span>
                     </div>
                   )}
@@ -2599,15 +2419,15 @@ const medalClass = (rank: number) => {
                   <span>合計</span><span>{d.buyin.toLocaleString()}</span>
                 </div>
                 {d.rank !== '-' && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4, color: '#D4910A', fontWeight: 700 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4, color: 'var(--accent-ink)', fontWeight: 700 }}>
                     <span>獲得チップ</span><span>{d.prize.toLocaleString()}</span>
                   </div>
                 )}
                 {d.rrRating !== null && (
                   <div style={{ borderTop: '1px solid rgba(0,0,0,0.07)', paddingTop: 8, marginTop: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontWeight: 600, color: '#D4910A' }}>トナメ偏差値</span>
+                    <span style={{ fontWeight: 600, color: 'var(--accent-ink)' }}>トナメ偏差値</span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ fontSize: 13, fontWeight: 800, color: '#D4910A' }}>{d.rrRating.toFixed(2)}</span>
+                      <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--accent-ink)' }}>{d.rrRating.toFixed(2)}</span>
                       {d.rrDelta !== null && Math.abs(d.rrDelta) >= 0.01 && (
                         <span style={{
                           fontSize: 10, fontWeight: 700,
@@ -2650,7 +2470,7 @@ const medalClass = (rank: number) => {
             <p style={{ fontWeight: 700, color: '#1C1C1E', marginBottom: 8 }}>トナメ偏差値とは？</p>
             ROIとインマネ率からトーナメントの実力を偏差値で表したもの。参加数が少ないうちは変動しにくく、参加すればするほど実力に近い値になるよ。
             {tournamentStats.plays === 0 && (
-              <p style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid rgba(0,0,0,0.06)', color: '#92610A' }}>
+              <p style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid rgba(0,0,0,0.06)', color: 'var(--accent-ink)' }}>
                 「集計中」と表示されている間は、まだ結果が確定したトーナメント参加履歴がありません。トーナメントに参加し、店舗側で大会結果（順位・獲得チップ）が確定すると、ここに数値が表示されます。
               </p>
             )}
@@ -2662,8 +2482,8 @@ const medalClass = (rank: number) => {
       {showGeoConsentModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center a-scrim">
           <div className="a-dialog p-6 w-[88%] max-w-sm text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg,#FFF8ED,#FFF0C0)' }}>
-              <FiGlobe className="text-[24px] text-[#F2A900]" />
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg,#FCF7DD,#FBEFB0)' }}>
+              <FiGlobe className="text-[24px] text-[var(--accent-ink)]" />
             </div>
             <p className="text-[17px] font-bold text-label mb-2">{t('geo.title')}</p>
             <p className="text-[13px] text-label2 leading-relaxed mb-1">
@@ -2682,8 +2502,8 @@ const medalClass = (rank: number) => {
       {isPendingModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center a-scrim">
           <div className="a-dialog p-6 w-[88%] max-w-sm text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg,#FFF8ED,#FFF0C0)' }}>
-              <FiClock className="text-[24px] text-[#F2A900]" />
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg,#FCF7DD,#FBEFB0)' }}>
+              <FiClock className="text-[24px] text-[var(--accent-ink)]" />
             </div>
             <p className="text-[18px] font-bold text-label mb-1">入店申請中</p>
             <p className="text-[13px] text-label2 mb-2">入店承認までしばらくお待ちください</p>
@@ -2713,9 +2533,9 @@ const medalClass = (rank: number) => {
               >
                 <div style={{
                   width: 38, height: 38, borderRadius: 11, flexShrink: 0,
-                  background: 'linear-gradient(135deg,#F2A900,#D4910A)',
+                  background: 'var(--fill-key)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  boxShadow: '0 4px 16px rgba(242,169,0,0.45)',
+                  boxShadow: '0 4px 16px rgba(0,0,0,0.16)',
                 }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M5 13l4 4L19 7" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -2763,7 +2583,7 @@ const medalClass = (rank: number) => {
                           className={`relative h-[58px] w-[58px] rounded-full overflow-hidden flex items-center justify-center ${isNew ? "stamp-new-press" : ""}`}
                           style={isStamped
                             ? { border: "3px solid #7B1818", boxShadow: "0 3px 10px rgba(123,24,24,0.28), inset 0 1px 2px rgba(0,0,0,0.12)" }
-                            : { border: "2px dashed #E8D5A8", background: "rgba(242,169,0,0.04)" }}
+                            : { border: "2px dashed #E6D88A", background: "rgba(240,199,1,0.04)" }}
                         >
                           {isStamped ? (
                             <>
@@ -2780,7 +2600,7 @@ const medalClass = (rank: number) => {
                                 style={{ background: isNew ? "rgba(123,24,24,0.08)" : "rgba(123,24,24,0.22)" }} />
                             </>
                           ) : (
-                            <span className="text-[11px] font-bold" style={{ color: "#E8D5A8" }}>{i + 1}</span>
+                            <span className="text-[11px] font-bold" style={{ color: "#E6D88A" }}>{i + 1}</span>
                           )}
                         </div>
 
@@ -2818,7 +2638,7 @@ const medalClass = (rank: number) => {
               <input type="text" value={searchQuery}
                 onChange={e => { const v = e.target.value; setSearchQuery(v); if (v.trim() && !allStores.length) void loadAllStores() }}
                 placeholder="店舗コード or 店舗名"
-                className="h-12 flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px] text-label outline-none placeholder:text-gray-500 focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
+                className="h-12 flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px] text-label outline-none placeholder:text-gray-500 focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
               />
               <button type="button" onClick={handleSearch} className="a-btn a-btn-filled a-btn-icon" style={{ minHeight: 48, width: 48 }}>
                 <FiSearch size={17} />
@@ -2873,7 +2693,7 @@ const medalClass = (rank: number) => {
             {/* スクロール可能なボディ。アクションボタンはこの下に固定で出すので、
                 ここでナビバー分を空ける必要はもう無い。 */}
             <div className="overflow-y-auto flex-1 px-6" style={{ paddingBottom: 16 }}>
-              {favoriteMessage && <p className="mb-4 text-center text-[12px] font-semibold text-[#F2A900] animate-slideUp">{favoriteMessage}</p>}
+              {favoriteMessage && <p className="mb-4 text-center text-[12px] font-semibold text-[var(--accent-ink)] animate-slideUp">{favoriteMessage}</p>}
 
               {/* 店舗情報 */}
               <div className="flex items-center gap-4 mb-4 mt-2">
@@ -2912,7 +2732,7 @@ const medalClass = (rank: number) => {
               {(modalBalance !== null || modalNetGain !== null) && (
                 <div className="flex gap-4 mb-6">
                   {modalBalance !== null && (
-                    <div className="flex-1 p-4" style={{ borderRadius: 20, background: 'rgba(120,120,128,0.09)' }}>
+                    <div className="flex-1 p-4" style={{ borderRadius: 20, background: 'rgba(120,106,48,0.09)' }}>
                       <p className="a-eyebrow mb-2">残高</p>
                       <p className="a-title" style={{ color: 'var(--a-label)' }}>
                         <KineticNumber value={modalBalance} format={v => v.toLocaleString()} />
@@ -2920,7 +2740,7 @@ const medalClass = (rank: number) => {
                     </div>
                   )}
                   {modalNetGain !== null && (
-                    <div className="flex-1 p-4" style={{ borderRadius: 20, background: 'rgba(120,120,128,0.09)' }}>
+                    <div className="flex-1 p-4" style={{ borderRadius: 20, background: 'rgba(120,106,48,0.09)' }}>
                       <p className="a-eyebrow mb-2">累計チップ増減</p>
                       <p
                         className="a-title"
@@ -3016,12 +2836,12 @@ const medalClass = (rank: number) => {
             onClick={e => e.stopPropagation()}
           >
             {/* Handle */}
-            <div style={{ width: 36, height: 4, borderRadius: 2, background: 'rgba(60,60,67,0.18)', margin: '16px auto 0', flexShrink: 0 }} />
+            <div style={{ width: 36, height: 4, borderRadius: 2, background: 'rgba(58,50,16,0.18)', margin: '16px auto 0', flexShrink: 0 }} />
 
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px 8px', flexShrink: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 10, background: 'linear-gradient(135deg,#F2A900,#D4910A)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 32, height: 32, borderRadius: 10, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <FiAward size={15} style={{ color: '#fff' }} />
                 </div>
                 <div>
@@ -3030,7 +2850,7 @@ const medalClass = (rank: number) => {
                 </div>
               </div>
               <button type="button" onClick={() => setIsRankingModalOpen(false)}
-                style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(120,120,128,0.12)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(120,106,48,0.12)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 <FiX size={15} style={{ color: '#1C1C1E' }} />
               </button>
@@ -3038,14 +2858,14 @@ const medalClass = (rank: number) => {
 
             {/* My entry (pinned) */}
             {rrMyEntry && (
-              <div style={{ margin: '0 16px 8px', background: 'linear-gradient(135deg,#FFFBF5,#FFF4E0)', border: '1.5px solid rgba(242,169,0,0.3)', borderRadius: 16, padding: '16px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+              <div style={{ margin: '0 16px 8px', background: 'linear-gradient(135deg,#FCF7DD,#FCF3C4)', border: '1.5px solid rgba(240,199,1,0.3)', borderRadius: 16, padding: '16px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', border: '2px solid #F2A900', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: 36, height: 36, borderRadius: '50%', border: '2px solid #F0C701', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <PlayerAvatar src={profile.iconUrl} size={32} />
                   </div>
                   <div>
                     <p style={{ fontSize: 13, fontWeight: 700, color: '#1C1C1E' }}>{profile.name || 'あなた'}</p>
-                    <p style={{ fontSize: 10, color: '#D4910A', fontWeight: 600, marginTop: 4 }}>{rrMyEntry.rank}位</p>
+                    <p style={{ fontSize: 10, color: 'var(--accent-ink)', fontWeight: 600, marginTop: 4 }}>{rrMyEntry.rank}位</p>
                   </div>
                 </div>
                 <p style={{ fontSize: 18, fontWeight: 800, color: '#1C1C1E', letterSpacing: '-0.5px' }}>{displayRrRating.toFixed(2)}</p>
@@ -3053,7 +2873,7 @@ const medalClass = (rank: number) => {
             )}
 
             {/* Divider */}
-            <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(242,169,0,0.2),transparent)', margin: '0 16px 4px', flexShrink: 0 }} />
+            <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(240,199,1,0.2),transparent)', margin: '0 16px 4px', flexShrink: 0 }} />
 
             {/* List */}
             <div style={{ overflowY: 'auto', flex: 1, padding: '4px 16px 40px' }}>
@@ -3065,13 +2885,13 @@ const medalClass = (rank: number) => {
               ) : (rrFullRanking.length > 0 ? rrFullRanking : rrRanking).filter(p => p.rrRating > 50).slice(0, 100).map((player, idx) => {
                 const isMe = player.id === userId
                 return (
-                  <div key={player.id} onClick={() => setProfileUid(player.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 16px', borderRadius: 14, background: isMe ? 'rgba(242,169,0,0.07)' : idx % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', marginBottom: 4, cursor: 'pointer' }}>
+                  <div key={player.id} onClick={() => setProfileUid(player.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 16px', borderRadius: 14, background: isMe ? 'rgba(240,199,1,0.07)' : idx % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', marginBottom: 4, cursor: 'pointer' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <div style={{ width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, ...(player.rank === 1 ? { background: 'linear-gradient(135deg,#FFD700,#FFA500)', boxShadow: '0 2px 8px rgba(255,215,0,0.5)' } : player.rank === 2 ? { background: 'linear-gradient(135deg,#E8E8E8,#C0C0C0)', boxShadow: '0 2px 6px rgba(192,192,192,0.4)' } : player.rank === 3 ? { background: 'linear-gradient(135deg,#F4A460,#CD7F32)', boxShadow: '0 2px 6px rgba(205,127,50,0.4)' } : { background: '#F2F2F7' }) }}>
+                      <div style={{ width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, ...(player.rank === 1 ? { background: 'linear-gradient(135deg,#FFD700,#FFA500)', boxShadow: '0 2px 8px rgba(255,215,0,0.5)' } : player.rank === 2 ? { background: 'linear-gradient(135deg,#E8E8E8,#C0C0C0)', boxShadow: '0 2px 6px rgba(192,192,192,0.4)' } : player.rank === 3 ? { background: 'linear-gradient(135deg,#F4A460,#CD7F32)', boxShadow: '0 2px 6px rgba(205,127,50,0.4)' } : { background: '#F6F1DE' }) }}>
                         <PlayerAvatar src={player.iconUrl} size={28} alt={player.name} />
                       </div>
                       <div>
-                        <p style={{ fontSize: 13, fontWeight: isMe ? 700 : 600, color: '#1C1C1E' }}>{player.name || 'プレイヤー'}{isMe && <span style={{ fontSize: 10, color: '#D4910A', marginLeft: 4 }}>（あなた）</span>}</p>
+                        <p style={{ fontSize: 13, fontWeight: isMe ? 700 : 600, color: '#1C1C1E' }}>{player.name || 'プレイヤー'}{isMe && <span style={{ fontSize: 10, color: 'var(--accent-ink)', marginLeft: 4 }}>（あなた）</span>}</p>
                         <p style={{ fontSize: 10, color: 'var(--label3)', marginTop: 4 }}>{player.rank}位</p>
                       </div>
                     </div>
@@ -3146,7 +2966,7 @@ const medalClass = (rank: number) => {
                         <p className="text-[12px] text-label2 mt-1">{entry.storeName}</p>
                       </div>
                       {entry.repeatWeekly && (
-                        <span className="shrink-0 rounded-full bg-[#F2A900]/15 px-2 py-1 text-[10px] font-bold text-[#D4910A]">毎週</span>
+                        <span className="shrink-0 rounded-full bg-[#F0C701]/15 px-2 py-1 text-[10px] font-bold text-[var(--accent-ink)]">毎週</span>
                       )}
                     </div>
 
@@ -3172,7 +2992,7 @@ const medalClass = (rank: number) => {
                       {entry.entryFee != null && (
                         <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
                           <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">エントリーチップ</p>
-                          <p className="text-[13px] font-bold text-[#D4910A] mt-1">{fmtChip(Number(entry.entryFee))}</p>
+                          <p className="text-[13px] font-bold text-[var(--accent-ink)] mt-1">{fmtChip(Number(entry.entryFee))}</p>
                         </div>
                       )}
                       {entry.entryStack != null && (
@@ -3184,7 +3004,7 @@ const medalClass = (rank: number) => {
                       {entry.reentryFee != null && (
                         <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
                           <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">リエントリーチップ</p>
-                          <p className="text-[13px] font-bold text-[#D4910A] mt-1">{fmtChip(Number(entry.reentryFee))}</p>
+                          <p className="text-[13px] font-bold text-[var(--accent-ink)] mt-1">{fmtChip(Number(entry.reentryFee))}</p>
                         </div>
                       )}
                       {entry.reentryStack != null && (
@@ -3196,7 +3016,7 @@ const medalClass = (rank: number) => {
                       {entry.addonFee != null && (
                         <div className="bg-white rounded-2xl px-4 py-2 border border-gray-100">
                           <p className="text-[9px] text-label3 font-medium uppercase tracking-wide">アドオン</p>
-                          <p className="text-[13px] font-bold text-[#D4910A] mt-1">{fmtChip(Number(entry.addonFee))}</p>
+                          <p className="text-[13px] font-bold text-[var(--accent-ink)] mt-1">{fmtChip(Number(entry.addonFee))}</p>
                         </div>
                       )}
                       {entry.addonStack != null && (
@@ -3276,7 +3096,7 @@ const medalClass = (rank: number) => {
                                 if (snap.exists()) setCalDetailPreset({ tournamentId: key, ...snap.data() })
                               } catch {}
                             }}
-                            className="flex items-center gap-2 text-[12px] font-semibold text-[#F2A900]">
+                            className="flex items-center gap-2 text-[12px] font-semibold text-[var(--accent-ink)]">
                             <FiChevronRight size={14} className={calDetailPreset?.tournamentId === key ? "rotate-90" : ""} />
                             ブラインド構成
                           </button>

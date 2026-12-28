@@ -305,19 +305,19 @@ export default function HomeHeader({
 	// ヘッダーは白のまま。方眼は背景(TechBackdrop)が受け持つ。
 	// ここにも方眼を敷くと紙面がうるさくなり、白いヘッダーとの境目も消える。
 	return (
-		<header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur-md" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
+		<header className="sticky top-0 z-50 tx-paper" style={{ paddingTop: "env(safe-area-inset-top, 0px)", boxShadow: "0 1px 0 var(--hairline)" }}>
 		<style>{`html { overflow-x: hidden; }`}</style>
 		<ConfirmDialog request={logoutConfirm} onClose={() => setLogoutConfirm(null)} />
 		<GrantAccessSheet open={grantOpen} onClose={() => setGrantOpen(false)} uid={me?.uid ?? null} />
 		<ManageAccessSheet open={manageOpen} onClose={() => setManageOpen(false)} storeId={me?.storeId ?? null} />
 		<StoreChooserSheet open={chooserOpen} onClose={() => setChooserOpen(false)} stores={managedStores} onPick={id => void openStore(id)} />
-			<div className="pc-header-inner mx-auto flex min-h-[64px] max-w-sm items-center justify-between px-6 py-4">
+			<div className="pc-header-inner page-w gutter mx-auto flex min-h-[64px] items-center justify-between gap-2 py-2">
 				<button
 					type="button"
 					onClick={() => router.push(homePath)}
 					className="flex min-w-0 items-center gap-0 text-left"
 				>
-					<img src="/icon-192x192.png" alt="RRPoker logo" className="h-[60px] w-[60px] shrink-0" />
+					<img src="/icon-192x192.png" alt="RRPoker logo" className="-ml-2 h-[52px] w-[52px] shrink-0 mix-blend-multiply" />
 					<span className="flex min-w-0 flex-col leading-none">
 						<span className="font-display text-[18px] font-bold tracking-tight text-label truncate">RRPOKER</span>
 						{/* 稼働中であることを示す計器風のサブラベル */}
@@ -328,13 +328,13 @@ export default function HomeHeader({
 					</span>
 				</button>
 
-				<div className="flex shrink-0 items-center gap-2">
+				<div className="-mr-2 flex shrink-0 items-center">
 					{/* 権限のある店舗の画面 ⇄ 自分のプレイヤー画面 */}
 					{switchTarget && (
 						<button type="button" onClick={switchTarget.onClick} aria-label={switchTarget.label === 'STORE' ? '店舗の画面へ切り替え' : 'プレイヤーの画面へ切り替え'}
 							title={switchTarget.label === 'STORE' ? '店舗の画面へ' : 'プレイヤーの画面へ'}
 							className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white"
-							style={{ background: 'linear-gradient(135deg,#F2A900,#D4910A)', boxShadow: '0 3px 10px rgba(242,169,0,0.35)' }}>
+							style={{ background: 'var(--fill-key)' }}>
 							{/* 以前は「⇄ STORE」の文字入りで幅を取り、狭い画面でロゴの文字に重なっていた。ほかの丸ボタンと同じ 40px の丸にする */}
 							<ArrowLeftRight size={18} strokeWidth={2} aria-hidden />
 						</button>
@@ -345,20 +345,21 @@ export default function HomeHeader({
 							type="button"
 							onClick={() => router.push('/home/store/tickets')}
 							aria-label="チケット" title="チケット"
-							className="relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-label hover:border-gray-300 transition-colors"
+							className="relative flex h-11 w-11 items-center justify-center rounded-full text-label active:opacity-50"
 						>
-							<FiCreditCard className="text-[18px]" />
+							<FiCreditCard className="text-[20px]" />
 						</button>
 					)}
 					{isUserVariant && (
 						<button
 							type="button"
 							onClick={() => router.push('/home/tickets')}
-							className="relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-label hover:border-gray-300 transition-colors"
+							aria-label="チケット"
+							className="relative flex h-11 w-11 items-center justify-center rounded-full text-label active:opacity-50"
 						>
-							<FiCreditCard className="text-[18px]" />
+							<FiCreditCard className="text-[20px]" />
 							{hasStampReady && (
-								<span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-red-500" />
+								<span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-600" />
 							)}
 						</button>
 					)}
@@ -367,14 +368,14 @@ export default function HomeHeader({
 						<button
 							type="button"
 							onClick={() => setIsNoticeOpen(prev => !prev)}
-							data-tutorial="header-bell"
-							className="relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-label hover:border-gray-300 transition-colors"
+							aria-label="お知らせ" data-tutorial="header-bell"
+							className="relative flex h-11 w-11 items-center justify-center rounded-full text-label active:opacity-50"
 						>
-							<FiBell className="text-[18px]" />
+							<FiBell className="text-[20px]" />
 							{(isUserVariant
 								? storeNoticeItems.some(n => !noticeReadIds.has(n.id)) || userNotifications.some(n => !n.read)
 								: storeNotices.length > 0) && (
-								<span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-red-500" />
+								<span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-600" />
 							)}
 						</button>
 					)}
@@ -384,12 +385,12 @@ export default function HomeHeader({
 						type="button"
 						aria-label="メニュー"
 						onClick={() => setIsMenuOpen(prev => !prev)}
-						className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-label"
+						className="relative flex h-11 w-11 items-center justify-center rounded-full text-label active:opacity-50"
 					>
 						<span className="flex flex-col gap-1">
-							<span className="h-[2px] w-5 rounded bg-gray-700" />
-							<span className="h-[2px] w-5 rounded bg-gray-700" />
-							<span className="h-[2px] w-5 rounded bg-gray-700" />
+							<span className="h-[2px] w-5 rounded bg-[var(--label)]" />
+							<span className="h-[2px] w-5 rounded bg-[var(--label)]" />
+							<span className="h-[2px] w-5 rounded bg-[var(--label)]" />
 						</span>
 					</button>
 				</div>
@@ -400,7 +401,7 @@ export default function HomeHeader({
 			{/* オーバーレイ(プレイヤー・店舗どちらも) */}
 			{(
 				<div
-					className={`fixed inset-0 z-[999] bg-white transition-opacity ${
+					className={`fixed inset-0 z-[999] bg-black/40 transition-opacity ${
 						isMenuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
 					}`}
 					onClick={() => setIsMenuOpen(false)}
@@ -410,18 +411,18 @@ export default function HomeHeader({
 			{/* 右スライドメニュー(プレイヤー・店舗どちらも) */}
 			{(
 				<aside
-					className={`fixed right-0 top-0 z-[1000] h-screen w-[80%] max-w-sm border-l border-gray-200 bg-white shadow-2xl transition-transform duration-300 ${
+					className={`fixed right-0 top-0 z-[1000] tx-paper h-[100dvh] w-[84%] max-w-sm overflow-y-auto shadow-2xl transition-transform duration-300 ${
 						isMenuOpen ? 'translate-x-0' : 'translate-x-full'
 					}`}
 				>
-					<div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
+					<div className="flex items-center justify-between border-b border-gray-200 px-6 py-4" style={{ paddingTop: "max(16px, env(safe-area-inset-top, 0px))" }}>
 						<p className="term-prompt-arrow text-[14px] font-semibold text-label">メニュー</p>
-						<button onClick={() => setIsMenuOpen(false)} className="text-[13px] text-label2">
+						<button onClick={() => setIsMenuOpen(false)} className="min-h-[44px] px-2 text-[13px] text-label2">
 							閉じる
 						</button>
 					</div>
 
-					<div className="px-6 py-4 space-y-4">
+					<div className="k-rows px-6 py-2">
 						{effectiveMenuItems.map(item => (
 							<button
 								key={item.label}
@@ -429,7 +430,7 @@ export default function HomeHeader({
 									setIsMenuOpen(false)
 									item.onClick()
 								}}
-								className="w-full rounded-2xl border border-gray-200 px-4 py-4 text-left text-[14px] font-semibold text-label"
+								className="k-row text-[15px] font-semibold text-label"
 							>
 								{item.label}
 							</button>
@@ -437,14 +438,14 @@ export default function HomeHeader({
 
 						<button
 							onClick={() => goTo(myPagePath)}
-							className="w-full rounded-2xl border border-gray-200 px-4 py-4 text-left text-[14px] font-semibold text-label"
+							className="k-row text-[15px] font-semibold text-label"
 						>
 							マイページ
 						</button>
 
 						<button
 							onClick={() => { setIsMenuOpen(false); askLogout() }}
-							className="w-full rounded-2xl border border-red-100 px-4 py-4 text-left text-[14px] font-semibold text-red-600"
+							className="k-row text-[15px] font-semibold text-[#C62828]"
 						>
 							ログアウト
 						</button>
@@ -463,8 +464,8 @@ export default function HomeHeader({
 			{isNoticeOpen && (
 				<>
 					<div className="fixed inset-0 z-[60]" onClick={() => setIsNoticeOpen(false)} />
-					<div className="fixed left-0 right-0 top-[64px] z-[61] px-4">
-						<div className="mx-auto max-w-sm rounded-[20px] bg-white border border-gray-100 shadow-2xl overflow-hidden">
+					<div className="fixed left-0 right-0 z-[61] gutter" style={{ top: "calc(env(safe-area-inset-top, 0px) + 72px)" }}>
+						<div className="mx-auto max-w-sm tx-paper rounded-[20px] shadow-2xl overflow-hidden">
 
 							{/* ヘッダー */}
 							<div className="flex items-center justify-between px-4 pt-4 pb-4 border-b border-gray-100">
@@ -478,7 +479,7 @@ export default function HomeHeader({
 									<button
 										type="button"
 										onClick={markAllRead}
-										className="text-[12px] font-semibold text-[#D4910A] bg-[#FFF8E7] rounded-full px-4 py-2 active:bg-[#FFE9B0] transition-colors"
+										className="text-[12px] font-semibold text-[var(--accent-ink)] bg-[#FCF7DD] rounded-full px-4 py-2 active:bg-[#F9E88F] transition-colors"
 									>
 										すべて既読にする
 									</button>
@@ -496,12 +497,12 @@ export default function HomeHeader({
 											return (
 												<div
 													key={n.id}
-													className={`px-4 py-4 border-b border-gray-50 transition-colors ${isUnread ? 'bg-[#FFF8E7] active:bg-[#FFE9B0]' : 'bg-white'}`}
+													className={`px-4 py-4 border-b border-gray-50 transition-colors ${isUnread ? 'bg-[#FCF7DD] active:bg-[#F9E88F]' : 'bg-white'}`}
 													onClick={() => { if (isUnread) markStoreNoticeRead(n.id) }}
 												>
 													<div className="flex items-center gap-2 mb-1">
-														{isUnread && <span className="h-2 w-2 rounded-full bg-[#D4910A] flex-shrink-0" />}
-														<span className="tech-label text-[#D4910A] flex-1 truncate">{n.storeName}</span>
+														{isUnread && <span className="h-2 w-2 rounded-full bg-[#F0C701] flex-shrink-0" />}
+														<span className="tech-label text-[var(--accent-ink)] flex-1 truncate">{n.storeName}</span>
 														<span className="tech-num text-[10px] text-label3">{formatDateTime(n.createdAt?.seconds)}</span>
 													</div>
 													<p className={`text-[13px] leading-relaxed ${isUnread ? 'text-label font-medium' : 'text-label2'}`}>{n.message}</p>
@@ -511,12 +512,12 @@ export default function HomeHeader({
 										{userNotifications.map(n => (
 											<div
 												key={n.id}
-												className={`px-4 py-4 border-b border-gray-50 transition-colors ${!n.read ? 'bg-[#FFF8E7] active:bg-[#FFE9B0]' : 'bg-white'}`}
+												className={`px-4 py-4 border-b border-gray-50 transition-colors ${!n.read ? 'bg-[#FCF7DD] active:bg-[#F9E88F]' : 'bg-white'}`}
 												onClick={() => { if (!n.read) markUserNotifRead(n.id) }}
 											>
 												<div className="flex items-center gap-2 mb-1">
-													{!n.read && <span className="h-2 w-2 rounded-full bg-[#D4910A] flex-shrink-0" />}
-													<span className="tech-label text-[#D4910A] flex-1 truncate">{n.storeName}</span>
+													{!n.read && <span className="h-2 w-2 rounded-full bg-[#F0C701] flex-shrink-0" />}
+													<span className="tech-label text-[var(--accent-ink)] flex-1 truncate">{n.storeName}</span>
 													<span className="tech-num text-[10px] text-label3">{formatDateTime(n.createdAt?.seconds)}</span>
 												</div>
 												<p className={`text-[13px] leading-relaxed ${!n.read ? 'text-label font-medium' : 'text-label2'}`}>{n.message}</p>

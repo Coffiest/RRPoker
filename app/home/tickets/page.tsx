@@ -77,7 +77,7 @@ function StampGrid({ count, iconUrl }: { count: number; iconUrl?: string }) {
                 iconUrl ? (
                   <img src={iconUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
                 ) : (
-                  <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: "linear-gradient(145deg, #D4910A, #C8820A)" }} />
+                  <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: "var(--fill-key)" }} />
                 )
               ) : null}
             </div>
@@ -94,7 +94,7 @@ function CouponCard({ coupon, onUse, isUsed }: { coupon: Coupon; onUse: () => vo
     <div
       style={{
         position: "relative",
-        background: isUsed ? "#F2F2F7" : "#fff",
+        background: isUsed ? "#F6F1DE" : "#fff",
         borderRadius: 16,
         overflow: "hidden",
         boxShadow: isUsed ? "none" : "0 2px 12px rgba(0,0,0,0.08)",
@@ -105,14 +105,14 @@ function CouponCard({ coupon, onUse, isUsed }: { coupon: Coupon; onUse: () => vo
       {/* 左側ゴールドストライプ */}
       <div style={{
         width: 8,
-        background: isUsed ? "#C7C7CC" : "linear-gradient(180deg, #F2A900, #D4910A)",
+        background: isUsed ? "#C7C7CC" : "var(--fill-key)",
         flexShrink: 0,
       }} />
 
       {/* ミシン目区切り */}
       <div style={{
         width: 1,
-        background: "repeating-linear-gradient(180deg, transparent 0px, transparent 6px, #E5E5EA 6px, #E5E5EA 10px)",
+        background: "repeating-linear-gradient(180deg, transparent 0px, transparent 6px, #E6E0C8 6px, #E6E0C8 10px)",
         flexShrink: 0,
         margin: "0 0",
       }} />
@@ -121,7 +121,7 @@ function CouponCard({ coupon, onUse, isUsed }: { coupon: Coupon; onUse: () => vo
       <div style={{ flex: 1, padding: "16px 16px", minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontSize: 11, fontWeight: 700, color: isUsed ? "var(--label3)" : "#D4910A", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>
+            <p style={{ fontSize: 11, fontWeight: 700, color: isUsed ? "var(--label3)" : "var(--accent-ink)", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>
               {isUsed ? "USED" : "COUPON"}
             </p>
             <p style={{
@@ -152,7 +152,7 @@ function CouponCard({ coupon, onUse, isUsed }: { coupon: Coupon; onUse: () => vo
               onClick={onUse}
               style={{
                 height: 36, padding: "0 16px", borderRadius: 99, border: "none",
-                background: "linear-gradient(135deg, #F2A900, #D4910A)",
+                background: "var(--fill-key)",
                 color: "#fff", fontSize: 12, fontWeight: 700, /* 金の面の上の文字は白(CLAUDE.md) */
                 cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap",
               }}
@@ -161,7 +161,7 @@ function CouponCard({ coupon, onUse, isUsed }: { coupon: Coupon; onUse: () => vo
             </button>
           )}
           {isUsed && (
-            <div style={{ padding: "4px 8px", borderRadius: 99, background: "#E5E5EA" }}>
+            <div style={{ padding: "4px 8px", borderRadius: 99, background: "#E6E0C8" }}>
               <p style={{ fontSize: 11, color: "var(--label3)", fontWeight: 600 }}>使用済み</p>
             </div>
           )}
@@ -283,7 +283,7 @@ export default function TicketsPage() {
                           {card.storeName}
                         </p>
                         {card.couponName && (
-                          <p style={{ fontSize: 11, color: "#C8820A", fontWeight: 500, lineHeight: 1.3 }}>
+                          <p style={{ fontSize: 11, color: "var(--accent-ink)", fontWeight: 500, lineHeight: 1.3 }}>
                             {STAMP_GOAL}スタンプで {card.couponName}
                           </p>
                         )}
@@ -293,7 +293,7 @@ export default function TicketsPage() {
                           onClick={() => claimCoupon(card)}
                           disabled={claiming === card.storeId}
                           style={{
-                            background: "linear-gradient(135deg,#F2A900,#D4910A)",
+                            background: "var(--fill-key)",
                             borderRadius: 10, border: "none", cursor: "pointer",
                             paddingLeft: 16, paddingRight: 16, paddingTop: 8, paddingBottom: 8,
                             flexShrink: 0, opacity: claiming === card.storeId ? 0.6 : 1,
@@ -318,10 +318,10 @@ export default function TicketsPage() {
 
                     {/* プログレスバー + 最終入店 */}
                     <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 8 }}>
-                      <div style={{ flex: 1, height: 4, borderRadius: 99, background: "#F2F2F7", overflow: "hidden" }}>
+                      <div style={{ flex: 1, height: 4, borderRadius: 99, background: "#F6F1DE", overflow: "hidden" }}>
                         <div style={{
                           height: "100%", width: `${pct * 100}%`, borderRadius: 99,
-                          background: "linear-gradient(90deg,#F2A900,#D4910A)",
+                          background: "var(--fill-key)",
                           transition: "width 0.4s ease",
                         }} />
                       </div>
@@ -353,7 +353,7 @@ export default function TicketsPage() {
                   onClick={() => setCouponTab(tab.key)}
                   style={{
                     flex: 1, height: 36, borderRadius: 99, border: "none", cursor: "pointer",
-                    background: couponTab === tab.key ? "#1C1C1E" : "#E5E5EA",
+                    background: couponTab === tab.key ? "#1C1C1E" : "#E6E0C8",
                     color: couponTab === tab.key ? "#fff" : "var(--label3)",
                     fontSize: 13, fontWeight: 600,
                     transition: "all 0.15s",
@@ -417,8 +417,8 @@ export default function TicketsPage() {
           >
             <div style={{ width: 36, height: 4, borderRadius: 99, background: "#D1D1D6", margin: "0 auto 24px" }} />
 
-            <div style={{ width: 56, height: 56, borderRadius: 16, background: "rgba(242,169,0,0.12)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
-              <FiCreditCard size={26} color="#D4910A" />
+            <div style={{ width: 56, height: 56, borderRadius: 16, background: "rgba(240,199,1,0.12)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+              <FiCreditCard size={26} color="var(--accent-ink)" />
             </div>
             <p className="font-display" style={{ fontSize: 18, fontWeight: 700, color: "#1C1C1E", textAlign: "center", marginBottom: 8 }}>
               {selectedCoupon.name}
@@ -436,7 +436,7 @@ export default function TicketsPage() {
             </p>
 
             <RrCheckbox checked={isChecked} onChange={setIsChecked}
-              style={{ display: "flex", gap: 16, background: "#F2F2F7", borderRadius: 14, padding: "16px 16px", marginBottom: 16 }}>
+              style={{ display: "flex", gap: 16, background: "#F6F1DE", borderRadius: 14, padding: "16px 16px", marginBottom: 16 }}>
               <span style={{ fontSize: 14, fontWeight: 500, color: "#1C1C1E" }}>スタッフが確認しました</span>
             </RrCheckbox>
 
@@ -452,7 +452,7 @@ export default function TicketsPage() {
               }}
               style={{
                 width: "100%", height: 52, borderRadius: 14, border: "none", cursor: isChecked ? "pointer" : "default",
-                background: isChecked ? "linear-gradient(135deg,#F2A900,#D4910A)" : "#E5E5EA",
+                background: isChecked ? "var(--fill-key)" : "#E6E0C8",
                 color: isChecked ? "#fff" : "var(--label3)",
                 fontSize: 16, fontWeight: 700,
                 boxShadow: isChecked ? "0 4px 14px rgba(200,130,10,0.30)" : "none",

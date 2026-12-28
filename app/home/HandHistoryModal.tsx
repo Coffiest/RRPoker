@@ -22,12 +22,12 @@ const ACT_JP: Record<string,string> = {
   fold:"fold", check:"check", call:"call", bet:"bet", raise:"raise", allin:"All-in",
 }
 const CLR = {
-  bg:      "#FFFBF5",
+  bg:      "#FCF7DD",
   white:   "#FFFFFF",
-  surface: "#F5F3EF",
-  border:  "#E8E3DB",
-  gold:    "#F2A900",
-  goldDk:  "#D4910A",
+  surface: "#F6F1DE",
+  border:  "#E6E0C8",
+  gold:    "#F0C701",
+  goldDk:  "var(--accent-ink)",
   ink:     "#1D1D1F",
   gray2:   "#545458",
   gray3:   "#6E6E73",
@@ -448,7 +448,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                     {/* Ante toggle */}
                     <button type="button" onClick={() => setHtAnte(v=>!v)}
                       className="flex items-center gap-2 h-8 px-4 rounded-full text-[11px] font-semibold transition-all active:scale-95"
-                      style={{ background:htAnte?'#FFF8E7':CLR.white, color:htAnte?CLR.goldDk:CLR.gray2, border:`1px solid ${htAnte?CLR.gold:CLR.border}` }}>
+                      style={{ background:htAnte?'#FCF7DD':CLR.white, color:htAnte?CLR.goldDk:CLR.gray2, border:`1px solid ${htAnte?CLR.gold:CLR.border}` }}>
                       <div style={{ width:26,height:15,borderRadius:99,background:htAnte?CLR.gold:CLR.border,position:'relative',transition:'background 0.2s',flexShrink:0 }}>
                         <div style={{ position:'absolute',width:11,height:11,borderRadius:'50%',background:'#fff',top:2,left:htAnte?13:2,transition:'left 0.2s',boxShadow:'0 1px 3px rgba(0,0,0,0.2)' }} />
                       </div>
@@ -633,7 +633,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                   ) : (
                     <button type="button" disabled={htSaving} onClick={handleSaveClick}
                       className="flex-1 h-12 rounded-2xl text-[14px] font-bold flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 transition-all"
-                      style={{background:`linear-gradient(135deg,${CLR.gold},${CLR.goldDk})`,color:"#fff",boxShadow:'0 4px 16px rgba(242,169,0,0.35)'}}>
+                      style={{background:'var(--fill-key)',color:"#fff",boxShadow:'0 4px 16px rgba(0,0,0,0.16)'}}>
                       {htSaving ? '保存中...' : '✓ 保存する'}
                     </button>
                   )}
@@ -684,7 +684,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                               <p className="text-[13px] font-bold truncate" style={{color:CLR.ink}}>{h.title||"ハンドレビュー"}</p>
                               <div className="flex items-center gap-2 mt-1">
                                 <span className="text-[10px] font-bold rounded-full px-2 py-px"
-                                  style={{background:"#FFF8E7",color:CLR.goldDk}}>{h.heroPosition}</span>
+                                  style={{background:"#FCF7DD",color:CLR.goldDk}}>{h.heroPosition}</span>
                                 {(h.heroCards??[]).map((c,i) => <MiniCard key={i} card={c}/>)}
                                 {boardCards.length>0 && <>
                                   <span style={{color:CLR.border,fontSize:10}}>·</span>
@@ -797,7 +797,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                     <button type="button"
                       onClick={() => { setShowTitlePopup(false); save() }}
                       className="flex-1 h-11 rounded-2xl text-[13px] font-bold active:scale-95"
-                      style={{background:`linear-gradient(135deg,${CLR.gold},${CLR.goldDk})`,color:"#fff",boxShadow:'0 3px 12px rgba(242,169,0,0.35)'}}>
+                      style={{background:'var(--fill-key)',color:"#fff",boxShadow:'0 3px 12px rgba(0,0,0,0.16)'}}>
                       保存
                     </button>
                   </div>
@@ -864,8 +864,8 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                             className="shrink-0 flex items-center justify-center rounded-lg active:scale-95 transition-all"
                             style={{ padding: 4,
                               opacity:used?0.2:1,
-                              background:curr===card?"#FFF8E7":"transparent",
-                              boxShadow:curr===card?`0 0 0 2px ${CLR.gold}, 0 2px 8px rgba(242,169,0,0.2)`:"none" }}>
+                              background:curr===card?"#FCF7DD":"transparent",
+                              boxShadow:curr===card?`0 0 0 2px ${CLR.gold}, 0 2px 8px rgba(0,0,0,0.16)`:"none" }}>
                             <PlayingCard card={card} height={46}/>
                           </button>
                         )
@@ -963,7 +963,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                     style={{background:CLR.surface,color:CLR.gray2,fontSize:14}}>‹</button>
                   <button type="button" onClick={() => setReplayPlaying(p => !p)}
                     className="w-10 h-10 rounded-full flex items-center justify-center active:scale-95"
-                    style={{background:`linear-gradient(135deg,${CLR.gold},${CLR.goldDk})`,color:"#fff",fontSize:16,boxShadow:'0 3px 12px rgba(242,169,0,0.4)'}}>
+                    style={{background:'var(--fill-key)',color:"#fff",fontSize:16,boxShadow:'0 3px 12px rgba(0,0,0,0.16)'}}>
                     {replayPlaying ? <Pause size={16} strokeWidth={2} aria-hidden /> : <Play size={16} strokeWidth={2} aria-hidden />}
                   </button>
                   <button type="button" onClick={() => setReplayStep(s => Math.min(s+1,totalSteps))}
@@ -992,7 +992,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                             return (
                               <div key={i} className="flex items-center gap-2 rounded-2xl px-4 py-2 transition-all"
                                 style={{
-                                  background: isCurrent ? '#FFF8E7' : CLR.white,
+                                  background: isCurrent ? '#FCF7DD' : CLR.white,
                                   border: isCurrent ? `1.5px solid ${CLR.gold}` : `1px solid ${CLR.surface}`,
                                   opacity: isCurrent ? 1 : isFuture ? 0.28 : 0.65,
                                 }}>
@@ -1000,7 +1000,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                                   style={{color:isHeroAct?CLR.goldDk:CLR.gray2}}>{a.position}</span>
                                 <span className="text-[11px]" style={{color:
                                   a.action==="fold"?CLR.gray3:
-                                  a.action==="bet"||a.action==="raise"?"#B45309":
+                                  a.action==="bet"||a.action==="raise"?"#F0C701":
                                   a.action==="allin"?CLR.red:CLR.ink}}>
                                   {ACT_JP[a.action]}{a.amount!=null?` ${a.amount} BB`:""}
                                 </span>
@@ -1033,7 +1033,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
             style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
             onClick={() => setItmOpen(false)} />
           <div ref={itmSheetDrag} className="fixed bottom-0 left-0 right-0 z-[201] mx-auto max-w-sm flex flex-col"
-            style={{ maxHeight: "94vh", background: "#F2F2F7", borderRadius: "28px 28px 0 0", boxShadow: "0 -2px 32px rgba(0,0,0,0.18)" }}>
+            style={{ maxHeight: "94vh", background: "#F6F1DE", borderRadius: "28px 28px 0 0", boxShadow: "0 -2px 32px rgba(0,0,0,0.18)" }}>
 
             <div className="flex justify-center pt-2 pb-1 shrink-0">
               <div className="w-9 h-[3px] rounded-full bg-gray-300" />
@@ -1044,14 +1044,14 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                 <h2 className="font-display term-prompt-arrow text-[17px] font-bold" style={{ color: CLR.ink }}>インマネ確率計算機</h2>
                 <button type="button" onClick={() => setItmOpen(false)}
                   className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
-                  style={{ background: "rgba(120,120,128,0.16)", color: CLR.ink }}>
+                  style={{ background: "rgba(120,106,48,0.16)", color: CLR.ink }}>
                   <FiX size={15} />
                 </button>
               </div>
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 pb-10 space-y-4">
-              <div className="rounded-2xl px-4 py-4" style={{ background: "#FFF8E7", border: `1px solid ${CLR.gold}44` }}>
+              <div className="rounded-2xl px-4 py-4" style={{ background: "#FCF7DD", border: '1px solid rgba(240,199,1,0.5)' }}>
                 <p className="text-[12px] leading-relaxed" style={{ color: CLR.goldDk }}>
                   あなたの現在のチップ数から、インマネ確率を推定します。あくまで目安であり、スキル差などは考慮していません。
                 </p>
@@ -1069,7 +1069,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                     <input type="number" value={value} onChange={e => setter(e.target.value)}
                       placeholder={placeholder}
                       className="w-full h-11 rounded-2xl px-4 text-[14px] outline-none transition-all"
-                      style={{ background: "#F2F2F7", color: CLR.ink, border: "1.5px solid transparent" }}
+                      style={{ background: "#F6F1DE", color: CLR.ink, border: "1.5px solid transparent" }}
                       onFocus={e => (e.target.style.borderColor = CLR.gold)}
                       onBlur={e => (e.target.style.borderColor = "transparent")} />
                   </div>
@@ -1088,7 +1088,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                       { label: "アベレージ",   value: itmResult.avgStack.toLocaleString() },
                       { label: "アベレージ比", value: `×${itmResult.avgRatio.toFixed(2)}` },
                     ]).map(({ label, value }) => (
-                      <div key={label} className="rounded-2xl px-2 py-4 text-center" style={{ background: "#F2F2F7" }}>
+                      <div key={label} className="rounded-2xl px-2 py-4 text-center" style={{ background: "#F6F1DE" }}>
                         <p className="text-[10px] mb-1" style={{ color: CLR.gray2 }}>{label}</p>
                         <p className="text-[14px] font-bold" style={{ color: CLR.ink }}>{value}</p>
                       </div>

@@ -18,7 +18,7 @@ const input: React.CSSProperties = {
 }
 const goldBtn: React.CSSProperties = {
   width: '100%', minHeight: 48, borderRadius: 999, border: 'none', cursor: 'pointer',
-  background: 'linear-gradient(135deg,#F2A900,#D4910A)', color: '#fff', fontSize: 14, fontWeight: 700, fontFamily: 'inherit',
+  background: 'var(--fill-key)', color: '#fff', fontSize: 14, fontWeight: 700, fontFamily: 'inherit',
 }
 const note: React.CSSProperties = { fontSize: 12, color: 'var(--label3)', lineHeight: 1.6 }
 
@@ -58,7 +58,7 @@ export function GrantAccessSheet({ open, onClose, uid }: { open: boolean; onClos
         <button type="button" className="gl-press" style={{ ...goldBtn, opacity: busy || !email || !password ? 0.6 : 1 }} disabled={busy || !email || !password} onClick={submit}>
           {busy ? '確認中…' : 'ログインして権限を追加'}
         </button>
-        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? '#D4910A' : '#E53E3A', textAlign: 'center' }}>{msg.text}</p>}
+        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? 'var(--accent-ink)' : '#E53E3A', textAlign: 'center' }}>{msg.text}</p>}
       </div>
     </AppleSheet>
   )
@@ -124,7 +124,7 @@ export function ManageAccessSheet({ open, onClose, storeId }: { open: boolean; o
           <button type="button" className="gl-press" onClick={add} disabled={!pid.trim()}
             style={{ ...goldBtn, width: 88, opacity: pid.trim() ? 1 : 0.6 }}>付ける</button>
         </div>
-        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? '#D4910A' : '#E53E3A', textAlign: 'center' }}>{msg.text}</p>}
+        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? 'var(--accent-ink)' : '#E53E3A', textAlign: 'center' }}>{msg.text}</p>}
       </div>
     </AppleSheet>
   )

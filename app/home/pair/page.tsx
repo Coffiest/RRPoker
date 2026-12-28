@@ -10,11 +10,11 @@ import StoreBottomNav from '@/components/StoreBottomNav'
 import { getCommonMenuItems } from '@/components/commonMenuItems'
 
 const COLORS = {
-  gold: '#F2A900',
+  gold: 'var(--accent-ink)',
   dark: '#1C1C1E',
   light: '#FAFAFA',
-  lightGray: '#F2F2F7',
-  border: '#E5E5EA',
+  lightGray: '#F6F1DE',
+  border: '#E6E0C8',
   red: '#d32f2f',
 }
 

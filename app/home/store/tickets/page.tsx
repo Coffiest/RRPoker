@@ -156,7 +156,7 @@ export default function StoreTicketsPage() {
                 <div key={t.id} className="section-card" style={{ padding: 16 }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p className="tech-label" style={{ fontSize: 9, color: '#D4910A', letterSpacing: '0.12em', margin: 0 }}>TICKET</p>
+                      <p className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)', letterSpacing: '0.12em', margin: 0 }}>TICKET</p>
                       <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', margin: '4px 0 0', wordBreak: 'break-word' }}>{t.name}</p>
                       {t.description && <p style={{ fontSize: 12, color: 'var(--label2)', margin: '4px 0 0', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{t.description}</p>}
                       <p className="tech-num" style={{ fontSize: 11, color: 'var(--label2)', margin: '8px 0 0' }}>期限: {expiryLabel(t)}</p>
@@ -331,7 +331,7 @@ function GrantSheet({ template, storeId, storeName, groupIds, usableStoreNames, 
     const on = picked.some(x => x.uid === p.uid)
     return (
       <button type="button" role="checkbox" aria-checked={on} className="rr-row" onClick={() => toggle(p)}
-        style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 52, padding: '4px 16px', border: 'none', borderRadius: 12, background: on ? 'rgba(242,169,0,0.08)' : 'none', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
+        style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 52, padding: '4px 16px', border: 'none', borderRadius: 12, background: on ? 'rgba(240,199,1,0.08)' : 'none', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
         <PlayerAvatar src={p.iconUrl} size={32} />
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'block', fontSize: 14, fontWeight: 600, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name || '名前未設定'}</span>
@@ -442,7 +442,7 @@ function GrantHistory({ storeId, grants, onConfirm }: { storeId: string | null; 
                   return (
                     <div key={t.id} style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 48, borderTop: i ? '1px solid var(--sep)' : 'none' }}>
                       <span className="tech-num" style={{ fontSize: 12, color: 'var(--label2)', width: 28 }}>#{i + 1}</span>
-                      <span className="tech-label" style={{ flex: 1, fontSize: 10, letterSpacing: '0.1em', color: state === 'used' ? '#1E7B34' : state === 'revoked' ? 'var(--label2)' : '#D4910A' }}>
+                      <span className="tech-label" style={{ flex: 1, fontSize: 10, letterSpacing: '0.1em', color: state === 'used' ? '#1E7B34' : state === 'revoked' ? 'var(--label2)' : 'var(--accent-ink)' }}>
                         {state === 'used' ? `USED ${fmtDate(t.usedAt)}` : state === 'revoked' ? 'REVOKED' : 'UNUSED'}
                       </span>
                       {state === 'unused' && (

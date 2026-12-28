@@ -512,16 +512,14 @@ export default function TournamentsPage() {
     <main style={{ minHeight: '100dvh', paddingBottom: 128, background: "transparent", color: 'var(--label)' }}>
       <style>{`
         :root {
-          --t-bg: #EDECE6;
-          --sep: rgba(60,60,67,0.12);
-          --fill: rgba(120,120,128,0.12);
-          --gold: #F9B318;
-          --gold-dk: #995C00;
-          --blue: #1546D9;
+          --sep: var(--hairline);
+          --fill: #F6F1DE;
+          --gold: #F0C701;
+          --gold-dk: var(--accent-ink);
         }
         .tp-press { transition: transform 100ms ease-out, background-color 100ms ease-out, opacity 100ms ease-out; -webkit-tap-highlight-color: transparent; cursor: pointer; }
         .tp-press:active { transform: scale(0.97); }
-        .tp-row:active { background: rgba(60,60,67,0.06); }
+        .tp-row:active { background: rgba(58,50,16,0.06); }
         .no-spin::-webkit-inner-spin-button, .no-spin::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         .no-spin { -moz-appearance: textfield; }
         .tp-input:focus { box-shadow: inset 0 0 0 2px var(--gold); background: #fff; }
@@ -532,17 +530,20 @@ export default function TournamentsPage() {
 
       <HomeHeader homePath="/home/store" myPagePath="/home/store/mypage" variant="store" />
 
-      <div className="pc-page" style={{ maxWidth: 560, margin: '0 auto', padding: '0 16px' }}>
+      <div className="pc-page page-w gutter" style={{ margin: '0 auto' }}>
 
         {/* 大見出し + 主な操作 */}
-        <header style={{ padding: '16px 0 24px' }}>
-          <h1 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.2, margin: 0 }} className="font-display term-prompt tech-caret">cd tournaments</h1>
-          <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
-            <button type="button" onClick={openCreate} className="tp-press" style={{ ...btn.primary, flex: 1, minWidth: 0, padding: '0 16px' }}>
+        <header style={{ ...card, margin: '16px 0 32px' }}>
+          {/* 柄(アイボリーに黄色の糸)の上に、紙の板で見出しを置く */}
+          <div className="tx-strands" style={{ padding: 16 }}>
+            <h1 className="font-display term-prompt tech-caret tx-paper" style={{ display: 'inline-block', maxWidth: '100%', fontSize: 'clamp(19px, 6vw, 24px)', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.2, margin: 0, padding: '12px 16px', borderRadius: 12, color: 'var(--label)' }}>cd tournaments</h1>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: 16 }}>
+            <button type="button" onClick={openCreate} className="tp-press" style={{ ...btn.primary, flex: '1 0 auto', padding: '0 16px' }}>
               <PlusIcon size={20} strokeWidth={2.5} /> トーナメントを作成
             </button>
-            <button type="button" onClick={() => { resetBlindEditor(); setIsBlindModalOpen(true) }} className="rr-pill" style={{ padding: '0 16px' }}>
-              <ZapIcon size={20} /> ブラインド
+            <button type="button" onClick={() => { resetBlindEditor(); setIsBlindModalOpen(true) }} className="tp-press" style={{ ...btn.secondary, flex: '1 0 auto', padding: '0 16px' }}>
+              <ZapIcon size={18} /> ブラインド
             </button>
           </div>
         </header>
@@ -561,7 +562,7 @@ export default function TournamentsPage() {
               const c = countsOf(t.id)
               const isActive = t.status === "active"
               return (
-                <article key={t.id} style={{ ...card, boxShadow: isActive ? 'inset 0 0 0 2px rgba(249,179,24,0.6)' : card.boxShadow }}>
+                <article key={t.id} style={card}>
                   <div style={{ padding: 16 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
                       <StatusBadge status={t.status} />
@@ -575,7 +576,7 @@ export default function TournamentsPage() {
                     {/* 開始・RC・終了は次の行に横並び(オーナー指定・2026-11-05。components/ClockRow.tsx)。
                          RC 後は再計算した終了と、何分遅れたか(早まったか) */}
                     <ClockRow clocks={tournamentClocks(t as any, blindPresets.find(p => p.id === t.blindPresetId))} store fontSize={13} style={{ marginTop: 8 }} />
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 16 }}>
+                    <div className="k-stats" style={{ marginTop: 16 }}>
                       <Stat label="Entry" value={c.entry} />
                       <Stat label="Re-entry" value={c.reentry} />
                       <Stat label="Add-on" value={c.addon} />
@@ -586,8 +587,8 @@ export default function TournamentsPage() {
                   </div>
                   {isActive && (
                     <div style={{ display: 'flex', gap: 8, padding: '0 16px 16px' }}>
-                      <button type="button" onClick={() => handleEdit(t)} className="rr-pill" style={{ flex: 1, gap: 8 }} aria-label="編集">
-                        <PencilIcon size={20} /> 詳細を編集
+                      <button type="button" onClick={() => handleEdit(t)} className="tp-press" style={{ ...btn.secondary, flex: 1 }} aria-label="編集">
+                        <PencilIcon size={18} /> 詳細を編集
                       </button>
                     </div>
                   )}
@@ -599,7 +600,7 @@ export default function TournamentsPage() {
                       <button type="button" onClick={() => handleEdit(t)} className="tp-press" style={btn.icon} aria-label="編集">
                         <PencilIcon size={20} />
                       </button>
-                      <button type="button" onClick={() => askDeleteTournament(t)} className="tp-press" style={{ ...btn.icon, color: '#D70015' }} aria-label="削除">
+                      <button type="button" onClick={() => askDeleteTournament(t)} className="tp-press" style={{ ...btn.icon, color: '#C62828' }} aria-label="削除">
                         <Trash2Icon size={20} />
                       </button>
                     </div>
@@ -648,7 +649,7 @@ export default function TournamentsPage() {
                         <button type="button" onClick={() => handleCopy(t)} className="tp-press" style={btn.icon} aria-label="この内容で新しく作成">
                           <CopyIcon size={20} />
                         </button>
-                        <button type="button" onClick={() => askDeleteTournament(t)} className="tp-press" style={{ ...btn.icon, color: '#D70015' }} aria-label="削除">
+                        <button type="button" onClick={() => askDeleteTournament(t)} className="tp-press" style={{ ...btn.icon, color: '#C62828' }} aria-label="削除">
                           <Trash2Icon size={20} />
                         </button>
                       </div>
@@ -762,7 +763,7 @@ export default function TournamentsPage() {
 
         <GroupLabel small>参加費とスタック</GroupLabel>
         <div style={{ ...list, marginBottom: 8 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, padding: '8px 16px 0', fontSize: 11, color: 'var(--label2)', fontWeight: 600 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr)', gap: 8, padding: '8px 16px 0', fontSize: 11, color: 'var(--label2)', fontWeight: 600 }}>
             <span />
             <span style={{ textAlign: 'center' }}>参加費{chipUnit ? `(${chipUnit})` : ""}</span>
             <span style={{ textAlign: 'center' }}>Stack</span>
@@ -772,7 +773,7 @@ export default function TournamentsPage() {
             { label: 'Re-entry', feeKey: 'reentryFee', stackKey: 'reentryStack' },
             { label: 'Add-on', feeKey: 'addonFee', stackKey: 'addonStack' },
           ].map((row, i) => (
-            <div key={row.feeKey} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, alignItems: 'center', padding: '8px 16px', borderTop: i ? '1px solid var(--sep)' : 'none' }}>
+            <div key={row.feeKey} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr)', gap: 8, alignItems: 'center', padding: '8px 16px', borderTop: i ? '1px solid var(--sep)' : 'none' }}>
               <span style={{ fontSize: 13, fontWeight: 600 }}>{row.label}</span>
               {[row.feeKey, row.stackKey].map(key => (
                 <input key={key} type="number" inputMode="numeric" min={0} value={(form as any)[key]} onChange={e => handleChange(key, e.target.value)} placeholder="0"
@@ -907,7 +908,7 @@ export default function TournamentsPage() {
                       className="tp-press" aria-label={`${preset.name}を複製`} title="複製" style={{ ...btn.icon, background: 'transparent', color: 'var(--label2)' }}>
                       <CopyPlusIcon size={20} />
                     </button>
-                    <button type="button" onClick={() => askDeletePreset(preset)} className="tp-press" aria-label={`${preset.name}を削除`} style={{ ...btn.icon, background: 'transparent', color: '#D70015', marginRight: 8 }}>
+                    <button type="button" onClick={() => askDeletePreset(preset)} className="tp-press" aria-label={`${preset.name}を削除`} style={{ ...btn.icon, background: 'transparent', color: '#C62828', marginRight: 8 }}>
                       <Trash2Icon size={20} />
                     </button>
                   </div>
@@ -998,7 +999,7 @@ export default function TournamentsPage() {
           <ol style={{ ...list, listStyle: 'none', padding: 0, margin: '0 0 16px' }}>
             {aiPreviewLevels.map((lv, i) => (
               <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 44, padding: '8px 16px', borderTop: i ? '1px solid var(--sep)' : 'none', fontVariantNumeric: 'tabular-nums',
-                color: lv.type === "break" ? 'var(--blue)' : 'var(--label)', background: lv.type === "break" ? 'rgba(10,108,214,0.06)' : 'transparent' }}>
+                color: lv.type === "break" ? 'var(--accent-ink)' : 'var(--label)', background: lv.type === "break" ? '#FCF7DD' : 'transparent' }}>
                 {lv.type === "break" ? (
                   <><CoffeeIcon size={20} /><span style={{ flex: 1, fontWeight: 600 }}>{lv.duration === 10 ? "締切前のブレイク" : "ブレイク"}</span><span>{lv.duration}分</span></>
                 ) : (
@@ -1024,11 +1025,12 @@ export default function TournamentsPage() {
 // ── 見た目の部品 ───────────────────────────────────────────────────────────
 
 
+const PAPER = "url(/textures/paper.webp) 0 0 / 128px 128px #fff"
 const card: React.CSSProperties = {
-  background: '#fff', borderRadius: 16, overflow: 'hidden',
-  boxShadow: '0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04)',
+  background: PAPER, borderRadius: 20, overflow: 'hidden',
+  boxShadow: '0 0 0 1px var(--hairline), 0 1px 2px rgba(58,50,16,0.05), 0 12px 24px -16px rgba(58,50,16,0.22)',
 }
-const list: React.CSSProperties = { background: '#fff', borderRadius: 16, overflow: 'hidden' }
+const list: React.CSSProperties = { background: PAPER, borderRadius: 16, overflow: 'hidden', boxShadow: '0 0 0 1px var(--hairline)' }
 const listRow: React.CSSProperties = {
   display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 56,
   padding: '8px 16px', background: 'transparent', border: 'none', textAlign: 'left',
@@ -1038,26 +1040,26 @@ const listRow: React.CSSProperties = {
 const metaItem: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 4 }
 const rowInput: React.CSSProperties = {
   flex: 1, minWidth: 0, width: '100%', height: 44, background: 'none', border: 'none', outline: 'none',
-  fontSize: 14, color: 'var(--label)', textAlign: 'right', fontFamily: 'inherit',
+  fontSize: 16, color: 'var(--label)', textAlign: 'right', fontFamily: 'inherit', padding: '0 12px',
 }
 const numInput: React.CSSProperties = {
-  height: 44, borderRadius: 12, border: 'none', background: 'rgba(118,118,128,0.12)',
-  fontSize: 14, fontWeight: 600, color: 'var(--label)', outline: 'none', textAlign: 'center',
+  height: 44, borderRadius: 12, border: 'none', background: '#F6F1DE',
+  fontSize: 16, fontWeight: 600, color: 'var(--label)', outline: 'none', textAlign: 'center', minWidth: 0,
   boxSizing: 'border-box', fontVariantNumeric: 'tabular-nums', fontFamily: 'inherit', width: '100%',
 }
 const rankBadge: React.CSSProperties = {
-  width: 24, height: 24, borderRadius: 12, background: 'var(--gold)', color: '#fff',
+  width: 24, height: 24, borderRadius: 12, background: 'var(--fill-key)', color: '#fff',
   fontSize: 11, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
 }
 const btnBase: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-  minHeight: 48, padding: '0 24px', borderRadius: 999, border: 'none',
+  minHeight: 48, padding: '0 24px', borderRadius: 14, border: 'none',
   fontSize: 14, fontWeight: 600, fontFamily: 'inherit', whiteSpace: 'nowrap',
 }
 const btn = {
-  // 金の面の上の文字は白(CLAUDE.md・オーナー確定)。
-  primary: { ...btnBase, background: 'var(--gold)', color: '#fff' } as React.CSSProperties,
-  secondary: { ...btnBase, background: '#fff', color: 'var(--label)', boxShadow: 'inset 0 0 0 1px var(--sep)' } as React.CSSProperties,
+  // 主ボタンは黄色い革の粒に白い文字(CLAUDE.md)
+  primary: { ...btnBase, background: 'var(--fill-key)', color: '#fff' } as React.CSSProperties,
+  secondary: { ...btnBase, background: 'transparent', color: 'var(--label)', boxShadow: 'inset 0 0 0 1px #A8A18A' } as React.CSSProperties,
   small: { ...btnBase, minHeight: 44, padding: '0 16px', fontSize: 13, background: 'var(--label)', color: '#fff' } as React.CSSProperties,
   icon: { ...btnBase, width: 48, minHeight: 48, padding: 0, background: 'var(--fill)', color: 'var(--label)', flexShrink: 0 } as React.CSSProperties,
 }
@@ -1099,14 +1101,14 @@ function FormRow({ label, hint, children, last }: { label: string; hint?: string
 
 function StatusBadge({ status }: { status: string }) {
   const map: Record<string, [string, string, string]> = {
-    active: ['LIVE', 'rgba(249,179,24,0.16)', '#804D00'],
-    scheduled: ['予定', 'rgba(118,118,128,0.12)', 'var(--label2)'],
-    finished: ['終了', 'rgba(118,118,128,0.12)', 'var(--label2)'],
+    active: ['LIVE', 'var(--fill-key)', '#fff'],
+    scheduled: ['予定', '#F6F1DE', 'var(--label2)'],
+    finished: ['終了', '#F6F1DE', 'var(--label2)'],
   }
-  const [label, bg, fg] = map[status] ?? [status, 'rgba(118,118,128,0.12)', 'var(--label2)']
+  const [label, bg, fg] = map[status] ?? [status, '#F6F1DE', 'var(--label2)']
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, padding: '4px 8px', borderRadius: 8, background: bg, color: fg, flexShrink: 0 }}>
-      {status === 'active' && <span className="tp-live" style={{ width: 8, height: 8, borderRadius: 4, background: '#F9B318' }} />}
+      {status === 'active' && <span className="tp-live" style={{ width: 8, height: 8, borderRadius: 4, background: '#fff' }} />}
       {label}
     </span>
   )
@@ -1114,7 +1116,7 @@ function StatusBadge({ status }: { status: string }) {
 
 function Chip({ icon, children }: { icon?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, padding: '4px 8px', borderRadius: 8, background: 'rgba(118,118,128,0.12)', color: 'var(--label2)' }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, padding: '4px 8px', borderRadius: 8, background: '#F6F1DE', color: 'var(--label2)' }}>
       {icon}{children}
     </span>
   )
@@ -1122,9 +1124,9 @@ function Chip({ icon, children }: { icon?: React.ReactNode; children: React.Reac
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div style={{ background: 'rgba(118,118,128,0.08)', borderRadius: 12, padding: 8, textAlign: 'center' }}>
-      <div style={{ fontSize: 18, fontWeight: 700, fontVariantNumeric: 'tabular-nums', lineHeight: 1.27 }}>{value}</div>
-      <div style={{ fontSize: 11, color: 'var(--label2)' }}>{label}</div>
+    <div>
+      <div className="k-stat-l">{label}</div>
+      <div className="k-stat-v is-lg">{value}</div>
     </div>
   )
 }
@@ -1144,7 +1146,7 @@ function SearchField({ value, onChange, placeholder }: { value: string; onChange
     <div style={{ position: 'relative', marginBottom: 16 }}>
       <SearchIcon size={20} style={{ position: 'absolute', left: 8, top: '50%', transform: 'translateY(-50%)', color: 'var(--label2)', pointerEvents: 'none' }} />
       <input type="search" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder}
-        style={{ width: '100%', height: 44, borderRadius: 12, border: 'none', background: 'rgba(118,118,128,0.12)', padding: '0 48px 0 40px', fontSize: 14, color: 'var(--label)', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
+        style={{ width: '100%', height: 44, borderRadius: 12, border: 'none', background: '#F6F1DE', padding: '0 48px 0 40px', fontSize: 14, color: 'var(--label)', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
       {value && (
         <button type="button" onClick={() => onChange("")} aria-label="検索語を消す" className="tp-press"
           style={{ position: 'absolute', right: 0, top: 0, width: 44, height: 44, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--label2)' }}>
@@ -1156,7 +1158,7 @@ function SearchField({ value, onChange, placeholder }: { value: string; onChange
 }
 
 function InlineError({ children }: { children: React.ReactNode }) {
-  return <p role="alert" style={{ fontSize: 13, color: '#D70015', margin: '0 8px 8px', fontWeight: 500 }}>{children}</p>
+  return <p role="alert" style={{ fontSize: 13, color: '#C62828', margin: '0 8px 8px', fontWeight: 500 }}>{children}</p>
 }
 
 function CheckMark() {

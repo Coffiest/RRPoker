@@ -15,8 +15,8 @@ const ACT_JP: Record<string, string> = {
   fold: "fold", check: "check", call: "call", bet: "bet", raise: "raise", allin: "All-in",
 }
 const CLR = {
-  bg: "#FFFBF5", white: "#FFFFFF", surface: "#F5F3EF", border: "#E8E3DB",
-  gold: "#F2A900", goldDk: "#D4910A", ink: "#1D1D1F", gray2: "#545458", gray3: "#6E6E73",
+  bg: "#FCF7DD", white: "#FFFFFF", surface: "#F6F1DE", border: "#E6E0C8",
+  gold: "#F0C701", goldDk: "var(--accent-ink)", ink: "#1D1D1F", gray2: "#545458", gray3: "#6E6E73",
   red: "#E53E3A",
 }
 
@@ -133,7 +133,7 @@ export default function HandPage() {
           </div>
           <button onClick={share}
             className="shrink-0 flex items-center gap-2 rounded-2xl px-4 py-2 text-[13px] font-semibold text-white shadow-md active:scale-95 transition-all"
-            style={{ background: `linear-gradient(135deg,${CLR.gold},${CLR.goldDk})` }}>
+            style={{ background: 'var(--fill-key)' }}>
             <FiShare2 size={14} />
             {copied ? "コピー完了" : "シェア"}
           </button>
@@ -142,7 +142,7 @@ export default function HandPage() {
         {/* Info badges */}
         <div className="flex items-center gap-2 mb-4">
           <span className="text-[11px] font-bold rounded-full px-2 py-1"
-            style={{ background: "#FFF8E7", color: CLR.goldDk }}>{hand.heroPosition}</span>
+            style={{ background: "#FCF7DD", color: CLR.goldDk }}>{hand.heroPosition}</span>
           <span className="text-[11px] rounded-full px-2 py-1"
             style={{ background: CLR.surface, color: CLR.gray2 }}>{rPositions.length}人</span>
         </div>
@@ -181,7 +181,7 @@ export default function HandPage() {
             style={{ background: CLR.surface, color: CLR.gray2, fontSize: 14 }}>‹</button>
           <button onClick={() => setReplayPlaying(p => !p)}
             className="w-10 h-10 rounded-full flex items-center justify-center active:scale-95"
-            style={{ background: `linear-gradient(135deg,${CLR.gold},${CLR.goldDk})`, color: "#fff", fontSize: 16, boxShadow: "0 3px 12px rgba(242,169,0,0.4)" }}>
+            style={{ background: 'var(--fill-key)', color: "#fff", fontSize: 16, boxShadow: "0 3px 12px rgba(0,0,0,0.16)" }}>
             {replayPlaying ? <Pause size={16} strokeWidth={2} aria-hidden /> : <Play size={16} strokeWidth={2} aria-hidden />}
           </button>
           <button onClick={() => setReplayStep(s => Math.min(s + 1, totalSteps))}
@@ -210,7 +210,7 @@ export default function HandPage() {
                     return (
                       <div key={i} className="flex items-center gap-2 rounded-2xl px-4 py-2 transition-all"
                         style={{
-                          background: isCurrent ? "#FFF8E7" : CLR.white,
+                          background: isCurrent ? "#FCF7DD" : CLR.white,
                           border: isCurrent ? `1.5px solid ${CLR.gold}` : `1px solid ${CLR.surface}`,
                           opacity: isCurrent ? 1 : isFuture ? 0.28 : 0.65,
                         }}>
@@ -218,7 +218,7 @@ export default function HandPage() {
                           style={{ color: isHeroAct ? CLR.goldDk : CLR.gray2 }}>{a.position}</span>
                         <span className="text-[11px]" style={{ color:
                           a.action === "fold" ? CLR.gray3 :
-                          a.action === "bet" || a.action === "raise" ? "#B45309" :
+                          a.action === "bet" || a.action === "raise" ? "#F0C701" :
                           a.action === "allin" ? CLR.red : CLR.ink }}>
                           {ACT_JP[a.action]}{a.amount != null ? ` ${a.amount} BB` : ""}
                         </span>
@@ -241,7 +241,7 @@ export default function HandPage() {
           <p className="text-[12px] mb-4" style={{ color: CLR.gray2 }}>ポーカーのハンドを記録・共有しよう</p>
           <a href="/home"
             className="inline-flex items-center gap-2 h-11 px-6 rounded-full text-[14px] font-bold active:scale-95 transition-all"
-            style={{ background: `linear-gradient(135deg,${CLR.gold},${CLR.goldDk})`, color: "#fff", textDecoration: "none", boxShadow: "0 3px 14px rgba(242,169,0,0.4)" }}>
+            style={{ background: 'var(--fill-key)', color: "#fff", textDecoration: "none", boxShadow: "0 3px 14px rgba(0,0,0,0.16)" }}>
             RRPOKERを使ってみる ›
           </a>
         </div>

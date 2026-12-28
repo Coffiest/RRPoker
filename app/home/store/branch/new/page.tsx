@@ -154,21 +154,21 @@ export default function BranchStorePage() {
   return (
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
-        :root { --gold:#F2A900; --gold-dk:#D4910A; --label:#1C1C1E; --sep:rgba(60,60,67,0.12); --red:#FF3B30; }
+        :root { --gold:#F0C701; --gold-dk:#F0C701; --label:#1C1C1E; --sep:rgba(58,50,16,0.12); --red:#FF3B30; }
         @keyframes spin { to { transform:rotate(360deg); } }
         .bs-field { position:relative; display:flex; align-items:center; background:#FAFAFA; border:1.5px solid var(--sep); border-radius:14px; transition:border-color .18s,box-shadow .18s,background .18s; overflow:hidden; }
-        .bs-field:focus-within { border-color:var(--gold); box-shadow:0 0 0 3px rgba(242,169,0,0.12); background:white; }
+        .bs-field:focus-within { border-color:var(--gold); box-shadow:0 0 0 3px rgba(240,199,1,0.12); background:white; }
         .bs-field.field-error { border-color:var(--red)!important; box-shadow:0 0 0 3px rgba(255,59,48,0.09)!important; background:#FFF5F5!important; }
         .bs-input { flex:1; background:transparent; border:none; outline:none; font-size:16px; color:var(--label); padding: 0 16px; font-family:inherit; }
         .bs-input::placeholder { color:var(--label3); }
         input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin: 0;}
         input[type=number]{-moz-appearance:textfield;}
-        .bs-btn { width:100%; height:54px; border-radius:16px; border:none; cursor:pointer; background:linear-gradient(135deg,#F2A900 0%,#D4910A 100%); font-size:16px; font-weight:800; color:#1a1a1a; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 4px 18px rgba(242,169,0,0.32); transition:transform .13s,opacity .13s; font-family:inherit; }
+        .bs-btn { width:100%; height:54px; border-radius:16px; border:none; cursor:pointer; background:var(--fill-key); font-size:16px; font-weight:800; color:#1a1a1a; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 4px 18px rgba(0,0,0,0.16); transition:transform .13s,opacity .13s; font-family:inherit; }
         .bs-btn:active { transform:scale(0.97); opacity:.88; }
         .bs-btn:disabled { opacity:.55; pointer-events:none; }
       `}</style>
 
-      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(242,242,247,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(60,60,67,0.08)' }}>
+      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(242,242,247,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(58,50,16,0.08)' }}>
         <div style={{ maxWidth: 480, margin: '0 auto', padding: '0 24px', minHeight: 56, display: 'flex', alignItems: 'center', gap: 16 }}>
           <BackButton />
           <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', flex: 1, textAlign: 'center', marginRight: 64 }}>系列店を作成</span>
@@ -178,8 +178,8 @@ export default function BranchStorePage() {
       <div style={{ maxWidth: 440, margin: '0 auto', padding: '16px 24px 64px' }}>
 
         {/* 説明 */}
-        <div style={{ background: 'rgba(242,169,0,0.08)', border: '1px solid rgba(242,169,0,0.2)', borderRadius: 14, padding: '16px 16px', marginBottom: 24 }}>
-          <p style={{ fontSize: 13, color: '#D4910A', fontWeight: 600, lineHeight: 1.6 }}>
+        <div style={{ background: 'rgba(240,199,1,0.08)', border: '1px solid rgba(240,199,1,0.2)', borderRadius: 14, padding: '16px 16px', marginBottom: 24 }}>
+          <p style={{ fontSize: 13, color: 'var(--accent-ink)', fontWeight: 600, lineHeight: 1.6 }}>
             系列店は同一ログインアカウントで管理できます。プレイヤーの店内通貨は全系列店で共有されます。
           </p>
         </div>
@@ -187,16 +187,16 @@ export default function BranchStorePage() {
         {/* アイコンピッカー */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 24 }}>
           <button type="button" onClick={() => fileInputRef.current?.click()}
-            style={{ width: 90, height: 90, borderRadius: '50%', background: previewUrl ? 'transparent' : 'rgba(242,169,0,0.1)', border: 'none', cursor: 'pointer', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', boxShadow: '0 0 0 3px rgba(242,169,0,0.25)' }}>
+            style={{ width: 90, height: 90, borderRadius: '50%', background: previewUrl ? 'transparent' : 'rgba(240,199,1,0.1)', border: 'none', cursor: 'pointer', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', boxShadow: '0 0 0 3px rgba(240,199,1,0.25)' }}>
             {previewUrl ? (
               <img src={previewUrl} alt="store icon" style={{ width: '100%', height: '100%', objectFit: 'cover' }}/>
             ) : (
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-                <path d="M7 7L9 5H15L17 7H20C21.1046 7 22 7.89543 22 9V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V9C2 7.89543 2.89543 7 4 7H7Z" stroke="#F2A900" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M12 16C13.6569 16 15 14.6569 15 13C15 11.3431 13.6569 10 12 10C10.3431 10 9 11.3431 9 13C9 14.6569 10.3431 16 12 16Z" stroke="#F2A900" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M7 7L9 5H15L17 7H20C21.1046 7 22 7.89543 22 9V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V9C2 7.89543 2.89543 7 4 7H7Z" stroke="var(--accent-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 16C13.6569 16 15 14.6569 15 13C15 11.3431 13.6569 10 12 10C10.3431 10 9 11.3431 9 13C9 14.6569 10.3431 16 12 16Z" stroke="var(--accent-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             )}
-            <div style={{ position: 'absolute', bottom: -3, right: -3, width: 26, height: 26, borderRadius: 10, background: 'linear-gradient(135deg,#F2A900,#D4910A)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(242,169,0,0.4)' }}>
+            <div style={{ position: 'absolute', bottom: -3, right: -3, width: 26, height: 26, borderRadius: 10, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.16)' }}>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </div>
           </button>

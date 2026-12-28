@@ -139,7 +139,7 @@ export default function PlayerLiveTournaments({ storeId }: Props) {
         </p>
         <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span className="tech-status-dot" style={{ background: '#34C759' }} />
-          <span className="tech-label" style={{ fontSize: 9, color: '#34C759' }}>LIVE</span>
+          <span className="tech-label" style={{ fontSize: 9, color: '#1E7B34' }}>LIVE</span>
         </span>
       </div>
 
@@ -164,7 +164,7 @@ export default function PlayerLiveTournaments({ storeId }: Props) {
               {open && (
                 <button type="button" className="pc-hide" onClick={() => { hapticTap(); setFullId(t.id) }} aria-label={`${t.name}のタイマーを横向きで大きく見る`}
                   style={{ width: 44, height: 44, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', background: 'none', cursor: 'pointer' }}>
-                  <span style={{ width: 32, height: 32, borderRadius: 16, background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.08), inset 0 0 0 1px var(--sep)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <span style={{ width: 32, height: 32, borderRadius: 16, background: '#fff', boxShadow: 'inset 0 0 0 1px #A8A18A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Maximize2 size={15} strokeWidth={2} color="var(--label)" aria-hidden />
                   </span>
                 </button>
@@ -183,13 +183,13 @@ export default function PlayerLiveTournaments({ storeId }: Props) {
               </WhenVisible>
             </div>
             {/* BLINDS と PRIZES を横に並べる(どちらも見るだけ。2026-11-09) */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, marginTop: 8 }}>
             <button
               type="button"
               onClick={() => { hapticTap(); setBlindsOf(t) }}
               className="gl-press"
               style={{
-                width: '100%', minHeight: 44, borderRadius: 12, border: '1px solid var(--sep)', background: '#fff',
+                width: '100%', minHeight: 44, borderRadius: 12, border: '1px solid #A8A18A', background: 'transparent',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                 fontFamily: 'var(--stack-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--label)', cursor: 'pointer',
               }}
@@ -201,7 +201,7 @@ export default function PlayerLiveTournaments({ storeId }: Props) {
               onClick={() => { hapticTap(); setPrizesOf(t) }}
               className="gl-press"
               style={{
-                width: '100%', minHeight: 44, borderRadius: 12, border: '1px solid var(--sep)', background: '#fff',
+                width: '100%', minHeight: 44, borderRadius: 12, border: '1px solid #A8A18A', background: 'transparent',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                 fontFamily: 'var(--stack-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--label)', cursor: 'pointer',
               }}
@@ -270,10 +270,10 @@ function BlindList({ t }: { t: LiveTournament }) {
         return (
           <div key={i} style={{
             display: 'flex', alignItems: 'center', gap: 16, minHeight: 40, padding: '0 16px', borderRadius: 10,
-            background: now ? 'rgba(242,169,0,0.12)' : isBreak ? 'var(--fill)' : 'transparent',
+            background: now ? 'rgba(240,199,1,0.12)' : isBreak ? 'var(--fill)' : 'transparent',
             fontFamily: 'var(--stack-mono)', fontSize: 13, color: 'var(--label)',
           }}>
-            <span style={{ width: 64, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: now ? '#D4910A' : 'var(--label2)' }}>
+            <span style={{ width: 64, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: now ? 'var(--accent-ink)' : 'var(--label2)' }}>
               {isBreak ? 'BREAK' : `LV ${lv}`}
             </span>
             <span style={{ flex: 1, fontWeight: now ? 800 : 600 }} className="tech-num">
@@ -295,15 +295,15 @@ function PrizeList({ t }: { t: LiveTournament }) {
     return <p style={{ fontSize: 13, color: 'var(--label2)', textAlign: 'center', padding: '24px 0' }}>プライズはまだ決まっていません</p>
   }
   const total = prizes.reduce((s, p) => s + p.amount, 0)
-  const MEDAL: Record<number, string> = { 1: 'linear-gradient(135deg,#FFD700,#E8A000)', 2: 'linear-gradient(135deg,#D4D4D4,#A8A8A8)', 3: 'linear-gradient(135deg,#CD7F32,#9A5E24)' }
+  const MEDAL: Record<number, string> = { 1: 'var(--fill-key)', 2: 'linear-gradient(135deg,#D4D4D4,#A8A8A8)', 3: 'linear-gradient(135deg,#CD7F32,#9A5E24)' }
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingBottom: 16 }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', padding: '8px 16px', marginBottom: 4, borderRadius: 12, background: 'linear-gradient(135deg,#FFFBF0,#FFF3CC)' }}>
-        <span className="tech-label" style={{ fontSize: 10, color: '#D4910A' }}>PRIZE POOL</span>
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', padding: '8px 16px', marginBottom: 4, borderRadius: 12, background: 'linear-gradient(135deg,#FCF7DD,#FBEFB0)' }}>
+        <span className="tech-label" style={{ fontSize: 10, color: 'var(--accent-ink)' }}>PRIZE POOL</span>
         <span className="tech-num" style={{ fontSize: 20, fontWeight: 800, color: 'var(--label)' }}>{total.toLocaleString()}</span>
       </div>
       {prizes.map(p => (
-        <div key={p.place} style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 44, padding: '8px 16px', borderRadius: 10, background: p.place <= 3 ? 'rgba(242,169,0,0.06)' : 'transparent' }}>
+        <div key={p.place} style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 44, padding: '8px 16px', borderRadius: 10, background: p.place <= 3 ? 'rgba(240,199,1,0.06)' : 'transparent' }}>
           <span style={{ width: 28, height: 28, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: MEDAL[p.place] ?? '#6E6E73', fontSize: 12, fontWeight: 800, color: '#fff' }}>{p.place}</span>
           <span style={{ flex: 1, minWidth: 0 }}>
             {p.amount > 0 && <span className="tech-num" style={{ display: 'block', fontSize: 16, fontWeight: 800, color: 'var(--label)' }}>{p.amount.toLocaleString()}</span>}
