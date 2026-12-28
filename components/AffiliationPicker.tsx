@@ -11,7 +11,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { collection, getDocs } from 'firebase/firestore'
-import { Check, MapPin, Store, Users } from 'lucide-react'
+import { Check, Store } from 'lucide-react'
 import { db } from '@/lib/firebase'
 import { readCachedGeoConsent } from '@/lib/geoConsent'
 
@@ -65,43 +65,36 @@ export default function AffiliationPicker({ value, onChange, joinedStoreIds }: {
   const row = (s: StoreRow) => {
     const on = value.affiliationStoreId === s.id
     return (
-      <button key={s.id} type="button" onClick={() => pick(s)}
-        style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 48, padding: '4px 16px', border: 'none', borderRadius: 12, background: on ? 'rgba(242, 169, 0,0.12)' : 'transparent', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}>
+      <button key={s.id} type="button" className="f-row has-ico" onClick={() => pick(s)} aria-pressed={on}>
         <span style={{ width: 32, height: 32, borderRadius: '50%', overflow: 'hidden', background: '#F6F1DE', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           {s.iconUrl
             // eslint-disable-next-line @next/next/no-img-element -- 店舗のアイコン(data URL)
             ? <img src={s.iconUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             : <Store size={16} strokeWidth={2} color="var(--label3)" aria-hidden />}
         </span>
-        <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: on ? 700 : 500, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</span>
+        <span className="f-l" style={{ fontWeight: on ? 700 : 400 }}>{s.name}</span>
         {on && <Check size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />}
       </button>
     )
   }
 
-  const head = (label: string, Icon: typeof Store) => (
-    <p className="tech-label" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 10, color: 'var(--label3)', margin: '16px 4px 4px' }}>
-      <Icon size={12} strokeWidth={2} aria-hidden /> {label}
-    </p>
-  )
-
   return (
     <div>
-      <p style={{ fontSize: 11, color: 'var(--label2)', margin: '0 0 8px', lineHeight: 1.5 }}>所属しているサークル、もしくはよく行く店舗、所属している店舗など</p>
-      <input aria-label="所属" type="text" value={text} maxLength={40} placeholder="自由に入力(例: 〇〇大学ポーカーサークル)"
-        onChange={e => { setText(e.target.value); onChange({ affiliation: e.target.value, affiliationStoreId: null, affiliationIconUrl: null }) }}
-        style={{ width: '100%', height: 44, borderRadius: 12, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 16, color: '#1C1C1E', background: '#F6F1DE', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
-      {value.affiliationStoreId && (
-        <p style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--label2)', margin: '8px 4px 0' }}>
-          <Users size={12} strokeWidth={2} aria-hidden /> 選択中: <strong style={{ color: 'var(--label)' }}>{value.affiliation}</strong>
-          <button type="button" onClick={() => onChange({ affiliation: '', affiliationStoreId: null, affiliationIconUrl: null })}
-            style={{ marginLeft: 'auto', flexShrink: 0, whiteSpace: 'nowrap', minHeight: 44, padding: '0 8px', border: 'none', background: 'none', color: '#C62828', fontSize: 12, cursor: 'pointer', fontFamily: 'inherit' }}>外す</button>
-        </p>
-      )}
-      <div style={{ maxHeight: 260, overflowY: 'auto', marginTop: 4 }}>
-        {joined.length > 0 && <>{head('入店したことのある店舗', Store)}{joined.map(row)}</>}
-        {nearby.length > 0 && <>{head(here ? '近くの店舗' : 'ほかの店舗', MapPin)}{nearby.map(row)}</>}
+      <div className="f-group">
+        <div className="f-row">
+          <input aria-label="所属" type="text" value={text} maxLength={40} placeholder="自由に入力(例: 〇〇大学ポーカーサークル)" className="f-l" style={{ textAlign: 'left' }}
+            onChange={e => { setText(e.target.value); onChange({ affiliation: e.target.value, affiliationStoreId: null, affiliationIconUrl: null }) }} />
+        </div>
+        {value.affiliationStoreId && (
+          <div className="f-row">
+            <span className="f-l"><small>選択中</small>{value.affiliation}</span>
+            <button type="button" className="a-txt" style={{ color: '#C62828' }} onClick={() => onChange({ affiliation: '', affiliationStoreId: null, affiliationIconUrl: null })}>外す</button>
+          </div>
+        )}
       </div>
+      <p className="f-note">所属しているサークル、もしくはよく行く店舗、所属している店舗など</p>
+      {joined.length > 0 && <><p className="f-h">入店したことのある店舗</p><div className="f-group">{joined.map(row)}</div></>}
+      {nearby.length > 0 && <><p className="f-h">{here ? '近くの店舗' : 'ほかの店舗'}</p><div className="f-group">{nearby.map(row)}</div></>}
     </div>
   )
 }

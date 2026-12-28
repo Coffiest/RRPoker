@@ -8,6 +8,8 @@
 
 ## 一覧
 
+> 2026-12-28: 形をそろえるため、`.rr-btn`・`.rr-seg` はカプセル形、`RingButton` は白い丸にした。名前と使い分けは変えていない。新しい画面のボタンは `.a-cap` / `.a-round` / `.a-txt`(CLAUDE.md「配色と質感」)を使う。
+
 | 用途 | 作者 | アプリでの名前 | 使っている所 |
 | --- | --- | --- | --- |
 | 文字のボタン(アニメの無いボタンはすべて) | Gaurav-WebDev | `.rr-btn`(`is-gold` / `is-solid` / `is-danger` / `is-danger-solid` / `is-green` / `is-mute` / `is-on-dark`、`is-block` / `is-sm`) | 店舗の各画面・モーダルの確定・キャンセル・保存・承認・却下・詳細 など |

@@ -1,5 +1,6 @@
 'use client'
 
+import MenuDrawer from '@/components/MenuDrawer'
 import { ChartColumn, ClipboardList, Lightbulb, Medal, NotebookPen, Store, Trophy, Wallet, Zap } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -218,7 +219,6 @@ export default function TopPage() {
           transition:background .25s, transform .25s;
         }
 
-        .arrow-bounce{ display:inline-block; animation:bounce-x 1.3s ease-in-out 3; }
 
         .menu-slide{ animation:slide-in-right .28s cubic-bezier(.22,1,.36,1); }
 
@@ -267,43 +267,10 @@ export default function TopPage() {
       </header>
 
       {/* ════ ドロワーメニュー ════ */}
-      {menuOpen && (
-        <div
-          className="fixed inset-0 z-[999] bg-black/30"
-          style={{ backdropFilter:'blur(2px)', WebkitBackdropFilter:'blur(2px)' }}
-          onClick={() => setMenuOpen(false)}
-        />
-      )}
-      <aside
-        className={menuOpen ? 'menu-slide' : ''}
-        style={{
-          position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh',
-          width:'80%', maxWidth:360, background:'var(--paper)',
-          borderLeft:'1px solid rgba(58,50,16,0.1)',
-          boxShadow: menuOpen ? '-8px 0 32px rgba(0,0,0,0.12)' : 'none' /* 閉じている間に影が右端へ漏れるのを防ぐ */,
-          transform: menuOpen ? 'translateX(0)' : 'translateX(100%)',
-          transition: menuOpen ? 'none' : 'transform .25s cubic-bezier(.22,1,.36,1)',
-          display:'flex', flexDirection:'column',
-        }}
-      >
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding: '16px 24px', borderBottom:'1px solid rgba(58,50,16,0.08)' }}>
-          <p style={{ fontSize:14, fontWeight:700, color:'var(--label)' }}>メニュー</p>
-          <button onClick={() => setMenuOpen(false)} style={{ fontSize:13, color:'var(--label2)', background:'none', border:'none', cursor:'pointer', padding: '4px 8px' }}>閉じる</button>
-        </div>
-        <div style={{ padding: '16px 24px', display:'flex', flexDirection:'column', gap: 8 }}>
-          <button onClick={() => { setMenuOpen(false); router.push('/login') }}
-            style={{ width:'100%', borderRadius:14, border:'1.5px solid rgba(240,199,1,0.4)', background:'rgba(240,199,1,0.06)', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:700, color:'var(--accent-ink)', cursor:'pointer', display:'flex', alignItems:'center', gap: 8 }}
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" stroke="var(--accent-ink)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            ログイン / 新規登録
-          </button>
-          {['このアプリについて', 'RR Ratingとは？', 'よくある質問'].map(label => (
-            <button key={label}
-              style={{ width:'100%', borderRadius:14, border:'1px solid rgba(58,50,16,0.12)', background:'none', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:600, color:'var(--label)', cursor:'pointer' }}
-            >{label}</button>
-          ))}
-        </div>
-      </aside>
+      <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} groups={[
+        [{ label: 'ログイン / 新規登録', kind: 'main', onClick: () => router.push('/login') }],
+        ['このアプリについて', 'RR Ratingとは？', 'よくある質問'].map(label => ({ label, onClick: () => {} })),
+      ]} />
 
       {/* ════════════════════════════════
           HERO
@@ -503,10 +470,9 @@ export default function TopPage() {
             店舗チェックイン・バンクロール管理・RR Rating・<br/>ランキングをすべて無料で。
           </p>
           <button className="cta-primary" onClick={() => router.push('/login')}
-            style={{ width:'100%', height:52, borderRadius:16, fontSize:16, fontWeight:800, color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', gap: 8 }}
+            style={{ width:'100%', height:52, borderRadius:999, fontSize:16, fontWeight:800, color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', gap: 8 }}
           >
             ログイン / 新規登録
-            <span className="arrow-bounce">→</span>
           </button>
         </div>
       </section>

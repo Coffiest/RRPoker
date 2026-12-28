@@ -1,12 +1,11 @@
-import { TriangleAlert } from 'lucide-react'
-import { FiX } from "react-icons/fi"
-import { RingButton } from "@/components/BackButton"
+import AppleSheet from "@/components/AppleSheet"
+import AppleDialog from "@/components/AppleDialog"
+import Popover from "@/components/Popover"
 import StepButton from "@/components/StepButton"
 import Loader from "@/components/Loader"
 import PlayerAvatar from "@/components/PlayerAvatar"
 import { useEffect, useRef, useState } from "react"
 import { FiEdit2, FiMoreHorizontal, FiTrash2 } from "react-icons/fi"
-import { useDragToClose } from "@/lib/useDragToClose"
 import {
   collection,
   doc,
@@ -22,6 +21,8 @@ import {
 import { db } from "@/lib/firebase"
 
 type PlayerManageModalProps = {
+  /** 全画面のタイマーの上に出すときは大きくする */
+  zIndex?: number
   tournamentId: string
   storeId: string | null
   balanceGroupId?: string
@@ -50,9 +51,7 @@ function fmtChip(amount: number, unit?: string, before?: boolean): string {
   return before ? `${unit}${amount.toLocaleString()}` : `${amount.toLocaleString()}${unit}`
 }
 
-export default function PlayerManageModal({ tournamentId, storeId, balanceGroupId, chipUnit, chipUnitBefore, onClose, focusPlayerId, autoAction }: PlayerManageModalProps) {
-  // 下から出る画面を指で下に引いて閉じられるように(見た目は元のまま)
-  const sheetDrag = useDragToClose(() => onClose())
+export default function PlayerManageModal({ tournamentId, storeId, balanceGroupId, chipUnit, chipUnitBefore, onClose, focusPlayerId, autoAction, zIndex = 300 }: PlayerManageModalProps) {
   const [players, setPlayers] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
@@ -486,7 +485,7 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
       .filter(p => !(p.isTemp && origCount(p.id) < 0) && (p.isTemp || (p.name ?? "").toLowerCase().includes(kw)))
       .sort((a, b) => Math.max(0, origCount(b.id)) - Math.max(0, origCount(a.id))),
   ]
-  const [tempMenuId, setTempMenuId] = useState<string | null>(null)
+  const [tempMenu, setTempMenu] = useState<{ id: string; top: number; right: number } | null>(null)
   // 名前の変更はブラウザ標準の入力小窓(window.prompt)ではなく、アプリの入力画面で行う
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null)
   const renameTempPlayer = (id: string) => {
@@ -515,55 +514,13 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
   const twoCol = fields.length <= 2
 
   // ── Render ─────────────────────────────────────────────────────────────────
-  return (
-    <div
-      style={{ position: 'fixed', inset: 0, zIndex: 300, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', background: 'rgba(0,0,0,0.28)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)' }}
-      onClick={onClose}
-    >
-      {renaming && (
-        <div role="dialog" aria-modal="true" aria-label="仮プレイヤーの名前"
-          style={{ position: 'fixed', inset: 0, zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}
-          onClick={e => { e.stopPropagation(); setRenaming(null) }}>
-          <div className="a-scrim" style={{ position: 'absolute', inset: 0 }} />
-          <form className="a-dialog" onClick={e => e.stopPropagation()} onSubmit={e => { e.preventDefault(); submitRename() }}
-            style={{ position: 'relative', width: '100%', maxWidth: 320, overflow: 'hidden' }}>
-            <div style={{ padding: '24px 16px 16px', textAlign: 'center' }}>
-              <p style={{ fontSize: 14, fontWeight: 600, margin: 0, color: 'var(--label)' }}>仮プレイヤーの名前</p>
-              <input autoFocus value={renaming.name} maxLength={30}
-                onChange={e => setRenaming(r => r && { ...r, name: e.target.value })}
-                style={{ width: '100%', height: 44, marginTop: 16, borderRadius: 12, border: '1px solid var(--sep)', padding: '0 16px', fontSize: 16, color: 'var(--label)', background: '#fff', fontFamily: 'inherit', boxSizing: 'border-box' }} />
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '1px solid rgba(58,50,16,0.12)' }}>
-              <button className="rr-btn is-mute is-sm" style={{ margin: 8 }} type="button" onClick={() => setRenaming(null)}>キャンセル</button>
-              <button className="rr-btn is-solid is-sm" style={{ margin: 8 }} type="submit" disabled={!renaming.name.trim()}>保存</button>
-            </div>
-          </form>
-        </div>
-      )}
-      <div ref={sheetDrag}
-        style={{ width: '100%', maxWidth: 480, background: 'var(--paper)', borderRadius: '34px 34px 0 0', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', maxHeight: '94vh', display: 'flex', flexDirection: 'column', paddingBottom: 'max(8px, env(safe-area-inset-bottom, 8px))' }}
-        onClick={e => e.stopPropagation()}
-      >
-        {/* ドラッグハンドル */}
-        <div className="a-grabber" />
-
-        {/* ヘッダー */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 16px 8px', flexShrink: 0, borderBottom: '1px solid #F6F1DE' }}>
-          <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
-          <span style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>Players</span>
-          <button className="rr-ok" aria-label="確定"
-            onClick={handleSave}
-            disabled={isSaving}
-            style={{ width: 44, height: 44, borderRadius: '50%', background: isSaving ? '#E6E0C8' : '#1E7B34', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: isSaving ? 'default' : 'pointer', boxShadow: isSaving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1 }}
-          >{isSaving ? '…' : '✓'}</button>
-        </div>
-
-        {/* スクロール可能ボディ */}
-        <div style={{ overflowY: 'auto', flex: 1, padding: '8px 8px 8px' }}>
+  return (<>
+      <AppleSheet open onClose={onClose} zIndex={zIndex} maxWidth={480} maxHeightVh={94} title="Players"
+        confirm={{ onClick: handleSave, busy: isSaving }}>
           {loading ? (
             <div style={{ display: "flex", justifyContent: "center", padding: "48px 0" }}><Loader /></div>
           ) : error ? (
-            <p style={{ textAlign: 'center', color: '#FF3B30', padding: '48px 0', fontSize: 13 }}>{error}</p>
+            <p role="alert" className="f-empty" style={{ color: '#C62828' }}>{error}</p>
           ) : (
             <>
               {/* 上の数字(Players・Re-entry・Add-on・Bust)。変えた分は「10/18→11/19」と赤で出す(2026-11-09) */}
@@ -578,44 +535,42 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                   ...(hasAddon ? [{ label: 'Add-on', now: String(sum(localPlayers, 'addonCount')), before: String(sum(originalPlayers, 'addonCount')) }] : []),
                 ]
                 return (
-                  <div style={{ display: 'flex', alignItems: 'stretch', gap: 8, marginBottom: 8 }}>
-                    <div style={{ flex: 1, display: 'grid', gridTemplateColumns: `repeat(${cells.length}, 1fr)`, background: '#F6F1DE', borderRadius: 12, padding: '8px 4px' }}>
+                  <div className="f-group" style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 12, padding: '10px 4px 10px 8px' }}>
+                    <div style={{ flex: 1, display: 'grid', gridTemplateColumns: `repeat(${cells.length}, 1fr)` }}>
                       {cells.map((c, i) => (
-                        <div key={c.label} style={{ textAlign: 'center', borderLeft: i ? '1px solid #CFC8AC' : 'none', minWidth: 0 }}>
+                        <div key={c.label} style={{ textAlign: 'center', minWidth: 0 }}>
                           <p className="tech-label" style={{ fontSize: 9, color: 'var(--label3)' }}>{c.label}</p>
-                          <p className="tech-num" style={{ fontSize: 15, fontWeight: 800, color: '#1C1C1E', lineHeight: 1.2 }}>{c.now}</p>
+                          <p className="tech-num" style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--label)', lineHeight: 1.25 }}>{c.now}</p>
                           {originalPlayers.length > 0 && c.before !== c.now && <p className="tech-num" style={{ fontSize: 9, fontWeight: 700, color: '#C62828', lineHeight: 1.1 }}>{c.before}→{c.now}</p>}
                         </div>
                       ))}
                     </div>
                     {/* Bust */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 0, background: '#F6F1DE', borderRadius: 12, padding: '0 4px' }}>
-                      <StepButton kind="minus" label="バストを減らす" size={24} hit={32} disabled={localBust <= 0} onClick={() => handleTournamentBustChange(-1)} />
+                    <div style={{ display: 'flex', alignItems: 'center', boxShadow: '-1px 0 0 var(--hairline)', paddingLeft: 4 }}>
+                      <StepButton kind="minus" label="バストを減らす" size={28} hit={40} disabled={localBust <= 0} onClick={() => handleTournamentBustChange(-1)} />
                       <div style={{ textAlign: 'center', minWidth: 34 }}>
                         <p className="tech-label" style={{ fontSize: 9, color: 'var(--label3)' }}>Bust</p>
-                        <p className="tech-num" style={{ fontSize: 15, fontWeight: 800, color: '#1C1C1E', lineHeight: 1.2 }}>{localBust}</p>
+                        <p className="tech-num" style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--label)', lineHeight: 1.25 }}>{localBust}</p>
                         {origBust !== null && origBust !== localBust && <p className="tech-num" style={{ fontSize: 9, fontWeight: 700, color: '#C62828', lineHeight: 1.1 }}>{origBust}→{localBust}</p>}
                       </div>
-                      <StepButton kind="plus" label="バストを増やす" size={24} hit={32} onClick={() => handleTournamentBustChange(1)} />
+                      <StepButton kind="plus" label="バストを増やす" size={28} hit={40} onClick={() => handleTournamentBustChange(1)} />
                     </div>
                   </div>
                 )
               })()}
 
               {/* 検索と仮プレイヤーの追加を 1 行に */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: 8, marginBottom: 8 }}>
-                <input value={search} onChange={e => setSearch(e.target.value)} placeholder="検索"
-                  style={{ width: '100%', height: 36, padding: '0 16px', fontSize: 13, color: '#1C1C1E', boxSizing: 'border-box', minWidth: 0 }} />
-                <input value={newTempName} onChange={e => setNewTempName(e.target.value)} placeholder="仮プレイヤー名"
-                  onKeyDown={e => { if (e.key === 'Enter') addTempPlayer() }}
-                  style={{ width: '100%', height: 36, padding: '0 16px', fontSize: 13, color: '#1C1C1E', boxSizing: 'border-box', minWidth: 0 }} />
-                <button className="rr-btn is-gold is-sm" style={{ letterSpacing: 1 }} onClick={addTempPlayer} aria-label="仮プレイヤーを追加">＋ Add</button>
+              <div className="f-group" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', alignItems: 'center', gap: 12, padding: '2px 4px 2px 16px', marginBottom: 12 }}>
+                <input value={search} onChange={e => setSearch(e.target.value)} placeholder="検索" aria-label="プレイヤーを検索" style={{ width: '100%' }} />
+                <input value={newTempName} onChange={e => setNewTempName(e.target.value)} placeholder="仮プレイヤー名" aria-label="仮プレイヤー名"
+                  onKeyDown={e => { if (e.key === 'Enter') addTempPlayer() }} style={{ width: '100%' }} />
+                <button type="button" className="a-txt" onClick={addTempPlayer} aria-label="仮プレイヤーを追加">追加</button>
               </div>
 
               {/* プレイヤー。E と R が同じ大会は E だけ、アドオンが無い大会は A を出さない。
                    E・R・A を全部出すときは 1 列、それ以外は 2 列(2026-11-09) */}
               {allPlayers.length === 0 ? (
-                <p className="rr-empty" style={{ textAlign: 'center', color: 'var(--label3)', padding: '24px 0', fontSize: 13 }}>プレイヤーが見つかりません</p>
+                <p className="f-empty">プレイヤーが見つかりません</p>
               ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: twoCol ? '1fr 1fr' : '1fr', gap: 8 }}>
                   {allPlayers.map(player => {
@@ -624,29 +579,18 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
                     const before = originalPlayers.find(p => p.id === player.id)
                     const entered = ((player.entryCount ?? 0) + (player.reentryCount ?? 0)) > 0
                     return (
-                      <div key={player.id} style={{ background: player.isTemp ? 'rgba(242, 169, 0,0.06)' : entered ? '#fff' : '#F6F1DE', borderRadius: 12, padding: '8px 8px 8px', boxShadow: entered || player.isTemp ? '0 1px 3px rgba(0,0,0,0.08)' : 'none', position: 'relative', minWidth: 0 }}>
+                      <div key={player.id} style={{ background: entered || player.isTemp ? 'var(--paper)' : 'rgba(120,106,48,0.07)', borderRadius: 16, padding: '8px 8px 10px 10px', boxShadow: entered || player.isTemp ? '0 0 0 1px var(--hairline)' : 'none', minWidth: 0 }}>
                         {/* 名前の行 */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 24 }}>
-                          {!player.isTemp && <PlayerAvatar src={player.iconUrl} size={20} />}
-                          <span style={{ fontSize: 12, fontWeight: 700, color: entered || player.isTemp ? '#1C1C1E' : 'var(--label2)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{player.name}</span>
+                          {!player.isTemp && <PlayerAvatar src={player.iconUrl} size={24} />}
+                          <span style={{ fontSize: 13, fontWeight: 700, color: entered || player.isTemp ? '#1C1C1E' : 'var(--label2)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{player.name}</span>
                           {player.isTemp && <span className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)' }}>TEMP</span>}
                           {player.isTemp && (
-                            <button onClick={() => setTempMenuId(id => id === player.id ? null : player.id)} aria-label="仮プレイヤーの操作"
-                              style={{ width: 28, height: 24, margin: '-4px -4px -4px 0', borderRadius: 8, background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--label2)' }}>
-                              <FiMoreHorizontal size={16} />
+                            <button type="button" aria-label="仮プレイヤーの操作" aria-haspopup="menu"
+                              onClick={e => { const r = e.currentTarget.getBoundingClientRect(); setTempMenu({ id: player.id, top: Math.min(r.bottom + 4, window.innerHeight - 120), right: Math.max(12, document.documentElement.clientWidth - r.right) }) }}
+                              style={{ width: 36, height: 32, margin: '-4px -4px -4px 0', background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--label2)' }}>
+                              <FiMoreHorizontal size={18} />
                             </button>
-                          )}
-                          {player.isTemp && tempMenuId === player.id && (
-                            <div style={{ position: 'absolute', top: 30, right: 4, zIndex: 5, background: '#fff', borderRadius: 12, boxShadow: '0 8px 24px rgba(0,0,0,0.16)', border: '1px solid #E6E0C8', overflow: 'hidden', minWidth: 132 }}>
-                              <button onClick={() => { setTempMenuId(null); renameTempPlayer(player.id) }}
-                                style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 16px', background: 'none', border: 'none', fontSize: 13, fontWeight: 600, color: '#1C1C1E', cursor: 'pointer', textAlign: 'left' }}>
-                                <FiEdit2 size={14} /> 名前を変更
-                              </button>
-                              <button onClick={() => { setTempMenuId(null); deleteTempPlayer(player.id) }}
-                                style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 16px', background: 'none', border: 'none', borderTop: '1px solid #F6F1DE', fontSize: 13, fontWeight: 600, color: '#C62828', cursor: 'pointer', textAlign: 'left' }}>
-                                <FiTrash2 size={14} /> 削除
-                              </button>
-                            </div>
                           )}
                         </div>
 
@@ -687,31 +631,32 @@ export default function PlayerManageModal({ tournamentId, storeId, balanceGroupI
 
             </>
           )}
-        </div>
+      </AppleSheet>
 
-        {/* 不足残高アラート */}
-        {insufficientAlert && (
-          <div style={{ position: 'fixed', inset: 0, zIndex: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.5)', padding: '0 24px' }}
-            onClick={() => setInsufficientAlert(null)}>
-            <div style={{ width: '100%', maxWidth: 320, background: 'var(--paper)', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}
-              onClick={e => e.stopPropagation()}>
-              <div style={{ padding: '32px 24px 16px', textAlign: 'center' }}>
-                <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(255,59,48,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 26 }}><TriangleAlert size={26} strokeWidth={2} color="#C62828" aria-hidden /></div>
-                <p style={{ fontSize: 15, fontWeight: 700, color: '#1C1C1E', marginBottom: 8 }}>所持バンクロール不足</p>
-                <p style={{ fontSize: 13, color: 'var(--label3)', lineHeight: 1.5 }}>会計をしてください</p>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: '0 16px 24px' }}>
-                <button className="rr-btn is-mute" style={{ minHeight: 48 }}
-                  onClick={() => setInsufficientAlert(null)}
-                >キャンセル</button>
-                <button className="rr-btn is-solid" style={{ minHeight: 48 }}
-                  onClick={confirmInsufficientPurchase}
-                >確認</button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  )
+      {/* 仮プレイヤーの操作 */}
+      <Popover open={!!tempMenu} onClose={() => setTempMenu(null)} label="仮プレイヤーの操作" origin="calc(100% - 16px) top" zIndex={zIndex + 10} style={{ top: tempMenu?.top, right: tempMenu?.right }}>
+        <div className="a-menu" style={{ minWidth: 200 }}>
+          <button type="button" className="f-row" onClick={() => { const id = tempMenu?.id; setTempMenu(null); if (id) renameTempPlayer(id) }}><span className="f-l">名前を変更</span><FiEdit2 size={17} /></button>
+          <button type="button" className="f-row is-red" onClick={() => { const id = tempMenu?.id; setTempMenu(null); if (id) deleteTempPlayer(id) }}><span className="f-l">削除</span><FiTrash2 size={17} /></button>
+        </div>
+      </Popover>
+
+      <AppleDialog open={!!renaming} onClose={() => setRenaming(null)} zIndex={zIndex + 2000} title="仮プレイヤーの名前"
+        actions={[
+          { label: 'キャンセル', onClick: () => setRenaming(null) },
+          { label: '保存', kind: 'main', disabled: !renaming?.name.trim(), onClick: submitRename },
+        ]}>
+        <input autoFocus value={renaming?.name ?? ''} maxLength={30} aria-label="仮プレイヤーの名前"
+          onChange={e => setRenaming(r => r && { ...r, name: e.target.value })}
+          onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) submitRename() }}
+          style={{ width: '100%', height: 48, marginTop: 16, padding: '0 16px', fontSize: 16 }} />
+      </AppleDialog>
+
+      <AppleDialog open={!!insufficientAlert} onClose={() => setInsufficientAlert(null)} zIndex={zIndex + 2000}
+        title="所持バンクロール不足" message="会計をしてください"
+        actions={[
+          { label: 'キャンセル', onClick: () => setInsufficientAlert(null) },
+          { label: '確認', kind: 'main', onClick: confirmInsufficientPurchase },
+        ]} />
+  </>)
 }

@@ -1,11 +1,12 @@
 'use client'
 
+import AppleDialog from '@/components/AppleDialog'
 import { useEffect, useState } from 'react'
 import PlayerAvatar from "@/components/PlayerAvatar"
 import { useRouter } from 'next/navigation'
 import { auth, db } from '@/lib/firebase'
 import { collection, query, where, getDocs, doc, getDoc, setDoc, deleteDoc, updateDoc, arrayUnion, arrayRemove, Timestamp } from 'firebase/firestore'
-import { FiArrowLeft, FiCheck, FiX, FiSearch } from 'react-icons/fi'
+import {  FiCheck, FiX, FiSearch } from 'react-icons/fi'
 import HomeHeader from '@/components/HomeHeader'
 import PlayerBottomNav from '@/components/PlayerBottomNav'
 
@@ -247,23 +248,11 @@ export default function FriendsPage() {
 
       <div className="pc-page page-w gutter mx-auto pt-6">
         {/* Search Bar */}
-        <div className="flex gap-2">
-          <input
-            type="text"
-            placeholder="プレイヤーIDを入力（例：@naoyuki）"
-            value={searchInput}
-            onChange={e => setSearchInput(e.target.value)}
-            onKeyPress={e => e.key === 'Enter' && searchPlayers()}
-            aria-label="プレイヤーIDで検索" className="min-w-0 flex-1 h-12 rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px] text-label outline-none placeholder:text-gray-500 focus:border-gray-300"
-          />
-          <button
-            type="button"
-            onClick={searchPlayers}
-            disabled={isSearching}
-            aria-label="検索" className="h-12 w-12 shrink-0 rounded-2xl fill-key flex items-center justify-center disabled:opacity-60"
-          >
-            <FiSearch className="text-[16px]" />
-          </button>
+        <div className="f-search">
+          <FiSearch size={17} aria-hidden />
+          <input type="text" className="rr-input-plain" placeholder="プレイヤーID（例：@naoyuki）" value={searchInput} aria-label="プレイヤーIDで検索" enterKeyHint="search"
+            onChange={e => setSearchInput(e.target.value)} onKeyPress={e => e.key === 'Enter' && searchPlayers()} />
+          <button type="button" onClick={searchPlayers} disabled={isSearching} className="a-txt">検索</button>
         </div>
 
         {/* Search Results */}
@@ -288,52 +277,14 @@ export default function FriendsPage() {
           </div>
         )}
 
-        {/* Player Detail Modal */}
-        {selectedPlayer && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6">
-            <div className="w-full max-w-sm a-card p-6">
-              <div className="flex items-center justify-center mb-4">
-                <PlayerAvatar src={selectedPlayer.iconUrl} size={64} alt={selectedPlayer.name} />
-              </div>
-
-              <h2 className="font-display text-center text-[18px] font-semibold text-label">{selectedPlayer.name}</h2>
-              <p className="text-center text-[13px] text-label2 mt-1">{selectedPlayer.playerId}</p>
-              <p className="text-center text-[14px] font-semibold text-label mt-4">{selectedPlayer.rating.toLocaleString()} RR</p>
-
-              <button
-                type="button"
-                onClick={() => sendFriendRequest(selectedPlayer)}
-                disabled={loading}
-                className="mt-6 rr-btn is-solid is-block min-h-[48px] disabled:opacity-60"
-              >
-                フォローする
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedPlayer(null)
-                  setSearchInput('')
-                  setSearchResults([])
-                }}
-                className="mt-2 rr-btn is-mute is-block min-h-[48px]"
-              >
-                キャンセル
-              </button>
-            </div>
-          </div>
-        )}
-
-        {selectedPlayer && (
-          <div
-            className="fixed inset-0 z-40 bg-black/40"
-            onClick={() => {
-              setSelectedPlayer(null)
-              setSearchInput('')
-              setSearchResults([])
-            }}
-          />
-        )}
+        <AppleDialog open={!!selectedPlayer} onClose={() => { setSelectedPlayer(null); setSearchInput(''); setSearchResults([]) }}
+          icon={selectedPlayer && <PlayerAvatar src={selectedPlayer.iconUrl} size={72} alt={selectedPlayer.name} />}
+          title={selectedPlayer?.name ?? ''}
+          message={selectedPlayer && <><span className="tech-num">{selectedPlayer.playerId}</span><b className="tech-num" style={{ display: 'block', marginTop: 8, fontSize: 18, color: 'var(--label)' }}>{selectedPlayer.rating.toLocaleString()} RR</b></>}
+          actions={[
+            { label: 'キャンセル', onClick: () => { setSelectedPlayer(null); setSearchInput(''); setSearchResults([]) } },
+            { label: 'フォローする', kind: 'main', disabled: loading, onClick: () => { if (selectedPlayer) void sendFriendRequest(selectedPlayer) } },
+          ]} />
 
         {/* Friend Requests */}
         {friendRequests.length > 0 && (

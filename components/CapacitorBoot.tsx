@@ -1,5 +1,6 @@
 "use client"
 
+import { WifiOff } from "lucide-react"
 import { useEffect, useState } from "react"
 import { App } from "@capacitor/app"
 import { StatusBar, Style } from "@capacitor/status-bar"
@@ -65,25 +66,9 @@ export default function CapacitorBoot() {
   if (!offline) return null
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 99999,
-        background: "#1C1C1E",
-        color: "#fff",
-        fontSize: 13,
-        fontWeight: 700,
-        textAlign: "center",
-        paddingLeft: 16,
-        paddingRight: 16,
-        paddingBottom: 8,
-        paddingTop: "calc(env(safe-area-inset-top) + 8px)",
-      }}
-    >
-      インターネットに接続されていません
+    <div role="alert" className="a-toast" style={{ position: "fixed", left: "50%", top: "calc(env(safe-area-inset-top, 0px) + 8px)", bottom: "auto", zIndex: 99999 }}>
+      <WifiOff size={18} strokeWidth={2} color="#C62828" aria-hidden />
+      <span>インターネットに接続されていません</span>
     </div>
   )
 }

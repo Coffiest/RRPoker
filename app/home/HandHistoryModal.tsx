@@ -1,14 +1,16 @@
 "use client"
 
-import { Pause, Play } from 'lucide-react'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Pause, Play } from 'lucide-react'
 import StepButton from "@/components/StepButton"
 import Loader from "@/components/Loader"
-import { useDragToClose } from "@/lib/useDragToClose"
+import AppleSheet from "@/components/AppleSheet"
+import AppleDialog from "@/components/AppleDialog"
+import ConfirmDialog from "@/components/ConfirmDialog"
+import { RingButton } from "@/components/BackButton"
 import { useMemo, useState, useEffect } from "react"
-import { createPortal } from "react-dom"
 import { db } from "@/lib/firebase"
 import { addDoc, collection, deleteDoc, doc, getDocs, query, serverTimestamp, where } from "firebase/firestore"
-import { FiX, FiShare2, FiTrash2, FiChevronRight } from "react-icons/fi"
+import { FiX, FiShare2, FiTrash2 } from "react-icons/fi"
 import { PlayingCard } from "@/components/PlayingCard"
 import HandTable, { actionBadge, type HandSeatView } from "@/components/HandTable"
 import { buildHandReplay } from "@/lib/handReplay"
@@ -77,8 +79,6 @@ function MiniCard({ card }: { card:string }) {
 // ── Component ────────────────────────────────────────────────────────────────
 export default function HandHistoryModal({ userId, creatorName }: Props) {
   // 下から出る画面を指で下に引いて閉じられるように(見た目は元のまま)
-  const handSheetDrag = useDragToClose(() => { if (!htSaving) { setIsOpen(false); reset() } })
-  const itmSheetDrag = useDragToClose(() => setItmOpen(false))
   const [isOpen,  setIsOpen]  = useState(false)
   const [view,    setView]    = useState<"record"|"history">("record")
 
@@ -388,72 +388,32 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
 
   return (
     <>
-      {typeof window!=="undefined" && isOpen && createPortal(
-        <>
-          {/* Backdrop */}
-          <div className="fixed inset-0 z-[200]"
-            style={{ background:"rgba(0,0,0,0.28)", backdropFilter:"blur(3px)", WebkitBackdropFilter:"blur(3px)" }}
-            onClick={() => { if (!htSaving){setIsOpen(false);reset()} }} />
-
-          {/* Sheet */}
-          <div ref={handSheetDrag} className="fixed bottom-0 left-0 right-0 z-[201] mx-auto max-w-sm flex flex-col"
-            style={{ maxHeight:"94vh", background:CLR.bg, borderRadius:"28px 28px 0 0", boxShadow:"0 -2px 32px rgba(0,0,0,0.18)" }}>
-
-            {/* Handle */}
-            <div className="flex justify-center pt-2 pb-1 shrink-0">
-              <div className="w-9 h-[3px] rounded-full" style={{ background:CLR.border }} />
-            </div>
-
-            {/* Header */}
-            <div className="shrink-0 px-6 pt-2 pb-4">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <h2 className="font-display term-prompt-arrow text-[17px] font-bold" style={{ color:CLR.ink }}>ハンド記録</h2>
-                </div>
-                <button type="button"
-                  onClick={() => { if (!htSaving){setIsOpen(false);reset()} }}
-                  className="flex items-center justify-center w-8 h-8 rounded-full active:scale-95"
-                  style={{ background:CLR.surface, color:CLR.gray2 }}>
-                  <FiX size={15} />
-                </button>
-              </div>
-
-              {/* Tabs */}
-              <div className="flex" style={{ borderBottom:`1.5px solid ${CLR.border}` }}>
-                {(["record","history"] as const).map(v => (
-                  <button key={v} type="button" onClick={() => setView(v)}
-                    className="flex-1 pb-2 text-[13px] font-semibold relative transition-colors"
-                    style={{ color:view===v?CLR.ink:CLR.gray3 }}>
-                    {v==="record"?"記録":"履歴"}
-                    {view===v && <span className="absolute bottom-[-1.5px] left-1/4 right-1/4 h-[2px] rounded-full" style={{ background:CLR.gold }} />}
-                  </button>
-                ))}
-              </div>
-            </div>
-
+      <AppleSheet open={isOpen} onClose={() => { setIsOpen(false); reset() }} locked={htSaving} zIndex={200} maxHeightVh={94} title="ハンド記録"
+        pinned={
+          <div className="rr-seg" role="tablist" aria-label="ハンド記録">
+            {(["record","history"] as const).map(v => (
+              <button key={v} type="button" role="tab" aria-selected={view===v} onClick={() => setView(v)}>{v==="record"?"記録":"履歴"}</button>
+            ))}
+          </div>
+        }>
             {/* ─── RECORD VIEW ─────────────────────────────────────────── */}
             {view==="record" && (
-              <div className="flex-1 overflow-y-auto">
+              <div style={{ margin: '0 -8px' }}>
 
                 {/* Controls — only on preflop */}
                 {htStreet === "preflop" && (
                   <div className="px-4 pb-4 flex items-center gap-2">
                     {/* Player count */}
-                    <div className="flex items-center rounded-2xl overflow-hidden" style={{ border:`1px solid ${CLR.border}`, background:CLR.white }}>
-                      <StepButton kind="minus" label="人数を減らす" size={28} hit={36} onClick={() => setHtCount(c=>Math.max(2,c-1))} />
-                      <span className="text-[12px] font-bold px-1 min-w-[36px] text-center" style={{ color:CLR.ink }}>{htCount}人</span>
-                      <StepButton kind="plus" label="人数を増やす" size={28} hit={36} onClick={() => setHtCount(c=>Math.min(10,c+1))} />
+                    <div className="flex items-center">
+                      <StepButton kind="minus" label="人数を減らす" size={30} hit={44} onClick={() => setHtCount(c=>Math.max(2,c-1))} />
+                      <span className="tech-num text-[15px] font-bold px-1 min-w-[44px] text-center" style={{ color:CLR.ink }}>{htCount}人</span>
+                      <StepButton kind="plus" label="人数を増やす" size={30} hit={44} onClick={() => setHtCount(c=>Math.min(10,c+1))} />
                     </div>
 
                     {/* Ante toggle */}
-                    <button type="button" onClick={() => setHtAnte(v=>!v)}
-                      className="flex items-center gap-2 h-8 px-4 rounded-full text-[11px] font-semibold transition-all active:scale-95"
-                      style={{ background:htAnte?'#FCF7DD':CLR.white, color:htAnte?CLR.goldDk:CLR.gray2, border:`1px solid ${htAnte?CLR.gold:CLR.border}` }}>
-                      <div style={{ width:26,height:15,borderRadius:99,background:htAnte?CLR.gold:CLR.border,position:'relative',transition:'background 0.2s',flexShrink:0 }}>
-                        <div style={{ position:'absolute',width:11,height:11,borderRadius:'50%',background:'#fff',top:2,left:htAnte?13:2,transition:'left 0.2s',boxShadow:'0 1px 3px rgba(0,0,0,0.2)' }} />
-                      </div>
-                      {htAnte ? 'アンティあり' : 'アンティなし'}
-                    </button>
+                    <label className="ml-auto flex items-center gap-2 text-[13px]" style={{ minHeight: 44, color: CLR.ink }}>アンティ
+                      <button type="button" role="switch" aria-checked={htAnte} aria-label="アンティ" className="a-switch" onClick={() => setHtAnte(v=>!v)} />
+                    </label>
                   </div>
                 )}
 
@@ -489,12 +449,11 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                 {/* Queue */}
                 {htQueue.length > 0 && (
                   <div className="px-4 mb-2 flex items-center gap-1 overflow-x-auto" style={{scrollbarWidth:"none"}}>
-                    <span className="text-[10px] font-medium shrink-0" style={{color:CLR.gray3}}>次のアクション</span>
-                    <span className="text-[10px] shrink-0" style={{color:CLR.border}}>→</span>
+                    <span className="text-[11px] shrink-0 mr-1" style={{color:CLR.gray3}}>次のアクション</span>
                     {htQueue.map((pos,i) => (
-                      <span key={`q_${i}_${pos}`} className="shrink-0 text-[11px] font-bold"
+                      <span key={`q_${i}_${pos}`} className="shrink-0 text-[12px] font-bold"
                         style={{ color:i===0?CLR.goldDk:CLR.gray3 }}>
-                        {pos}{i<htQueue.length-1&&<span style={{color:CLR.border,fontWeight:400}}> →</span>}
+                        {pos}{i<htQueue.length-1&&<ChevronRight size={12} aria-hidden style={{ display: 'inline', verticalAlign: '-2px', marginLeft: 4, color: CLR.gray3 }} />}
                       </span>
                     ))}
                   </div>
@@ -502,25 +461,15 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
 
                 {/* Action panel */}
                 {htSeat!==null && !permFolded.has(htSeat) && !currFolded.has(htSeat) && (
-                  <div className="mx-4 mb-4 rounded-3xl p-4" style={{background: 'var(--paper)',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(255,255,255,0.42), 0 2px 10px rgba(0,0,0,0.05)'}}>
-                    <div className="flex items-center justify-between mb-4">
+                  <div className="f-group mx-2 mb-4 p-4 pt-2">
+                    <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-[15px] font-bold" style={{color:CLR.ink}}>{htSeat}</span>
+                        <span className="text-[20px] font-bold" style={{color:CLR.ink,letterSpacing:"-0.02em"}}>{htSeat}</span>
                         {/* Hero toggle */}
-                        <button type="button" onClick={() => setHtHero(htSeat===htHero?null:htSeat)}
-                          className="flex items-center gap-2 active:scale-95 transition-all"
-                          style={{background:'none',border:'none',cursor:'pointer',padding: 0}}>
-                          <div style={{width:32,height:18,borderRadius:99,background:htSeat===htHero?CLR.gold:CLR.border,position:'relative',transition:'background 0.2s',flexShrink:0}}>
-                            <div style={{position:'absolute',width:14,height:14,borderRadius:'50%',background:'#fff',top:2,left:htSeat===htHero?16:2,transition:'left 0.2s',boxShadow:'0 1px 3px rgba(0,0,0,0.2)'}} />
-                          </div>
-                          <span style={{fontSize:10,fontWeight:600,color:htSeat===htHero?CLR.goldDk:CLR.gray3,fontFamily:'inherit'}}>Hero</span>
-                        </button>
+                        <button type="button" role="switch" aria-checked={htSeat===htHero} aria-label="自分の席(Hero)にする" className="a-switch ml-2" onClick={() => setHtHero(htSeat===htHero?null:htSeat)} />
+                        <span className="text-[13px]" style={{color:CLR.gray2}}>Hero</span>
                       </div>
-                      <button type="button" onClick={() => {setHtSeat(null);setHtActType("");setHtActAmt("")}}
-                        className="w-7 h-7 rounded-full flex items-center justify-center active:scale-95"
-                        style={{background:CLR.surface,color:CLR.gray2}}>
-                        <FiX size={13}/>
-                      </button>
+                      <button type="button" aria-label="閉じる" className="a-round -mr-2" onClick={() => {setHtSeat(null);setHtActType("");setHtActAmt("")}}><span><FiX /></span></button>
                     </div>
 
                     {/* Cards */}
@@ -530,18 +479,17 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                         return (
                           <button key={i} type="button" onClick={() => setHtPick(`c|${htSeat}|${i}`)}
                             className="flex flex-col items-center justify-center rounded-2xl font-bold active:scale-95 transition-all"
-                            style={{ width:40,height:50,
+                            style={{ width:44,height:56,
                               background:c?"transparent":CLR.surface,
                               border:c?"none":`1.5px dashed ${CLR.border}`,
                               color:CLR.border }}>
-                            {c?<PlayingCard card={c} height={50}/>:<span className="text-[22px] leading-none">?</span>}
+                            {c?<PlayingCard card={c} height={56}/>:<span className="text-[22px] leading-none">?</span>}
                           </button>
                         )
                       })}
                       {(htCards[htSeat]?.[0]||htCards[htSeat]?.[1]) && (
                         <button type="button" onClick={() => setHtCards(prev=>{const n={...prev};delete n[htSeat!];return n})}
-                          className="self-center text-[11px] font-medium ml-1 active:scale-95"
-                          style={{color:CLR.red}}>クリア</button>
+                          className="a-txt self-center" style={{color:CLR.red,fontSize:14}}>クリア</button>
                       )}
                     </div>
 
@@ -554,12 +502,8 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                         return (
                           <button key={act} type="button"
                             onClick={() => isInstant ? confirm(act) : setHtActType(isSel ? "" : act)}
-                            className="flex-1 min-w-[70px] h-10 rounded-2xl text-[11px] font-bold active:scale-95 transition-all"
-                            style={{
-                              background: isSel ? (isFold?"#FBE9E4":CLR.gold) : CLR.surface,
-                              color:      isSel ? (isFold?CLR.red:CLR.ink)     : CLR.gray2,
-                              border:     isSel ? (isFold?`1px solid rgba(198,40,40,0.35)`:`1px solid ${CLR.gold}`) : "1px solid transparent",
-                            }}>
+                            aria-pressed={isSel}
+                            className={`a-cap flex-1 min-w-[84px]${isSel ? (isFold ? " is-danger" : " is-main") : ""}`} style={{ minHeight: 44, padding: '0 12px', fontSize: 14 }}>
                             {ACT_JP[act]}
                           </button>
                         )
@@ -567,18 +511,14 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                     </div>
 
                     {(htActType==="bet"||htActType==="raise"||htActType==="allin") && (
-                      <input type="number" value={htActAmt} onChange={e=>setHtActAmt(e.target.value)}
+                      <input type="number" value={htActAmt} onChange={e=>setHtActAmt(e.target.value)} aria-label="額（BB）"
                         placeholder={htActType==="allin"?"チップ数（BB）":"金額（BB）"} autoFocus
-                        className="w-full h-10 rounded-2xl px-4 text-[14px] mb-2 outline-none transition-all"
-                        style={{background:CLR.surface,border:`1.5px solid ${CLR.border}`,color:CLR.ink}}
-                        onFocus={e=>(e.target.style.borderColor=CLR.gold)}
-                        onBlur={e=>(e.target.style.borderColor=CLR.border)} />
+                        className="w-full h-12 px-4 text-[16px] mb-2" />
                     )}
 
                     {(htActType==="bet"||htActType==="raise"||htActType==="allin") && (
                       <button type="button" onClick={() => confirm()}
-                        className="w-full h-10 rounded-2xl text-[13px] font-bold active:scale-95 transition-all"
-                        style={{background:htActType==="allin"?CLR.red:CLR.ink,color:"#fff",boxShadow:"0 2px 8px rgba(0,0,0,0.15)"}}>
+                        className={`a-cap w-full ${htActType==="allin"?"is-danger":"is-main"}`}>
                         確定
                       </button>
                     )}
@@ -591,15 +531,11 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                         placeholder="このプレイヤーについてメモ..."
                         rows={2}
                         autoFocus
-                        className="w-full rounded-2xl px-4 py-2 text-[12px] outline-none resize-none mt-2 transition-all"
-                        style={{background:CLR.surface,border:`1px solid ${CLR.border}`,color:CLR.ink}}
-                        onFocus={e=>(e.target.style.borderColor=CLR.gold)}
-                        onBlur={e=>(e.target.style.borderColor=CLR.border)}
+                        aria-label="メモ" className="w-full px-4 py-2 text-[16px] resize-none mt-2"
                       />
                     ) : (
                       <button type="button" onClick={() => setShowNoteInput(htSeat)}
-                        className="flex items-center gap-1 mt-2 active:scale-95 transition-transform"
-                        style={{background:'none',border:'none',cursor:'pointer',padding: 0,color:htNotes[htSeat]?CLR.goldDk:CLR.gray3,fontSize:11,fontFamily:'inherit'}}>
+                        className="a-txt -ml-2 -mb-2" style={{ fontSize: 14 }}>
                         {htNotes[htSeat] ? 'メモを編集' : 'メモを追加'}
                       </button>
                     )}
@@ -607,34 +543,28 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                 )}
 
                 {/* Bottom nav: back button + save */}
-                <div className="mx-4 mb-6 flex gap-2">
+                <div className="mx-2 flex gap-2">
                   {htStreet !== "preflop" && !htSavedId && (
                     <button type="button"
                       onClick={() => goStreet({flop:"preflop",turn:"flop",river:"turn"}[htStreet] as any)}
-                      className="h-12 px-4 rounded-2xl text-[15px] font-semibold active:scale-95 transition-all"
-                      style={{background:CLR.surface,color:CLR.ink,border:`1px solid ${CLR.border}`}}>←</button>
+                      aria-label="前のストリートへ戻る" className="a-cap" style={{ padding: 0, width: 56 }}><ChevronLeft size={20} aria-hidden /></button>
                   )}
                   {htSavedId ? (
                     <div className="flex-1 space-y-2">
-                      <div className="rounded-2xl p-4 text-center" style={{background:"#E4F0DC",border:"1px solid rgba(30,123,52,0.25)"}}>
-                        <p className="text-[13px] font-bold" style={{color:"#1E7B34"}}>✓ 保存しました！</p>
-                      </div>
+                      <p role="status" className="flex items-center justify-center gap-2 py-2 text-[15px] font-bold" style={{color:"#1E7B34"}}><Check size={18} strokeWidth={2.6} aria-hidden />保存しました</p>
                       <button type="button" onClick={() => share(htSavedId!,htTitle)}
-                        className="w-full h-11 rounded-2xl text-[13px] font-bold flex items-center justify-center gap-2 active:scale-95"
-                        style={{background:CLR.gold,color:"#fff"}}>
-                        <FiShare2 size={14}/> シェアする
+                        className="a-cap is-main w-full">
+                        <FiShare2 size={16}/> シェアする
                       </button>
                       <button type="button" onClick={() => {setIsOpen(false);reset()}}
-                        className="w-full h-11 rounded-2xl text-[13px] font-medium active:scale-95"
-                        style={{background:CLR.surface,color:CLR.ink,border:`1px solid ${CLR.border}`}}>
+                        className="a-cap w-full">
                         閉じる
                       </button>
                     </div>
                   ) : (
                     <button type="button" disabled={htSaving} onClick={handleSaveClick}
-                      className="flex-1 h-12 rounded-2xl text-[14px] font-bold flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 transition-all"
-                      style={{background:'var(--fill-key)',color:"#fff",boxShadow:'0 4px 16px rgba(0,0,0,0.16)'}}>
-                      {htSaving ? '保存中...' : '✓ 保存する'}
+                      className="a-cap is-main flex-1">
+                      {htSaving ? '保存中...' : '保存する'}
                     </button>
                   )}
                 </div>
@@ -643,27 +573,21 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
 
             {/* ─── HISTORY VIEW ─────────────────────────────────────────── */}
             {view==="history" && (
-              <div className="flex-1 overflow-y-auto px-4 pt-2 pb-6">
+              <div>
                 {histLoading ? (
                   <div className="flex justify-center py-16">
                     <Loader />
                   </div>
                 ) : histError ? (
-                  <div className="mx-auto mt-8 rounded-2xl p-4" style={{background:"#FBE9E4",border:"1px solid rgba(198,40,40,0.35)"}}>
-                    <p className="text-[12px] font-bold mb-1" style={{color:CLR.red}}>読み込みエラー</p>
-                    <p className="text-[10px] break-all" style={{color:CLR.red}}>{histError}</p>
-                  </div>
+                  <div role="alert" className="f-empty" style={{color:CLR.red}}>読み込みエラー<br /><span className="text-[11px] break-all">{histError}</span></div>
                 ) : history.length===0 ? (
-                  <div className="flex flex-col items-center py-16 text-center">
-                    <span className="text-[44px] mb-4"></span>
-                    <p className="rr-empty term-comment text-[15px] font-bold mb-1" style={{color:CLR.ink}}>まだ記録がありません</p>
-                    <p className="text-[12px] mb-6" style={{color:CLR.gray3}}>記録タブからハンドを作成できます</p>
-                    <button type="button" onClick={() => setView("record")}
-                      className="h-10 px-6 rounded-full text-[13px] font-bold active:scale-95"
-                      style={{background:CLR.gold,color:"#fff"}}>記録を始める</button>
+                  <div className="f-empty">
+                    <p className="term-comment text-[17px] font-bold" style={{color:CLR.ink}}>まだ記録がありません</p>
+                    <p className="mb-6">記録タブからハンドを作成できます</p>
+                    <button type="button" onClick={() => setView("record")} className="a-cap is-main">記録を始める</button>
                   </div>
                 ) : (
-                  <div className="space-y-2">
+                  <div className="f-group">
                     {history.map(h => {
                       const isExp = expandedHandId === h.id
                       const streets = (["preflop","flop","turn","river"] as const).filter(st =>
@@ -675,16 +599,15 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                         ...(h.board?.river ? [h.board.river] : []),
                       ]
                       return (
-                        <div key={h.id} className="rounded-3xl overflow-hidden" style={{background: 'var(--paper)',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(255,255,255,0.42), 0 2px 10px rgba(0,0,0,0.05)'}}>
+                        <div key={h.id} className="border-t border-[var(--hairline)] first:border-t-0">
                           {/* Header row — tap to expand */}
                           <button type="button"
                             onClick={() => setExpandedHandId(isExp ? null : h.id)}
-                            className="w-full text-left px-4 pt-4 pb-4 flex items-center gap-2">
+                            aria-expanded={isExp} className="f-row">
                             <div className="flex-1 min-w-0">
-                              <p className="text-[13px] font-bold truncate" style={{color:CLR.ink}}>{h.title||"ハンドレビュー"}</p>
-                              <div className="flex items-center gap-2 mt-1">
-                                <span className="text-[10px] font-bold rounded-full px-2 py-px"
-                                  style={{background:"#FCF7DD",color:CLR.goldDk}}>{h.heroPosition}</span>
+                              <p className="text-[15px] font-bold truncate" style={{color:CLR.ink}}>{h.title||"ハンドレビュー"}</p>
+                              <div className="flex flex-wrap items-center gap-1 mt-1">
+                                <span className="text-[12px] font-bold mr-1" style={{color:CLR.gray2}}>{h.heroPosition}</span>
                                 {(h.heroCards??[]).map((c,i) => <MiniCard key={i} card={c}/>)}
                                 {boardCards.length>0 && <>
                                   <span style={{color:CLR.border,fontSize:10}}>·</span>
@@ -696,24 +619,23 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                               {h.createdAt?.seconds && (
                                 <span className="text-[10px]" style={{color:CLR.gray3}}>{fmtDate(h.createdAt.seconds)}</span>
                               )}
-                              <span style={{color:CLR.gray3,fontSize:12,transition:'transform 0.2s',display:'inline-block',transform:isExp?'rotate(180deg)':'none'}}>▾</span>
+                              <ChevronDown size={17} aria-hidden className="f-chev" style={{transition:'transform 0.2s',transform:isExp?'rotate(180deg)':'none'}} />
                             </div>
                           </button>
 
                           {/* Expanded detail */}
                           {isExp && (
-                            <div style={{borderTop:`1px solid ${CLR.surface}`}}>
+                            <div>
                               {/* Street-by-street action */}
                               <div className="px-4 pt-2 pb-1 space-y-1">
                                 {streets.map(st => {
                                   const stActs = (h.actions??[]).filter(a => a.street===st)
                                   return (
                                     <div key={st} className="flex gap-2 items-start">
-                                      <span className="text-[9px] font-bold rounded px-1 py-px shrink-0 mt-1"
-                                        style={{background:CLR.surface,color:CLR.gray2,minWidth:28,textAlign:'center'}}>
+                                      <span className="tech-num text-[12px] font-bold shrink-0" style={{color:CLR.gray3,width:24,lineHeight:'20px'}}>
                                         {st==="preflop"?"PF":st==="flop"?"F":st==="turn"?"T":"R"}
                                       </span>
-                                      <p className="text-[11px] leading-relaxed" style={{color:CLR.gray2}}>
+                                      <p className="text-[13px] leading-relaxed" style={{color:CLR.gray2}}>
                                         {stActs.map((a,i) => {
                                           const isHeroAct = a.position===h.heroPosition
                                           const amtStr = a.amount!=null ? ` ${a.amount}` : ""
@@ -737,7 +659,7 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                               {h.notes && Object.keys(h.notes).length>0 && (
                                 <div className="px-4 pb-2 space-y-1">
                                   {Object.entries(h.notes).map(([pos, note]) => note ? (
-                                    <p key={pos} className="text-[11px]" style={{color:CLR.gray2}}>
+                                    <p key={pos} className="text-[13px]" style={{color:CLR.gray2}}>
                                       <span style={{fontWeight:600,color:pos===h.heroPosition?CLR.goldDk:CLR.gray2}}>{pos}</span>: {note}
                                     </p>
                                   ) : null)}
@@ -745,23 +667,10 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                               )}
 
                               {/* Actions */}
-                              <div className="flex items-center gap-2 px-4 pb-4">
-                                <button type="button" onClick={() => share(h.id,h.title)}
-                                  className="flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-bold active:scale-95"
-                                  style={{background:CLR.gold,color:"#fff"}}>
-                                  <FiShare2 size={10}/> シェア
-                                </button>
-                                <button type="button"
-                                  onClick={() => { setViewingHand(h); setReplayStep(0); setReplayPlaying(false) }}
-                                  className="flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-semibold active:scale-95"
-                                  style={{background:CLR.surface,color:CLR.gray2,border:`1px solid ${CLR.border}`}}>
-                                  詳細 <FiChevronRight size={10}/>
-                                </button>
-                                <button type="button" onClick={() => setDelConfirmId(h.id)}
-                                  className="ml-auto w-7 h-7 rounded-full flex items-center justify-center active:scale-95"
-                                  style={{background:CLR.surface,color:CLR.gray3,border:`1px solid ${CLR.border}`}}>
-                                  <FiTrash2 size={11}/>
-                                </button>
+                              <div className="flex items-center px-2 pb-2">
+                                <button type="button" onClick={() => share(h.id,h.title)} className="a-txt flex items-center gap-2" style={{ fontSize: 14 }}><FiShare2 size={15}/>シェア</button>
+                                <button type="button" onClick={() => { setViewingHand(h); setReplayStep(0); setReplayPlaying(false) }} className="a-txt" style={{ fontSize: 14 }}>詳細</button>
+                                <button type="button" onClick={() => setDelConfirmId(h.id)} aria-label="このハンドを削除" className="a-txt ml-auto" style={{ width: 44, color: CLR.red }}><FiTrash2 size={17} style={{ margin: '0 auto' }}/></button>
                               </div>
                             </div>
                           )}
@@ -773,116 +682,57 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
               </div>
             )}
 
-            {/* Title popup (before save) */}
-            {showTitlePopup && (
-              <div className="absolute inset-0 z-10 flex items-end justify-center"
-                style={{background:"rgba(0,0,0,0.4)",backdropFilter:"blur(4px)",borderRadius:"28px 28px 0 0"}}>
-                <div className="w-full p-6" style={{background: 'var(--paper)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', borderRadius: '34px 34px 0 0'}}><div className="a-grabber" style={{ marginTop: -8, marginBottom: 16 }} />
-                  <p className="text-[16px] font-bold mb-1" style={{color:CLR.ink}}>タイトルをつける</p>
-                  <p className="text-[12px] mb-4" style={{color:CLR.gray2}}>後から履歴で探しやすくなります</p>
-                  <input value={htTitle} onChange={e=>setHtTitle(e.target.value)}
-                    placeholder="例: BTNからの3bet対応"
-                    autoFocus
-                    className="w-full h-11 rounded-2xl px-4 text-[14px] outline-none mb-4 transition-all"
-                    style={{background:CLR.surface,border:`1.5px solid ${CLR.border}`,color:CLR.ink}}
-                    onFocus={e=>(e.target.style.borderColor=CLR.gold)}
-                    onBlur={e=>(e.target.style.borderColor=CLR.border)} />
-                  <div className="flex gap-2">
-                    <button type="button"
-                      onClick={() => { setShowTitlePopup(false); save() }}
-                      className="flex-1 h-11 rounded-2xl text-[13px] font-medium active:scale-95"
-                      style={{background:CLR.surface,color:CLR.gray2,border:`1px solid ${CLR.border}`}}>
-                      スキップ
-                    </button>
-                    <button type="button"
-                      onClick={() => { setShowTitlePopup(false); save() }}
-                      className="flex-1 h-11 rounded-2xl text-[13px] font-bold active:scale-95"
-                      style={{background:'var(--fill-key)',color:"#fff",boxShadow:'0 3px 12px rgba(0,0,0,0.16)'}}>
-                      保存
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
+      </AppleSheet>
 
-            {/* Delete confirm overlay */}
-            {delConfirmId && (
-              <div className="absolute inset-0 z-10 flex items-end justify-center"
-                style={{background:"rgba(0,0,0,0.4)",backdropFilter:"blur(4px)",borderRadius:"28px 28px 0 0"}}>
-                <div className="w-full p-6" style={{background: 'var(--paper)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', borderRadius: '34px 34px 0 0'}}><div className="a-grabber" style={{ marginTop: -8, marginBottom: 16 }} />
-                  <p className="text-[16px] font-bold mb-1" style={{color:CLR.ink}}>ハンドを削除しますか？</p>
-                  <p className="text-[12px] mb-6" style={{color:CLR.gray2}}>この操作は取り消せません。</p>
-                  <div className="flex gap-2">
-                    <button type="button" onClick={() => setDelConfirmId(null)}
-                      className="flex-1 h-11 rounded-2xl text-[13px] font-semibold active:scale-95"
-                      style={{background:CLR.surface,color:CLR.ink,border:`1px solid ${CLR.border}`}}>
-                      キャンセル
+      <AppleDialog open={showTitlePopup} onClose={() => {}} dismissible={false} title="タイトルをつける" message="後から履歴で探しやすくなります"
+        actions={[
+          { label: 'スキップ', onClick: () => { setShowTitlePopup(false); save() } },
+          { label: '保存', kind: 'main', onClick: () => { setShowTitlePopup(false); save() } },
+        ]}>
+        <input value={htTitle} onChange={e=>setHtTitle(e.target.value)} aria-label="タイトル" placeholder="例: BTNからの3bet対応" autoFocus
+          className="w-full h-12 px-4 mt-4 text-[16px]" />
+      </AppleDialog>
+
+      <ConfirmDialog onClose={() => setDelConfirmId(null)} request={delConfirmId
+        ? { title: 'ハンドを削除しますか？', message: 'この操作は取り消せません。', action: '削除', destructive: true, run: () => delHand(delConfirmId) } : null} />
+
+      {/* ── Card picker ── */}
+      <AppleSheet open={htPick!==null} onClose={() => setHtPick(null)} zIndex={210} title="カードを選択">
+        {htPick!==null && (
+          <div className="f-group p-2 space-y-1">
+            {HAND_SUITS.map(suit => (
+              <div key={suit} style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 2 }}>
+                {HAND_RANKS.map(rank => {
+                  const card=`${rank}${suit}`
+                  const curr=getCard(htPick)
+                  const used=usedCards.has(card)&&curr!==card
+                  return (
+                    <button key={card} type="button" disabled={used} aria-label={card} aria-pressed={curr===card}
+                      onClick={() => {
+                        const t=htPick!; const cv=getCard(t)
+                        if (cv===card){setCard(t,null);setHtPick(null);return}
+                        setCard(t,card)
+                        const p=t.split("|")
+                        if (p[0]==="c"&&p[2]==="0") setHtPick(`c|${p[1]}|1`)
+                        else if (p[0]==="b"&&Number(p[1])<2) setHtPick(`b|${Number(p[1])+1}`)
+                        else setHtPick(null)
+                      }}
+                      className="pressable flex items-center justify-center rounded-lg"
+                      style={{ minHeight: 56, opacity:used?0.2:1, boxShadow:curr===card?`inset 0 0 0 2px ${CLR.gold}`:"none" }}>
+                      <PlayingCard card={card} height={46}/>
                     </button>
-                    <button type="button" onClick={() => delHand(delConfirmId)}
-                      className="flex-1 h-11 rounded-2xl text-[13px] font-bold text-white active:scale-95"
-                      style={{background:CLR.red}}>
-                      削除
-                    </button>
-                  </div>
-                </div>
+                  )
+                })}
               </div>
-            )}
+            ))}
           </div>
-
-          {/* ── Card picker ── */}
-          {htPick!==null && (
-            <>
-              <div className="fixed inset-0 z-[209]"
-                style={{background:"rgba(0,0,0,0.28)",backdropFilter:"blur(3px)",WebkitBackdropFilter:"blur(3px)"}}
-                onClick={() => setHtPick(null)} />
-              <div className="fixed bottom-1/2 left-1/2 z-[210] -translate-x-1/2 translate-y-1/2 rounded-3xl flex flex-col w-[88%] max-w-sm max-h-[70vh]"
-                style={{background: 'var(--paper)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)'}}>
-                <div className="flex items-center justify-between px-6 pt-4 pb-4 shrink-0" style={{borderBottom:`1px solid ${CLR.border}`}}>
-                  <p className="text-[14px] font-bold" style={{color:CLR.ink}}>カードを選択</p>
-                  <button type="button" onClick={() => setHtPick(null)}
-                    className="w-7 h-7 rounded-full flex items-center justify-center active:scale-95"
-                    style={{background:CLR.surface,color:CLR.gray2}}><FiX size={13}/></button>
-                </div>
-                <div className="flex-1 overflow-y-auto px-4 py-4 space-y-2">
-                  {HAND_SUITS.map(suit => (
-                    <div key={suit} className="flex gap-1 overflow-x-auto pb-1" style={{scrollbarWidth:"none"}}>
-                      {HAND_RANKS.map(rank => {
-                        const card=`${rank}${suit}`
-                        const curr=getCard(htPick)
-                        const used=usedCards.has(card)&&curr!==card
-                        return (
-                          <button key={card} type="button" disabled={used}
-                            onClick={() => {
-                              const t=htPick!; const cv=getCard(t)
-                              if (cv===card){setCard(t,null);setHtPick(null);return}
-                              setCard(t,card)
-                              const p=t.split("|")
-                              if (p[0]==="c"&&p[2]==="0") setHtPick(`c|${p[1]}|1`)
-                              else if (p[0]==="b"&&Number(p[1])<2) setHtPick(`b|${Number(p[1])+1}`)
-                              else setHtPick(null)
-                            }}
-                            className="shrink-0 flex items-center justify-center rounded-lg active:scale-95 transition-all"
-                            style={{ padding: 4,
-                              opacity:used?0.2:1,
-                              background:curr===card?"#FCF7DD":"transparent",
-                              boxShadow:curr===card?`0 0 0 2px ${CLR.gold}, 0 2px 8px rgba(0,0,0,0.16)`:"none" }}>
-                            <PlayingCard card={card} height={46}/>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
-        </>,
-        document.body
-      )}
+        )}
+      </AppleSheet>
 
       {/* ── Hand Replay Popup ── */}
-      {typeof window !== "undefined" && viewingHand && createPortal(
-        (() => {
+      <AppleSheet open={!!viewingHand} onClose={() => setViewingHand(null)} zIndex={220} maxHeightVh={94} title={viewingHand?.title||"ハンドレビュー"}
+        subtitle={viewingHand && `${viewingHand.heroPosition} · ${(viewingHand.playerPositions ?? [...new Set((viewingHand.actions ?? []).map(a => a.position))]).length}人`}>
+        {viewingHand && (() => {
           const allActs   = viewingHand.actions ?? []
           const totalSteps = allActs.length
           const shownActs  = allActs.slice(0, replayStep)
@@ -910,27 +760,8 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
 
           return (
             <>
-              <div className="fixed inset-0 z-[220]"
-                style={{background:"rgba(0,0,0,0.72)",backdropFilter:"blur(8px)"}}
-                onClick={() => setViewingHand(null)} />
-              <div className="fixed z-[221] mx-auto max-w-sm flex flex-col rounded-3xl overflow-hidden"
-                style={{inset:'5vh 16px 0',maxHeight:'90vh',background:CLR.bg,boxShadow:"0 8px 48px rgba(0,0,0,0.35)"}}>
-
-                {/* Header */}
-                <div className="shrink-0 px-6 pt-4 pb-4 flex items-center justify-between" style={{borderBottom:`1px solid ${CLR.border}`}}>
-                  <div>
-                    <p className="font-display text-[15px] font-bold" style={{color:CLR.ink}}>{viewingHand.title||"ハンドレビュー"}</p>
-                    <p className="text-[11px]" style={{color:CLR.gray2}}>
-                      {viewingHand.heroPosition} · {rPositions.length}人
-                    </p>
-                  </div>
-                  <button type="button" onClick={() => setViewingHand(null)}
-                    className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
-                    style={{background:CLR.surface,color:CLR.gray2}}><FiX size={15}/></button>
-                </div>
-
                 {/* Table(記録画面と同じ卓。components/HandTable.tsx) */}
-                <div className="shrink-0 mx-2 mt-2">
+                <div className="-mx-2">
                   <HandTable
                     height={340}
                     anchorPos={viewingHand.heroPosition || "BTN"}
@@ -954,58 +785,41 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                 </div>
 
                 {/* Replay controls */}
-                <div className="shrink-0 flex items-center justify-center gap-4 px-4 py-2">
-                  <button type="button" onClick={() => { setReplayStep(0); setReplayPlaying(false) }}
-                    className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
-                    style={{background:CLR.surface,color:CLR.gray2,fontSize:13}}>⟪</button>
-                  <button type="button" onClick={() => setReplayStep(s => Math.max(0,s-1))}
-                    className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
-                    style={{background:CLR.surface,color:CLR.gray2,fontSize:14}}>‹</button>
-                  <button type="button" onClick={() => setReplayPlaying(p => !p)}
-                    className="w-10 h-10 rounded-full flex items-center justify-center active:scale-95"
-                    style={{background:'var(--fill-key)',color:"#fff",fontSize:16,boxShadow:'0 3px 12px rgba(0,0,0,0.16)'}}>
-                    {replayPlaying ? <Pause size={16} strokeWidth={2} aria-hidden /> : <Play size={16} strokeWidth={2} aria-hidden />}
+                <div className="flex items-center justify-center gap-2 py-2">
+                  <RingButton label="最初へ" onClick={() => { setReplayStep(0); setReplayPlaying(false) }} icon={<ChevronsLeft />} />
+                  <RingButton label="1つ戻る" onClick={() => setReplayStep(s => Math.max(0,s-1))} icon={<ChevronLeft />} />
+                  <button type="button" onClick={() => setReplayPlaying(p => !p)} aria-label={replayPlaying ? '止める' : '再生'} className="a-cap is-main" style={{ width: 56, minHeight: 56, padding: 0 }}>
+                    {replayPlaying ? <Pause size={20} strokeWidth={2} fill="currentColor" aria-hidden /> : <Play size={20} strokeWidth={2} fill="currentColor" aria-hidden />}
                   </button>
-                  <button type="button" onClick={() => setReplayStep(s => Math.min(s+1,totalSteps))}
-                    className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
-                    style={{background:CLR.surface,color:CLR.gray2,fontSize:14}}>›</button>
-                  <button type="button" onClick={() => { setReplayStep(totalSteps); setReplayPlaying(false) }}
-                    className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95"
-                    style={{background:CLR.surface,color:CLR.gray2,fontSize:13}}>⟫</button>
-                  <span className="text-[11px] ml-1" style={{color:CLR.gray3}}>{replayStep}/{totalSteps}</span>
+                  <RingButton label="1つ進む" onClick={() => setReplayStep(s => Math.min(s+1,totalSteps))} icon={<ChevronRight />} />
+                  <RingButton label="最後へ" onClick={() => { setReplayStep(totalSteps); setReplayPlaying(false) }} icon={<ChevronsRight />} />
                 </div>
+                <p className="tech-num text-center text-[12px] pb-2" style={{color:CLR.gray3}}>{replayStep}/{totalSteps}</p>
 
                 {/* Action text list — all shown, current highlighted */}
-                <div className="flex-1 overflow-y-auto px-4 pb-4 space-y-4">
+                <div>
                   {streets.map(st => {
                     const stActs = allActs.filter(a => a.street===st)
                     const stLabel = {preflop:"プリフロップ",flop:"フロップ",turn:"ターン",river:"リバー"}[st]
                     return (
                       <div key={st}>
-                        <p className="text-[10px] font-bold mb-2" style={{color:CLR.gray3}}>{stLabel}</p>
-                        <div className="space-y-1">
+                        <p className="f-h">{stLabel}</p>
+                        <div className="f-group">
                           {stActs.map((a, i) => {
                             const globalIdx = allActs.indexOf(a)
                             const isCurrent = globalIdx === replayStep - 1
                             const isFuture  = globalIdx > replayStep - 1
                             const isHeroAct = a.position === viewingHand.heroPosition
                             return (
-                              <div key={i} className="flex items-center gap-2 rounded-2xl px-4 py-2 transition-all"
-                                style={{
-                                  background: isCurrent ? '#FCF7DD' : CLR.white,
-                                  border: isCurrent ? `1.5px solid ${CLR.gold}` : `1px solid ${CLR.surface}`,
-                                  opacity: isCurrent ? 1 : isFuture ? 0.28 : 0.65,
-                                }}>
-                                <span className="text-[11px] font-bold shrink-0"
-                                  style={{color:isHeroAct?CLR.goldDk:CLR.gray2}}>{a.position}</span>
-                                <span className="text-[11px]" style={{color:
+                              <div key={i} aria-current={isCurrent || undefined} className="f-row" style={{ minHeight: 44, fontSize: 14, background: isCurrent ? 'rgba(242,169,0,0.16)' : undefined }}>
+                                <span className="font-bold shrink-0"
+                                  style={{width:40,color:isHeroAct?CLR.goldDk:CLR.gray2,opacity:isFuture?0.45:1}}>{a.position}</span>
+                                <span style={{opacity:isFuture?0.45:1,color:
                                   a.action==="fold"?CLR.gray3:
-                                  a.action==="bet"||a.action==="raise"?"#F2A900":
+                                  a.action==="bet"||a.action==="raise"?CLR.goldDk:
                                   a.action==="allin"?CLR.red:CLR.ink}}>
                                   {ACT_JP[a.action]}{a.amount!=null?` ${a.amount} BB`:""}
                                 </span>
-                                {isCurrent && <span className="ml-auto text-[9px] font-bold rounded-full px-2 py-px"
-                                  style={{background:CLR.gold,color:"#fff"}}>NOW</span>}
                               </div>
                             )
                           })}
@@ -1015,92 +829,45 @@ export default function HandHistoryModal({ userId, creatorName }: Props) {
                   })}
                   {/* RRPoker link */}
                   <div className="text-center pt-2 pb-2">
-                    <a href="/home" className="text-[11px] font-medium" style={{color:CLR.gray3,textDecoration:'none'}}>
-                      Powered by <span style={{color:CLR.goldDk,fontWeight:700}}>RRPOKER</span> ›
+                    <a href="/home" className="inline-flex items-center text-[12px]" style={{color:CLR.gray3,textDecoration:'none',minHeight:44}}>
+                      Powered by&nbsp;<span style={{color:CLR.goldDk,fontWeight:700}}>RRPOKER</span>
                     </a>
                   </div>
                 </div>
-              </div>
             </>
           )
-        })(),
-        document.body
-      )}
+        })()}
+      </AppleSheet>
 
-      {typeof window !== "undefined" && itmOpen && createPortal(
-        <>
-          <div className="fixed inset-0 z-[200]"
-            style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
-            onClick={() => setItmOpen(false)} />
-          <div ref={itmSheetDrag} className="fixed bottom-0 left-0 right-0 z-[201] mx-auto max-w-sm flex flex-col"
-            style={{ maxHeight: "94vh", background: "#FCF7DD", borderRadius: "28px 28px 0 0", boxShadow: "0 -2px 32px rgba(0,0,0,0.18)" }}>
-
-            <div className="flex justify-center pt-2 pb-1 shrink-0">
-              <div className="w-9 h-[3px] rounded-full bg-gray-300" />
-            </div>
-
-            <div className="shrink-0 px-6 pt-2 pb-4">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display term-prompt-arrow text-[17px] font-bold" style={{ color: CLR.ink }}>インマネ確率計算機</h2>
-                <button type="button" aria-label="閉じる" onClick={() => setItmOpen(false)}
-                  className="w-11 h-11 rounded-full flex items-center justify-center active:scale-95"
-                  style={{ background: "rgba(120,106,48,0.16)", color: CLR.ink }}>
-                  <FiX size={15} />
-                </button>
-              </div>
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-4 pb-10 space-y-4">
-              <div className="rounded-2xl px-4 py-4" style={{ background: "#FBF1C0" }}>
-                <p className="text-[12px] leading-relaxed" style={{ color: CLR.goldDk }}>
-                  あなたの現在のチップ数から、インマネ確率を推定します。あくまで目安であり、スキル差などは考慮していません。
-                </p>
-              </div>
-
-              <div className="rounded-2xl px-4 py-4 space-y-4" style={{ background: CLR.white, boxShadow: 'var(--card-shadow)' }}>
-                {([
-                  { label: "残りプレイヤー数",   value: itmRemaining, setter: setItmRemaining, placeholder: "例: 20" },
-                  { label: "インマネ人数",       value: itmSpots,     setter: setItmSpots,     placeholder: "例: 15" },
-                  { label: "自分のチップ数",     value: itmMyChips,   setter: setItmMyChips,   placeholder: "例: 45000" },
-                  { label: "アベレージスタック", value: itmAvgStack,  setter: setItmAvgStack,  placeholder: "例: 25000" },
-                ] as { label:string; value:string; setter:(v:string)=>void; placeholder:string }[]).map(({ label, value, setter, placeholder }) => (
-                  <div key={label}>
-                    <p className="text-[11px] font-medium mb-1" style={{ color: CLR.gray2 }}>{label}</p>
-                    <input aria-label={label} type="number" value={value} onChange={e => setter(e.target.value)}
-                      placeholder={placeholder}
-                      className="w-full h-11 rounded-2xl px-4 text-[14px] outline-none transition-all"
-                      style={{ background: "#F6F1DE", color: CLR.ink, border: "1.5px solid transparent" }}
-                      onFocus={e => (e.target.style.borderColor = CLR.gold)}
-                      onBlur={e => (e.target.style.borderColor = "transparent")} />
-                  </div>
-                ))}
-              </div>
-
-              {itmResult && (
-                <div className="rounded-2xl px-4 py-4" style={{ background: CLR.white, boxShadow: 'var(--card-shadow)' }}>
-                  <p className="text-[11px] font-medium mb-2" style={{ color: CLR.gray2 }}>推定インマネ確率</p>
-                  <p className="text-[52px] font-black leading-none mb-4" style={{ color: CLR.gold }}>
-                    {itmResult.probability.toFixed(1)}<span className="text-[22px]">%</span>
-                  </p>
-                  <div className="grid grid-cols-3 gap-2">
-                    {([
-                      { label: "チップ比率",   value: `${itmResult.chipRatio.toFixed(1)}%` },
-                      { label: "アベレージ",   value: itmResult.avgStack.toLocaleString() },
-                      { label: "アベレージ比", value: `×${itmResult.avgRatio.toFixed(2)}` },
-                    ]).map(({ label, value }) => (
-                      <div key={label} className="rounded-2xl px-2 py-4 text-center" style={{ background: "#F6F1DE" }}>
-                        <p className="text-[10px] mb-1" style={{ color: CLR.gray2 }}>{label}</p>
-                        <p className="text-[14px] font-bold" style={{ color: CLR.ink }}>{value}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+      <AppleSheet open={itmOpen} onClose={() => setItmOpen(false)} zIndex={200} maxHeightVh={94} title="インマネ確率計算機">
+        <div className="f-group">
+          {([
+            { label: "残りプレイヤー数",   value: itmRemaining, setter: setItmRemaining, placeholder: "例: 20" },
+            { label: "インマネ人数",       value: itmSpots,     setter: setItmSpots,     placeholder: "例: 15" },
+            { label: "自分のチップ数",     value: itmMyChips,   setter: setItmMyChips,   placeholder: "例: 45000" },
+            { label: "アベレージスタック", value: itmAvgStack,  setter: setItmAvgStack,  placeholder: "例: 25000" },
+          ] as { label:string; value:string; setter:(v:string)=>void; placeholder:string }[]).map(({ label, value, setter, placeholder }) => (
+            <label key={label} className="f-row">
+              <span style={{ flexShrink: 0 }}>{label}</span>
+              <input type="number" inputMode="numeric" className="f-l tech-num" value={value} onChange={e => setter(e.target.value)} placeholder={placeholder} />
+            </label>
+          ))}
+        </div>
+        <p className="f-note">あなたの現在のチップ数から、インマネ確率を推定します。あくまで目安であり、スキル差などは考慮していません。</p>
+        {itmResult && (<>
+          <div style={{ padding: '24px 0 20px', textAlign: 'center' }} role="status">
+            <p style={{ fontSize: 13, color: 'var(--label2)' }}>推定インマネ確率</p>
+            <p className="tech-num" style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.05em', color: 'var(--accent-ink)' }}>{itmResult.probability.toFixed(1)}<span style={{ fontSize: 26, letterSpacing: 0 }}>%</span></p>
           </div>
-        </>,
-        document.body
-      )}
+          <div className="f-group">
+            {([
+              { label: "チップ比率",   value: `${itmResult.chipRatio.toFixed(1)}%` },
+              { label: "アベレージ",   value: itmResult.avgStack.toLocaleString() },
+              { label: "アベレージ比", value: `×${itmResult.avgRatio.toFixed(2)}` },
+            ]).map(({ label, value }) => <div key={label} className="f-row"><span className="f-l">{label}</span><span className="f-v">{value}</span></div>)}
+          </div>
+        </>)}
+      </AppleSheet>
     </>
   )
 }

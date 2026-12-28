@@ -1,17 +1,11 @@
 'use client'
 
 /**
- * 戻るボタン(オーナー指定・2026-11-06。Uiverse.io の karthik092726122003 の部品を 44px にした)。
- * 輪は濃い文字色。乗せる・押すと金の輪に変わり、矢印が横へ抜けて次の矢印が入る(globals.css の .rr-back)。
- * onClick も href も無ければ前の画面へ戻る。light は濃い面の上(輪と矢印を白に)。
+ * 戻るボタン。左上に置く丸いボタン(見た目 36px、押せる範囲 44px。2026-12-28 に黒い輪からこの形へ)。
+ * onClick も href も無ければ前の画面へ戻る。light は濃い面の上。
  */
 import { useRouter } from 'next/navigation'
-
-const Arrow = () => (
-  <svg className="rr-back-elem" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
-  </svg>
-)
+import { ChevronLeft } from 'lucide-react'
 
 export default function BackButton({ onClick, href, label = '戻る', light = false, className = '', style }: {
   onClick?: () => void
@@ -25,15 +19,14 @@ export default function BackButton({ onClick, href, label = '戻る', light = fa
   const router = useRouter()
   return (
     <button type="button" aria-label={label} title={label} onClick={onClick ?? (() => (href ? router.push(href) : router.back()))}
-      className={`rr-back${light ? ' is-light' : ''}${className ? ` ${className}` : ''}`} style={style}>
-      <span className="rr-back-box"><Arrow /><Arrow /></span>
+      className={`a-round${light ? ' is-light' : ''}${className ? ` ${className}` : ''}`} style={style}>
+      <span><ChevronLeft strokeWidth={2.4} style={{ marginLeft: -2, width: 21, height: 21 }} aria-hidden /></span>
     </button>
   )
 }
 
 /**
- * 同じ輪の部品で、矢印以外のアイコンを出す(オーナー指定・2026-11-10「全てに適応」)。
- * 閉じる(×)など丸いアイコンのボタンはこれ。乗せる・押すと金の輪になり、アイコンが横へ抜けて次が入る。
+ * 同じ丸で、矢印以外のアイコンを出す。閉じる(×)・編集など丸いアイコンのボタンはすべてこれ。
  */
 export function RingButton({ icon, onClick, label, light = false, className = '', style, disabled }: {
   icon: React.ReactNode
@@ -46,11 +39,8 @@ export function RingButton({ icon, onClick, label, light = false, className = ''
 }) {
   return (
     <button type="button" aria-label={label} title={label} onClick={onClick} disabled={disabled}
-      className={`rr-back${light ? ' is-light' : ''}${className ? ` ${className}` : ''}`} style={style}>
-      <span className="rr-back-box" aria-hidden>
-        <span className="rr-back-elem rr-ring-ico">{icon}</span>
-        <span className="rr-back-elem rr-ring-ico">{icon}</span>
-      </span>
+      className={`a-round${light ? ' is-light' : ''}${className ? ` ${className}` : ''}`} style={style}>
+      <span aria-hidden>{icon}</span>
     </button>
   )
 }

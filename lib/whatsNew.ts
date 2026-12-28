@@ -22,6 +22,22 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: '2026-12-28-apple',
+    date: '2026-12-28',
+    audience: 'all',
+    title: 'ポップアップと設定の見た目を一新しました',
+    items: [
+      {
+        title: '開き方と閉じ方をそろえました',
+        body: '下から出る画面は、左上の × か、下へ引いて閉じます。右上の緑の印が「決定」です。',
+      },
+      {
+        title: '設定が読みやすく',
+        body: '設定の画面は、左に項目・右に内容の一覧になりました。使い方は今までと同じです。',
+      },
+    ],
+  },
+  {
     id: '2026-12-28-yellow',
     date: '2026-12-28',
     audience: 'all',

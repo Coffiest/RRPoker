@@ -2,7 +2,7 @@
 
 import { AtSign, FolderOpen, Mail, Timer, TriangleAlert } from 'lucide-react'
 import Loader from "@/components/Loader"
-import { useEffect, useRef, useState } from "react"
+import { useEffect,  useState } from "react"
 import { auth } from "@/lib/firebase"
 import { sendEmailVerification } from "firebase/auth"
 import { useRouter } from "next/navigation"
@@ -110,7 +110,7 @@ export default function VerifyEmailPage() {
         .envelope-anim { animation:envelope-float 3.6s ease-in-out 3; }
         .pop { animation:pop-in .55s cubic-bezier(.22,1,.36,1) .08s both; }
         .btn-gold {
-          width:100%; height:54px; border-radius:16px; border:none; cursor:pointer;
+          width:100%; height:54px; border-radius:999px; border:none; cursor:pointer;
           background:var(--fill-key);
           color:#fff; font-size:15px; font-weight:800; letter-spacing:-.1px;
           box-shadow:0 4px 18px rgba(0,0,0,0.16);
@@ -127,7 +127,7 @@ export default function VerifyEmailPage() {
         .btn-gold:active { transform:scale(0.97); opacity:.88; }
         .btn-gold:disabled{ opacity:.5; pointer-events:none; animation:none; }
         .btn-outline {
-          width:100%; height:50px; border-radius:14px; cursor:pointer;
+          width:100%; height:50px; border-radius:999px; cursor:pointer;
           background:#fff; border:1.5px solid rgba(58,50,16,0.15);
           color:var(--label); font-size:15px; font-weight:600;
           display:flex; align-items:center; justify-content:center; gap:8px;

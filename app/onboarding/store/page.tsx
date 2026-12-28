@@ -252,7 +252,7 @@ export default function StoreOnboardingPage() {
         }
         .so-input::placeholder { color: var(--label3); }
         .so-btn {
-          width: 100%; height: 54px; border-radius: 16px; border: none; cursor: pointer;
+          width: 100%; height: 54px; border-radius: 999px; border: none; cursor: pointer;
           background: var(--fill-key);
           font-size: 16px; font-weight: 800; color: #fff;
           display: flex; align-items: center; justify-content: center; gap: 8px;

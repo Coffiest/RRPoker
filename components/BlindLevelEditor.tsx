@@ -1,11 +1,11 @@
 'use client'
 
+import AppleSheet from '@/components/AppleSheet'
 import { buildTemplateLevels, nextTemplateBlind } from "@/lib/blindTemplate"
 import { useState } from 'react'
 import StepButton from '@/components/StepButton'
 import { hapticTap } from '@/lib/haptics'
 import { canGrow, canShrink, scaleBlinds, shiftLabel } from '@/lib/blindScale'
-import { createPortal } from 'react-dom'
 import ConfirmDialog, { type ConfirmRequest } from '@/components/ConfirmDialog'
 import { ArrowDownIcon, ArrowUpIcon, CoffeeIcon, EllipsisIcon, MessageSquareIcon, PlusIcon, Trash2Icon, LayersIcon, FlagIcon } from 'lucide-react'
 
@@ -64,11 +64,6 @@ const numInput: React.CSSProperties = {
   width: '100%', height: 44, padding: '0 4px', borderRadius: 12, border: 'none',
   background: 'rgba(118,118,128,0.12)', fontSize: 14, fontWeight: 600, color: 'var(--label)',
   outline: 'none', textAlign: 'center', boxSizing: 'border-box', fontVariantNumeric: 'tabular-nums', fontFamily: 'inherit',
-}
-const menuItem: React.CSSProperties = {
-  display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 48,
-  padding: '0 16px', background: 'transparent', border: 'none', borderTop: '1px solid rgba(58,50,16,0.12)',
-  fontSize: 14, color: 'var(--label)', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit',
 }
 
 export default function BlindLevelEditor({ levels, onChange, showAddButtons = false, endIdx = null }: {
@@ -137,10 +132,10 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
           − は全部の数が 10 で割り切れるときだけ押せるので、逆のボタンで必ず元に戻る。時間・ブレイク・スタックは変えない */}
       {hasBlinds && (
         <div style={{ marginBottom: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 16px', borderRadius: 16, background: '#F6F1DE' }}>
+          <div className="f-group" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 16px' }}>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--label)' }}>ブラインドの単位</p>
-              <p className="tech-num" style={{ margin: '4px 0 0', fontSize: 11, color: 'var(--label2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <p style={{ margin: 0, fontSize: 15, color: 'var(--label)' }}>ブラインドの単位</p>
+              <p className="tech-num" style={{ margin: '2px 0 0', fontSize: 12, color: 'var(--label3)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 Lv1 {firstLv?.smallBlind ?? '—'} / {firstLv?.bigBlind ?? '—'}
               </p>
             </div>
@@ -152,7 +147,7 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
             <StepButton kind="plus" label="0 を 1 つ付ける(10 倍)" disabled={!growOk} onClick={() => scale(1)} />
           </div>
           {!shrinkOk && shift < 0 && (
-            <p style={{ margin: '8px 4px 0', fontSize: 11, color: 'var(--label2)' }}>これ以上は外せません(1 の位まである数があるため)</p>
+            <p className="f-note">これ以上は外せません(1 の位まである数があるため)</p>
           )}
         </div>
       )}
@@ -168,12 +163,12 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
       </div>
 
       {levels.length === 0 && (
-        <p style={{ textAlign: 'center', fontSize: 13, color: 'var(--label2)', padding: '24px 0' }}>ブラインドが設定されていません</p>
+        <p className="f-empty">ブラインドが設定されていません</p>
       )}
 
-      <ol style={{ listStyle: 'none', margin: 0, padding: 0, marginBottom: 16, background: 'url(/textures/paper.webp) 0 0 / 128px 128px #fff', borderRadius: 16, overflow: 'hidden', boxShadow: '0 0 0 1px var(--hairline)' }}>
+      <ol className="f-group" style={{ listStyle: 'none', margin: '0 0 16px', padding: 0 }}>
         {levels.map((lv, idx) => (
-          <li key={idx} style={{ padding: '6px 8px', borderTop: idx ? '1px solid var(--hairline)' : 'none', background: (lv.type === 'break' && lv.rc) || idx === endIdx ? 'rgba(242, 169, 0,0.2)' : lv.type === 'break' ? '#FCF7DD' : 'transparent' }}>
+          <li key={idx} style={{ padding: '6px 8px', borderTop: idx ? '1px solid var(--hairline)' : 'none', background: (lv.type === 'break' && lv.rc) || idx === endIdx ? 'rgba(242, 169, 0,0.2)' : lv.type === 'break' ? 'rgba(120, 106, 48, 0.07)' : 'transparent' }}>
             {idx === endIdx && (
               <p style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '0 0 8px 4px', fontSize: 11, fontWeight: 700, color: 'var(--accent-ink)' }}>
                 <FlagIcon size={14} /> 終了予定(ヘッズアップのアベレージが 10BB を切る)
@@ -225,82 +220,74 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
       </ol>
 
       {showAddButtons && (
-        <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
-          <button type="button" onClick={() => onChange(withNextLevel(levels))} className="ble-press" style={addBtn}><PlusIcon size={20} /> レベル</button>
-          <button type="button" onClick={() => onChange(withBreak(levels))} className="ble-press" style={addBtn}><CoffeeIcon size={20} /> ブレイク</button>
+        <div className="f-group" style={{ marginBottom: 16 }}>
+          <button type="button" className="f-row is-main" onClick={() => onChange(withNextLevel(levels))}><PlusIcon size={20} />レベルを追加</button>
+          <button type="button" className="f-row is-main" onClick={() => onChange(withBreak(levels))}><CoffeeIcon size={20} />ブレイクを追加</button>
+          <button type="button" className="f-row is-main"
+            onClick={() => {
+              // 1 レベル目の SB/BB に単位を合わせ、傾斜テンプレートで最後まで作る
+              if (levels.length <= 1) { onChange(withTemplate(levels)); return }
+              setConfirmReq({
+                title: 'テンプレートで作り直す',
+                message: '1 レベル目のブラインドに合わせて、テンプレートで最後まで作り直します。今の表は置き換わります。',
+                action: '作り直す',
+                destructive: true,
+                run: () => onChange(withTemplate(levels)),
+              })
+            }}>
+            <LayersIcon size={20} /> テンプレートで最後まで作る
+          </button>
         </div>
-      )}
-      {showAddButtons && (
-        <button type="button" className="ble-press" style={{ ...addBtn, width: '100%', marginBottom: 16 }}
-          onClick={() => {
-            // 1 レベル目の SB/BB に単位を合わせ、傾斜テンプレートで最後まで作る
-            if (levels.length <= 1) { onChange(withTemplate(levels)); return }
-            setConfirmReq({
-              title: 'テンプレートで作り直す',
-              message: '1 レベル目のブラインドに合わせて、テンプレートで最後まで作り直します。今の表は置き換わります。',
-              action: '作り直す',
-              destructive: true,
-              run: () => onChange(withTemplate(levels)),
-            })
-          }}>
-          <LayersIcon size={20} /> テンプレートで最後まで作る
-        </button>
       )}
 
       <style>{`
         .ble-input:focus { box-shadow: inset 0 0 0 2px #F2A900; background: #fff; }
         .ble-press { -webkit-tap-highlight-color: transparent; transition: transform 100ms ease-out, background-color 100ms ease-out; }
         .ble-press:active { transform: scale(0.97); }
-        .ble-row:active { background: rgba(58,50,16,0.06); }
         .no-spin::-webkit-inner-spin-button, .no-spin::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         .no-spin { -moz-appearance: textfield; }
       `}</style>
 
       <ConfirmDialog request={confirmReq} onClose={() => setConfirmReq(null)} zIndex={20001} />
 
-      {/* 行の操作(iOS のアクションシート) */}
-      {menuIdx !== null && levels[menuIdx] && typeof document !== 'undefined' && createPortal((() => {
-        const idx = menuIdx
-        const lv = levels[idx]
-        const items: [React.ReactNode, string, () => void, boolean][] = [
-          [<ArrowUpIcon key="u" size={20} />, '上へ移動', () => move(idx, -1), idx === 0],
-          [<ArrowDownIcon key="d" size={20} />, '下へ移動', () => move(idx, 1), idx === levels.length - 1],
-          [<PlusIcon key="b" size={20} />, 'この上にレベルを追加', () => insertAt(idx), false],
-          [<PlusIcon key="a" size={20} />, 'この下にレベルを追加', () => insertAt(idx + 1), false],
-          [<MessageSquareIcon key="c" size={20} />, lv.comment ? 'メモを編集' : 'メモを追加', () => setCommentIdx(idx), false],
-          [<CoffeeIcon key="t" size={20} />, lv.type === 'level' ? 'ブレイクに変える' : 'レベルに変える', () => toggleBreak(idx), false],
-          ...(lv.type === 'break' ? [[<FlagIcon key="rc" size={20} />, lv.rc ? 'RC ブレイクをやめる' : 'RC ブレイクにする(ここで締め切り)', () => toggleRc(idx), false] as [React.ReactNode, string, () => void, boolean]] : []),
-        ]
-        return (
-          <div role="dialog" aria-modal="true" aria-label="行の操作" style={{ position: 'fixed', inset: 0, zIndex: 20000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '0 8px calc(8px + env(safe-area-inset-bottom, 0px))' }}>
-            <div className="a-scrim" onClick={() => setMenuIdx(null)} style={{ position: 'absolute', inset: 0 }} />
-            <div className="a-sheet is-bare" style={{ position: 'relative', width: '100%', maxWidth: 420, background: 'transparent', boxShadow: 'none', borderRadius: 0 }}>
-              <div role="menu" style={{ background: 'var(--paper)', borderRadius: 16, overflow: 'hidden' }}>
-                <p style={{ fontSize: 11, color: 'var(--label2)', textAlign: 'center', margin: 0, padding: '16px 16px 8px' }}>
-                  {lv.type === 'level' ? `レベル ${levelNo(idx)}` : lv.rc ? 'RC ブレイク' : 'ブレイク'}
-                </p>
+      {/* 行の操作 */}
+      <AppleSheet open={menuIdx !== null && !!levels[menuIdx]} onClose={() => setMenuIdx(null)} zIndex={20000}
+        title={menuIdx === null || !levels[menuIdx] ? '' : levels[menuIdx].type === 'level' ? `レベル ${levelNo(menuIdx)}` : (levels[menuIdx] as { rc?: boolean }).rc ? 'RC ブレイク' : 'ブレイク'}>
+        {menuIdx !== null && levels[menuIdx] && (() => {
+          const idx = menuIdx
+          const lv = levels[idx]
+          type Item = [React.ReactNode, string, () => void, boolean]
+          const groups: Item[][] = [
+            [
+              [<ArrowUpIcon key="u" size={20} />, '上へ移動', () => move(idx, -1), idx === 0],
+              [<ArrowDownIcon key="d" size={20} />, '下へ移動', () => move(idx, 1), idx === levels.length - 1],
+            ],
+            [
+              [<PlusIcon key="b" size={20} />, 'この上にレベルを追加', () => insertAt(idx), false],
+              [<PlusIcon key="a" size={20} />, 'この下にレベルを追加', () => insertAt(idx + 1), false],
+            ],
+            [
+              [<MessageSquareIcon key="c" size={20} />, lv.comment ? 'メモを編集' : 'メモを追加', () => setCommentIdx(idx), false],
+              [<CoffeeIcon key="t" size={20} />, lv.type === 'level' ? 'ブレイクに変える' : 'レベルに変える', () => toggleBreak(idx), false],
+              ...(lv.type === 'break' ? [[<FlagIcon key="rc" size={20} />, lv.rc ? 'RC ブレイクをやめる' : 'RC ブレイクにする(ここで締め切り)', () => toggleRc(idx), false] as Item] : []),
+            ],
+          ]
+          return (<>
+            {groups.map((items, g) => (
+              <div key={g} className="f-group" style={{ marginBottom: 12 }}>
                 {items.map(([icon, label, action, disabled]) => (
-                  <button key={label} type="button" role="menuitem" onClick={() => run(action)} disabled={disabled} className="ble-row" style={{ ...menuItem, opacity: disabled ? 0.35 : 1 }}>
-                    <span style={{ flex: 1 }}>{label}</span>{icon}
+                  <button key={label} type="button" className="f-row" onClick={() => run(action)} disabled={disabled} style={{ opacity: disabled ? 0.35 : 1 }}>
+                    <span className="f-l">{label}</span>{icon}
                   </button>
                 ))}
-                <button type="button" role="menuitem" onClick={() => run(() => remove(idx))} className="ble-row" style={{ ...menuItem, color: '#C62828' }}>
-                  <span style={{ flex: 1 }}>削除</span><Trash2Icon size={20} />
-                </button>
               </div>
-              <button type="button" onClick={() => setMenuIdx(null)} className="ble-press" style={{ width: '100%', minHeight: 56, marginTop: 8, borderRadius: 16, border: 'none', background: '#fff', fontSize: 14, fontWeight: 600, color: 'var(--label)', fontFamily: 'inherit', cursor: 'pointer' }}>
-                Cancel
-              </button>
+            ))}
+            <div className="f-group">
+              <button type="button" className="f-row is-red" onClick={() => run(() => remove(idx))}><span className="f-l">削除</span><Trash2Icon size={20} /></button>
             </div>
-          </div>
-        )
-      })(), document.body)}
+          </>)
+        })()}
+      </AppleSheet>
     </>
   )
-}
-
-const addBtn: React.CSSProperties = {
-  flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-  minHeight: 48, borderRadius: 14, border: 'none', background: 'transparent', color: 'var(--label)',
-  boxShadow: 'inset 0 0 0 1px #A8A18A', fontSize: 14, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
 }

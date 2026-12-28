@@ -1,8 +1,7 @@
 "use client"
 
 import PageHead from "@/components/PageHead"
-import RrCheckbox from "@/components/RrCheckbox"
-import { RingButton } from "@/components/BackButton"
+import AppleSheet from "@/components/AppleSheet"
 import TimerBgDefaultSetting from "@/components/TimerBgDefaultSetting"
 import PlayerAvatar from "@/components/PlayerAvatar"
 import StepButton from "@/components/StepButton"
@@ -32,7 +31,7 @@ import {
   where,
 } from "firebase/firestore"
 
-import { FiArrowLeft, FiTrash2, FiSearch, FiX, FiMinus, FiPlus, FiUser } from "react-icons/fi"
+import { ChevronRight, Search, Trash2 } from "lucide-react"
 
 type StoreInfo = {
   name: string
@@ -54,90 +53,43 @@ type StampPlayer = {
   lastStampAt: Date | null
 }
 
-const CLR = {
-  bg:      "#FCF7DD",
-  white:   "#FFFFFF",
-  surface: "#F6F1DE",
-  border:  "#E6E0C8",
-  gold:    "#F2A900",
-  goldDk:  "var(--accent-ink)",
-  ink:     "var(--label)",
-  gray2:   "var(--label2)",
-  gray3:   "var(--label3)",
-  red:     "#C62828",
-}
-
 function Toggle({ on, onToggle, label }: { on: boolean; onToggle: () => void; label: string }) {
   // 見た目と手応えは globals.css の .a-switch が持つ。押している間だけ
   // つまみが横に伸び、離すと縮んで収まる。
   return <button type="button" role="switch" aria-label={label} aria-checked={on} onClick={onToggle} className="a-switch" />
 }
 
-function SectionCard({ children }: { children: React.ReactNode }) {
-  return <div className="section-card" style={{ padding: 24 }}>{children}</div>
+/** 設定のひと組。見出し・白い組・下の説明(iPhone の設定アプリと同じ並び) */
+function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="f-h">{title}</h2>
+      <div className="f-group">{children}</div>
+      {note && <p className="f-note">{note}</p>}
+    </section>
+  )
 }
 
-function SectionTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+/** 名前と入力欄が 1 行 */
+function FieldRow({ label, value, onChange, placeholder, type = "text", disabled, children }: {
+  label: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string; disabled?: boolean; children?: React.ReactNode
+}) {
   return (
-    <div className="mb-4">
-      <p className="text-[15px] font-bold" style={{ color: CLR.ink }}>{title}</p>
-      {subtitle && <p className="text-[12px] mt-1" style={{ color: CLR.gray2 }}>{subtitle}</p>}
+    <div className="f-row">
+      <span style={{ flexShrink: 0 }}>{label}</span>
+      <input aria-label={label} type={type} inputMode={type === "number" ? "numeric" : undefined} value={value} disabled={disabled}
+        onChange={e => onChange(e.target.value)} placeholder={placeholder} style={{ flex: 1, textAlign: "right", opacity: disabled ? 0.4 : 1 }} />
+      {children}
     </div>
   )
 }
 
-function FieldInput({ value, onChange, placeholder, type = "text", disabled }: {
-  value: string; onChange: (v: string) => void; placeholder?: string; type?: string; disabled?: boolean
-}) {
-  return (
-    <input
-      aria-label={placeholder}
-      type={type}
-      value={value}
-      onChange={e => onChange(e.target.value)}
-      placeholder={placeholder}
-      disabled={disabled}
-      className="w-full h-11 rounded-2xl px-4 text-[14px] outline-none transition-all disabled:opacity-40"
-      style={{ background: CLR.surface, border: `1.5px solid ${CLR.border}`, color: CLR.ink }}
-      onFocus={e => (e.target.style.borderColor = CLR.gold)}
-      onBlur={e => (e.target.style.borderColor = CLR.border)}
-    />
-  )
-}
-
-function PrimaryButton({ onClick, disabled, children }: {
-  onClick: () => void; disabled?: boolean; children: React.ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="a-btn a-btn-filled a-btn-block"
-    >
-      {children}
-    </button>
-  )
-}
-
-function GhostButton({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="a-btn a-btn-glass a-btn-block"
-    >
-      {children}
-    </button>
-  )
+function ActionRow({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return <button type="button" className="f-row is-main is-center" onClick={onClick} disabled={disabled} style={disabled ? { opacity: 0.4 } : undefined}>{children}</button>
 }
 
 function FeedbackText({ text, color }: { text: string; color: "green" | "red" }) {
-  return (
-    <p className="text-[12px] mt-2 font-medium" style={{ color: color === "green" ? "#1E7B34" : CLR.red }}>
-      {text}
-    </p>
-  )
+  return <p role={color === "red" ? "alert" : "status"} className="f-note" style={{ fontWeight: 600, color: color === "green" ? "#1E7B34" : "#C62828" }}>{text}</p>
 }
 
 export default function StoreSettingsPage() {
@@ -527,536 +479,270 @@ export default function StoreSettingsPage() {
         menuItems={getCommonMenuItems(router, "store")}
       />
 
-      <div className="pc-wide mx-auto max-w-sm px-6">
+      <div className="pc-wide page-w gutter mx-auto">
         <PageHead title="設定" onBack={() => router.push("/home/store")} />
 
-        <div className="pc-cols2 mt-2 space-y-4">
+        <div className="pc-cols2" style={{ display: "grid", gap: 12 }}>
 
           {/* ── 表示言語 ── */}
-          <SectionCard>
-            <SectionTitle title={t('settings.language')} subtitle={t('settings.languageNote')} />
+          <section>
+            <h2 className="f-h">{t('settings.language')}</h2>
             <div className="rr-seg">
               {([{ v: 'ja' as Language, label: t('common.japanese') }, { v: 'en' as Language, label: t('common.english') }]).map(opt => (
-                <button
-                  key={opt.v}
-                  type="button"
-                  onClick={() => setLanguage(opt.v)}
-                  aria-pressed={language === opt.v}
-                >
-                  {opt.label}
-                </button>
+                <button key={opt.v} type="button" onClick={() => setLanguage(opt.v)} aria-pressed={language === opt.v}>{opt.label}</button>
               ))}
             </div>
-          </SectionCard>
+            <p className="f-note">{t('settings.languageNote')}</p>
+          </section>
 
-          {/* ── タイマーの背景(デフォルト)。背景を選んでいない大会はこれで始まる ── */}
-          {storeId && (
-            <SectionCard>
-              <SectionTitle title="タイマーの背景" subtitle="大会ごとに選んでいないときの背景です。店舗ホームのタイマーのペイントボタンから大会ごとに変えられます" />
-              <TimerBgDefaultSetting storeId={storeId} />
-            </SectionCard>
-          )}
-
-          {/* ── プライバシー ── */}
-          <SectionCard>
-            <SectionTitle title={t('common.privacyPolicy')} />
-            <GhostButton onClick={() => window.open('/privacy', '_blank')}>
-              {t('common.privacyPolicy')}
-            </GhostButton>
-          </SectionCard>
+          {/* ── 入退店 ── */}
+          <Section title="入店と退店" note="入店の承認をオフにすると、すぐ入店になります。退店をオフにすると、プレイヤーのホームに「退店する」を出しません">
+            <div className="f-row"><span className="f-l">入店に承認を必要にする</span><Toggle on={isApprovalRequired} onToggle={toggleApprovalRequired} label="入店の承認" /></div>
+            <div className="f-row"><span className="f-l">退店を許可する</span><Toggle on={allowPlayerCheckout} onToggle={toggleAllowPlayerCheckout} label="退店の許可" /></div>
+          </Section>
 
           {/* ── 入店ボーナス ── */}
-          <SectionCard>
-            <SectionTitle title="入店ボーナス" subtitle="入店時にスタンプを付与し、一定数でクーポンを配布します" />
-            <div className="flex items-center justify-between">
-              <span className="text-[14px]" style={{ color: CLR.ink }}>機能を有効にする</span>
-              <Toggle on={checkinBonusEnabled} onToggle={toggleCheckinBonus} label="入店ボーナス" />
-            </div>
-            {checkinBonusEnabled && (
-              <div className="mt-4 space-y-4">
-                <div>
-                  <p className="text-[11px] font-semibold mb-2" style={{ color: CLR.gray2 }}>クーポン名</p>
-                  <FieldInput
-                    value={couponName}
-                    onChange={setCouponName}
-                    placeholder="例：入店無料クーポン"
-                  />
-                  {couponError && <FeedbackText text={couponError} color="red" />}
-                  {couponSuccess && <FeedbackText text={couponSuccess} color="green" />}
-                </div>
-                <PrimaryButton onClick={saveCouponName}>保存する</PrimaryButton>
-                <GhostButton onClick={() => {
+          <div>
+            <Section title="入店ボーナス" note="入店時にスタンプを付与し、一定数でクーポンを配布します">
+              <div className="f-row"><span className="f-l">入店ボーナス</span><Toggle on={checkinBonusEnabled} onToggle={toggleCheckinBonus} label="入店ボーナス" /></div>
+              {checkinBonusEnabled && (<>
+                <FieldRow label="クーポン名" value={couponName} onChange={setCouponName} placeholder="例：入店無料クーポン" />
+                <button type="button" className="f-row" onClick={() => {
                   setStampSearch("")
                   setStampSort("recent")
                   setStampModalOpen(true)
                   void loadStampPlayers()
-                }}>
-                  スタンプ数を管理
-                </GhostButton>
-              </div>
-            )}
-          </SectionCard>
-
-          {/* ── 入店制限 ── */}
-          <SectionCard>
-            <SectionTitle title="入店制限" subtitle="ON：承認必要 / OFF：即入店" />
-            <div className="flex items-center justify-between">
-              <span className="text-[14px]" style={{ color: CLR.ink }}>承認を必要にする</span>
-              <Toggle on={isApprovalRequired} onToggle={toggleApprovalRequired} label="入店の承認" />
-            </div>
-          </SectionCard>
-
-          {/* ── 退店 ── */}
-          <SectionCard>
-            <SectionTitle title="退店" subtitle="OFF：プレイヤーのホームに「退店する」を出さない" />
-            <div className="flex items-center justify-between">
-              <span className="text-[14px]" style={{ color: CLR.ink }}>退店を許可する</span>
-              <Toggle on={allowPlayerCheckout} onToggle={toggleAllowPlayerCheckout} label="退店の許可" />
-            </div>
-          </SectionCard>
-
-          {/* ── プレイヤーズガイド(components/PlayerGuideSettings.tsx) ── */}
-          {storeId && (
-            <SectionCard>
-              <SectionTitle title="プレイヤーズガイド" subtitle="ON：入店中のプレイヤーのホームに「プレイヤーズガイドはこちら」を出す。PDF・画像を最大 5 つ" />
-              <PlayerGuideSettings storeId={storeId} />
-            </SectionCard>
-          )}
+                }}><span className="f-l">スタンプ数を管理</span><ChevronRight size={17} className="f-chev" aria-hidden /></button>
+                <ActionRow onClick={saveCouponName}>保存する</ActionRow>
+              </>)}
+            </Section>
+            {couponError && <FeedbackText text={couponError} color="red" />}
+            {couponSuccess && <FeedbackText text={couponSuccess} color="green" />}
+          </div>
 
           {/* ── 誕生日クーポン ── */}
-          <SectionCard>
-            <SectionTitle title="誕生日クーポン" subtitle="誕生日にクーポンを自動配布" />
-            <div className="flex items-center justify-between">
-              <span className="text-[14px]" style={{ color: CLR.ink }}>有効にする</span>
-              <Toggle on={birthdayCouponEnabled} onToggle={toggleBirthdayCoupon} label="誕生日クーポン" />
-            </div>
-            {birthdayCouponEnabled && (
-              <div className="mt-4 space-y-4">
-                <FieldInput
-                  value={birthdayCouponName}
-                  onChange={setBirthdayCouponName}
-                  placeholder="クーポン名"
-                />
-                <div className="flex items-center gap-2">
-                  <div className="w-24 shrink-0">
-                    <FieldInput
-                      type="number"
-                      value={birthdayCouponExpiryValue}
-                      onChange={setBirthdayCouponExpiryValue}
-                      placeholder="7"
-                      disabled={birthdayCouponUnlimited}
-                    />
-                  </div>
-                  <select
-                    value={birthdayCouponExpiryUnit}
-                    onChange={e => setBirthdayCouponExpiryUnit(e.target.value as any)}
-                    disabled={birthdayCouponUnlimited}
-                    className="h-11 rounded-2xl px-4 text-[14px] outline-none disabled:opacity-40"
-                    style={{ background: CLR.surface, border: `1.5px solid ${CLR.border}`, color: CLR.ink }}
-                  >
-                    <option value="day">日</option>
-                    <option value="month">ヶ月</option>
-                  </select>
-                  <RrCheckbox checked={birthdayCouponUnlimited} onChange={setBirthdayCouponUnlimited} className="shrink-0 text-[13px]" style={{ color: CLR.gray2 }}>無期限</RrCheckbox>
-                </div>
-                {birthdayCouponError && <FeedbackText text={birthdayCouponError} color="red" />}
-                {birthdayCouponSuccess && <FeedbackText text={birthdayCouponSuccess} color="green" />}
-                <PrimaryButton onClick={saveBirthdayCoupon}>保存する</PrimaryButton>
-              </div>
-            )}
-          </SectionCard>
+          <div>
+            <Section title="誕生日クーポン" note="誕生日にクーポンを自動配布">
+              <div className="f-row"><span className="f-l">誕生日クーポン</span><Toggle on={birthdayCouponEnabled} onToggle={toggleBirthdayCoupon} label="誕生日クーポン" /></div>
+              {birthdayCouponEnabled && (<>
+                <FieldRow label="クーポン名" value={birthdayCouponName} onChange={setBirthdayCouponName} placeholder="クーポン名" />
+                <div className="f-row"><span className="f-l">無期限</span><Toggle on={birthdayCouponUnlimited} onToggle={() => setBirthdayCouponUnlimited(!birthdayCouponUnlimited)} label="無期限" /></div>
+                {!birthdayCouponUnlimited && (
+                  <FieldRow label="有効期限" type="number" value={birthdayCouponExpiryValue} onChange={setBirthdayCouponExpiryValue} placeholder="7">
+                    <select aria-label="有効期限の単位" value={birthdayCouponExpiryUnit} onChange={e => setBirthdayCouponExpiryUnit(e.target.value as any)}>
+                      <option value="day">日</option>
+                      <option value="month">ヶ月</option>
+                    </select>
+                  </FieldRow>
+                )}
+                <ActionRow onClick={saveBirthdayCoupon}>保存する</ActionRow>
+              </>)}
+            </Section>
+            {birthdayCouponError && <FeedbackText text={birthdayCouponError} color="red" />}
+            {birthdayCouponSuccess && <FeedbackText text={birthdayCouponSuccess} color="green" />}
+          </div>
 
           {/* ── お知らせ配信 ── */}
-          <SectionCard>
-            <SectionTitle title="お知らせ配信" subtitle="お気に入り登録しているプレイヤーに通知が届きます" />
-            <textarea aria-label="お知らせの本文"
-              value={noticeMessage}
-              onChange={e => setNoticeMessage(e.target.value)}
-              placeholder="メッセージを入力..."
-              rows={3}
-              className="w-full rounded-2xl px-4 py-4 text-[14px] resize-none outline-none transition-all"
-              style={{ background: CLR.surface, border: `1.5px solid ${CLR.border}`, color: CLR.ink }}
-              onFocus={e => (e.target.style.borderColor = CLR.gold)}
-              onBlur={e => (e.target.style.borderColor = CLR.border)}
-            />
+          <div>
+            <Section title="お知らせ配信" note="お気に入り登録しているプレイヤーに通知が届きます">
+              <div className="f-row is-stack" style={{ padding: '4px 16px' }}>
+                <textarea aria-label="お知らせの本文" value={noticeMessage} onChange={e => setNoticeMessage(e.target.value)} placeholder="メッセージを入力..." rows={3} style={{ resize: 'none' }} />
+              </div>
+              <ActionRow onClick={sendNotice} disabled={noticeSending}>{noticeSending ? "送信中..." : "送信する"}</ActionRow>
+            </Section>
             {noticeError && <FeedbackText text={noticeError} color="red" />}
             {noticeSuccess && <FeedbackText text={noticeSuccess} color="green" />}
-            <div className="mt-4">
-              <PrimaryButton onClick={sendNotice} disabled={noticeSending}>
-                {noticeSending ? "送信中..." : "送信する"}
-              </PrimaryButton>
-            </div>
-          </SectionCard>
+          </div>
 
           {/* ── 店内通貨単位 ── */}
-          <SectionCard>
-            <SectionTitle title="店内通貨の単位" subtitle="全画面でチップ量の横に表示されます" />
-            <div className="space-y-4">
-              <div>
-                <p className="text-[11px] font-semibold mb-2" style={{ color: CLR.gray2 }}>単位（例: $、pt.、chips）</p>
-                <FieldInput
-                  value={chipUnitLabel}
-                  onChange={setChipUnitLabel}
-                  placeholder="単位なしの場合は空欄"
-                />
-              </div>
-              <div>
-                <p className="text-[11px] font-semibold mb-2" style={{ color: CLR.gray2 }}>表示位置</p>
-                <div className="rr-seg">
+          <div>
+            <Section title="店内通貨の単位" note="全画面でチップ量の横に表示されます">
+              <FieldRow label="単位" value={chipUnitLabel} onChange={setChipUnitLabel} placeholder="例: $、pt.、chips" />
+              <div style={{ padding: '4px 16px 12px' }}>
+                <div className="rr-seg" role="group" aria-label="単位の位置">
                   {([{ v: true, label: "前（例: $500）" }, { v: false, label: "後（例: 500pt.）" }] as const).map(opt => (
-                    <button
-                      key={String(opt.v)}
-                      type="button"
-                      onClick={() => setChipUnitBefore(opt.v)}
-                      aria-pressed={chipUnitBefore === opt.v}
-                    >
-                      {opt.label}
-                    </button>
+                    <button key={String(opt.v)} type="button" onClick={() => setChipUnitBefore(opt.v)} aria-pressed={chipUnitBefore === opt.v}>{opt.label}</button>
                   ))}
                 </div>
               </div>
-              <div className="rounded-2xl p-4 text-center" style={{ background: CLR.surface, border: `1px solid ${CLR.border}` }}>
-                <p className="text-[11px] font-semibold mb-1" style={{ color: CLR.gray2 }}>プレビュー</p>
-                <p className="text-[24px] font-bold" style={{ color: CLR.ink }}>
-                  {chipUnitLabel
-                    ? chipUnitBefore ? `${chipUnitLabel}500` : `500${chipUnitLabel}`
-                    : "500"}
-                </p>
+              <div className="f-row"><span className="f-l">プレビュー</span>
+                <span className="tech-num" style={{ fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em' }}>{chipUnitLabel ? chipUnitBefore ? `${chipUnitLabel}500` : `500${chipUnitLabel}` : "500"}</span>
               </div>
-              {chipUnitError && <FeedbackText text={chipUnitError} color="red" />}
-              {chipUnitSuccess && <FeedbackText text={chipUnitSuccess} color="green" />}
-              <PrimaryButton onClick={saveChipUnit}>保存する</PrimaryButton>
-            </div>
-          </SectionCard>
+              <ActionRow onClick={saveChipUnit}>保存する</ActionRow>
+            </Section>
+            {chipUnitError && <FeedbackText text={chipUnitError} color="red" />}
+            {chipUnitSuccess && <FeedbackText text={chipUnitSuccess} color="green" />}
+          </div>
 
-          {/* ── チップ有効期限 ── */}
-          <SectionCard>
-            <SectionTitle title="チップの有効期限設定" />
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-[13px]" style={{ color: CLR.gray2 }}>現在の設定</span>
-              <span className="text-[14px] font-bold" style={{ color: CLR.ink }}>
-                {store?.chipExpiryMonths ? `${store.chipExpiryMonths}ヶ月` : "期限なし"}
-              </span>
-            </div>
-            <PrimaryButton onClick={() => {
+          {/* ── チップの期限・レーキ ── */}
+          <Section title="チップとレーキ">
+            <button type="button" className="f-row" onClick={() => {
               setChipExpiryError("")
               setChipExpirySuccess("")
               setChipExpiryInput(store?.chipExpiryMonths?.toString() ?? "")
               setIsChipExpiryModalOpen(true)
             }}>
-              有効期限を変更する
-            </PrimaryButton>
-          </SectionCard>
+              <span className="f-l">チップの有効期限</span>
+              <span className="f-v">{store?.chipExpiryMonths ? `${store.chipExpiryMonths}ヶ月` : "期限なし"}</span>
+              <ChevronRight size={17} className="f-chev" aria-hidden />
+            </button>
+            <button type="button" className="f-row" onClick={() => { setRakeView("menu"); setRakeError(""); setIsRakeModalOpen(true) }}>
+              <span className="f-l">レーキを記録する</span><ChevronRight size={17} className="f-chev" aria-hidden />
+            </button>
+          </Section>
 
           {/* ── 店舗の場所 ── */}
-          <SectionCard>
-            <SectionTitle title="店舗の場所" subtitle="プレイヤーのスケジュール画面で近い順に表示するために使用します" />
-            <p className="text-[11px] font-semibold mb-2" style={{ color: CLR.gray2 }}>郵便番号（7桁・ハイフンなし）</p>
-            <FieldInput
-              value={postalCode}
-              onChange={v => { setPostalCode(v); setPostalCodeError(""); setPostalCodeSuccess("") }}
-              placeholder="例: 1500001"
-              type="text"
-            />
+          <div>
+            <Section title="店舗の場所" note="プレイヤーのスケジュール画面で近い順に表示するために使用します">
+              <FieldRow label="郵便番号" value={postalCode} onChange={v => { setPostalCode(v); setPostalCodeError(""); setPostalCodeSuccess("") }} placeholder="例: 1500001" />
+              <ActionRow onClick={savePostalCode}>保存する</ActionRow>
+            </Section>
             {postalCodeError && <FeedbackText text={postalCodeError} color="red" />}
             {postalCodeSuccess && <FeedbackText text={postalCodeSuccess} color="green" />}
-            <div className="mt-4">
-              <PrimaryButton onClick={savePostalCode}>保存する</PrimaryButton>
-            </div>
-          </SectionCard>
+          </div>
 
-          {/* ── レーキ ── */}
-          <SectionCard>
-            <SectionTitle title="レーキ" />
-            <GhostButton onClick={() => { setRakeView("menu"); setRakeError(""); setIsRakeModalOpen(true) }}>
-              レーキを記録する
-            </GhostButton>
-          </SectionCard>
+          {/* ── プレイヤーズガイド(components/PlayerGuideSettings.tsx) ── */}
+          {storeId && (
+            <Section title="プレイヤーズガイド" note="オンにすると、入店中のプレイヤーのホームに「プレイヤーズガイドはこちら」を出します。PDF・画像を最大 5 つ">
+              <PlayerGuideSettings storeId={storeId} />
+            </Section>
+          )}
+
+          {/* ── タイマーの背景(デフォルト)。背景を選んでいない大会はこれで始まる ── */}
+          {storeId && (
+            <Section title="タイマーの背景" note="大会ごとに選んでいないときの背景です。店舗ホームのタイマーのペイントボタンから大会ごとに変えられます">
+              <div style={{ padding: 16 }}><TimerBgDefaultSetting storeId={storeId} /></div>
+            </Section>
+          )}
+
+          {/* ── プライバシー ── */}
+          <Section title="このアプリ">
+            <button type="button" className="f-row" onClick={() => window.open('/privacy', '_blank')}>
+              <span className="f-l">{t('common.privacyPolicy')}</span><ChevronRight size={17} className="f-chev" aria-hidden />
+            </button>
+          </Section>
 
         </div>
       </div>
 
-      {/* ── チップ有効期限モーダル ── */}
-      {isChipExpiryModalOpen && (
-        <div className="a-scrim flex items-end justify-center" style={{ zIndex: 120 }}>
-          <div className="a-sheet w-full max-w-sm p-6" style={{ paddingBottom: "calc(2rem + env(safe-area-inset-bottom, 0px) + 80px)" }}>
-            <div className="a-grabber" style={{ marginTop: -8, marginBottom: 16 }} />
-            <div className="flex items-center justify-between mb-6">
-              <p className="text-[17px] font-bold" style={{ color: CLR.ink }}>チップの有効期限設定</p>
-              <button type="button" onClick={() => setIsChipExpiryModalOpen(false)}
-                className="rr-btn is-mute is-sm">閉じる</button>
-            </div>
-
-            <p className="text-[11px] font-semibold mb-2" style={{ color: CLR.gray2 }}>有効期限（ヶ月）　0で期限なし</p>
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-28">
-                <FieldInput
-                  type="number"
-                  value={chipExpiryInput}
-                  onChange={setChipExpiryInput}
-                  placeholder="0"
-                />
-              </div>
-              <span className="text-[13px]" style={{ color: CLR.gray2 }}>ヶ月</span>
-            </div>
-
-            {chipExpiryError && <FeedbackText text={chipExpiryError} color="red" />}
-            {chipExpirySuccess && (
-              <div className="mb-4 rounded-2xl p-4" style={{ background: "#E4F0DC", border: "1px solid rgba(30,123,52,0.25)" }}>
-                <p className="text-[12px] font-bold" style={{ color: "#1E7B34" }}>{chipExpirySuccess}</p>
-                <p className="text-[11px] mt-1" style={{ color: "#1E7B34" }}>通知を送信しました</p>
-              </div>
-            )}
-            <PrimaryButton onClick={saveChipExpiry}>保存する</PrimaryButton>
-          </div>
+      {/* ── チップ有効期限 ── */}
+      <AppleSheet open={isChipExpiryModalOpen} onClose={() => setIsChipExpiryModalOpen(false)} zIndex={120} title="チップの有効期限" confirm={{ onClick: saveChipExpiry, label: "保存する" }}>
+        <div className="f-group">
+          <FieldRow label="有効期限" type="number" value={chipExpiryInput} onChange={setChipExpiryInput} placeholder="0"><span style={{ color: 'var(--label2)' }}>ヶ月</span></FieldRow>
         </div>
-      )}
+        <p className="f-note">0 にすると期限なし</p>
+        {chipExpiryError && <FeedbackText text={chipExpiryError} color="red" />}
+        {chipExpirySuccess && <FeedbackText text={`${chipExpirySuccess}。通知を送信しました`} color="green" />}
+      </AppleSheet>
 
-      {/* ── レーキモーダル ── */}
-      {isRakeModalOpen && (
-        <div className="a-scrim flex items-end justify-center" style={{ zIndex: 120 }}>
-          <div className="a-sheet w-full max-w-sm p-6" style={{ paddingBottom: "calc(2rem + env(safe-area-inset-bottom, 0px) + 80px)" }}>
-            <div className="a-grabber" style={{ marginTop: -8, marginBottom: 16 }} />
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-[17px] font-bold" style={{ color: CLR.ink }}>レーキ管理</p>
-              <button type="button" onClick={() => setIsRakeModalOpen(false)}
-                className="rr-btn is-mute is-sm">閉じる</button>
-            </div>
-
-            {/* Total */}
-            <div className="rounded-2xl p-4 mb-4 text-center" style={{ background: CLR.surface }}>
-              <p className="text-[11px] font-semibold mb-1" style={{ color: CLR.gray2 }}>レーキ総数</p>
-              <p className="text-[28px] font-bold" style={{ color: CLR.ink }}>{rakeTotal.toLocaleString()}</p>
-            </div>
-
-            {rakeView === "menu" && (
-              <div className="space-y-2">
-                <PrimaryButton onClick={() => setRakeView("add")}>レーキを追加する</PrimaryButton>
-                <GhostButton onClick={() => setRakeView("history")}>レーキ履歴を見る</GhostButton>
-              </div>
-            )}
-
-            {rakeView === "add" && (
-              <div className="space-y-4">
-                <FieldInput type="number" value={rakeAmount} onChange={setRakeAmount} placeholder="レーキ額" />
-                <textarea aria-label="レーキ総数"
-                  value={rakeMemo}
-                  onChange={e => setRakeMemo(e.target.value)}
-                  placeholder="メモ（任意）"
-                  rows={3}
-                  className="w-full rounded-2xl px-4 py-4 text-[14px] resize-none outline-none transition-all"
-                  style={{ background: CLR.surface, border: `1.5px solid ${CLR.border}`, color: CLR.ink }}
-                  onFocus={e => (e.target.style.borderColor = CLR.gold)}
-                  onBlur={e => (e.target.style.borderColor = CLR.border)}
-                />
-                {rakeError && <FeedbackText text={rakeError} color="red" />}
-                <div className="flex gap-2 pt-1">
-                  <GhostButton onClick={() => setRakeView("menu")}>戻る</GhostButton>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      if (!storeId) return
-                      const amount = Number(rakeAmount)
-                      if (!amount || amount < 1) { setRakeError("金額は1以上で入力してください"); return }
-                      setRakeError("")
-                      try {
-                        await addDoc(collection(db, "stores", storeId, "rakeEntries"), {
-                          amount, memo: rakeMemo.trim() || null, createdAt: serverTimestamp(),
-                        })
-                        setRakeAmount("")
-                        setRakeMemo("")
-                        setRakeView("menu")
-                      } catch (error) {
-                        console.error("Failed to add rake entry:", error)
-                        setRakeError("記録に失敗しました。権限を確認してください")
-                      }
-                    }}
-                    className="rr-btn is-green" style={{ flex: 1 }}
-                  >
-                    記録する
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {rakeView === "history" && (
-              <div>
-                {sortedRakeEntries.length === 0 ? (
-                  <p className="rr-empty term-comment text-center py-8 text-[13px]" style={{ color: CLR.gray3 }}>履歴がありません</p>
-                ) : (
-                  <div className="space-y-2 max-h-[40vh] overflow-y-auto mb-4">
-                    {sortedRakeEntries.map(entry => (
-                      <div
-                        key={entry.id}
-                        className="flex items-center justify-between rounded-2xl px-4 py-4"
-                        style={{ background: CLR.surface }}
-                      >
-                        <div>
-                          <p className="text-[11px]" style={{ color: CLR.gray3 }}>{formatDateTime(entry.createdAt?.seconds)}</p>
-                          {entry.memo && <p className="text-[12px] mt-1" style={{ color: CLR.gray2 }}>{entry.memo}</p>}
-                        </div>
-                        <div className="flex items-center gap-4">
-                          <p className="text-[14px] font-bold" style={{ color: CLR.ink }}>+{entry.amount.toLocaleString()}</p>
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              if (!storeId) return
-                              try {
-                                await deleteDoc(doc(db, "stores", storeId, "rakeEntries", entry.id))
-                              } catch (error) {
-                                console.error("Failed to delete rake entry:", error)
-                                setRakeError("削除に失敗しました。権限を確認してください")
-                              }
-                            }}
-                            className="active:scale-90 transition-all"
-                            style={{ color: CLR.gray3 }}
-                            aria-label="削除"
-                          >
-                            <FiTrash2 size={14} />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                <GhostButton onClick={() => setRakeView("menu")}>戻る</GhostButton>
-              </div>
-            )}
+      {/* ── レーキ ── */}
+      <AppleSheet open={isRakeModalOpen} onClose={() => setIsRakeModalOpen(false)} zIndex={120}
+        onBack={rakeView === "menu" ? undefined : () => setRakeView("menu")}
+        title={rakeView === "add" ? "レーキを追加" : rakeView === "history" ? "レーキ履歴" : "レーキ管理"}>
+        {rakeView !== "add" && (
+          <div style={{ padding: '4px 0 20px', textAlign: 'center' }}>
+            <p style={{ fontSize: 13, color: 'var(--label2)' }}>レーキ総数</p>
+            <p className="tech-num" style={{ fontSize: 44, fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.2, color: 'var(--label)' }}>{rakeTotal.toLocaleString()}</p>
           </div>
-        </div>
-      )}
-
-      {/* ── スタンプ管理モーダル ── */}
-      {stampModalOpen && (
-        <div className="a-scrim flex items-end justify-center" style={{ zIndex: 120 }}>
-          <div className="a-sheet w-full max-w-sm flex flex-col" style={{ maxHeight: "88vh", paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 16px)" }}>
-            {/* ハンドル + ヘッダー */}
-            <div className="shrink-0 px-6 pt-4 pb-4" style={{ borderBottom: `1px solid ${CLR.border}` }}>
-              <div className="w-9 h-[3px] rounded-full mx-auto mb-4" style={{ background: CLR.border }} />
-              <div className="flex items-center justify-between mb-4">
-                <p className="text-[17px] font-bold" style={{ color: CLR.ink }}>スタンプ管理</p>
-                <RingButton label="閉じる" onClick={() => setStampModalOpen(false)} icon={<FiX />} />
-              </div>
-              {/* 検索 */}
-              <div className="relative mb-4">
-                <FiSearch size={14} color={CLR.gray3} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }} />
-                <input aria-label="名前で検索"
-                  type="text"
-                  value={stampSearch}
-                  onChange={e => setStampSearch(e.target.value)}
-                  placeholder="名前で検索"
-                  className="w-full h-10 rounded-2xl pl-10 pr-4 text-[13px] outline-none"
-                  style={{ background: CLR.surface, border: `1.5px solid ${CLR.border}`, color: CLR.ink }}
-                />
-              </div>
-              {/* ソート */}
-              <div className="rr-seg" style={{ fontSize: 12 }}>
-                {([
-                  { key: "recent", label: "最近入店" },
-                  { key: "name",   label: "名前順" },
-                  { key: "count",  label: "スタンプ数" },
-                ] as const).map(opt => (
-                  <button
-                    key={opt.key}
-                    type="button"
-                    onClick={() => setStampSort(opt.key)}
-                    aria-pressed={stampSort === opt.key}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* プレイヤーリスト */}
-            <div className="overflow-y-auto flex-1 px-4 py-4 space-y-2">
-              {stampLoading ? (
-                <div style={{ display: "flex", justifyContent: "center", padding: "40px 0" }}><Loader /></div>
-              ) : filteredStampPlayers.length === 0 ? (
-                <p className="text-center py-10 text-[13px]" style={{ color: CLR.gray3 }}>
-                  {stampSearch ? "該当するプレイヤーがいません" : "入店したことのあるプレイヤーがいません"}
-                </p>
-              ) : filteredStampPlayers.map(player => (
-                <button
-                  key={player.uid}
-                  type="button"
-                  onClick={() => { setEditStampPlayer(player); setEditStampCount(String(player.stampCount)) }}
-                  className="w-full flex items-center gap-4 rounded-2xl px-4 py-4 text-left active:scale-[0.98] transition-all"
-                  style={{ background: CLR.surface, border: `1px solid ${CLR.border}` }}
-                >
-                  <div className="shrink-0 w-10 h-10 rounded-full overflow-hidden flex items-center justify-center" style={{ background: CLR.border }}>
-                    {player.iconUrl
-                      ? <img src={player.iconUrl} alt={player.name} className="w-full h-full object-cover" />
-                      : <PlayerAvatar size={40} radius={0} />
-                    }
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[14px] font-semibold truncate" style={{ color: CLR.ink }}>{player.name}</p>
-                    {player.lastStampAt && (
-                      <p className="text-[11px] mt-1" style={{ color: CLR.gray3 }}>
-                        最終入店 {player.lastStampAt.toLocaleDateString("ja-JP", { month: "numeric", day: "numeric" })}
-                      </p>
-                    )}
-                  </div>
-                  <div className="shrink-0 flex items-center gap-2">
-                    <span className="text-[20px] font-bold" style={{ color: CLR.ink }}>{player.stampCount}</span>
-                    <span className="text-[11px]" style={{ color: CLR.gray3 }}>個</span>
-                  </div>
-                </button>
-              ))}
+        )}
+        {rakeView === "menu" && (
+          <div className="f-group">
+            <button type="button" className="f-row" onClick={() => setRakeView("add")}><span className="f-l">レーキを追加する</span><ChevronRight size={17} className="f-chev" aria-hidden /></button>
+            <button type="button" className="f-row" onClick={() => setRakeView("history")}><span className="f-l">レーキ履歴を見る</span><ChevronRight size={17} className="f-chev" aria-hidden /></button>
+          </div>
+        )}
+        {rakeView === "add" && (<>
+          <div className="f-group">
+            <FieldRow label="レーキ額" type="number" value={rakeAmount} onChange={setRakeAmount} placeholder="0" />
+            <div className="f-row is-stack" style={{ padding: '4px 16px' }}>
+              <textarea aria-label="メモ" value={rakeMemo} onChange={e => setRakeMemo(e.target.value)} placeholder="メモ（任意）" rows={3} style={{ resize: 'none' }} />
             </div>
           </div>
-        </div>
-      )}
-
-      {/* ── スタンプ編集モーダル ── */}
-      {editStampPlayer && (
-        <div className="a-scrim flex items-end justify-center" style={{ zIndex: 130 }}
-          onClick={() => setEditStampPlayer(null)}>
-          <div className="a-sheet w-full max-w-sm p-6" style={{ paddingBottom: "calc(2rem + env(safe-area-inset-bottom, 0px))" }}
-            onClick={e => e.stopPropagation()}>
-            <div className="a-grabber" style={{ marginTop: -8, marginBottom: 16 }} />
-
-            {/* プレイヤー情報 */}
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center shrink-0" style={{ background: CLR.surface }}>
-                {editStampPlayer.iconUrl
-                  ? <img src={editStampPlayer.iconUrl} alt={editStampPlayer.name} className="w-full h-full object-cover" />
-                  : <FiUser size={20} color={CLR.gray3} />
-                }
+          <button type="button" className="a-cap is-main" style={{ width: '100%', marginTop: 20 }} onClick={async () => {
+            if (!storeId) return
+            const amount = Number(rakeAmount)
+            if (!amount || amount < 1) { setRakeError("金額は1以上で入力してください"); return }
+            setRakeError("")
+            try {
+              await addDoc(collection(db, "stores", storeId, "rakeEntries"), {
+                amount, memo: rakeMemo.trim() || null, createdAt: serverTimestamp(),
+              })
+              setRakeAmount("")
+              setRakeMemo("")
+              setRakeView("menu")
+            } catch (error) {
+              console.error("Failed to add rake entry:", error)
+              setRakeError("記録に失敗しました。権限を確認してください")
+            }
+          }}>記録する</button>
+        </>)}
+        {rakeView === "history" && (sortedRakeEntries.length === 0 ? <p className="f-empty term-comment">履歴がありません</p> : (
+          <div className="f-group">
+            {sortedRakeEntries.map(entry => (
+              <div key={entry.id} className="f-row" style={{ paddingRight: 4 }}>
+                <span className="f-l">{entry.memo || 'レーキ'}<small className="tech-num">{formatDateTime(entry.createdAt?.seconds)}</small></span>
+                <span className="tech-num" style={{ fontWeight: 700 }}>+{entry.amount.toLocaleString()}</span>
+                <button type="button" aria-label="削除" className="a-txt" style={{ width: 44, color: '#C62828' }} onClick={async () => {
+                  if (!storeId) return
+                  try {
+                    await deleteDoc(doc(db, "stores", storeId, "rakeEntries", entry.id))
+                  } catch (error) {
+                    console.error("Failed to delete rake entry:", error)
+                    setRakeError("削除に失敗しました。権限を確認してください")
+                  }
+                }}><Trash2 size={18} strokeWidth={2} aria-hidden style={{ margin: '0 auto' }} /></button>
               </div>
-              <div>
-                <p className="text-[16px] font-bold" style={{ color: CLR.ink }}>{editStampPlayer.name}</p>
-                <p className="text-[12px]" style={{ color: CLR.gray2 }}>スタンプ数を変更</p>
-              </div>
-            </div>
-
-            {/* スタンプ数コントロール */}
-            <div className="flex items-center justify-center gap-6 mb-6">
-              <StepButton kind="minus" label="スタンプを減らす" size={48} onClick={() => setEditStampCount(v => String(Math.max(0, parseInt(v || "0", 10) - 1)))} />
-
-              <input
-                type="number" aria-label="スタンプ数"
-                value={editStampCount}
-                onChange={e => setEditStampCount(e.target.value)}
-                min={0}
-                className="w-24 h-16 rounded-2xl text-center text-[32px] font-bold outline-none"
-                style={{ background: CLR.surface, border: `2px solid ${CLR.gold}`, color: CLR.ink }}
-              />
-
-              <StepButton kind="plus" label="スタンプを増やす" size={48} onClick={() => setEditStampCount(v => String(parseInt(v || "0", 10) + 1))} />
-            </div>
-
-            {/* 保存 / キャンセル */}
-            <div className="space-y-2">
-              <PrimaryButton onClick={saveStampCount} disabled={editSaving}>
-                {editSaving ? "保存中…" : "保存する"}
-              </PrimaryButton>
-              <GhostButton onClick={() => setEditStampPlayer(null)}>キャンセル</GhostButton>
-            </div>
+            ))}
           </div>
+        ))}
+        {rakeError && <FeedbackText text={rakeError} color="red" />}
+      </AppleSheet>
+
+      {/* ── スタンプ管理 ── */}
+      <AppleSheet open={stampModalOpen} onClose={() => setStampModalOpen(false)} zIndex={120} maxHeightVh={92} title="スタンプ管理"
+        pinned={<>
+          <label className="f-search">
+            <Search size={18} strokeWidth={2} aria-hidden />
+            <input aria-label="名前で検索" type="search" value={stampSearch} onChange={e => setStampSearch(e.target.value)} placeholder="名前で検索" />
+          </label>
+          <div className="rr-seg" style={{ marginTop: 8 }}>
+            {([
+              { key: "recent", label: "最近入店" },
+              { key: "name",   label: "名前順" },
+              { key: "count",  label: "スタンプ数" },
+            ] as const).map(opt => (
+              <button key={opt.key} type="button" onClick={() => setStampSort(opt.key)} aria-pressed={stampSort === opt.key}>{opt.label}</button>
+            ))}
+          </div>
+        </>}>
+        {stampLoading ? (
+          <div style={{ display: "flex", justifyContent: "center", padding: "40px 0" }}><Loader /></div>
+        ) : filteredStampPlayers.length === 0 ? (
+          <p className="f-empty">{stampSearch ? "該当するプレイヤーがいません" : "入店したことのあるプレイヤーがいません"}</p>
+        ) : (
+          <div className="f-group">
+            {filteredStampPlayers.map(player => (
+              <button key={player.uid} type="button" className="f-row has-ico" onClick={() => { setEditStampPlayer(player); setEditStampCount(String(player.stampCount)) }}>
+                <PlayerAvatar src={player.iconUrl} size={36} />
+                <span className="f-l">{player.name}{player.lastStampAt && <small>最終入店 {player.lastStampAt.toLocaleDateString("ja-JP", { month: "numeric", day: "numeric" })}</small>}</span>
+                <span className="f-v"><b className="tech-num" style={{ fontSize: 17, color: 'var(--label)' }}>{player.stampCount}</b> 個</span>
+                <ChevronRight size={17} className="f-chev" aria-hidden />
+              </button>
+            ))}
+          </div>
+        )}
+      </AppleSheet>
+
+      {/* ── スタンプ数の変更 ── */}
+      <AppleSheet open={!!editStampPlayer} onClose={() => setEditStampPlayer(null)} zIndex={130} title={editStampPlayer?.name ?? ''} subtitle="スタンプ数を変更"
+        confirm={{ onClick: saveStampCount, busy: editSaving, label: "保存する" }}>
+        <div className="flex items-center justify-center gap-4" style={{ padding: '16px 0 24px' }}>
+          <StepButton kind="minus" label="スタンプを減らす" size={48} onClick={() => setEditStampCount(v => String(Math.max(0, parseInt(v || "0", 10) - 1)))} />
+          <input type="number" aria-label="スタンプ数" inputMode="numeric" value={editStampCount} onChange={e => setEditStampCount(e.target.value)} min={0} className="rr-input-plain tech-num"
+            style={{ width: 140, border: 'none', outline: 'none', background: 'none', textAlign: 'center', fontSize: 64, fontWeight: 700, letterSpacing: '-0.05em', lineHeight: 1.2, color: 'var(--label)', caretColor: '#F2A900' }} />
+          <StepButton kind="plus" label="スタンプを増やす" size={48} onClick={() => setEditStampCount(v => String(parseInt(v || "0", 10) + 1))} />
         </div>
-      )}
+      </AppleSheet>
 
       {/* ── Bottom Nav ── */}
       <StoreBottomNav />

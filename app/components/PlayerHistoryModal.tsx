@@ -1,11 +1,11 @@
 "use client"
 
-import { RingButton } from "@/components/BackButton"
-import { useDragToClose } from "@/lib/useDragToClose"
+import AppleSheet from "@/components/AppleSheet"
+import AppleDialog from "@/components/AppleDialog"
 import { useEffect, useState } from "react"
 import { collection, query, where, onSnapshot, getDocs, writeBatch, doc } from "firebase/firestore"
 import { db } from "@/lib/firebase"
-import { FiX, FiArrowUp, FiArrowDown, FiTrash2, FiAlertTriangle } from "react-icons/fi"
+import { FiArrowUp, FiArrowDown, FiTrash2 } from "react-icons/fi"
 import ChipDisclaimer from "@/components/ChipDisclaimer"
 
 type Transaction = {
@@ -73,7 +73,6 @@ function fmtChip(amount: number, unit?: string, before?: boolean): string {
 
 export default function PlayerHistoryModal({ playerId, storeId, storeIds, playerName, chipUnit, chipUnitBefore, onClose }: Props) {
   // 下から出る画面を指で下に引いて閉じられるように(見た目は元のまま)
-  const sheetDrag = useDragToClose(() => onClose())
   const [history, setHistory] = useState<Transaction[]>([])
   const [wipeConfirmOpen, setWipeConfirmOpen] = useState(false)
   const [wiping, setWiping] = useState(false)
@@ -137,135 +136,42 @@ export default function PlayerHistoryModal({ playerId, storeId, storeIds, player
     }
   }
 
-  return (
-    <div
-      style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', background: 'rgba(0,0,0,0.28)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)' }}
-      onClick={onClose}
-    >
-      <div ref={sheetDrag}
-        style={{ width: '100%', maxWidth: 480, background: 'var(--paper)', borderRadius: '34px 34px 0 0', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', maxHeight: '80vh', display: 'flex', flexDirection: 'column', paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))' }}
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Drag handle */}
-        <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 8, flexShrink: 0 }}>
-          <div style={{ width: 36, height: 5, borderRadius: 999, background: 'rgba(58,50,16,0.20)' }}/>
-        </div>
-
-        {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 16px 16px', borderBottom: '1px solid rgba(58,50,16,0.12)', flexShrink: 0 }}>
-          <div>
-            <p style={{ fontSize: 16, fontWeight: 700, color: 'rgba(28,28,30,1)', margin: 0 }}>チップ履歴</p>
-            <p style={{ fontSize: 11, color: 'var(--label3)', margin: '4px 0 0' }}>{history.length}件</p>
-            <ChipDisclaimer className="mt-1" />
-          </div>
-          <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
-        </div>
-
-        {/* List */}
-        <div style={{ flex: 1, overflowY: 'auto' }}>
-          {history.length === 0 ? (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '48px 0', gap: 8 }}>
-              <div style={{ width: 44, height: 44, borderRadius: 14, background: 'rgba(120,106,48,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 4 }}>
-                <FiArrowUp size={20} style={{ color: 'var(--label3)' }}/>
+  return (<>
+    <AppleSheet open onClose={onClose} zIndex={200} maxWidth={480} title="チップ履歴" subtitle={`${playerName ? `${playerName}・` : ''}${history.length}件`}
+      footer={
+        <button type="button" className="a-cap" style={{ color: '#C62828' }} onClick={() => setWipeConfirmOpen(true)}>
+          <FiTrash2 size={16} />履歴とチップを全て削除
+        </button>
+      }>
+      <ChipDisclaimer className="mb-4 text-center" />
+      {history.length === 0 ? (
+        <p className="f-empty" style={loadError ? { color: '#C62828' } : undefined}>
+          {loadError || '履歴なし'}<br />{loadError ? '時間をおいて開き直してください' : '取引が記録されると表示されます'}
+        </p>
+      ) : (
+        <div className="f-group">
+          {history.map(item => {
+            const isAdd = item.direction === "add"
+            return (
+              <div key={item.id} className="f-row has-ico">
+                <span className="f-i" style={{ color: isAdd ? 'var(--accent-ink)' : 'var(--label3)' }}>{isAdd ? <FiArrowUp size={18} aria-label="増" /> : <FiArrowDown size={18} aria-label="減" />}</span>
+                <span className="f-l" style={{ fontSize: 14 }}>{formatType(item.type, item.comment)}<small className="tech-num">{formatSubtype(item.type)}　{formatDate(item.createdAt)}</small></span>
+                <b className="f-v" style={{ flexShrink: 0, fontSize: 15, color: isAdd ? 'var(--accent-ink)' : 'var(--label2)' }}>
+                  {(item.amount ?? 0) === 0 ? '' : isAdd ? '+' : '−'}{fmtChip(item.amount ?? 0, chipUnit, chipUnitBefore)}
+                </b>
               </div>
-              <p style={{ fontSize: 14, fontWeight: 600, color: loadError ? '#C62828' : 'var(--label3)', margin: 0 }}>{loadError || '履歴なし'}</p>
-              <p style={{ fontSize: 12, color: 'var(--label3)', margin: 0 }}>{loadError ? '時間をおいて開き直してください' : '取引が記録されると表示されます'}</p>
-            </div>
-          ) : (
-            history.map((item, idx) => {
-              const isAdd = item.direction === "add"
-              return (
-                <div key={item.id} style={{
-                  display: 'flex', alignItems: 'center', padding: '16px 16px',
-                  borderBottom: idx < history.length - 1 ? '1px solid rgba(58,50,16,0.08)' : 'none',
-                }}>
-                  {/* Direction icon */}
-                  <div style={{
-                    width: 36, height: 36, borderRadius: 11, flexShrink: 0, marginRight: 16,
-                    background: isAdd ? 'rgba(242, 169, 0,0.1)' : 'rgba(120,106,48,0.08)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}>
-                    {isAdd
-                      ? <FiArrowUp size={15} style={{ color: 'var(--accent-ink)' }}/>
-                      : <FiArrowDown size={15} style={{ color: 'var(--label3)' }}/>
-                    }
-                  </div>
-
-                  {/* Type + date */}
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ fontSize: 13, fontWeight: 600, color: 'rgba(28,28,30,1)', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {formatType(item.type, item.comment)}
-                    </p>
-                    <p style={{ fontSize: 10, color: 'var(--label3)', margin: '4px 0 0', display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ background: 'rgba(120,106,48,0.08)', borderRadius: 4, padding: '4px 4px', fontWeight: 600 }}>
-                        {formatSubtype(item.type)}
-                      </span>
-                      <span>{formatDate(item.createdAt)}</span>
-                    </p>
-                  </div>
-
-                  {/* Amount */}
-                  <p style={{
-                    fontSize: 14, fontWeight: 800, flexShrink: 0, marginLeft: 8,
-                    fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.3px',
-                    color: isAdd ? 'var(--accent-ink)' : 'var(--label3)',
-                  }}>
-                    {(item.amount ?? 0) === 0 ? '' : isAdd ? '+' : '−'}{fmtChip(item.amount ?? 0, chipUnit, chipUnitBefore)}
-                  </p>
-                </div>
-              )
-            })
-          )}
-        </div>
-
-        {/* Danger zone */}
-        <div style={{ padding: '16px 16px 0', borderTop: '1px solid rgba(58,50,16,0.12)', flexShrink: 0 }}>
-          <button className="rr-btn is-danger is-block is-sm"
-            onClick={() => setWipeConfirmOpen(true)}
-          >
-            <FiTrash2 size={14} />
-            履歴とチップを全て削除
-          </button>
-        </div>
-      </div>
-
-      {/* Wipe confirmation */}
-      {wipeConfirmOpen && (
-        <div
-          style={{ position: 'fixed', inset: 0, zIndex: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.5)', padding: '0 24px' }}
-          onClick={e => { e.stopPropagation(); if (!wiping) setWipeConfirmOpen(false) }}
-        >
-          <div
-            style={{ width: '100%', maxWidth: 320, background: 'var(--paper)', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}
-            onClick={e => e.stopPropagation()}
-          >
-            <div style={{ padding: '32px 24px 16px', textAlign: 'center' }}>
-              <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(255,59,48,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-                <FiAlertTriangle size={24} style={{ color: '#FF3B30' }}/>
-              </div>
-              <p style={{ fontSize: 15, fontWeight: 700, color: 'rgba(28,28,30,1)', marginBottom: 8 }}>
-                {playerName ?? 'このプレイヤー'}の履歴を全て削除しますか？
-              </p>
-              <p style={{ fontSize: 13, color: 'var(--label2)', lineHeight: 1.5, margin: 0 }}>
-                チップ履歴（{history.length}件）と所持チップ・純増値が全て0になります。<br/>この操作は取り消せません。
-              </p>
-              {wipeError && (
-                <p style={{ fontSize: 12, fontWeight: 600, color: '#FF3B30', marginTop: 8 }}>{wipeError}</p>
-              )}
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: '0 16px 24px' }}>
-              <button className="rr-btn is-mute" style={{ minHeight: 48 }}
-                onClick={() => setWipeConfirmOpen(false)}
-                disabled={wiping}
-              >キャンセル</button>
-              <button className="rr-btn is-danger-solid" style={{ minHeight: 48 }}
-                onClick={wipeHistoryAndBalance}
-                disabled={wiping}
-              >{wiping ? '削除中...' : '完全に削除する'}</button>
-            </div>
-          </div>
+            )
+          })}
         </div>
       )}
-    </div>
-  )
+    </AppleSheet>
+    <AppleDialog open={wipeConfirmOpen} onClose={() => setWipeConfirmOpen(false)} dismissible={!wiping} zIndex={400}
+      title={`${playerName ?? 'このプレイヤー'}の履歴を全て削除しますか？`}
+      message={<>チップ履歴（{history.length}件）と所持チップ・純増値が全て0になります。この操作は取り消せません。
+        {wipeError && <span role="alert" style={{ display: 'block', marginTop: 8, fontWeight: 600, color: '#C62828' }}>{wipeError}</span>}</>}
+      actions={[
+        { label: 'キャンセル', onClick: () => setWipeConfirmOpen(false), disabled: wiping },
+        { label: wiping ? '削除中...' : '完全に削除する', kind: 'danger', onClick: wipeHistoryAndBalance, disabled: wiping },
+      ]} />
+  </>)
 }

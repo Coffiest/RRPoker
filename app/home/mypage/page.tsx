@@ -3,7 +3,8 @@
 import Loader from "@/components/Loader"
 import { Clock, MapPin, Spade, Users } from 'lucide-react'
 import PlayerAvatar from "@/components/PlayerAvatar"
-import { useDragToClose } from "@/lib/useDragToClose"
+import AppleSheet from "@/components/AppleSheet"
+import AppleDialog from "@/components/AppleDialog"
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { signOut } from "firebase/auth"
@@ -25,7 +26,7 @@ import {
   FiCamera,
 } from "react-icons/fi"
 import HomeHeader from "@/components/HomeHeader"
-import TechBackdrop from "@/components/TechBackdrop"
+
 import PlayerBottomNav from "@/components/PlayerBottomNav"
 import { getCommonMenuItems } from "@/components/commonMenuItems"
 import { useSearchParams } from "next/navigation"
@@ -234,8 +235,6 @@ async function generateProfileCard(opts: {
 
 export default function MyPage() {
   // 下から出る画面を指で下に引いて閉じられるように(見た目は元のまま)
-  const extSheetDrag = useDragToClose(() => setIsEditingExtProfile(false))
-  const delSheetDrag = useDragToClose(() => setShowDeleteConfirm(false))
   const router = useRouter()
   const searchParams = useSearchParams()
   const shouldDelete = searchParams.get("delete")
@@ -489,15 +488,9 @@ export default function MyPage() {
         menuItems={getCommonMenuItems(router, "user")}
       />
 
-      {/* Toast */}
-      {error && (
-        <div style={{ position: 'fixed', top: 76, left: '50%', transform: 'translateX(-50%)', background: '#4A1010', color: '#fff', padding: '12px 16px', borderRadius: 14, fontSize: 13, fontWeight: 600, zIndex: 200, display: 'flex', alignItems: 'center', gap: 8, width: 'max-content', maxWidth: 'calc(100vw - 32px)' }} className="mp-animate">
-          <FiAlertCircle size={15} />{error}
-        </div>
-      )}
-      {success && (
-        <div style={{ position: 'fixed', top: 76, left: '50%', transform: 'translateX(-50%)', background: 'var(--fill-key)', color: '#fff', padding: '12px 16px', borderRadius: 14, fontSize: 13, fontWeight: 600, zIndex: 200, display: 'flex', alignItems: 'center', gap: 8, width: 'max-content', maxWidth: 'calc(100vw - 32px)' }} className="mp-animate">
-          <FiCheck size={15} />{success}
+      {(error || success) && (
+        <div role={error ? 'alert' : 'status'} className="a-toast" style={{ position: 'fixed', top: 'calc(76px + env(safe-area-inset-top, 0px))', left: '50%', zIndex: 3000 }}>
+          {error ? <FiAlertCircle size={17} color="#C62828" /> : <FiCheck size={17} color="#1E7B34" />}{error || success}
         </div>
       )}
 
@@ -692,90 +685,34 @@ export default function MyPage() {
       </div>
 
       {/* ── 拡張プロフィール編集シート ── */}
-      {isEditingExtProfile && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
-          onClick={() => setIsEditingExtProfile(false)}>
-          <div ref={extSheetDrag} className="mp-sheet a-sheet" style={{ width: '100%', maxWidth: 480, padding: '16px 24px 48px', maxHeight: '92dvh', overflowY: 'auto' }}
-            onClick={e => e.stopPropagation()}>
-            <div className="a-grabber" style={{ marginTop: 0, marginBottom: 24 }} />
-            <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)', marginBottom: 24 }}>プロフィール詳細を編集</p>
-
-            {/* 所属(オーナー指定・2026-11-03) */}
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center' }}><Users size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />所属</label>
-              <AffiliationPicker value={draftAffiliation} onChange={setDraftAffiliation} joinedStoreIds={Array.isArray(profile.joinedStores) ? profile.joinedStores : []} />
-            </div>
-
-            {/* 地域 */}
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center' }}><MapPin size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />地域</label>
-              <input type="text" value={draftRegion} onChange={e => setDraftRegion(e.target.value)}
-                placeholder="例: 東京都" maxLength={30}
-                style={{ width: '100%', height: 44, borderRadius: 12, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 15, color: 'var(--label)', background: '#F6F1DE', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
-            </div>
-
-            {/* 好きなハンド */}
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center' }}><Spade size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />好きなハンド</label>
-              <input type="text" value={draftFavoriteHand} onChange={e => setDraftFavoriteHand(e.target.value)}
-                placeholder="例: AA, KK, AKs" maxLength={20}
-                style={{ width: '100%', height: 44, borderRadius: 12, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 15, color: 'var(--label)', background: '#F6F1DE', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
-            </div>
-
-            {/* ポーカー歴 */}
-            <div style={{ marginBottom: 32 }}>
-              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center' }}><Clock size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />ポーカー歴</label>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {['1年未満', '1〜3年', '3〜5年', '5年以上'].map(opt => (
-                  <button key={opt} type="button" onClick={() => setDraftPokerHistory(opt)}
-                    style={{ padding: '8px 24px', borderRadius: 999, border: 'none', minHeight: 44, background: draftPokerHistory === opt ? 'var(--fill-key)' : '#F6F1DE', fontSize: 13, fontWeight: draftPokerHistory === opt ? 700 : 500, color: draftPokerHistory === opt ? '#fff' : 'var(--label2)', cursor: 'pointer', transition: 'background 240ms cubic-bezier(0.32,0.72,0,1)' }}>
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <button type="button" onClick={saveExtProfile} disabled={savingExtProfile}
-              style={{ width: '100%', height: 52, borderRadius: 16, background: 'var(--fill-key)', border: 'none', fontSize: 15, fontWeight: 700, color: '#fff', cursor: 'pointer', opacity: savingExtProfile ? 0.7 : 1 }}>
-              {savingExtProfile ? '保存中...' : '保存する'}
-            </button>
-          </div>
+      <AppleSheet open={isEditingExtProfile} onClose={() => setIsEditingExtProfile(false)} zIndex={300} maxWidth={480} maxHeightVh={94} title="プロフィール"
+        confirm={{ onClick: saveExtProfile, label: '保存する', busy: savingExtProfile }}>
+        <p className="f-h">自己紹介</p>
+        <div className="f-group">
+          <label className="f-row"><span style={{ flexShrink: 0 }}>地域</span>
+            <input type="text" className="f-l" value={draftRegion} onChange={e => setDraftRegion(e.target.value)} placeholder="例: 東京都" maxLength={30} />
+          </label>
+          <label className="f-row"><span style={{ flexShrink: 0 }}>好きなハンド</span>
+            <input type="text" className="f-l" value={draftFavoriteHand} onChange={e => setDraftFavoriteHand(e.target.value)} placeholder="例: AKs" maxLength={20} />
+          </label>
         </div>
-      )}
-
-      {/* ── アカウント削除確認モーダル ── */}
-      {showDeleteConfirm && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
-          onClick={() => setShowDeleteConfirm(false)}>
-          <div ref={delSheetDrag} className="mp-sheet a-sheet" style={{ width: '100%', maxWidth: 480, padding: '16px 24px 40px' }}
-            onClick={e => e.stopPropagation()}>
-            <div className="a-grabber" style={{ marginTop: 0, marginBottom: 24 }} />
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
-              <div style={{ width: 44, height: 44, borderRadius: 14, background: '#4A1010', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <FiAlertCircle size={22} style={{ color: '#fff' }} />
-              </div>
-              <div>
-                <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)' }}>アカウント削除</p>
-                <p style={{ fontSize: 12, color: 'var(--label3)', marginTop: 4 }}>この操作は取り消せません</p>
-              </div>
-            </div>
-            <div style={{ background: 'rgba(74,16,16,0.06)', border: '1px solid rgba(74,16,16,0.15)', borderRadius: 14, padding: '16px 16px', marginBottom: 24 }}>
-              <p style={{ fontSize: 13, color: '#7A2020', fontWeight: 600, marginBottom: 4 }}>以下のデータが失われます</p>
-              <p style={{ fontSize: 12, color: 'var(--label2)', lineHeight: 1.7 }}>• 保持チップ・レート・戦績<br/>• すべてのアカウント情報</p>
-            </div>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" onClick={() => setShowDeleteConfirm(false)} disabled={isDeleting}
-                style={{ flex: 1, height: 50, borderRadius: 14, border: '1.5px solid rgba(0,0,0,0.12)', background: '#fff', fontSize: 15, fontWeight: 600, color: 'var(--label)', cursor: 'pointer', opacity: isDeleting ? 0.6 : 1 }}>
-                キャンセル
-              </button>
-              <button type="button" onClick={deleteAccount} disabled={isDeleting}
-                style={{ flex: 1, height: 50, borderRadius: 14, border: 'none', background: '#4A1010', fontSize: 15, fontWeight: 700, color: '#fff', cursor: 'pointer', opacity: isDeleting ? 0.6 : 1 }}>
-                {isDeleting ? "削除中..." : "削除する"}
-              </button>
-            </div>
-          </div>
+        <p className="f-h">ポーカー歴</p>
+        <div className="rr-seg" role="radiogroup" aria-label="ポーカー歴">
+          {['1年未満', '1〜3年', '3〜5年', '5年以上'].map(opt => (
+            <button key={opt} type="button" role="radio" aria-checked={draftPokerHistory === opt} onClick={() => setDraftPokerHistory(opt)} style={{ whiteSpace: 'nowrap', padding: '0 4px', fontSize: 12 }}>{opt}</button>
+          ))}
         </div>
-      )}
+        <p className="f-h">所属</p>
+        <AffiliationPicker value={draftAffiliation} onChange={setDraftAffiliation} joinedStoreIds={Array.isArray(profile.joinedStores) ? profile.joinedStores : []} />
+      </AppleSheet>
+
+      <AppleDialog open={showDeleteConfirm} onClose={() => setShowDeleteConfirm(false)} dismissible={!isDeleting}
+        title="アカウントを削除しますか？"
+        message="保持チップ・レート・戦績と、すべてのアカウント情報が失われます。この操作は取り消せません。"
+        actions={[
+          { label: 'キャンセル', onClick: () => setShowDeleteConfirm(false), disabled: isDeleting },
+          { label: isDeleting ? '削除中...' : '削除する', kind: 'danger', onClick: deleteAccount, disabled: isDeleting },
+        ]} />
 
       {/* ── ボトムナビ ── */}
       <PlayerBottomNav />

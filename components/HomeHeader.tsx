@@ -1,5 +1,7 @@
 'use client'
 
+import MenuDrawer from '@/components/MenuDrawer'
+import Popover from '@/components/Popover'
 import { ArrowLeftRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -396,141 +398,44 @@ export default function HomeHeader({
 				</div>
 			</div>
 
-			{/* メニューは body に出す(ヘッダーの重なり順の中だとフッターの下に隠れる) */}
-			{typeof document !== 'undefined' && createPortal(<>
-			{/* オーバーレイ(プレイヤー・店舗どちらも) */}
-			{(
-				<div
-					className={`fixed inset-0 z-[999] bg-black/40 transition-opacity ${
-						isMenuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
-					}`}
-					onClick={() => setIsMenuOpen(false)}
-				/>
+			<MenuDrawer open={isMenuOpen} onClose={() => setIsMenuOpen(false)} groups={[
+				effectiveMenuItems.map(i => ({ label: i.label, onClick: i.onClick })),
+				[{ label: 'マイページ', onClick: () => goTo(myPagePath) }],
+				[{ label: 'ログアウト', kind: 'red', onClick: askLogout }],
+			]} />
+
+			{toastMessage && typeof document !== 'undefined' && createPortal(
+				<div role="status" className="a-toast" style={{ position: 'fixed', left: '50%', top: 'calc(76px + env(safe-area-inset-top, 0px))', zIndex: 3000 }}>{toastMessage}</div>,
+				document.body,
 			)}
 
-			{/* 右スライドメニュー(プレイヤー・店舗どちらも) */}
-			{(
-				<aside
-					className={`fixed right-0 top-0 z-[1000] tx-paper h-[100dvh] w-[84%] max-w-sm overflow-y-auto transition-transform duration-300 ${
-						isMenuOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'
-					}`}
-				>
-					<div className="flex items-center justify-between border-b border-gray-200 px-6 py-4" style={{ paddingTop: "max(16px, env(safe-area-inset-top, 0px))" }}>
-						<p className="term-prompt-arrow text-[14px] font-semibold text-label">メニュー</p>
-						<button onClick={() => setIsMenuOpen(false)} className="min-h-[44px] px-2 text-[13px] text-label2">
-							閉じる
-						</button>
-					</div>
-
-					<div className="k-rows px-6 py-2">
-						{effectiveMenuItems.map(item => (
-							<button
-								key={item.label}
-								onClick={() => {
-									setIsMenuOpen(false)
-									item.onClick()
-								}}
-								className="k-row text-[15px] font-semibold text-label"
-							>
-								{item.label}
-							</button>
-						))}
-
-						<button
-							onClick={() => goTo(myPagePath)}
-							className="k-row text-[15px] font-semibold text-label"
-						>
-							マイページ
-						</button>
-
-						<button
-							onClick={() => { setIsMenuOpen(false); askLogout() }}
-							className="k-row text-[15px] font-semibold text-[#C62828]"
-						>
-							ログアウト
-						</button>
-					</div>
-				</aside>
-			)}
-			</>, document.body)}
-
-			{toastMessage && (
-				<div className="fixed left-1/2 top-[70px] z-50 -translate-x-1/2 rounded-full bg-gray-900 px-4 py-2 text-[12px] text-white shadow-lg">
-					{toastMessage}
+			{/* お知らせ。ベルのすぐ下から広がる */}
+			<Popover open={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} zIndex={60} label="お知らせ" origin="calc(100% - 72px) top"
+				style={{ top: 'calc(env(safe-area-inset-top, 0px) + 68px)', right: 'max(12px, calc(50vw - 224px))', width: 'min(376px, calc(100vw - 24px))' }}>
+				<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: 56, padding: '0 8px 0 16px' }}>
+					<p className="term-prompt-arrow" style={{ fontSize: 17, fontWeight: 700 }}>お知らせ</p>
+					{(storeNoticeItems.some(n => !noticeReadIds.has(n.id)) || userNotifications.some(n => !n.read)) && (
+						<button type="button" onClick={markAllRead} className="a-txt" style={{ fontSize: 13 }}>すべて既読にする</button>
+					)}
 				</div>
-			)}
-
-			{/* お知らせパネル */}
-			{isNoticeOpen && (
-				<>
-					<div className="fixed inset-0 z-[60]" onClick={() => setIsNoticeOpen(false)} />
-					<div className="fixed left-0 right-0 z-[61] gutter" style={{ top: "calc(env(safe-area-inset-top, 0px) + 72px)" }}>
-						<div className="mx-auto max-w-sm tx-paper rounded-[20px] shadow-2xl overflow-hidden">
-
-							{/* ヘッダー */}
-							<div className="flex items-center justify-between px-4 pt-4 pb-4 border-b border-gray-100">
-								<p className="term-prompt-arrow text-[15px] font-semibold text-label">お知らせ</p>
-								<button type="button" onClick={() => setIsNoticeOpen(false)} className="text-[13px] text-label3 font-medium">閉じる</button>
-							</div>
-
-							{/* 全て既読ボタン */}
-							{(storeNoticeItems.some(n => !noticeReadIds.has(n.id)) || userNotifications.some(n => !n.read)) && (
-								<div className="px-4 py-2 border-b border-gray-100 flex justify-end">
-									<button
-										type="button"
-										onClick={markAllRead}
-										className="text-[12px] font-semibold text-[var(--accent-ink)] bg-[#FCF7DD] rounded-full px-4 py-2 active:bg-[#F9E88F] transition-colors"
-									>
-										すべて既読にする
-									</button>
-								</div>
-							)}
-
-							{/* リスト */}
-							<div className="max-h-[55vh] overflow-y-auto">
-								{storeNoticeItems.length === 0 && userNotifications.length === 0 ? (
-									<p className="rr-empty term-comment text-center text-[13px] text-label3 py-8">お知らせはありません</p>
-								) : (
-									<>
-										{storeNoticeItems.map(n => {
-											const isUnread = !noticeReadIds.has(n.id)
-											return (
-												<div
-													key={n.id}
-													className={`px-4 py-4 border-b border-gray-50 transition-colors ${isUnread ? 'bg-[#FCF7DD] active:bg-[#F9E88F]' : ''}`}
-													onClick={() => { if (isUnread) markStoreNoticeRead(n.id) }}
-												>
-													<div className="flex items-center gap-2 mb-1">
-														{isUnread && <span className="h-2 w-2 rounded-full bg-[#F2A900] flex-shrink-0" />}
-														<span className="tech-label text-[var(--accent-ink)] flex-1 truncate">{n.storeName}</span>
-														<span className="tech-num text-[10px] text-label3">{formatDateTime(n.createdAt?.seconds)}</span>
-													</div>
-													<p className={`text-[13px] leading-relaxed ${isUnread ? 'text-label font-medium' : 'text-label2'}`}>{n.message}</p>
-												</div>
-											)
-										})}
-										{userNotifications.map(n => (
-											<div
-												key={n.id}
-												className={`px-4 py-4 border-b border-gray-50 transition-colors ${!n.read ? 'bg-[#FCF7DD] active:bg-[#F9E88F]' : ''}`}
-												onClick={() => { if (!n.read) markUserNotifRead(n.id) }}
-											>
-												<div className="flex items-center gap-2 mb-1">
-													{!n.read && <span className="h-2 w-2 rounded-full bg-[#F2A900] flex-shrink-0" />}
-													<span className="tech-label text-[var(--accent-ink)] flex-1 truncate">{n.storeName}</span>
-													<span className="tech-num text-[10px] text-label3">{formatDateTime(n.createdAt?.seconds)}</span>
-												</div>
-												<p className={`text-[13px] leading-relaxed ${!n.read ? 'text-label font-medium' : 'text-label2'}`}>{n.message}</p>
-											</div>
-										))}
-									</>
-								)}
-							</div>
-
-						</div>
-					</div>
-				</>
-			)}
+				<div style={{ maxHeight: '60dvh', overflowY: 'auto', overscrollBehavior: 'contain', borderTop: '1px solid var(--hairline)' }}>
+					{storeNoticeItems.length === 0 && userNotifications.length === 0 ? (
+						<p className="f-empty">お知らせはありません</p>
+					) : [
+						...storeNoticeItems.map(n => ({ n, unread: !noticeReadIds.has(n.id), read: () => markStoreNoticeRead(n.id) })),
+						...userNotifications.map(n => ({ n, unread: !n.read, read: () => markUserNotifRead(n.id) })),
+					].map(({ n, unread, read }) => (
+						<button key={n.id} type="button" className="f-row is-stack" style={{ gap: 2 }} aria-label={unread ? `未読: ${n.message}` : undefined} onClick={() => { if (unread) read() }}>
+							<span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 11, color: 'var(--label3)' }}>
+								{unread && <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#F2A900', flexShrink: 0 }} />}
+								<span style={{ flex: 1, minWidth: 0, fontWeight: 600, color: 'var(--label2)' }}>{n.storeName}</span>
+								<span className="tech-num" style={{ flexShrink: 0 }}>{formatDateTime(n.createdAt?.seconds)}</span>
+							</span>
+							<span style={{ fontSize: 14, lineHeight: 1.6, fontWeight: unread ? 600 : 400, color: unread ? 'var(--label)' : 'var(--label2)' }}>{n.message}</span>
+						</button>
+					))}
+				</div>
+			</Popover>
 
 			{/* QR モーダル・入店トーストは header の stacking context 外へ */}
 			{isQROpen && authUserId && createPortal(

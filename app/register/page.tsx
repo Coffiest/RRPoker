@@ -1,8 +1,9 @@
 'use client'
 
+import MenuDrawer from '@/components/MenuDrawer'
 import { TriangleAlert } from 'lucide-react'
 import Loader from "@/components/Loader"
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth"
 import { doc, setDoc, serverTimestamp } from "firebase/firestore"
 import { auth, db } from "@/lib/firebase"
@@ -198,7 +199,7 @@ export default function RegisterPage() {
         .field-input-bare::placeholder{ color:var(--label3); }
 
         .btn-gold{
-          width:100%; height:54px; border-radius:16px; border:none; cursor:pointer;
+          width:100%; height:54px; border-radius:999px; border:none; cursor:pointer;
           background:var(--fill-key);
           color:#fff; font-size:16px; font-weight:800; letter-spacing:-.2px;
           box-shadow:0 4px 18px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.08);
@@ -220,7 +221,7 @@ export default function RegisterPage() {
         }
 
         .btn-google{
-          width:100%; height:50px; border-radius:14px;
+          width:100%; height:50px; border-radius:999px;
           border:1.5px solid rgba(58,50,16,0.14); background:#fff;
           display:flex; align-items:center; justify-content:center; gap:8px;
           font-size:15px; font-weight:600; color:var(--label); cursor:pointer;
@@ -285,24 +286,11 @@ export default function RegisterPage() {
       </header>
 
       {/* ドロワー */}
-      {menuOpen && <div className="fixed inset-0 z-[999]" style={{ background:'rgba(0,0,0,0.3)', backdropFilter:'blur(3px)' }} onClick={() => setMenuOpen(false)}/>}
-      <aside className={menuOpen?'drawer':''} style={{ position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh', width:'80%', maxWidth:340, background:'var(--paper)', borderLeft:'1px solid rgba(58,50,16,0.1)', boxShadow: menuOpen ? '-8px 0 32px rgba(0,0,0,0.12)' : 'none' /* 閉じている間に影が右端へ漏れるのを防ぐ */, transform:menuOpen?'translateX(0)':'translateX(100%)', transition:menuOpen?'none':'transform .25s cubic-bezier(.22,1,.36,1)', display:'flex', flexDirection:'column' }}>
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding: '16px 24px', borderBottom:'1px solid rgba(58,50,16,0.08)' }}>
-          <p style={{ fontSize:14, fontWeight:700, color:'var(--label)' }}>メニュー</p>
-          <button className="hit" onClick={() => setMenuOpen(false)} style={{ fontSize:13, color:'var(--label2)', background:'none', border:'none', cursor:'pointer', padding: '4px 8px' }}>閉じる</button>
-        </div>
-        <div style={{ padding: '16px 24px', display:'flex', flexDirection:'column', gap: 8 }}>
-          {[
-            { label:'ログインはこちら', action:() => { setMenuOpen(false); router.push('/login') }, gold:false },
-            { label:'新規登録', action:() => setMenuOpen(false), gold:true },
-            { label:'パスワードを忘れた方', action:() => { setMenuOpen(false); router.push('/forgot-password') }, gold:false },
-          ].map(item => (
-            <button key={item.label} onClick={item.action}
-              style={{ width:'100%', borderRadius:14, border:item.gold?'1.5px solid rgba(242, 169, 0,0.4)':'1px solid rgba(58,50,16,0.12)', background:item.gold?'rgba(242, 169, 0,0.06)':'none', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:600, color:item.gold?'var(--accent-ink)':'var(--label)', cursor:'pointer' }}
-            >{item.label}</button>
-          ))}
-        </div>
-      </aside>
+      <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} groups={[[
+        { label: 'ログインはこちら', onClick: () => router.push('/login') },
+        { label: '新規登録', kind: 'main', onClick: () => {} },
+        { label: 'パスワードを忘れた方', onClick: () => router.push('/forgot-password') },
+      ]]} />
 
       {/* ── Main ── */}
       <div style={{ position:'relative', zIndex:1, maxWidth:480, margin: '0 auto', padding: '0 24px 64px' }}>

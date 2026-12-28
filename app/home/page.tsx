@@ -8,23 +8,25 @@ import HelpButton from "@/components/HelpButton"
 import LineButton from "@/components/LineButton"
 import PlayerGuideStrip from "@/components/PlayerGuideStrip"
 import PlayerAvatar from "@/components/PlayerAvatar"
-import { Clock, ExternalLink, Store } from 'lucide-react'
+import {  ExternalLink, Store } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type MutableRefObject, type Dispatch, type SetStateAction } from "react"
 import { auth, db } from "@/lib/firebase"
 import { arrayRemove, arrayUnion, collection, deleteField, doc, getDoc, getDocs, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where, addDoc } from "firebase/firestore"
-import { FiHome, FiCreditCard, FiUser, FiX, FiSearch, FiStar, FiLogOut, FiArrowLeft, FiClock, FiHelpCircle, FiAward, FiEdit2, FiBarChart2, FiCalendar, FiChevronLeft, FiChevronRight, FiChevronDown, FiFileText, FiShare2, FiGlobe } from "react-icons/fi"
+import { FiHome,  FiUser,  FiSearch,  FiLogOut,  FiClock,  FiAward,  FiBarChart2, FiCalendar,  FiChevronRight, FiChevronDown,   FiGlobe } from "react-icons/fi"
 import { FaInstagram, FaXTwitter } from "react-icons/fa6"
-import { BsQrCodeScan } from "react-icons/bs"
+
 import HomeHeader from "@/components/HomeHeader"
 import PlayerBottomNav from "@/components/PlayerBottomNav"
 import ChipDisclaimer from "@/components/ChipDisclaimer"
+import AppleDialog from "@/components/AppleDialog"
+import Popover from "@/components/Popover"
 import AppleSheet from "@/components/AppleSheet"
 import { useRouter } from "next/navigation"
 import { getCommonMenuItems } from "@/components/commonMenuItems"
-import { getNetGainRanking, getUserRank, RankingPlayer } from "@/lib/ranking"
+
 import { getNetGainRankingFromUsers, getMyNetGainRank, getMonthlyNetGainRanking, getMultiMonthNetGainRanking, getYearlyNetGainRanking, NetGainPlayer } from "@/lib/netGainRanking"
 import HandHistoryModal from "./HandHistoryModal"
-import TechBackdrop from "@/components/TechBackdrop"
+
 import PlayerLiveTournaments from "@/components/PlayerLiveTournaments"
 import KineticNumber from "@/components/KineticNumber"
 import { useRiseOnView } from "@/lib/useRiseOnView"
@@ -243,36 +245,25 @@ function GraphShelf({
       </div>
 
       {/* タップした点の詳細ツールチップ（fixed配置でoverflow:hiddenの影響を受けない） */}
-      {tooltip && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 499 }} onClick={closeTooltip} />
-      )}
-      {tooltip && (() => {
-        const page = pages.find(p => p.key === tooltip.cardKey)
-        const point = page?.points[tooltip.idx]
-        if (!page || !point || point.delta === null || point.sec === null) return null
-        const deltaColor = point.delta > 0 ? "#1E7B34" : point.delta < 0 ? "#C62828" : "var(--label2)"
+      {(() => {
+        const page = tooltip ? pages.find(p => p.key === tooltip.cardKey) : undefined
+        const point = tooltip ? page?.points[tooltip.idx] : undefined
+        const ok = !!tooltip && !!point && point.delta !== null && point.sec !== null
         return (
-          <div style={{ position: "fixed", left: tooltip.left, top: tooltip.top, width: 200, zIndex: 500 }} onClick={e => e.stopPropagation()}>
-            {!tooltip.above && (
-              <div style={{ position: "absolute", top: -6, left: "50%", transform: "translateX(-50%)", width: 0, height: 0, borderLeft: "6px solid transparent", borderRight: "6px solid transparent", borderBottom: "6px solid #fff", filter: "drop-shadow(0 -1px 1px rgba(0,0,0,0.06))" }} />
-            )}
-            <div style={{ background: "#fff", borderRadius: 16, boxShadow: "0 8px 32px rgba(0,0,0,0.18)", border: "1px solid rgba(0,0,0,0.06)", padding: "8px 16px" }}>
-              <p style={{ fontSize: 10, color: "var(--label3)", marginBottom: 4 }}>{formatGraphPointDate(point.sec)}</p>
-              <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
-                <span style={{ fontSize: 11, color: "var(--label3)" }}>変動</span>
-                <span style={{ fontSize: 16, fontWeight: 800, color: deltaColor }}>
-                  {point.delta > 0 ? "+" : ""}{point.delta.toLocaleString()}
-                </span>
+          <Popover open={ok} onClose={closeTooltip} label="この点の内訳" arrow={tooltip?.above ? "down" : "up"}
+            origin={tooltip?.above ? "bottom center" : "top center"} style={{ left: tooltip?.left, top: tooltip?.top, width: 200 }}>
+            {ok && point && (
+              <div style={{ padding: "12px 16px" }}>
+                <p style={{ fontSize: 11, color: "var(--label3)" }}>{formatGraphPointDate(point.sec!)}</p>
+                <p className="tech-num" style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.3, letterSpacing: "-0.02em", color: point.delta! > 0 ? "#1E7B34" : point.delta! < 0 ? "#C62828" : "var(--label2)" }}>
+                  {point.delta! > 0 ? "+" : ""}{point.delta!.toLocaleString()}
+                </p>
+                <p style={{ display: "flex", justifyContent: "space-between", gap: 8, marginTop: 4, fontSize: 12, color: "var(--label3)" }}>
+                  <span>この時点の累計</span><b className="tech-num" style={{ color: "var(--label)" }}>{point.cumulative.toLocaleString()}</b>
+                </p>
               </div>
-              <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8, marginTop: 4 }}>
-                <span style={{ fontSize: 11, color: "var(--label3)" }}>この時点の累計</span>
-                <span style={{ fontSize: 12, fontWeight: 700, color: "#1C1C1E" }}>{point.cumulative.toLocaleString()}</span>
-              </div>
-            </div>
-            {tooltip.above && (
-              <div style={{ position: "absolute", bottom: -6, left: "50%", transform: "translateX(-50%)", width: 0, height: 0, borderLeft: "6px solid transparent", borderRight: "6px solid transparent", borderTop: "6px solid #fff", filter: "drop-shadow(0 1px 1px rgba(0,0,0,0.06))" }} />
             )}
-          </div>
+          </Popover>
         )
       })()}
     </div>
@@ -2348,107 +2339,56 @@ const medalClass = (rank: number) => {
       </div>
 
       {/* 退店の確認 */}
-      <AppleSheet
+      <AppleDialog
         open={isLeaveConfirmOpen}
         onClose={() => setIsLeaveConfirmOpen(false)}
-        title={<span className="a-heading">退店しますか?</span>}
-        footer={
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <button type="button"
-              onClick={async () => { setIsLeaveConfirmOpen(false); await handleLeaveStore() }}
-              style={{ height: 50, borderRadius: 14, border: 'none', background: '#FF3B30', color: '#fff', fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
-            >退店する</button>
-            <button type="button" onClick={() => setIsLeaveConfirmOpen(false)}
-              style={{ height: 46, borderRadius: 14, border: 'none', background: '#F6F1DE', color: '#1C1C1E', fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
-            >キャンセル</button>
-          </div>
-        }
-      >
-        <p style={{ fontSize: 14, color: 'var(--label2)', lineHeight: 1.7, padding: '4px 4px 8px' }}>
-          {currentStore?.name ?? 'この店舗'}から退店します。もう一度入るときは、改めて入店の手続きが必要です。
-        </p>
-      </AppleSheet>
+        title="退店しますか?"
+        message={`${currentStore?.name ?? 'この店舗'}から退店します。もう一度入るときは、改めて入店の手続きが必要です。`}
+        actions={[
+          { label: 'キャンセル', onClick: () => setIsLeaveConfirmOpen(false) },
+          { label: '退店する', kind: 'danger', onClick: async () => { setIsLeaveConfirmOpen(false); await handleLeaveStore() } },
+        ]}
+      />
 
       {/* ════ モーダル群（ロジック完全保持・デザインのみ刷新）════ */}
 
-      {/* Chart tooltip backdrop */}
-      {selectedTnIdx !== null && tooltipPos && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 499 }} onClick={() => { setSelectedTnIdx(null); setTooltipPos(null) }} />
-      )}
-
-      {/* Chart tooltip card */}
-      {selectedTnIdx !== null && tooltipPos && tnChartData[selectedTnIdx] && (() => {
-        const d = tnChartData[selectedTnIdx]
-        const pnlColor = d.pnl > 0 ? '#1E7B34' : d.pnl < 0 ? '#C62828' : 'var(--label2)'
-        return (
-          <div style={{ position: 'fixed', left: tooltipPos.left, top: tooltipPos.top, width: 268, zIndex: 500 }} onClick={e => e.stopPropagation()}>
-            {!tooltipPos.above && (
-              <div style={{ position: 'absolute', top: -6, left: '50%', transform: 'translateX(-50%)', width: 0, height: 0, borderLeft: '6px solid transparent', borderRight: '6px solid transparent', borderBottom: '6px solid #fff', filter: 'drop-shadow(0 -1px 1px rgba(0,0,0,0.06))' }} />
-            )}
-            <div style={{ background: '#fff', borderRadius: 18, boxShadow: '0 8px 40px rgba(0,0,0,0.18)', border: '1px solid rgba(0,0,0,0.06)', overflow: 'hidden' }}>
-              <div style={{ padding: '16px 16px 8px', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-                  <div style={{ flex: 1, marginRight: 8 }}>
-                    <p style={{ fontSize: 13, fontWeight: 700, color: '#1C1C1E', lineHeight: 1.3 }}>{d.item.tournamentName ?? ''}</p>
-                    <p style={{ fontSize: 10, color: 'var(--label3)', marginTop: 4 }}>{d.item.storeName ?? ''}</p>
-                  </div>
-                  {d.rank !== '-' && (
-                    <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <span style={{ fontSize: 11, fontWeight: 800, color: '#fff' }}>{d.rank}位</span>
-                    </div>
-                  )}
-                </div>
+      {/* 成績グラフの点の内訳 */}
+      <Popover open={selectedTnIdx !== null && !!tooltipPos && !!tnChartData[selectedTnIdx]} onClose={() => { setSelectedTnIdx(null); setTooltipPos(null) }}
+        label="この大会の内訳" arrow={tooltipPos?.above ? 'down' : 'up'} origin={tooltipPos?.above ? 'bottom center' : 'top center'}
+        style={{ left: tooltipPos?.left, top: tooltipPos?.top, width: 268 }}>
+        {selectedTnIdx !== null && tooltipPos && tnChartData[selectedTnIdx] && (() => {
+          const d = tnChartData[selectedTnIdx]
+          const line = (l: string, v: React.ReactNode, key = l) => (
+            <div key={key} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, lineHeight: 1.9, color: 'var(--label3)' }}><span>{l}</span><b className="tech-num" style={{ fontWeight: 600, color: 'var(--label)' }}>{v}</b></div>
+          )
+          return (
+            <div style={{ padding: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+                <p style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.4, minWidth: 0 }}>{d.item.tournamentName ?? ''}</p>
+                {d.rank !== '-' && <span className="tech-num" style={{ flexShrink: 0, fontSize: 14, fontWeight: 700, color: 'var(--accent-ink)' }}>{d.rank}位</span>}
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 4, background: 'rgba(0,0,0,0.05)' }}>
-                {([
-                  { label: 'コスト', value: `${d.cost.toFixed(1)} pt`, color: '#1C1C1E' },
-                  { label: 'リワード', value: `${d.reward.toFixed(1)} pt`, color: '#1C1C1E' },
-                  { label: '増減', value: d.pnl > 0 ? `+${d.pnl.toLocaleString()}` : d.pnl.toLocaleString(), color: pnlColor },
-                ] as const).map((s, si) => (
-                  <div key={si} style={{ background: '#fff', padding: '8px 8px', textAlign: 'center' }}>
-                    <p style={{ fontSize: 9, color: 'var(--label3)', marginBottom: 4 }}>{s.label}</p>
-                    <p style={{ fontSize: 13, fontWeight: 700, color: s.color }}>{s.value}</p>
-                  </div>
-                ))}
-              </div>
-              <div style={{ padding: '8px 16px 16px', fontSize: 11, color: 'var(--label3)' }}>
-                {d.ec > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}><span>Entry</span><span style={{ fontWeight: 600, color: '#1C1C1E' }}>{d.ef} × {d.ec}</span></div>}
-                {d.rc > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}><span>Re-entry</span><span style={{ fontWeight: 600, color: '#1C1C1E' }}>{d.rf} × {d.rc}</span></div>}
-                {d.ac > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}><span>Add-on</span><span style={{ fontWeight: 600, color: '#1C1C1E' }}>{d.af} × {d.ac}</span></div>}
-                <div style={{ borderTop: '1px solid rgba(0,0,0,0.07)', paddingTop: 4, marginTop: 4, display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: '#1C1C1E' }}>
-                  <span>合計</span><span>{d.buyin.toLocaleString()}</span>
-                </div>
-                {d.rank !== '-' && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4, color: 'var(--accent-ink)', fontWeight: 700 }}>
-                    <span>獲得チップ</span><span>{d.prize.toLocaleString()}</span>
-                  </div>
+              <p style={{ fontSize: 11, color: 'var(--label3)' }}>{d.item.storeName ?? ''}</p>
+              <p className="tech-num" style={{ margin: '8px 0', fontSize: 26, fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.03em', color: d.pnl > 0 ? '#1E7B34' : d.pnl < 0 ? '#C62828' : 'var(--label2)' }}>
+                {d.pnl > 0 ? `+${d.pnl.toLocaleString()}` : d.pnl.toLocaleString()}
+              </p>
+              {line('コスト', `${d.cost.toFixed(1)} pt`)}
+              {line('リワード', `${d.reward.toFixed(1)} pt`)}
+              <div style={{ margin: '8px 0', height: 1, background: 'var(--hairline)' }} />
+              {d.ec > 0 && line('Entry', `${d.ef} × ${d.ec}`)}
+              {d.rc > 0 && line('Re-entry', `${d.rf} × ${d.rc}`)}
+              {d.ac > 0 && line('Add-on', `${d.af} × ${d.ac}`)}
+              {line('合計', d.buyin.toLocaleString())}
+              {d.rank !== '-' && line('獲得チップ', d.prize.toLocaleString())}
+              {d.rrRating !== null && line('トナメ偏差値', <>
+                {d.rrRating.toFixed(2)}
+                {d.rrDelta !== null && Math.abs(d.rrDelta) >= 0.01 && (
+                  <span style={{ marginLeft: 8, color: d.rrDelta >= 0 ? '#1E7B34' : '#C62828' }}>{d.rrDelta >= 0 ? '+' : ''}{d.rrDelta.toFixed(2)}</span>
                 )}
-                {d.rrRating !== null && (
-                  <div style={{ borderTop: '1px solid rgba(0,0,0,0.07)', paddingTop: 8, marginTop: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontWeight: 600, color: 'var(--accent-ink)' }}>トナメ偏差値</span>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--accent-ink)' }}>{d.rrRating.toFixed(2)}</span>
-                      {d.rrDelta !== null && Math.abs(d.rrDelta) >= 0.01 && (
-                        <span style={{
-                          fontSize: 10, fontWeight: 700,
-                          color: d.rrDelta >= 0 ? '#1E7B34' : '#C62828',
-                          background: d.rrDelta >= 0 ? 'rgba(16,185,129,0.10)' : 'rgba(239,68,68,0.10)',
-                          borderRadius: 6, padding: '4px 4px',
-                        }}>
-                          {d.rrDelta >= 0 ? '+' : ''}{d.rrDelta.toFixed(2)}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
+              </>)}
             </div>
-            {tooltipPos.above && (
-              <div style={{ position: 'absolute', bottom: -6, left: '50%', transform: 'translateX(-50%)', width: 0, height: 0, borderLeft: '6px solid transparent', borderRight: '6px solid transparent', borderTop: '6px solid #fff', filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.06))' }} />
-            )}
-          </div>
-        )
-      })()}
+          )
+        })()}
+      </Popover>
 
       {isQRModalOpen && userId && (
         <PlayerQRModal
@@ -2460,60 +2400,29 @@ const medalClass = (rank: number) => {
       )}
 
       {/* ── トナメ偏差値 説明ツールチップ（fixed：overflow:hidden を回避） ── */}
-      {rrRatingInfoOpen && rrRatingInfoPos && (
-        <>
-          <div style={{ position: 'fixed', inset: 0, zIndex: 1998 }} onClick={() => { setRrRatingInfoOpen(false); setRrRatingInfoPos(null) }} />
-          <div
-            style={{ position: 'fixed', top: rrRatingInfoPos.top, right: rrRatingInfoPos.right, width: 260, background: '#fff', borderRadius: 16, padding: '16px 16px', boxShadow: '0 8px 32px rgba(0,0,0,0.18)', border: '1px solid rgba(0,0,0,0.07)', fontSize: 12, color: '#3C3C43', lineHeight: 1.8, zIndex: 1999 }}
-            onClick={e => e.stopPropagation()}
-          >
-            <p style={{ fontWeight: 700, color: '#1C1C1E', marginBottom: 8 }}>トナメ偏差値とは？</p>
-            ROIとインマネ率からトーナメントの実力を偏差値で表したもの。参加数が少ないうちは変動しにくく、参加すればするほど実力に近い値になるよ。
-            {tournamentStats.plays === 0 && (
-              <p style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid rgba(0,0,0,0.06)', color: 'var(--accent-ink)' }}>
-                「集計中」と表示されている間は、まだ結果が確定したトーナメント参加履歴がありません。トーナメントに参加し、店舗側で大会結果（順位・獲得チップ）が確定すると、ここに数値が表示されます。
-              </p>
-            )}
-          </div>
-        </>
-      )}
-
-      {/* ── 位置情報の利用同意モーダル ── */}
-      {showGeoConsentModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center a-scrim">
-          <div className="a-dialog p-6 w-[88%] max-w-sm text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: '#FBF1C0' }}>
-              <FiGlobe className="text-[24px] text-[var(--accent-ink)]" />
-            </div>
-            <p className="text-[17px] font-bold text-label mb-2">{t('geo.title')}</p>
-            <p className="text-[13px] text-label2 leading-relaxed mb-1">
-              {t('geo.body')}
+      <Popover open={rrRatingInfoOpen && !!rrRatingInfoPos} onClose={() => { setRrRatingInfoOpen(false); setRrRatingInfoPos(null) }}
+        label="トナメ偏差値とは" origin="top right" zIndex={1998} style={{ top: rrRatingInfoPos?.top, right: rrRatingInfoPos?.right, width: 280 }}>
+        <div style={{ padding: 16, color: 'var(--label2)' }}>
+          <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', marginBottom: 4 }}>トナメ偏差値とは？</p>
+          ROIとインマネ率からトーナメントの実力を偏差値で表したもの。参加数が少ないうちは変動しにくく、参加すればするほど実力に近い値になるよ。
+          {tournamentStats.plays === 0 && (
+            <p style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--hairline)' }}>
+              「集計中」と表示されている間は、まだ結果が確定したトーナメント参加履歴がありません。トーナメントに参加し、店舗側で大会結果（順位・獲得チップ）が確定すると、ここに数値が表示されます。
             </p>
-            <p className="text-[12px] text-label3 leading-relaxed mb-6">
-              {t('geo.changeInSettings')}
-            </p>
-            <button onClick={handleGeoContinue} className="a-btn a-btn-filled a-btn-block">
-              {t('geo.continue')}
-            </button>
-          </div>
+          )}
         </div>
-      )}
+      </Popover>
 
-      {isPendingModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center a-scrim">
-          <div className="a-dialog p-6 w-[88%] max-w-sm text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ background: '#FBF1C0' }}>
-              <FiClock className="text-[24px] text-[var(--accent-ink)]" />
-            </div>
-            <p className="text-[18px] font-bold text-label mb-1">入店申請中</p>
-            <p className="text-[13px] text-label2 mb-2">入店承認までしばらくお待ちください</p>
-            <p className="text-[11px] text-label3 mb-6">この画面を閉じると入店申請は取り下げられます</p>
-            <button onClick={async () => { if (!userId) return; await updateDoc(doc(db, "users", userId), { checkinStatus: "none", pendingStoreId: null }); setIsPendingModalOpen(false) }}
-              className="a-btn a-btn-bare a-btn-block"
-            >戻る</button>
-          </div>
-        </div>
-      )}
+      {/* ── 位置情報の利用同意 ── */}
+      <AppleDialog open={showGeoConsentModal} onClose={() => {}} dismissible={false} zIndex={100}
+        icon={<FiGlobe size={30} strokeWidth={1.8} />} title={t('geo.title')}
+        message={<>{t('geo.body')}<span style={{ display: 'block', marginTop: 8, fontSize: 12, color: 'var(--label3)' }}>{t('geo.changeInSettings')}</span></>}
+        actions={[{ label: t('geo.continue'), kind: 'main', onClick: handleGeoContinue }]} />
+
+      <AppleDialog open={isPendingModalOpen} onClose={() => {}} dismissible={false} zIndex={100}
+        icon={<FiClock size={30} strokeWidth={1.8} />} title="入店申請中"
+        message={<>入店承認までしばらくお待ちください<span style={{ display: 'block', marginTop: 8, fontSize: 12, color: 'var(--label3)' }}>この画面を閉じると入店申請は取り下げられます</span></>}
+        actions={[{ label: '戻る', onClick: async () => { if (!userId) return; await updateDoc(doc(db, "users", userId), { checkinStatus: "none", pendingStoreId: null }); setIsPendingModalOpen(false) } }]} />
 
       {isCheckinCompleteModalOpen && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center a-scrim px-6">
@@ -2553,147 +2462,74 @@ const medalClass = (rank: number) => {
         </div>
       )}
 
-      {showStampModal && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center a-scrim">
-          <div className="w-[88%] max-w-sm stamp-card-in">
-            {/* カード本体 */}
-            <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ background: "linear-gradient(160deg,#FEFAF4 0%,#F5EDD8 100%)", border: "1px solid rgba(139,90,43,0.18)" }}>
-              {/* ヘッダーバー */}
-              <div className="px-6 py-4 text-center" style={{ background: "linear-gradient(90deg,#7B1818,#B22222)" }}>
-                <p className="text-white font-bold text-[12px] tracking-[0.2em] uppercase">Stamp Card</p>
-                {currentStore?.name && <p className="text-white/65 text-[11px] mt-1">{currentStore.name}</p>}
+      <AppleDialog open={showStampModal} onClose={() => setShowStampModal(false)} dismissible={false} zIndex={120} maxWidth={344}
+        title="スタンプ獲得" message={currentStore?.name}
+        actions={[{ label: 'OK', kind: 'main', onClick: () => setShowStampModal(false) }]}>
+        <p className="tech-num" style={{ margin: '12px 0 16px', fontSize: 13, color: 'var(--label3)' }}>
+          <b style={{ fontSize: 34, letterSpacing: '-0.03em', color: 'var(--label)' }}>{stampCount}</b> / 12
+        </p>
+        <div className="grid grid-cols-4 gap-2">
+          {Array.from({ length: 12 }).map((_, i) => {
+            const isStamped = i < stampCount
+            const isNew = i === stampCount - 1
+            return (
+              <div key={i} className="relative" style={{ aspectRatio: '1' }}>
+                <div className={`relative h-full w-full rounded-full overflow-hidden flex items-center justify-center ${isNew ? "stamp-new-press" : ""}`}
+                  style={isStamped ? { boxShadow: 'inset 0 0 0 2px #7B1818' } : { boxShadow: 'inset 0 0 0 1px var(--hairline)', background: 'rgba(120,106,48,0.08)' }}>
+                  {isStamped ? (
+                    currentStore?.iconUrl
+                      ? <img src={currentStore.iconUrl} alt="" className="h-full w-full object-cover" style={{ padding: 2, borderRadius: '50%', filter: isNew ? undefined : 'sepia(0.55) saturate(0.7)' }} />
+                      : <span style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', background: '#8E1B1B', color: '#fff', fontSize: 12, fontWeight: 700 }}>{currentStore?.name?.slice(0, 2) ?? i + 1}</span>
+                  ) : (
+                    <span className="tech-num" style={{ fontSize: 12, color: 'var(--label3)' }}>{i + 1}</span>
+                  )}
+                </div>
+                {isNew && <div className="absolute inset-0 rounded-full ink-spread pointer-events-none" style={{ background: "radial-gradient(circle, rgba(123,24,24,0.45) 0%, transparent 70%)" }} />}
               </div>
+            )
+          })}
+        </div>
+      </AppleDialog>
 
-              <div className="px-6 pt-4 pb-6">
-                {/* タイトル */}
-                <div className="text-center mb-4">
-                  <p className="text-[21px] font-bold text-label">スタンプ獲得！</p>
-                  <p className="text-[12px] text-label3 mt-1">{stampCount} / 12</p>
-                </div>
-
-                {/* スタンプグリッド */}
-                <div className="grid grid-cols-4 gap-2 mb-6">
-                  {Array.from({ length: 12 }).map((_, i) => {
-                    const isStamped = i < stampCount
-                    const isNew = i === stampCount - 1
-                    return (
-                      <div key={i} className="relative flex items-center justify-center">
-                        {/* スタンプ枠 */}
-                        <div
-                          className={`relative h-[58px] w-[58px] rounded-full overflow-hidden flex items-center justify-center ${isNew ? "stamp-new-press" : ""}`}
-                          style={isStamped
-                            ? { border: "3px solid #7B1818", boxShadow: "0 3px 10px rgba(123,24,24,0.28), inset 0 1px 2px rgba(0,0,0,0.12)" }
-                            : { border: "2px dashed #E6D88A", background: "rgba(242, 169, 0,0.04)" }}
-                        >
-                          {isStamped ? (
-                            <>
-                              {currentStore?.iconUrl
-                                ? <img src={currentStore.iconUrl} alt="" className="h-full w-full object-cover"
-                                    style={{ filter: isNew ? "sepia(0.15)" : "sepia(0.55) saturate(0.7)" }} />
-                                : <div className="h-full w-full flex items-center justify-center text-[12px] font-bold text-white"
-                                    style={{ background: "linear-gradient(135deg,#B22222,#7B1818)" }}>
-                                    {currentStore?.name?.slice(0, 2) ?? "★"}
-                                  </div>
-                              }
-                              {/* インクオーバーレイ */}
-                              <div className="absolute inset-0 rounded-full pointer-events-none"
-                                style={{ background: isNew ? "rgba(123,24,24,0.08)" : "rgba(123,24,24,0.22)" }} />
-                            </>
-                          ) : (
-                            <span className="text-[11px] font-bold" style={{ color: "#E6D88A" }}>{i + 1}</span>
-                          )}
-                        </div>
-
-                        {/* インク広がりエフェクト（新スタンプのみ） */}
-                        {isNew && (
-                          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div className="h-[58px] w-[58px] rounded-full ink-spread"
-                              style={{ background: "radial-gradient(circle, rgba(123,24,24,0.45) 0%, transparent 70%)" }} />
-                          </div>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-
-                <button onClick={() => setShowStampModal(false)}
-                  className="w-full h-12 rounded-2xl font-bold text-[15px] text-white"
-                  style={{ background: "linear-gradient(135deg,#B22222,#7B1818)", boxShadow: "0 4px 14px rgba(123,24,24,0.3)" }}>
-                  OK
+      <AppleSheet open={isJoinModalOpen} onClose={() => setIsJoinModalOpen(false)} title="店舗を探す"
+        pinned={
+          <div className="f-search">
+            <FiSearch size={17} aria-hidden />
+            <input type="text" value={searchQuery} aria-label="店舗コードか店舗名" enterKeyHint="search" className="rr-input-plain"
+              onChange={e => { const v = e.target.value; setSearchQuery(v); if (v.trim() && !allStores.length) void loadAllStores() }}
+              onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) void handleSearch() }}
+              placeholder="店舗コードか店舗名" />
+            <button type="button" onClick={handleSearch} className="a-txt">検索</button>
+          </div>
+        }>
+        <div style={{ minHeight: 160 }}>
+          {suggestions.length > 0 ? (
+            <div className="f-group">
+              {suggestions.map(store => (
+                <button key={store.id} type="button" className="f-row" onClick={() => { setSelectedStore(store); setIsJoinModalOpen(false) }}>
+                  <span className="f-l">{store.name}<small className="tech-num">{store.id}</small></span>
+                  <FiChevronRight size={17} className="f-chev" aria-hidden />
                 </button>
-              </div>
+              ))}
             </div>
-          </div>
+          ) : <p className="f-empty">お店の名前か、お店で聞いたコードを入れてください</p>}
         </div>
-      )}
+      </AppleSheet>
 
-      {isJoinModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center a-scrim px-4">
-          <div className="a-dialog w-full max-w-sm p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-[17px] font-semibold text-label">店舗を探す</h2>
-              <button type="button" onClick={() => setIsJoinModalOpen(false)} className="text-label3 hover:text-gray-600"><FiX size={20} /></button>
-            </div>
-            <div className="flex gap-2">
-              <input type="text" value={searchQuery}
-                onChange={e => { const v = e.target.value; setSearchQuery(v); if (v.trim() && !allStores.length) void loadAllStores() }}
-                placeholder="店舗コード or 店舗名"
-                className="h-12 flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px] text-label outline-none placeholder:text-gray-500 focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
-              />
-              <button type="button" onClick={handleSearch} className="a-btn a-btn-filled a-btn-icon" style={{ minHeight: 48, width: 48 }}>
-                <FiSearch size={17} />
-              </button>
-            </div>
-            {suggestions.length > 0 && (
-              <div className="mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-2">
-                {suggestions.map(store => (
-                  <button key={store.id} type="button" onClick={() => { setSelectedStore(store); setIsJoinModalOpen(false) }}
-                    className="flex w-full items-center justify-between rounded-xl px-4 py-4 hover:bg-white transition-colors"
-                  >
-                    <span className="text-[14px] font-semibold text-label">{store.name}</span>
-                    <span className="text-[11px] text-label3">{store.id}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {selectedStore && (
-        // フッターナビは zIndex:80。z-50 のままだとナビがシートの上に載って、
-        // 一番下のボタンを覆ってしまう。他のボトムシートに揃えて 100 にする。
-        <div className="fixed inset-0 z-[100] flex items-end justify-center a-scrim" onClick={() => setSelectedStore(null)}>
-          <div
-            className="a-sheet w-full max-w-sm flex flex-col"
-            style={{ maxHeight: '88vh' }}
-            onClick={e => e.stopPropagation()}
-          >
-            {/* つまみ。掴める場所であることの合図 */}
-            <div className="a-grabber" />
-
-            {/* 固定ヘッダー。
-                絶対配置は使わない。.a-btn は position: relative を持っており、それが
-                Tailwind の absolute(@layer utilities)より強いため、left/right が
-                「その場からのズラし」として効いてしまい、閉じるとお気に入りが
-                中央で重なる。左右に振り分けるだけなら両端揃えで足りる。
-                左右のボタンは同じ 34px なので、見出しはこれで中央に来る。 */}
-            <div className="flex min-h-[44px] items-center justify-between px-6 pt-4 pb-2 flex-shrink-0">
-              <button type="button" onClick={() => setSelectedStore(null)} aria-label="閉じる"
-                className="a-btn a-btn-glass a-btn-icon" style={{ minHeight: 34, width: 34, color: 'var(--a-label-2)' }}
-              ><FiX size={17} /></button>
-              <h2 className="a-heading">店舗詳細</h2>
-              {/* お気に入り(Uiverse.io の andrew-demchenk0 の星。globals.css の .rr-fav) */}
-              <button type="button" onClick={() => toggleFavoriteStore(selectedStore.id)}
-                aria-label="お気に入り" aria-pressed={favoriteStores.includes(selectedStore.id)} className="rr-fav">
-                <svg viewBox="0 0 24 24" width={30} height={30} aria-hidden><path d="M12 2.5l2.94 6.1 6.66.9-4.86 4.64 1.2 6.62L12 17.6l-5.94 3.16 1.2-6.62L2.4 9.5l6.66-.9z" /></svg>
-              </button>
-            </div>
-
-            {/* スクロール可能なボディ。アクションボタンはこの下に固定で出すので、
-                ここでナビバー分を空ける必要はもう無い。 */}
-            <div className="overflow-y-auto flex-1 px-6" style={{ paddingBottom: 16 }}>
-              {favoriteMessage && <p className="mb-4 text-center text-[12px] font-semibold text-[var(--accent-ink)] animate-slideUp">{favoriteMessage}</p>}
+      <AppleSheet open={!!selectedStore} onClose={() => setSelectedStore(null)} title="店舗詳細"
+        right={selectedStore && (
+          <button type="button" onClick={() => toggleFavoriteStore(selectedStore.id)}
+            aria-label="お気に入り" aria-pressed={favoriteStores.includes(selectedStore.id)} className="rr-fav">
+            <svg viewBox="0 0 24 24" width={28} height={28} aria-hidden><path d="M12 2.5l2.94 6.1 6.66.9-4.86 4.64 1.2 6.62L12 17.6l-5.94 3.16 1.2-6.62L2.4 9.5l6.66-.9z" /></svg>
+          </button>
+        )}
+        footer={<>
+          {/* 入店したら店舗の詳細は閉じる(オーナー指定) */}
+          <button type="button" className="a-cap is-main" onClick={async () => { if (!selectedStore) return; const id = selectedStore.id; await joinStore(id); setSelectedStore(null) }}>入店する</button>
+          <button type="button" className="a-cap" onClick={() => { if (!selectedStore) return; setPlayersPreviewStore(selectedStore); setIsPlayersModalOpen(true); setPlayersPreviewLoading(true); void openPlayersPreview(selectedStore.id); setSelectedStore(null) }}>現在入店中のプレイヤーを見る</button>
+        </>}>
+        {selectedStore && (<>
+              {favoriteMessage && <p role="status" className="mb-4 text-center text-[13px] font-semibold text-[var(--accent-ink)]">{favoriteMessage}</p>}
 
               {/* 店舗情報 */}
               <div className="flex items-center gap-4 mb-4 mt-2">
@@ -2729,21 +2565,21 @@ const medalClass = (rank: number) => {
 
               {/* 残高サマリー */}
               {(modalBalance !== null || modalNetGain !== null) && (
-                <div className="flex gap-4 mb-6">
+                <div className="flex gap-2 mb-6">
                   {modalBalance !== null && (
-                    <div className="flex-1 p-4" style={{ borderRadius: 20, background: 'rgba(120,106,48,0.09)' }}>
-                      <p className="a-eyebrow mb-2">残高</p>
-                      <p className="a-title" style={{ color: 'var(--a-label)' }}>
+                    <div className="f-group flex-1 p-4" style={{ marginTop: 0 }}>
+                      <p className="f-sub">残高</p>
+                      <p className="a-title tech-num">
                         <KineticNumber value={modalBalance} format={v => v.toLocaleString()} />
                       </p>
                     </div>
                   )}
                   {modalNetGain !== null && (
-                    <div className="flex-1 p-4" style={{ borderRadius: 20, background: 'rgba(120,106,48,0.09)' }}>
-                      <p className="a-eyebrow mb-2">累計チップ増減</p>
+                    <div className="f-group flex-1 p-4" style={{ marginTop: 0 }}>
+                      <p className="f-sub">累計チップ増減</p>
                       <p
-                        className="a-title"
-                        style={{ color: modalNetGain > 0 ? '#1FA14B' : modalNetGain < 0 ? '#C62828' : 'var(--a-label)' }}
+                        className="a-title tech-num"
+                        style={{ color: modalNetGain > 0 ? '#1E7B34' : modalNetGain < 0 ? '#C62828' : 'var(--a-label)' }}
                       >
                         <KineticNumber
                           value={modalNetGain}
@@ -2762,7 +2598,7 @@ const medalClass = (rank: number) => {
                     sectionTitle="チップ増減グラフ"
                     periodTab={modalChipGraphTab}
                     onPeriodChange={setModalChipGraphTab}
-                    edgeInset={24}
+                    edgeInset={16}
                     pages={[
                       { key: "all", label: "総増減", points: modalChipGraphData },
                       { key: "tournament", label: "トナメ増減", points: modalTournamentGraphData },
@@ -2775,188 +2611,87 @@ const medalClass = (rank: number) => {
               {/* 実施中のトナメ。入る前に「いま何が動いているか」を見て決められるよう、
                   参加の有無にかかわらずその店の進行中の大会をすべて出す。 */}
               <StoreLiveTournamentsPreview storeId={selectedStore.id} />
+        </>)}
+      </AppleSheet>
 
-            </div>
-
-            {/* アクションボタン。スクロール領域の外に置いて、シートを開いた時点から
-                常に押せる位置に固定する。グラフや進行中のトナメが増えると、中に
-                入れたままでは一番下までスクロールしないと押せなくなるため。 */}
-            <div
-              className="flex-shrink-0 px-6 pt-4"
-              style={{
-                paddingBottom: 'calc(12px + max(0px, env(safe-area-inset-bottom)))',
-                background: 'transparent',
-                borderTop: '1px solid var(--a-sep)',
-              }}
-            >
-              <div className="space-y-2">
-                <button type="button" onClick={async () => { const id = selectedStore.id; await joinStore(id); setSelectedStore(null) /* 入店したら店舗の詳細は閉じる(オーナー指定) */ }} className="a-btn a-btn-filled a-btn-block">入店する</button>
-                <button type="button" onClick={() => { if (!selectedStore) return; setPlayersPreviewStore(selectedStore); setIsPlayersModalOpen(true); setPlayersPreviewLoading(true); void openPlayersPreview(selectedStore.id); setSelectedStore(null) }}
-                  className="a-btn a-btn-glass a-btn-block"
-                >現在入店中のプレイヤーを見る</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {isPlayersModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center a-scrim px-4">
-          <div className="a-dialog w-full max-w-sm p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-[17px] font-semibold text-label">入店中プレイヤー</h2>
-              <button type="button" onClick={() => setIsPlayersModalOpen(false)} className="text-label3 hover:text-gray-600"><FiX size={20} /></button>
-            </div>
-            {playersPreviewStore && <p className="mb-4 text-[12px] text-label3">{playersPreviewStore.name}</p>}
-            <div className="space-y-2 max-h-96 overflow-y-auto">
-              {playersPreviewLoading ? <div style={{ display: "flex", justifyContent: "center", padding: "32px 0" }}><Loader /></div>
-              : playersPreview.length === 0 ? <p className="text-center text-[13px] text-label3 py-8">入店中のプレイヤーがいません</p>
-              : playersPreview.map(player => (
-                <div key={player.id} onClick={() => setProfileUid(player.id)} className="flex items-center gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-4 hover:bg-gray-100 transition-colors" style={{ cursor: 'pointer' }}>
-                  <PlayerAvatar src={player.iconUrl} size={44} alt={player.name} />
-                  <p className="text-[14px] font-semibold text-label">{player.name ?? player.id}</p>
-                </div>
+      <AppleSheet open={isPlayersModalOpen} onClose={() => setIsPlayersModalOpen(false)} title="入店中プレイヤー" subtitle={playersPreviewStore?.name}>
+        <div style={{ minHeight: 200 }}>
+          {playersPreviewLoading ? <div style={{ display: "flex", justifyContent: "center", padding: "64px 0" }}><Loader /></div>
+          : playersPreview.length === 0 ? <p className="f-empty">入店中のプレイヤーがいません</p>
+          : (
+            <div className="f-group">
+              {playersPreview.map(player => (
+                <button key={player.id} type="button" className="f-row" onClick={() => setProfileUid(player.id)}>
+                  <PlayerAvatar src={player.iconUrl} size={36} alt={player.name} />
+                  <span className="f-l">{player.name ?? player.id}</span>
+                  <FiChevronRight size={17} className="f-chev" aria-hidden />
+                </button>
               ))}
             </div>
-          </div>
+          )}
         </div>
-      )}
+      </AppleSheet>
 
-      {/* RR Rating ランキングモーダル */}
-      {isRankingModalOpen && (
-        <div
-          className="fixed inset-0 z-[200] flex items-end justify-center"
-          style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)' }}
-          onClick={() => setIsRankingModalOpen(false)}
-        >
-          <div
-            className="animate-sheetUp"
-            style={{ background: 'var(--paper)', borderRadius: '28px 28px 0 0', width: '100%', maxWidth: 480, maxHeight: '88vh', display: 'flex', flexDirection: 'column' }}
-            onClick={e => e.stopPropagation()}
-          >
-            {/* Handle */}
-            <div style={{ width: 36, height: 4, borderRadius: 2, background: 'rgba(58,50,16,0.18)', margin: '16px auto 0', flexShrink: 0 }} />
-
-            {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px 8px', flexShrink: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 10, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <FiAward size={15} style={{ color: '#fff' }} />
-                </div>
-                <div>
-                  <p style={{ fontSize: 16, fontWeight: 700, color: '#1C1C1E', lineHeight: 1.2 }}>RR Rating ランキング</p>
-                  <p style={{ fontSize: 11, color: 'var(--label3)', marginTop: 4 }}>トナメ偏差値 TOP 100</p>
-                </div>
-              </div>
-              <button type="button" onClick={() => setIsRankingModalOpen(false)}
-                aria-label="閉じる" style={{ width: 44, height: 44, borderRadius: '50%', background: '#F6F1DE', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-              >
-                <FiX size={15} style={{ color: '#1C1C1E' }} />
-              </button>
-            </div>
-
-            {/* My entry (pinned) */}
-            {rrMyEntry && (
-              <div style={{ margin: '0 16px 8px', background: '#FBF1C0', borderRadius: 16, padding: '16px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', border: '2px solid #F2A900', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <PlayerAvatar src={profile.iconUrl} size={32} />
-                  </div>
-                  <div>
-                    <p style={{ fontSize: 13, fontWeight: 700, color: '#1C1C1E' }}>{profile.name || 'あなた'}</p>
-                    <p style={{ fontSize: 10, color: 'var(--accent-ink)', fontWeight: 600, marginTop: 4 }}>{rrMyEntry.rank}位</p>
-                  </div>
-                </div>
-                <p style={{ fontSize: 18, fontWeight: 800, color: '#1C1C1E', letterSpacing: '-0.5px' }}>{displayRrRating.toFixed(2)}</p>
-              </div>
-            )}
-
-            {/* List */}
-            <div style={{ overflowY: 'auto', flex: 1, padding: '4px 16px 40px' }}>
-              {rrRankingLoading ? (
-                <div style={{ padding: '32px 0' }}>
-                  <p className="tech-label term-comment" style={{ textAlign: 'center', color: 'var(--label3)', marginBottom: 16 }}>LOADING</p>
-                  <div style={{ display: "flex", justifyContent: "center" }}><Loader size={40} /></div>
-                </div>
-              ) : (rrFullRanking.length > 0 ? rrFullRanking : rrRanking).filter(p => p.rrRating > 50).slice(0, 100).map((player) => {
-                const isMe = player.id === userId
-                return (
-                  <div key={player.id} onClick={() => setProfileUid(player.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 56, padding: '8px', borderBottom: '1px solid var(--hairline)', background: isMe ? '#FBF1C0' : 'transparent', cursor: 'pointer' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span className={`k-rank is-${player.rank}`}>{player.rank}</span>
-                        <PlayerAvatar src={player.iconUrl} size={28} alt={player.name} />
-                      <div>
-                        <p style={{ fontSize: 13, fontWeight: isMe ? 700 : 600, color: '#1C1C1E' }}>{player.name || 'プレイヤー'}{isMe && <span style={{ fontSize: 10, color: 'var(--accent-ink)', marginLeft: 4 }}>（あなた）</span>}</p>
-                                              </div>
-                    </div>
-                    <p style={{ fontSize: 15, fontWeight: 700, color: '#1C1C1E', letterSpacing: '-0.3px' }}>{player.rrRating.toFixed(2)}</p>
-                  </div>
-                )
-              })}
+      {/* RR Rating ランキング */}
+      <AppleSheet open={isRankingModalOpen} onClose={() => setIsRankingModalOpen(false)} zIndex={200} title="RR Rating ランキング" subtitle="トナメ偏差値 TOP 100"
+        pinned={rrMyEntry && (
+          <div className="f-group" style={{ boxShadow: 'inset 0 0 0 2px #F2A900' }}>
+            <div className="f-row">
+              <PlayerAvatar src={profile.iconUrl} size={36} />
+              <span className="f-l"><b style={{ fontWeight: 700 }}>{profile.name || 'あなた'}</b><small>{rrMyEntry.rank}位</small></span>
+              <b className="f-v" style={{ fontSize: 20, letterSpacing: '-0.02em', color: 'var(--label)' }}>{displayRrRating.toFixed(2)}</b>
             </div>
           </div>
-        </div>
-      )}
-
-      {isDetailedRankingModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center a-scrim px-4">
-          <div className="mx-auto w-full max-w-sm rounded-3xl tx-paper p-6 max-h-[80vh] overflow-y-auto shadow-2xl animate-slideUp">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-[16px] font-semibold text-label">純増ランキング</h2>
-              <button type="button" onClick={() => setIsDetailedRankingModalOpen(false)} className="text-label3 hover:text-gray-600"><FiX size={20} /></button>
-            </div>
-            {/* 一気に全行を組み立てず、スクロールした分だけ足していく。 */}
-            <DetailedRankingList ranking={ranking} onSelect={setProfileUid} formatAmount={formatSignedChipValue} />
+        )}>
+        {rrRankingLoading ? (
+          <div style={{ padding: '48px 0' }}>
+            <p className="tech-label term-comment" style={{ textAlign: 'center', color: 'var(--label3)', marginBottom: 16 }}>LOADING</p>
+            <div style={{ display: "flex", justifyContent: "center" }}><Loader size={40} /></div>
           </div>
-        </div>
-      )}
-
-      {withdrawNotice && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center a-scrim">
-          <div className="a-dialog p-6 w-[88%] max-w-sm text-center">
-            {withdrawNotice.type === "pending" && (<><p className="text-[18px] font-bold text-label mb-1">引き出し申請中</p><p className="text-[13px] text-label2">この画面をスタッフに見せてください</p></>)}
-            {withdrawNotice.type === "approved" && (<><p className="text-[18px] font-bold text-label mb-1">引き出し承認</p><p className="text-[13px] text-label2">{withdrawNotice.amount} が引き出されました</p></>)}
-            {withdrawNotice.type === "rejected" && (<><p className="text-[18px] font-bold text-label mb-1">引き出し却下</p><p className="text-[13px] text-label2">引き出しが却下されました</p></>)}
-            <button onClick={() => setWithdrawNotice(null)} className="mt-6 w-full h-11 rounded-2xl gold-btn text-white font-semibold text-[14px]">OK</button>
+        ) : (
+          <div className="f-group">
+            {(rrFullRanking.length > 0 ? rrFullRanking : rrRanking).filter(p => p.rrRating > 50).slice(0, 100).map((player) => {
+              const isMe = player.id === userId
+              return (
+                <button key={player.id} type="button" className="f-row" onClick={() => setProfileUid(player.id)} style={isMe ? { background: 'rgba(242,169,0,0.12)' } : undefined}>
+                  <span className={`k-rank is-${player.rank}`}>{player.rank}</span>
+                  <PlayerAvatar src={player.iconUrl} size={32} alt={player.name} />
+                  <span className="f-l" style={{ fontSize: 14, fontWeight: isMe ? 700 : 500 }}>{player.name || 'プレイヤー'}{isMe && <span style={{ fontSize: 11, color: 'var(--label2)' }}>（あなた）</span>}</span>
+                  <b className="f-v" style={{ color: 'var(--label)' }}>{player.rrRating.toFixed(2)}</b>
+                </button>
+              )
+            })}
           </div>
-        </div>
-      )}
+        )}
+      </AppleSheet>
+
+      <AppleSheet open={isDetailedRankingModalOpen} onClose={() => setIsDetailedRankingModalOpen(false)} title="純増ランキング">
+        {/* 一気に全行を組み立てず、スクロールした分だけ足していく。 */}
+        <DetailedRankingList ranking={ranking} onSelect={setProfileUid} formatAmount={formatSignedChipValue} />
+      </AppleSheet>
+
+      <AppleDialog open={!!withdrawNotice} onClose={() => {}} dismissible={false} zIndex={120}
+        title={withdrawNotice?.type === "approved" ? "引き出し承認" : withdrawNotice?.type === "rejected" ? "引き出し却下" : "引き出し申請中"}
+        message={withdrawNotice?.type === "approved" ? `${withdrawNotice.amount} が引き出されました` : withdrawNotice?.type === "rejected" ? "引き出しが却下されました" : "この画面をスタッフに見せてください"}
+        actions={[{ label: 'OK', kind: 'main', onClick: () => setWithdrawNotice(null) }]} />
 
       {/* カレンダー詳細モーダル */}
-      {calDetailTournament && (
-        <div className="fixed inset-0 z-[100] flex items-end justify-center px-0" style={{ background: "rgba(0,0,0,0.45)" }}
-          onClick={() => { setCalDetailTournament(null); setCalDetailPreset(null) }}>
-          <div className="w-full max-w-sm rounded-t-[32px] tx-paper shadow-2xl animate-slideUp flex flex-col" style={{ maxHeight: "82vh" }}
-            onClick={e => e.stopPropagation()}>
-            {/* Handle bar */}
-            <div className="flex justify-center pt-4 pb-1 shrink-0">
-              <div className="w-9 h-1 rounded-full bg-gray-200" />
-            </div>
-            {/* Header */}
-            <div className="flex items-center justify-between px-6 pt-2 pb-4 shrink-0">
-              <div>
-                <p className="text-[18px] font-bold text-label">{calDetailTournament.date}</p>
-                <p className="text-[12px] text-label3 mt-1">{calDetailTournament.entries.length}件のトーナメント</p>
-              </div>
-              <button type="button" onClick={() => { setCalDetailTournament(null); setCalDetailPreset(null) }}
-                aria-label="閉じる" className="w-11 h-11 rounded-full bg-[#F6F1DE] flex items-center justify-center text-label2"><FiX size={16} /></button>
-            </div>
-
-            {/* Entry list */}
-            <div className="overflow-y-auto gutter pb-8">
+      <AppleSheet open={!!calDetailTournament} onClose={() => { setCalDetailTournament(null); setCalDetailPreset(null) }}
+        title={calDetailTournament?.date} subtitle={calDetailTournament && `${calDetailTournament.entries.length}件のトーナメント`}>
+        {calDetailTournament && (<>
               {calDetailTournament.entries.map((entry: any, idx: number) => (
-                <div key={idx} className="border-t border-[var(--hairline)] first:border-t-0 overflow-hidden">
+                <div key={idx} className="f-group">
                   {/* Flyer image */}
                   {entry.flyerUrl && (
                     <div className="w-full aspect-[2/1] bg-gray-100 overflow-hidden">
                       <img src={entry.flyerUrl} alt="flyer" className="w-full h-full object-cover" />
                     </div>
                   )}
-                  <div className="py-4">
+                  <div className="p-4">
                     {/* Title row */}
                     <div className="flex items-start justify-between gap-2 mb-4">
                       <div className="flex-1 min-w-0">
-                        <p className="text-[15px] font-bold text-label leading-tight">{entry.name || "トーナメント"}</p>
+                        <p className="text-[17px] font-bold text-label leading-snug">{entry.name || "トーナメント"}</p>
                         <p className="text-[12px] text-label2 mt-1">{entry.storeName}</p>
                       </div>
                       {entry.repeatWeekly && (
@@ -3118,10 +2853,8 @@ const medalClass = (rank: number) => {
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-        </div>
-      )}
+        </>)}
+      </AppleSheet>
 
       <HandHistoryModal userId={userId} creatorName={profile.name ?? "Unknown"} />
 
@@ -3262,21 +2995,16 @@ function DetailedRankingList({
   const { visible, hasMore, sentinelRef } = useRevealOnScroll(ranking, 20)
 
   return (
-    <div className="space-y-2">
-      {visible.map((player, index) => (
-        <div
-          key={player.id}
-          onClick={() => onSelect(player.id)}
-          className="flex items-center justify-between border-b border-[var(--hairline)] px-1 py-4"
-          style={{ cursor: 'pointer' }}
-        >
-          <div className="flex items-center gap-4">
-            <span className="tech-num w-8 text-[12px] text-label3 font-semibold text-right">{index + 1}</span>
-            <span className="text-[13px] text-label font-medium">{player.name || "プレイヤー"}</span>
-          </div>
-          <span className={`tech-num text-[13px] font-bold ${player.netGain >= 0 ? "net-positive" : "net-negative"}`}>{formatAmount(player.netGain)}</span>
-        </div>
-      ))}
+    <div>
+      <div className="f-group">
+        {visible.map((player, index) => (
+          <button key={player.id} type="button" className="f-row" onClick={() => onSelect(player.id)}>
+            <span className={`k-rank is-${index + 1}`}>{index + 1}</span>
+            <span className="f-l">{player.name || "プレイヤー"}</span>
+            <b className={`tech-num text-[14px] ${player.netGain >= 0 ? "net-positive" : "net-negative"}`}>{formatAmount(player.netGain)}</b>
+          </button>
+        ))}
+      </div>
       {hasMore && <RevealSentinel innerRef={sentinelRef} />}
     </div>
   )

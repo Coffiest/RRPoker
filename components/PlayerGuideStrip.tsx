@@ -42,26 +42,23 @@ export default function PlayerGuideStrip({ storeId }: { storeId: string }) {
       </div>
 
       <AppleSheet open={!!open} onClose={() => setOpen(null)} maxWidth={720} maxHeightVh={94}
-        title={<span className="tech-label" style={{ fontSize: 11, color: 'var(--label)', letterSpacing: '0.14em' }}>PLAYER&apos;S GUIDE</span>}
+        title="PLAYER'S GUIDE" subtitle={open?.name}
         footer={open && (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            <a href={open.url} target="_blank" rel="noopener noreferrer" 
-              style={{ height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, background: 'var(--fill)', color: 'var(--label)', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
+            <a href={open.url} target="_blank" rel="noopener noreferrer" className="a-cap">
               <ExternalLink size={16} strokeWidth={2} aria-hidden /> 全画面で開く
             </a>
-            <a href={guideDownloadHref(open)} download={open.name} 
-              style={{ height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, background: 'var(--fill-key)', color: '#fff', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
+            <a href={guideDownloadHref(open)} download={open.name} className="a-cap is-main">
               <Download size={16} strokeWidth={2} aria-hidden /> 保存
             </a>
           </div>
         )}>
         {open && (
           <div>
-            <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--label)', margin: '0 0 16px', overflowWrap: 'anywhere' }}>{open.name}</p>
             {isPdf(open)
-              ? <iframe src={open.url} title={open.name} style={{ width: '100%', height: '62vh', border: 'none', borderRadius: 12, background: '#F6F1DE' }} />
+              ? <iframe src={open.url} title={open.name} style={{ width: '100%', height: '62dvh', border: 'none', borderRadius: 16, background: '#F6F1DE' }} />
               // eslint-disable-next-line @next/next/no-img-element -- Storage の画像
-              : <img src={open.url} alt={open.name} style={{ width: '100%', height: 'auto', borderRadius: 12, display: 'block' }} />}
+              : <img src={open.url} alt={open.name} style={{ width: '100%', height: 'auto', borderRadius: 16, display: 'block' }} />}
           </div>
         )}
       </AppleSheet>

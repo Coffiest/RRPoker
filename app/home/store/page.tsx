@@ -24,7 +24,8 @@ import { levelsOf, maybeWriteRcEstimate } from "@/lib/rcEstimateWriter"
 import { useTimerSounds } from "@/lib/timerSounds"
 import { autoStartTournament, isAutoStartDue } from "@/lib/autoStart"
 import MergeBoard, { MAX_MERGE, MergeGrip, type MergeItem } from "@/components/MergeBoard"
-import { createPortal } from "react-dom"
+
+import Popover from "@/components/Popover"
 import AppleSheet from "@/components/AppleSheet"
 import FitEndTimeSheet from "@/components/FitEndTimeSheet"
 import { rcBreakIndex } from "@/lib/endEstimate"
@@ -36,7 +37,7 @@ import HomeHeader from "@/components/HomeHeader"
 import StoreBottomNav from "@/components/StoreBottomNav"
 import { getCommonMenuItems } from "@/components/commonMenuItems"
 import { isSubscriptionActive } from "@/lib/subscription-client"
-import TechBackdrop from "@/components/TechBackdrop"
+
 import TournamentPurchaseLog from "@/components/TournamentPurchaseLog"
 import PlayerManageModal from "./PlayerManageModal"
 import PrizeDistributeModal from "./PrizeDistributeModal"
@@ -54,11 +55,11 @@ import {
   Timestamp,
 } from "firebase/firestore"
 import {
-  FiPlus, FiMinus, FiCopy, FiHome, FiUser, FiPlay, FiPause,
+  FiPlus, FiMinus, FiCopy,   FiPlay, FiPause,
   FiSkipForward, FiSkipBack, FiUsers, FiDollarSign, FiLink2, FiGrid, FiEdit2,
   FiClock, FiCheck, FiX, FiSearch, FiLogOut, FiLogIn, FiEdit3, FiChevronRight, FiMaximize2,
-  FiChevronDown, FiMenu, FiMoreHorizontal, FiTrash2, FiAlertTriangle,
-  FiCreditCard, FiRefreshCw, FiPlusCircle, FiAward, FiMessageSquare, FiSend, FiInbox,
+  FiChevronDown,    
+  FiCreditCard, FiRefreshCw, FiPlusCircle, FiAward,  FiSend, FiInbox,
 } from "react-icons/fi"
 
 type StoreInfo = { name: string; iconUrl?: string; code: string; chipUnitLabel?: string; chipUnitBefore?: boolean; balanceGroupId?: string }
@@ -138,21 +139,35 @@ function FitEndButton({ t, onOpen, compact }: { t: any; onOpen: () => void; comp
 type ActionTileProps = { label: string; icon: ReactNode; direction: "add" | "subtract"; onClick: () => void; disabled?: boolean }
 function ActionTile({ label, icon, direction, onClick, disabled }: ActionTileProps) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      style={{
-        display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8,
-        height: 76, borderRadius: 14, border: "none", background: "#F6F1DE",
-        cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.4 : 1, padding: 0, minWidth: 0,
-        WebkitTapHighlightColor: "transparent",
-      }}
-      className="pressable"
-    >
+    <button type="button" onClick={onClick} disabled={disabled} className="f-tile">
       <span aria-hidden style={{ display: "flex", color: direction === "add" ? "#1E7B34" : "#C62828" }}>{icon}</span>
-      <span style={{ fontSize: 12, fontWeight: 700, color: "var(--label)" }}>{label}</span>
+      {label}
     </button>
+  )
+}
+
+/** 店舗の丸いアイコン。画像が無ければ「店」 */
+function StoreIcon({ store, size }: { store: { name?: string; iconUrl?: string | null }; size: number }) {
+  return store.iconUrl
+    ? <img src={store.iconUrl} alt={store.name ?? ""} style={{ width: size, height: size, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }} />
+    : <span style={{ width: size, height: size, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--fill-key)", fontSize: Math.round(size * 0.34), fontWeight: 700, color: "#fff", flexShrink: 0 }}>店</span>
+}
+
+/** 残り時間の調整。大きな数字とつまみ、下に 10 秒・1 分ずつの増減 */
+function TimeAdjust({ seconds, onSet, onStep }: { seconds: number; onSet: (v: number) => void; onStep: (diff: number) => void }) {
+  return (
+    <div style={{ paddingBottom: 20 }}>
+      <p className="tech-num" style={{ textAlign: "center", fontSize: "clamp(56px, 20vw, 84px)", fontWeight: 700, letterSpacing: "-0.05em", lineHeight: 1.15, margin: "8px 0 16px", color: "var(--label)" }}>
+        {String(Math.floor(seconds / 60)).padStart(2, "0")}<span style={{ color: "var(--label3)", fontWeight: 400 }}>:</span>{String(seconds % 60).padStart(2, "0")}
+      </p>
+      <input type="range" min={0} max={7200} step={10} aria-label="残り時間" value={seconds} onChange={e => onSet(Number(e.target.value))}
+        className="a-range" style={{ ["--p" as string]: `${(Math.min(seconds, 7200) / 7200) * 100}%` }} />
+      <div className="f-group f-tiles" style={{ marginTop: 16 }}>
+        {[{ label: "-1分", diff: -60 }, { label: "-10秒", diff: -10 }, { label: "+10秒", diff: 10 }, { label: "+1分", diff: 60 }].map(b => (
+          <button key={b.label} type="button" className="f-tile tech-num" style={{ minHeight: 56, fontSize: 15 }} onClick={() => onStep(b.diff)}>{b.label}</button>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -1513,7 +1528,7 @@ export default function StorePage() {
 
         /* Action btn */
         .action-btn {
-          height:46px; border-radius:12px; border:none; cursor:pointer;
+          height:46px; border-radius:999px; border:none; cursor:pointer;
           font-family:var(--stack-mono);
           font-size:12.5px; font-weight:700; letter-spacing:.10em; text-transform:uppercase;
           display:flex; align-items:center; justify-content:center; gap:8px;
@@ -1538,8 +1553,8 @@ export default function StorePage() {
 
         /* 申請の操作 */
         .req-action {
-          min-height:44px; border-radius:10px; cursor:pointer; padding:0 4px;
-          font-size:12px; font-weight:700; transition:transform .12s ease;
+          min-height:46px; border-radius:999px; cursor:pointer; padding:0 4px;
+          font-size:13px; font-weight:700; transition:transform .12s ease;
           display:flex; align-items:center; justify-content:center;
         }
         .req-action:active { transform:scale(0.95); }
@@ -1554,28 +1569,28 @@ export default function StorePage() {
         variant="store"
         menuItems={getCommonMenuItems(router, "store")}
       />
-      <AppleSheet open={splitOpen} onClose={() => setSplitOpen(false)} title="SPLIT VIEW">
-        <p style={{ fontSize: 13, color: 'var(--label2)', margin: '0 0 16px', lineHeight: 1.6 }}>1 つの画面に並べるタイマーを、2〜4 個選んでください。2 個は左右、3 個は横に 3 つ、4 個は 4 分割で表示します。</p>
-        <div className="ios-card" style={{ overflow: 'hidden', marginBottom: 24 }}>
-          {activeTournaments.map((t, i) => {
+      <AppleSheet open={splitOpen} onClose={() => setSplitOpen(false)} title="SPLIT VIEW"
+        footer={
+          <button type="button" disabled={splitIds.length < 2} className="a-cap is-main" onClick={() => { setSplitOpen(false); openSplit(splitIds) }}>
+            OPEN {splitIds.length >= 2 ? `${splitIds.length}-SPLIT` : ''}
+          </button>
+        }>
+        <p className="f-note" style={{ margin: '0 16px 16px' }}>1 つの画面に並べるタイマーを、2〜4 個選んでください。2 個は左右、3 個は横に 3 つ、4 個は 4 分割で表示します。</p>
+        <div className="f-group">
+          {activeTournaments.map(t => {
             const on = splitIds.includes(t.id)
             const full = !on && splitIds.length >= 4
             return (
-              <button key={t.id} type="button" role="checkbox" aria-checked={on} disabled={full} className="rr-row"
+              <button key={t.id} type="button" role="checkbox" aria-checked={on} disabled={full} className="f-row" style={{ opacity: full ? 0.5 : 1 }}
                 onClick={() => setSplitIds(ids => on ? ids.filter(x => x !== t.id) : [...ids, t.id])}
-                style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 52, padding: '8px 16px', border: 'none', borderTop: i ? '1px solid var(--sep)' : 'none', background: 'none', fontFamily: 'inherit', textAlign: 'left', cursor: full ? 'default' : 'pointer', opacity: full ? 0.5 : 1 }}>
-                <span style={{ flex: 1, fontSize: 14, fontWeight: 600, color: 'var(--label)' }}>{t.name || '名称なし'}</span>
+                >
+                <span className="f-l">{t.name || '名称なし'}</span>
                 <span className="tech-label" style={{ fontSize: 9, color: timerRunning[t.id] ? '#1E7B34' : 'var(--label3)' }}>{timerRunning[t.id] ? 'RUNNING' : 'PAUSED'}</span>
                 <CheckMark on={on} />
               </button>
             )
           })}
         </div>
-        <button type="button" disabled={splitIds.length < 2} className="action-btn btn-gold"
-          onClick={() => { setSplitOpen(false); openSplit(splitIds) }}
-          style={{ width: '100%', opacity: splitIds.length < 2 ? 0.45 : 1 }}>
-          OPEN {splitIds.length >= 2 ? `${splitIds.length}-SPLIT` : ''}
-        </button>
       </AppleSheet>
 
       {showPlayerModal && <PlayerManageModal tournamentId={showPlayerModal} storeId={storeId} balanceGroupId={store?.balanceGroupId ?? storeId ?? undefined} chipUnit={store?.chipUnitLabel} chipUnitBefore={store?.chipUnitBefore} onClose={() => setShowPlayerModal(null)} />}
@@ -1689,10 +1704,7 @@ export default function StorePage() {
               <div style={{ borderTop: '1px solid var(--sep)', display: 'flex', alignItems: 'center', gap: 8, padding: '8px 16px' }}>
                 {ownedStores.map(s => (
                   <button key={s.id} onClick={() => switchStore(s.id)} style={{ width: 46, height: 46, borderRadius: '50%', padding: 0, border: 'none', cursor: 'pointer', flexShrink: 0, outline: s.id === storeId ? '2.5px solid #F2A900' : '2px solid transparent', outlineOffset: 2, background: 'transparent', transition: 'outline .15s' }}>
-                    {s.iconUrl
-                      ? <img src={s.iconUrl} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}/>
-                      : <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, color: 'white', fontWeight: 800 }}>店</div>
-                    }
+                    <StoreIcon store={s} size={46} />
                   </button>
                 ))}
                 {isTrueOwner && <AddButton onClick={() => router.push('/home/store/branch/new')} label="系列店を追加" size={38} style={{ flexShrink: 0 }} />}
@@ -1702,36 +1714,24 @@ export default function StorePage() {
           </div>
 
           {/* ── 長押しポップオーバー ── */}
-          {showStorePicker && typeof document !== 'undefined' && createPortal(
-            <>
-              <div style={{ position: 'fixed', inset: 0, zIndex: 1500 }} onClick={() => setShowStorePicker(false)}/>
-              <div className="a-dialog" style={{ position: 'fixed', top: pickerTop, left: 'max(16px, calc(50% - 224px))', zIndex: 1501, padding: 16, minWidth: 220, transformOrigin: 'top left' }}>
-                <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--label2)', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 16 }}>アカウント切替</p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  {ownedStores.map(s => (
-                    <button key={s.id} onClick={() => switchStore(s.id)} className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 8, background: s.id === storeId ? 'rgba(242, 169, 0,0.08)' : 'transparent', border: 'none', cursor: 'pointer', borderRadius: 12, padding: '8px 8px', width: '100%', textAlign: 'left' }}>
-                      {s.iconUrl
-                        ? <img src={s.iconUrl} alt={s.name} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}/>
-                        : <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, color: 'white', fontWeight: 800, flexShrink: 0 }}>店</div>
-                      }
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</p>
-                        {s.id === storeId && <p style={{ fontSize: 11, color: 'var(--accent-ink)', fontWeight: 600 }}>表示中</p>}
-                      </div>
-                      {s.id === storeId && <FiCheck size={14} style={{ color: 'var(--accent-ink)', flexShrink: 0 }}/>}
-                    </button>
-                  ))}
-                </div>
-                <div style={{ height: 1, background: 'var(--sep)', margin: '8px 0' }}/>
-{isTrueOwner && (
-                <button onClick={() => { setShowStorePicker(false); router.push('/home/store/branch/new') }} className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 8, border: 'none', cursor: 'pointer', borderRadius: 12, padding: '8px 8px', width: '100%', textAlign: 'left', background: 'transparent' }}>
-                  <span style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><AddIcon size={32} /></span>
-                  <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--label)' }}>系列店を追加</p>
-                </button>)}
-              </div>
-            </>,
-            document.body,
-          )}
+          <Popover open={showStorePicker} onClose={() => setShowStorePicker(false)} zIndex={1500} label="アカウント切替" origin="40px top"
+            style={{ top: pickerTop, left: 'max(16px, calc(50% - 224px))', width: 'min(300px, calc(100vw - 32px))' }}>
+            <div className="a-menu" style={{ maxHeight: '60dvh', overflowY: 'auto' }}>
+              <p className="f-h" style={{ margin: '12px 16px 4px' }}>アカウント切替</p>
+              {ownedStores.map(s => (
+                <button key={s.id} type="button" onClick={() => switchStore(s.id)} className="f-row">
+                  <StoreIcon store={s} size={32} />
+                  <span className="f-l" style={{ fontWeight: s.id === storeId ? 700 : 400 }}>{s.name}{s.id === storeId && <small>表示中</small>}</span>
+                  {s.id === storeId && <FiCheck size={18} style={{ color: 'var(--accent-ink)', flexShrink: 0 }}/>}
+                </button>
+              ))}
+              {isTrueOwner && (
+                <button type="button" className="f-row is-main" onClick={() => { setShowStorePicker(false); router.push('/home/store/branch/new') }}>
+                  <span style={{ width: 32, display: 'flex', justifyContent: 'center' }}><AddIcon size={26} /></span>系列店を追加
+                </button>
+              )}
+            </div>
+          </Popover>
         </div>
 
         {/* ── Tournaments ── */}
@@ -1925,61 +1925,15 @@ export default function StorePage() {
           const et = activeTournaments.find(t => t.id === expandedTimerId)
           if (!et) return null
           return (
-            <div style={{ position: 'fixed', inset: 0, zIndex: 10001, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '0 16px 24px', background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}>
-              <div style={{ width: '100%', maxWidth: 480, maxHeight: '92vh', borderRadius: '24px 24px 0 0', background: '#fff', display: 'flex', flexDirection: 'column', boxShadow: '0 -4px 16px rgba(0,0,0,0.12)', overflow: 'hidden' }}>
-
-                {/* Drag Handle */}
-                <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 16, paddingBottom: 0, flexShrink: 0 }}>
-                  <div style={{ width: 36, height: 4, borderRadius: 99, background: '#CFC8AC' }} />
-                </div>
-
-                {/* Header */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px', borderBottom: '1px solid #F6F1DE', flexShrink: 0 }}>
-                  <p style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E', margin: 0 }}>タイム調整</p>
-                  <div style={{ display: 'flex', gap: 8 }}>
-                    <button onClick={() => { setExpandAdjustOpen(false); setExpandedTimerId(null); router.push(`/home/store/tournaments?edit=${et.id}`) }}
-                      className="rr-btn is-gold is-sm"
-                    ><FiEdit2 size={13}/> 詳細</button>
-                    <RingButton label="閉じる" onClick={() => setExpandAdjustOpen(false)} icon={<FiX />} />
-                    <button onClick={async () => { await confirmAdjustTime(et.id); setExpandAdjustOpen(false) }}
-                      style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--fill-key)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.16)', transition: 'all 0.18s ease-out' }}
-                    ><FiCheck size={16} style={{ color: '#fff' }}/></button>
-                  </div>
-                </div>
-
-                {/* Content - Scrollable */}
-                <div style={{ flex: 1, overflowY: 'auto', padding: '24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-
-                  {/* Time Display */}
-                  <div style={{ textAlign: 'center' }}>
-                    <p style={{ fontSize: 56, fontWeight: 900, color: '#1C1C1E', letterSpacing: '-2px', lineHeight: 1, margin: 0, fontVariantNumeric: 'tabular-nums' }}>
-                      {String(Math.floor((adjustSeconds[et.id] ?? 0) / 60)).padStart(2, "0")}
-                      <span style={{ color: 'var(--label3)', fontWeight: 400 }}>:</span>
-                      {String((adjustSeconds[et.id] ?? 0) % 60).padStart(2, "0")}
-                    </p>
-                  </div>
-
-                  {/* Slider */}
-                  <input type="range" min={0} max={7200} step={10}
-                    value={adjustSeconds[et.id] ?? 0}
-                    onChange={e => setAdjustSeconds(p => ({ ...p, [et.id]: Number(e.target.value) }))}
-                    style={{ width: '100%', accentColor: '#F2A900', height: 5, borderRadius: 2.5, cursor: 'pointer' }}
-                  />
-
-                  {/* Quick Adjust Buttons */}
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                    {[{ label: '-1分', diff: -60 }, { label: '+1分', diff: 60 }, { label: '-10秒', diff: -10 }, { label: '+10秒', diff: 10 }].map((b, i) => (
-                      <button key={i} onClick={() => updateAdjustTime(et.id, b.diff)}
-                        style={{ height: 44, borderRadius: 12, border: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 700, background: b.diff > 0 ? 'var(--fill-key)' : '#F6F1DE', color: b.diff > 0 ? '#1C1C1E' : '#1C1C1E', boxShadow: b.diff > 0 ? '0 2px 8px rgba(0,0,0,0.16)' : 'none', transition: 'all 0.18s ease-out' }}
-                      >{b.label}</button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Footer - Safe Area Inset */}
-                <div style={{ height: 'max(20px, env(safe-area-inset-bottom, 20px))', flexShrink: 0 }} />
+            <AppleSheet open onClose={() => setExpandAdjustOpen(false)} zIndex={10001} maxWidth={480} title="タイム調整"
+              confirm={{ onClick: async () => { await confirmAdjustTime(et.id); setExpandAdjustOpen(false) } }}>
+              <TimeAdjust seconds={adjustSeconds[et.id] ?? 0} onSet={v => setAdjustSeconds(p => ({ ...p, [et.id]: v }))} onStep={d => updateAdjustTime(et.id, d)} />
+              <div className="f-group">
+                <button type="button" className="f-row" onClick={() => { setExpandAdjustOpen(false); setExpandedTimerId(null); router.push(`/home/store/tournaments?edit=${et.id}`) }}>
+                  <span className="f-l">大会の詳細を編集</span><FiChevronRight size={17} className="f-chev" />
+                </button>
               </div>
-            </div>
+            </AppleSheet>
           )
         })()}
 
@@ -1988,18 +1942,8 @@ export default function StorePage() {
           const et = activeTournaments.find(t => t.id === expandedTimerId)
           if (!et) return null
           return (
-            <div style={{ position: 'fixed', inset: 0, zIndex: 10001, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '0 16px 24px', background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}>
-              <div style={{ width: '100%', maxWidth: 480, maxHeight: '92vh', borderRadius: '24px 24px 0 0' }}>
-                <PlayerManageModal
-                  tournamentId={et.id}
-                  storeId={storeId}
-                  balanceGroupId={store?.balanceGroupId ?? storeId ?? undefined}
-                  chipUnit={store?.chipUnitLabel}
-                  chipUnitBefore={store?.chipUnitBefore}
-                  onClose={() => setExpandPlayerOpen(false)}
-                />
-              </div>
-            </div>
+            <PlayerManageModal zIndex={10001} tournamentId={et.id} storeId={storeId} balanceGroupId={store?.balanceGroupId ?? storeId ?? undefined}
+              chipUnit={store?.chipUnitLabel} chipUnitBefore={store?.chipUnitBefore} onClose={() => setExpandPlayerOpen(false)} />
           )
         })()}
 
@@ -2008,18 +1952,8 @@ export default function StorePage() {
           const et = activeTournaments.find(t => t.id === expandedTimerId)
           if (!et) return null
           return (
-            <div style={{ position: 'fixed', inset: 0, zIndex: 10001, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '0 16px 24px', background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}>
-              <div style={{ width: '100%', maxWidth: 480, maxHeight: '92vh', borderRadius: '24px 24px 0 0' }}>
-                <PrizeDistributeModal
-                  tournamentId={et.id}
-                  storeId={storeId}
-                  balanceGroupId={store?.balanceGroupId ?? storeId ?? undefined}
-                  chipUnit={store?.chipUnitLabel}
-                  chipUnitBefore={store?.chipUnitBefore}
-                  onClose={() => setExpandPrizeOpen(false)}
-                />
-              </div>
-            </div>
+            <PrizeDistributeModal zIndex={10001} tournamentId={et.id} storeId={storeId} balanceGroupId={store?.balanceGroupId ?? storeId ?? undefined}
+              chipUnit={store?.chipUnitLabel} chipUnitBefore={store?.chipUnitBefore} onClose={() => setExpandPrizeOpen(false)} />
           )
         })()}
 
@@ -2029,53 +1963,27 @@ export default function StorePage() {
           const tab = adjustTab[t.id] ?? 'time'
           const adjLvs = (adjustBlindLevels[t.id] ?? []) as Level[]
           const segBtn = (tb: 'time' | 'blind', label: string) => (
-            <button key={tb} type="button" role="tab" onClick={() => setAdjustTab(p => ({ ...p, [t.id]: tb }))} aria-pressed={tab === tb} aria-selected={tab === tb} style={{ minHeight: 44, fontSize: 14 }}>{label}</button>
+            <button key={tb} type="button" role="tab" onClick={() => setAdjustTab(p => ({ ...p, [t.id]: tb }))} aria-pressed={tab === tb} aria-selected={tab === tb}>{label}</button>
           )
           return (
             <AppleSheet key={`adj-${t.id}`} open={!!adjustModalOpen[t.id]} onClose={() => closeAdjustModal(t.id)} maxWidth={640} maxHeightVh={94} zIndex={300}
-              title={
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)', margin: 0 }}>Adjust</p>
-                    <p style={{ fontSize: 11, color: 'var(--label2)', margin: '4px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</p>
-                  </div>
-                  {/* 名称・参加費とスタック・開催日・開始時刻・自動スタート・毎週 は、作成画面と同じ編集画面で変える */}
-                  <button type="button" onClick={() => { closeAdjustModal(t.id); router.push(`/home/store/tournaments?edit=${t.id}`) }}
-                    className="rr-btn is-gold is-sm"
-                  ><FiEdit2 size={13}/> 詳細</button>
-                  <RingButton label="閉じる" onClick={() => closeAdjustModal(t.id)} icon={<FiX />} />
+              title="Adjust" subtitle={t.name}
+              // 名称・参加費とスタック・開催日・開始時刻・自動スタート・毎週 は、作成画面と同じ編集画面で変える
+              right={<button type="button" className="a-txt is-wide" onClick={() => { closeAdjustModal(t.id); router.push(`/home/store/tournaments?edit=${t.id}`) }}>詳細</button>}
+              pinned={
+                <div className="rr-seg" role="tablist">
+                  {segBtn('time', 'タイム調整')}{segBtn('blind', 'ブラインド設定')}
                 </div>
               }
               footer={
                 <button type="button" onClick={() => tab === 'time' ? confirmAdjustTime(t.id) : confirmAdjustBlinds(t.id)}
-                  className="rr-btn is-solid is-block" style={{ minHeight: 48, fontSize: 14 }}>
+                  className="a-cap is-main">
                   {tab === 'time' ? 'この時間にする' : '保存する'}
                 </button>
               }
             >
-              {/* タブ(.rr-seg)。以前は枠だけ灰色で、中のボタンに見た目が無くただの文字に見えていた(2026-11-16) */}
-              <div className="rr-seg" role="tablist" style={{ marginBottom: 16 }}>
-                {segBtn('time', 'タイム調整')}{segBtn('blind', 'ブラインド設定')}
-              </div>
               {tab === 'time' ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 16 }}>
-                  <p className="tech-num" style={{ textAlign: 'center', fontSize: 56, fontWeight: 800, color: 'var(--label)', letterSpacing: '-1px', lineHeight: 1, margin: '8px 0 0' }}>
-                    {String(Math.floor((adjustSeconds[t.id] ?? 0) / 60)).padStart(2, "0")}
-                    <span style={{ color: 'var(--label3)', fontWeight: 400 }}>:</span>
-                    {String((adjustSeconds[t.id] ?? 0) % 60).padStart(2, "0")}
-                  </p>
-                  <input type="range" min={0} max={7200} step={10} aria-label="残り時間"
-                    value={adjustSeconds[t.id] ?? 0}
-                    onChange={e => setAdjustSeconds(p => ({ ...p, [t.id]: Number(e.target.value) }))}
-                    style={{ width: '100%', accentColor: '#F2A900', cursor: 'pointer' }} />
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                    {[{ label: '-1分', diff: -60 }, { label: '+1分', diff: 60 }, { label: '-10秒', diff: -10 }, { label: '+10秒', diff: 10 }].map(b => (
-                      <button key={b.label} type="button" onClick={() => updateAdjustTime(t.id, b.diff)}
-                        className={`rr-btn ${b.diff > 0 ? 'is-solid' : 'is-mute'}`} style={{ minHeight: 48, padding: 0, letterSpacing: 1 }}
-                      >{b.label}</button>
-                    ))}
-                  </div>
-                </div>
+                <TimeAdjust seconds={adjustSeconds[t.id] ?? 0} onSet={v => setAdjustSeconds(p => ({ ...p, [t.id]: v }))} onStep={d => updateAdjustTime(t.id, d)} />
               ) : (
                 <BlindLevelEditor levels={adjLvs} showAddButtons onChange={ls => setAdjustBlindLevels(p => ({ ...p, [t.id]: ls as AdjLevel[] }))} />
               )}
@@ -2114,19 +2022,19 @@ export default function StorePage() {
                       <button key={i}
                         className="req-action"
                         onClick={() => b.type === null ? rejectWithdraw(req) : b.special ? setWithdrawOtherOpenId(req.id) : approveWithdrawWithType(req, b.type as any)}
-                        style={{ background: b.type === null ? 'transparent' : '#F6F1DE', color: b.type === null ? '#C62828' : 'var(--label)', border: b.type === null ? '1px solid #C62828' : 'none' }}
+                        style={{ background: b.type === null ? 'rgba(198, 40, 40, 0.1)' : 'rgba(120, 106, 48, 0.13)', color: b.type === null ? '#C62828' : 'var(--label)', border: 'none' }}
                       >{b.label}</button>
                     ))}
                   </div>
                   {withdrawOtherOpenId === req.id && (
-                    <div style={{ marginTop: 8, background: 'rgba(242, 169, 0,0.07)', border: '1px solid rgba(242, 169, 0,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--sep)', display: 'flex', flexDirection: 'column', gap: 12 }}>
                       <RrCheckbox checked={withdrawOtherNetGain} onChange={setWithdrawOtherNetGain} style={{ fontSize: 13, color: 'var(--label)', fontWeight: 500 }}>純増する</RrCheckbox>
                       <input value={withdrawOtherComment} onChange={e => setWithdrawOtherComment(e.target.value)}
-                        style={{ height: 40, borderRadius: 10, border: '1.5px solid var(--sep)', background: '#fff', padding: '0 16px', fontSize: 14, outline: 'none', color: 'var(--label)' }}
+                        aria-label="コメント" style={{ height: 48, borderRadius: 14, border: 'none', padding: '0 16px', fontSize: 16, outline: 'none', color: 'var(--label)' }}
                         placeholder="コメントを入力"
                       />
                       <button onClick={() => approveWithdrawWithType(req, "other")}
-                        className="rr-btn is-solid is-sm"
+                        className="a-cap is-main"
                       >確定する</button>
                     </div>
                   )}
@@ -2168,19 +2076,19 @@ export default function StorePage() {
                       <button key={i}
                         className="req-action"
                         onClick={() => b.type === null ? rejectDeposit(req) : b.special ? setDepositOtherOpenId(req.id) : approveDepositWithType(req, b.type as any)}
-                        style={{ background: b.type === null ? 'transparent' : '#F6F1DE', color: b.type === null ? '#C62828' : 'var(--label)', border: b.type === null ? '1px solid #C62828' : 'none' }}
+                        style={{ background: b.type === null ? 'rgba(198, 40, 40, 0.1)' : 'rgba(120, 106, 48, 0.13)', color: b.type === null ? '#C62828' : 'var(--label)', border: 'none' }}
                       >{b.label}</button>
                     ))}
                   </div>
                   {depositOtherOpenId === req.id && (
-                    <div style={{ marginTop: 8, background: 'rgba(242, 169, 0,0.07)', border: '1px solid rgba(242, 169, 0,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--sep)', display: 'flex', flexDirection: 'column', gap: 12 }}>
                       <RrCheckbox checked={depositOtherNetGain} onChange={setDepositOtherNetGain} style={{ fontSize: 13, color: 'var(--label)', fontWeight: 500 }}>純増する</RrCheckbox>
                       <input value={depositOtherComment} onChange={e => setDepositOtherComment(e.target.value)}
-                        style={{ height: 40, borderRadius: 10, border: '1.5px solid var(--sep)', background: '#fff', padding: '0 16px', fontSize: 14, outline: 'none', color: 'var(--label)' }}
+                        aria-label="コメント" style={{ height: 48, borderRadius: 14, border: 'none', padding: '0 16px', fontSize: 16, outline: 'none', color: 'var(--label)' }}
                         placeholder="コメントを入力"
                       />
                       <button onClick={() => approveDepositWithType(req, "other")}
-                        className="rr-btn is-solid is-sm"
+                        className="a-cap is-main"
                       >確定する</button>
                     </div>
                   )}
@@ -2412,176 +2320,58 @@ export default function StorePage() {
       </footer>
 
       {/* ── Adjust Modal ─────────────────────────────────────────────────── */}
-      {adjustModalPlayer && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 999, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', background: 'rgba(0,0,0,0.3)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}
-          onClick={() => { setAdjustModalPlayer(null); setAdjustValue(""); setAdjustError(""); setManualComment("") }}>
+      <AppleSheet open={!!adjustModalPlayer} onClose={() => { setAdjustModalPlayer(null); setAdjustValue(""); setAdjustError(""); setManualComment("") }} zIndex={999} maxWidth={480} maxHeightVh={94}
+        title={adjustModalPlayer?.name || '不明なプレイヤー'}
+        subtitle={adjustModalPlayer && <span className="tech-num">{fmtChip(liveAdjustPlayer?.balance ?? 0, store?.chipUnitLabel, store?.chipUnitBefore)}</span>}>
+        {adjustModalPlayer && (<>
+          {/* 金額。入れた額を一番大きく見せ、下の行で何に使うかを選ぶ */}
+          <label style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 4, minHeight: 88, padding: '8px 0 12px', cursor: 'text' }}>
+            {store?.chipUnitBefore && store?.chipUnitLabel && <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--label3)' }}>{store.chipUnitLabel}</span>}
+            <input value={adjustValue} onChange={e => { setAdjustValue(e.target.value); setAdjustError("") }} placeholder="0" inputMode="numeric" aria-label="額"
+              size={Math.max((adjustValue || '0').length, 1)} className="rr-input-plain tech-num"
+              style={{ border: 'none', background: 'transparent', outline: 'none', padding: 0, fontSize: 52, fontWeight: 700, lineHeight: 1.2, textAlign: 'center', width: `calc(${Math.max((adjustValue || '0').length, 1)} * 0.6em + 4px)`, maxWidth: '100%', letterSpacing: '-0.04em', color: 'var(--label)', caretColor: '#F2A900' }} />
+            {!store?.chipUnitBefore && store?.chipUnitLabel && <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--label3)' }}>{store.chipUnitLabel}</span>}
+            {adjustValue && <button type="button" onClick={() => setAdjustValue("")} aria-label="額を消す" className="a-round" style={{ alignSelf: 'center', color: 'var(--label2)' }}><span style={{ margin: 4 }}><FiX style={{ width: 14, height: 14 }} /></span></button>}
+          </label>
+          {adjustError && <p role="alert" style={{ textAlign: 'center', fontSize: 13, fontWeight: 600, color: '#C62828', margin: '-8px 0 12px' }}>{adjustError}</p>}
 
-          <div style={{ width: '100%', maxWidth: 480, background: 'var(--paper)', borderRadius: '24px 24px 0 0', maxHeight: '92vh', display: 'flex', flexDirection: 'column', boxShadow: '0 -4px 24px rgba(0,0,0,0.1)', paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))' }}
-            onClick={e => e.stopPropagation()}>
+          <p className="f-h">Ring Game</p>
+          <div className="f-group f-tiles">
+            <ActionTile label="Buy-in" direction="subtract" icon={<FiSend size={20}/>} onClick={() => runStoreAdjustment('buyin')} />
+            <ActionTile label="Cash Out" direction="add" icon={<FiInbox size={20}/>} onClick={() => runStoreAdjustment('cashout')} />
+            <ActionTile label="チップ購入" direction="add" icon={<FiCreditCard size={20}/>} onClick={() => runStoreAdjustment('chip')} />
+          </div>
 
-            {/* Drag handle */}
-            <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 8, flexShrink: 0 }}>
-              <div style={{ width: 36, height: 4, borderRadius: 99, background: 'var(--sep)' }}/>
+          <p className="f-h">Tournament</p>
+          <div className="f-group">
+            <div className="f-tiles">
+              <ActionTile label="Entry" direction="subtract" icon={<FiPlay size={20}/>} onClick={() => runStoreAdjustment('tE')} />
+              <ActionTile label="Re-entry" direction="subtract" icon={<FiRefreshCw size={20}/>} onClick={() => runStoreAdjustment('tR')} />
+              <ActionTile label="Add-on" direction="subtract" icon={<FiPlusCircle size={20}/>} onClick={() => runStoreAdjustment('tA')} />
             </div>
+            <button type="button" onClick={runPrizeAdjustment} className="f-row is-center"><FiAward size={18} style={{ color: '#1E7B34' }}/>プライズ</button>
+          </div>
 
-            {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 16px 16px', borderBottom: '1px solid var(--sep)', flexShrink: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {adjustModalPlayer.iconUrl
-                  ? <img src={adjustModalPlayer.iconUrl} alt="" style={{ width: 38, height: 38, borderRadius: '50%', objectFit: 'cover' }}/>
-                  : <div style={{ width: 38, height: 38, borderRadius: 10, background: 'rgba(242, 169, 0,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <FiUser size={16} style={{ color: 'var(--accent-ink)' }}/>
-                    </div>
-                }
-                <div>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', margin: 0 }}>
-                    {adjustModalPlayer.name || '不明なプレイヤー'}
-                  </p>
-                  <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--gold-dk)', margin: '4px 0 0', fontVariantNumeric: 'tabular-nums' }}>
-                    {fmtChip(liveAdjustPlayer?.balance ?? 0, store?.chipUnitLabel, store?.chipUnitBefore)}
-                  </p>
-                </div>
-              </div>
-              <RingButton label="閉じる" onClick={() => { setAdjustModalPlayer(null); setAdjustValue(""); setAdjustError(""); setManualComment("") }} icon={<FiX />} />
-            </div>
-
-            {/* Body */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '16px 16px 0' }}>
-
-              {/* Amount input — Apple Cash／Wallet 風の大きな金額表示 */}
-              <div style={{ marginBottom: 24 }}>
-                <div className="rr-input-shell" style={{
-                  position: 'relative', background: 'var(--fill)', borderRadius: 18,
-                  padding: '24px 48px', display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 4,
-                }}>
-                  {store?.chipUnitBefore && store?.chipUnitLabel && (
-                    <span style={{ fontSize: 22, fontWeight: 700, color: adjustValue ? 'var(--label2)' : 'var(--label3)' }}>{store.chipUnitLabel}</span>
-                  )}
-                  <input
-                    value={adjustValue} onChange={e => { setAdjustValue(e.target.value); setAdjustError("") }}
-                    placeholder="0"
-                    inputMode="numeric"
-                    size={Math.max((adjustValue || '0').length, 1)}
-                    style={{
-                      border: 'none', background: 'transparent', outline: 'none', padding: 0,
-                      fontSize: 40, fontWeight: 800, textAlign: 'center', minWidth: 24, maxWidth: '100%',
-                      color: adjustValue ? 'var(--label)' : 'var(--label3)', letterSpacing: '-1px',
-                      fontVariantNumeric: 'tabular-nums',
-                    }}
-                  />
-                  {!store?.chipUnitBefore && store?.chipUnitLabel && (
-                    <span style={{ fontSize: 22, fontWeight: 700, color: adjustValue ? 'var(--label2)' : 'var(--label3)' }}>{store.chipUnitLabel}</span>
-                  )}
-                  {adjustValue && (
-                    <button onClick={() => setAdjustValue("")} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', width: 26, height: 26, borderRadius: '50%', background: 'rgba(120,106,48,0.16)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                      <FiX size={11} style={{ color: 'var(--label2)' }}/>
-                    </button>
-                  )}
-                </div>
-                {adjustError && (
-                  <p style={{ textAlign: 'center', fontSize: 11, fontWeight: 600, color: '#C62828', margin: '8px 0 0' }}>{adjustError}</p>
-                )}
-              </div>
-
-              {/* Ring Game */}
-              <div style={{ marginBottom: 16 }}>
-                <p className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--label3)', margin: '0 0 8px' }}>Ring Game</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
-                  <ActionTile label="Buy-in" direction="subtract" icon={<FiSend size={19}/>} onClick={() => runStoreAdjustment('buyin')} />
-                  <ActionTile label="Cash Out" direction="add" icon={<FiInbox size={19}/>} onClick={() => runStoreAdjustment('cashout')} />
-                  <ActionTile label="チップ購入" direction="add" icon={<FiCreditCard size={19}/>} onClick={() => runStoreAdjustment('chip')} />
-                </div>
-              </div>
-
-              {/* Tournament */}
-              <div style={{ marginBottom: 16 }}>
-                <p className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--label3)', margin: '0 0 8px' }}>Tournament</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
-                  <ActionTile label="Entry" direction="subtract" icon={<FiPlay size={19}/>} onClick={() => runStoreAdjustment('tE')} />
-                  <ActionTile label="Re-entry" direction="subtract" icon={<FiRefreshCw size={19}/>} onClick={() => runStoreAdjustment('tR')} />
-                  <ActionTile label="Add-on" direction="subtract" icon={<FiPlusCircle size={19}/>} onClick={() => runStoreAdjustment('tA')} />
-                </div>
-              </div>
-
-              {/* Prize */}
-              <div style={{ marginBottom: 16 }}>
-                <button
-                  type="button"
-                  onClick={runPrizeAdjustment}
-                  style={{
-                    width: '100%', height: 52, borderRadius: 16, border: '1px solid var(--sep)', background: '#fff',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, cursor: 'pointer', padding: 0,
-                    WebkitTapHighlightColor: 'transparent', transition: 'background 0.15s ease, transform 0.12s ease',
-                  }}
-                  onPointerDown={e => { e.currentTarget.style.background = 'var(--fill)'; e.currentTarget.style.transform = 'scale(0.98)' }}
-                  onPointerUp={e => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.transform = 'scale(1)' }}
-                  onPointerLeave={e => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.transform = 'scale(1)' }}
-                >
-                  <FiAward size={18} style={{ color: '#1E7B34' }}/>
-                  <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--label)' }}>プライズ</span>
-                </button>
-              </div>
-
-              {/* 手動調整 */}
-              <div style={{ borderTop: '1px solid var(--sep)', paddingTop: 16, marginBottom: 4 }}>
-                <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label3)', margin: '0 0 8px' }}>手動調整</p>
-
-                {/* コメント */}
-                <div className="rr-input-shell" style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--fill)', borderRadius: 12, padding: '0 16px', marginBottom: 8 }}>
-                  <FiMessageSquare size={14} style={{ color: 'var(--label3)', flexShrink: 0 }}/>
-                  <input
-                    value={manualComment} onChange={e => setManualComment(e.target.value)}
-                    placeholder="コメント（任意）"
-                    style={{ flex: 1, height: 42, border: 'none', background: 'transparent', outline: 'none', fontSize: 13, color: 'var(--label)' }}
-                  />
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 8 }}>
-                  <ActionTile label="手動プラス" direction="add" icon={<FiPlus size={19}/>} onClick={() => runAdjustment('add', manualNetGain)} />
-                  <ActionTile label="手動マイナス" direction="subtract" icon={<FiMinus size={19}/>} onClick={() => runAdjustment('subtract', manualNetGain)} />
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 16px', background: 'var(--fill)', borderRadius: 14 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--label)' }}>純増値も更新</span>
-                  <ToggleSwitch checked={manualNetGain} onChange={setManualNetGain} />
-                </div>
-              </div>
-
-              <ChipDisclaimer className="px-1 pb-4" />
+          <p className="f-h">手動調整</p>
+          <div className="f-group">
+            <div className="f-row"><input value={manualComment} onChange={e => setManualComment(e.target.value)} aria-label="コメント" placeholder="コメント（任意）" className="f-l" style={{ textAlign: 'left' }} /></div>
+            <div className="f-row"><span className="f-l">純増値も更新</span><ToggleSwitch checked={manualNetGain} onChange={setManualNetGain} /></div>
+            <div className="f-tiles" style={{ borderTop: '1px solid var(--hairline)' }}>
+              <ActionTile label="手動プラス" direction="add" icon={<FiPlus size={20}/>} onClick={() => runAdjustment('add', manualNetGain)} />
+              <ActionTile label="手動マイナス" direction="subtract" icon={<FiMinus size={20}/>} onClick={() => runAdjustment('subtract', manualNetGain)} />
             </div>
           </div>
-        </div>
-      )}
+
+          <ChipDisclaimer className="mt-4 text-center" />
+        </>)}
+      </AppleSheet>
 
       {/* ── バンクロールがマイナスになる場合の確認 ── */}
-      {negativeConfirmAction && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.5)', padding: '0 24px' }}
-          onClick={() => setNegativeConfirmAction(null)}>
-          <div style={{ width: '100%', maxWidth: 320, background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}
-            onClick={e => e.stopPropagation()}>
-            <div style={{ padding: '32px 24px 16px', textAlign: 'center' }}>
-              <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-                <FiAlertTriangle size={24} style={{ color: '#C62828' }}/>
-              </div>
-              <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', marginBottom: 8 }}>バンクロールがマイナスになります</p>
-              <p style={{ fontSize: 13, color: 'var(--label2)', lineHeight: 1.5 }}>
-                変更後の残高: {fmtChip(negativeConfirmAction.resultingBalance, store?.chipUnitLabel, store?.chipUnitBefore)}
-                <br/>このまま続行しますか？
-              </p>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: '0 16px 24px' }}>
-              <button
-                onClick={() => setNegativeConfirmAction(null)}
-                className="rr-btn is-mute" style={{ minHeight: 48 }}
-              >キャンセル</button>
-              <button
-                onClick={() => { const action = negativeConfirmAction; setNegativeConfirmAction(null); action?.run() }}
-                className="rr-btn is-danger-solid" style={{ minHeight: 48 }}
-              >続行</button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog onClose={() => setNegativeConfirmAction(null)} request={negativeConfirmAction ? {
+        title: 'バンクロールがマイナスになります',
+        message: `変更後の残高は ${fmtChip(negativeConfirmAction.resultingBalance, store?.chipUnitLabel, store?.chipUnitBefore)} です。このまま続行しますか？`,
+        action: '続行', destructive: true, run: () => { negativeConfirmAction.run() },
+      } : null} />
 
       {/* QRスキャナー */}
       {isScannerOpen && (
@@ -2611,23 +2401,10 @@ export default function StorePage() {
 
       {/* QR入店結果トースト */}
       {qrCheckinResult && (
-        <div style={{ position: 'fixed', bottom: 100, left: '50%', transform: 'translateX(-50%)', zIndex: 400, maxWidth: 320, width: 'calc(100% - 40px)' }}>
-          <div style={{ borderRadius: 20, padding: '16px 16px', display: 'flex', alignItems: 'center', gap: 16, boxShadow: '0 8px 32px rgba(0,0,0,0.2)', animation: 'slideUp .35s cubic-bezier(.22,1,.36,1)', background: qrCheckinResult.success ? 'var(--fill-key)' : '#A31F1F' }}>
-            <div style={{ width: 36, height: 36, borderRadius: 10, background: qrCheckinResult.success ? 'rgba(52,199,89,0.18)' : 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              {qrCheckinResult.success
-                ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#34C759" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                : <FiX size={16} style={{ color: 'white' }} />
-              }
-            </div>
-            <div>
-              <p style={{ fontSize: 13, fontWeight: 700, color: 'white', letterSpacing: '-0.1px' }}>
-                {qrCheckinResult.success ? `${qrCheckinResult.name || 'プレイヤー'} が入店しました` : 'QRコードが無効です'}
-              </p>
-              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.78)', marginTop: 4 }}>
-                {qrCheckinResult.success ? '入店が承認されました' : 'RRPokerのQRコードを読み取ってください'}
-              </p>
-            </div>
-          </div>
+        <div role={qrCheckinResult.success ? 'status' : 'alert'} className="a-toast" style={{ position: 'fixed', left: '50%', bottom: 'calc(40px + env(safe-area-inset-bottom, 0px))', zIndex: 3000 }}>
+          {qrCheckinResult.success ? <FiCheck size={20} color="#1E7B34" /> : <FiX size={20} color="#C62828" />}
+          <span>{qrCheckinResult.success ? `${qrCheckinResult.name || 'プレイヤー'} が入店しました` : 'QRコードが無効です'}
+            <small style={{ display: 'block', fontSize: 12, fontWeight: 400, color: 'var(--label3)' }}>{qrCheckinResult.success ? '入店が承認されました' : 'RRPokerのQRコードを読み取ってください'}</small></span>
         </div>
       )}
     </main>

@@ -1,7 +1,7 @@
 'use client'
 
 import { ChartColumn, Coins, Lightbulb, Megaphone, Store, Target, Timer, Trophy } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect,  useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { auth, db } from '@/lib/firebase'
 import { doc, getDoc } from 'firebase/firestore'
@@ -89,7 +89,7 @@ export default function StoreWelcomePage() {
         .sw-ring1 { position:absolute; inset:-14px; border-radius:50%; border:1.5px solid rgba(242, 169, 0,0.35); animation: sw-ring-expand 2.4s ease-out .3s 3; }
         .sw-ring2 { position:absolute; inset:-14px; border-radius:50%; border:1.5px solid rgba(242, 169, 0,0.2);  animation: sw-ring-expand 2.4s ease-out 1.0s 3; }
         .sw-btn {
-          width:100%; height:58px; border-radius:18px; border:none; cursor:pointer;
+          width:100%; height:58px; border-radius:999px; border:none; cursor:pointer;
           background:var(--fill-key);
           font-size:17px; font-weight:900; color:#fff;
           display:flex; align-items:center; justify-content:center; gap:8px;

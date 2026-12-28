@@ -1,5 +1,6 @@
 "use client"
 
+import AppleSheet from "@/components/AppleSheet"
 import { Ticket } from 'lucide-react'
 import Loader from "@/components/Loader"
 import RrCheckbox from "@/components/RrCheckbox"
@@ -10,7 +11,7 @@ import { getCommonMenuItems } from "@/components/commonMenuItems"
 import { useEffect, useState } from "react"
 import { auth, db } from "@/lib/firebase"
 import { collection, getDocs, getDoc, doc, updateDoc, serverTimestamp, addDoc, setDoc } from "firebase/firestore"
-import { FiCreditCard } from "react-icons/fi"
+
 
 const STAMP_GOAL = 12
 
@@ -383,74 +384,34 @@ export default function TicketsPage() {
       <PlayerBottomNav />
 
       {/* ── クーポン使用モーダル ─────────────────────────────── */}
-      {selectedCoupon && (
-        <div
-          style={{
-            position: "fixed", inset: 0, zIndex: 200,
-            background: "rgba(0,0,0,0.45)", 
-            display: "flex", alignItems: "flex-end", justifyContent: "center",
-          }}
-          onClick={() => setSelectedCoupon(null)}
-        >
-          <div
-            style={{ background: 'var(--paper)', borderRadius: "24px 24px 0 0", padding: "16px clamp(16px, 5vw, 24px) calc(24px + env(safe-area-inset-bottom, 0px))", width: "100%", maxWidth: 420 }}
-            onClick={e => e.stopPropagation()}
-          >
-            <div style={{ width: 36, height: 4, borderRadius: 99, background: "#CFC8AC", margin: "0 auto 24px" }} />
-
-            <div style={{ width: 56, height: 56, borderRadius: 16, background: "rgba(242, 169, 0,0.12)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
-              <FiCreditCard size={26} color="var(--accent-ink)" />
-            </div>
-            <p className="font-display" style={{ fontSize: 18, fontWeight: 700, color: "#1C1C1E", textAlign: "center", marginBottom: 8 }}>
-              {selectedCoupon.name}
-            </p>
-            {selectedCoupon.description && (
-              <p style={{ fontSize: 13, color: "var(--label2)", textAlign: "center", marginBottom: 8, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{selectedCoupon.description}</p>
-            )}
+      <AppleSheet open={!!selectedCoupon} onClose={() => setSelectedCoupon(null)} zIndex={200} title="クーポンを使う"
+        footer={
+          <button type="button" className="a-cap is-main" disabled={!isChecked}
+            onClick={async () => {
+              if (!selectedCoupon || !userId) return
+              await updateDoc(doc(db, "users", userId, "tickets", selectedCoupon.id), {
+                isUsed: true, usedAt: serverTimestamp()
+              })
+              setCoupons(prev => prev.map(c => c.id === selectedCoupon.id ? { ...c, isUsed: true } : c))
+              setSelectedCoupon(null)
+            }}>使用済みにする</button>
+        }>
+        {selectedCoupon && (<>
+          <div style={{ padding: '8px 8px 24px', textAlign: 'center' }}>
+            <p style={{ fontSize: 24, fontWeight: 700, lineHeight: 1.3, letterSpacing: '-0.02em', color: 'var(--label)' }}>{selectedCoupon.name}</p>
+            {selectedCoupon.description && <p style={{ marginTop: 8, fontSize: 14, lineHeight: 1.6, color: 'var(--label2)', whiteSpace: 'pre-wrap' }}>{selectedCoupon.description}</p>}
             {(selectedCoupon.usableStoreNames?.length || selectedCoupon.storeName) && (
-              <p style={{ fontSize: 12, color: "var(--label2)", textAlign: "center", marginBottom: 8 }}>
-                使える店: {(selectedCoupon.usableStoreNames?.length ? selectedCoupon.usableStoreNames : [selectedCoupon.storeName]).join(" / ")}
-              </p>
+              <p style={{ marginTop: 8, fontSize: 12, color: 'var(--label3)' }}>使える店: {(selectedCoupon.usableStoreNames?.length ? selectedCoupon.usableStoreNames : [selectedCoupon.storeName]).join(" / ")}</p>
             )}
-            <p className="term-comment" style={{ fontSize: 13, color: "var(--label3)", textAlign: "center", marginBottom: 24, lineHeight: 1.5 }}>
-              スタッフにこの画面を見せてください
-            </p>
-
-            <RrCheckbox checked={isChecked} onChange={setIsChecked}
-              style={{ display: "flex", gap: 16, background: "#F6F1DE", borderRadius: 14, padding: "16px 16px", marginBottom: 16 }}>
-              <span style={{ fontSize: 14, fontWeight: 500, color: "#1C1C1E" }}>スタッフが確認しました</span>
-            </RrCheckbox>
-
-            <button
-              disabled={!isChecked}
-              onClick={async () => {
-                if (!selectedCoupon || !userId) return
-                await updateDoc(doc(db, "users", userId, "tickets", selectedCoupon.id), {
-                  isUsed: true, usedAt: serverTimestamp()
-                })
-                setCoupons(prev => prev.map(c => c.id === selectedCoupon.id ? { ...c, isUsed: true } : c))
-                setSelectedCoupon(null)
-              }}
-              style={{
-                width: "100%", height: 52, borderRadius: 14, border: "none", cursor: isChecked ? "pointer" : "default",
-                background: isChecked ? "var(--fill-key)" : "#E6E0C8",
-                color: isChecked ? "#fff" : "var(--label3)",
-                fontSize: 16, fontWeight: 700,
-                boxShadow: isChecked ? "none" : "none",
-                transition: "all 0.2s ease",
-              }}
-            >
-              使用済みにする
-            </button>
-            <button
-              onClick={() => setSelectedCoupon(null)}
-              style={{ width: "100%", height: 44, background: "transparent", border: "none", fontSize: 15, color: "var(--label3)", marginTop: 8, cursor: "pointer" }}
-            >
-              キャンセル
-            </button>
           </div>
-        </div>
-      )}
+          <div className="f-group">
+            <RrCheckbox checked={isChecked} onChange={setIsChecked} style={{ display: 'flex', gap: 12, minHeight: 56, padding: '8px 16px' }}>
+              <span style={{ fontSize: 15, color: 'var(--label)' }}>スタッフが確認しました</span>
+            </RrCheckbox>
+          </div>
+          <p className="f-note term-comment">スタッフにこの画面を見せてください</p>
+        </>)}
+      </AppleSheet>
     </main>
   )
 }

@@ -9,9 +9,9 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { doc, updateDoc } from 'firebase/firestore'
-import { FiArrowRight, FiX } from 'react-icons/fi'
+import { FiArrowRight } from 'react-icons/fi'
 import AppleSheet from '@/components/AppleSheet'
-import { RingButton } from '@/components/BackButton'
+
 import { db } from '@/lib/firebase'
 import { getServerNow } from '@/lib/serverClock'
 import { totalChipsOf, msToClock } from '@/lib/endEstimate'
@@ -114,7 +114,7 @@ export default function FitEndTimeSheet({ open, onClose, storeId, t, levels, get
   } as const)[result.error] : null
 
   const segBtn = (m: 'after' | 'by', label: string) => (
-    <button type="button" role="tab" aria-selected={mode === m} onClick={() => { setMode(m); refreshNow(); setEdits({}) }} style={{ minHeight: 44, fontSize: 14 }}>{label}</button>
+    <button type="button" role="tab" aria-selected={mode === m} onClick={() => { setMode(m); refreshNow(); setEdits({}) }} >{label}</button>
   )
   const numIn = (v: string, set: (s: string) => void, label: string, max: number) => (
     <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -129,27 +129,14 @@ export default function FitEndTimeSheet({ open, onClose, storeId, t, levels, get
 
   return (
     <AppleSheet open={open} onClose={onClose} maxWidth={640} maxHeightVh={94} zIndex={300}
-      title={
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)', margin: 0 }}>終了時刻までに終わらせる</p>
-            <p style={{ fontSize: 11, color: 'var(--label2)', margin: '4px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</p>
-          </div>
-          <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
-        </div>
-      }
+      title="終了時刻までに終わらせる" subtitle={t.name}
       footer={
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 8 }}>
-          <button type="button" className="rr-btn is-mute" style={{ minHeight: 48, fontSize: 14 }} onClick={onClose}>やめる</button>
-          <button type="button" className="rr-btn is-solid" style={{ minHeight: 48, fontSize: 14 }} disabled={!finalLevels || saving} onClick={confirm}>
-            {saving ? '保存中…' : '確定する'}
-          </button>
-        </div>
+        <button type="button" className="a-cap is-main" disabled={!finalLevels || saving} onClick={confirm}>{saving ? '保存中…' : '確定する'}</button>
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 16 }}>
         {/* 今の状態 */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, padding: 16, borderRadius: 12, background: 'var(--fill)' }}>
+        <div className="f-group" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, padding: 16 }}>
           {[['PLAYERS', fmt(alive)], ['AVERAGE', alive > 0 ? fmt(Math.floor(totalChips / alive)) : '-'], ['TOTAL CHIPS', fmt(totalChips)]].map(([k, v]) => (
             <div key={k}>
               <p className="tech-label" style={{ fontSize: 9, color: 'var(--label3)', margin: 0 }}>{k}</p>
@@ -183,7 +170,7 @@ export default function FitEndTimeSheet({ open, onClose, storeId, t, levels, get
 
         {ok && finalLevels && (
           <>
-            <div style={{ padding: 16, borderRadius: 12, background: 'var(--fill)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="f-group" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
               <p style={{ fontSize: 13, color: 'var(--label)', margin: 0 }}>
                 終了レベル <b className="tech-num">Lv{levelNumberAt(finalLevels, ok.endIdx) ?? '-'}</b>
                 <span className="tech-num" style={{ color: 'var(--label2)' }}> ({fmt(finalLevels[ok.endIdx].smallBlind)}/{fmt(finalLevels[ok.endIdx].bigBlind)})</span>
@@ -203,9 +190,9 @@ export default function FitEndTimeSheet({ open, onClose, storeId, t, levels, get
               )}
             </div>
 
-            <p className="tech-label" style={{ fontSize: 10, color: 'var(--label3)', margin: 0 }}>今 → 変更後(右の数字は直せる。ブレイクを直すと計算し直す)</p>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              {rows.map(({ l, i }) => {
+            <p className="f-note" style={{ margin: '8px 16px -8px' }}>今 → 変更後(右の数字は直せる。ブレイクを直すと計算し直す)</p>
+            <div className="f-group">
+              {rows.map(({ l, i }, ri) => {
                 const old = i < ok.originalLength ? levels[i] : null
                 const isBreak = l.type === 'break'
                 const isEnd = i === ok.endIdx
@@ -213,9 +200,9 @@ export default function FitEndTimeSheet({ open, onClose, storeId, t, levels, get
                 const lv = levelNumberAt(finalLevels, i)
                 const changed = !old || old.duration !== l.duration
                 return (
-                  <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 24px auto', alignItems: 'center', gap: 8, minHeight: 48, padding: '4px 0', borderBottom: '1px solid var(--sep)', opacity: after ? 0.7 : 1 }}>
+                  <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 24px auto', alignItems: 'center', gap: 8, minHeight: 56, padding: '6px 16px', borderTop: ri ? '1px solid var(--hairline)' : 'none', opacity: after ? 0.7 : 1 }}>
                     <div style={{ minWidth: 0 }}>
-                      <p className="tech-num" style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <p className="tech-num" style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {isBreak ? (l.rc ? 'RC BREAK' : 'BREAK') : `Lv${lv} ${fmt(l.smallBlind)}/${fmt(l.bigBlind)}`}
                         {isEnd && <span className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)', marginLeft: 8 }}>END</span>}
                       </p>
@@ -231,7 +218,7 @@ export default function FitEndTimeSheet({ open, onClose, storeId, t, levels, get
                           else setEdits(p => ({ ...p, [i]: v }))
                         }}
                         className="tech-num"
-                        style={{ width: 64, height: 40, textAlign: 'center', fontSize: 16, fontWeight: 800, color: changed ? 'var(--accent-ink)' : 'var(--label)' }} />
+                        style={{ width: 64, height: 44, textAlign: 'center', fontSize: 16, fontWeight: 800, color: changed ? 'var(--accent-ink)' : 'var(--label)' }} />
                       <span style={{ fontSize: 12, color: 'var(--label2)' }}>分</span>
                     </label>
                   </div>

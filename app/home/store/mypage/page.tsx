@@ -1,6 +1,7 @@
 "use client"
 
-import { RingButton } from "@/components/BackButton"
+import AppleSheet from "@/components/AppleSheet"
+import AppleDialog from "@/components/AppleDialog"
 import { showToast } from "@/lib/toast"
 import Loader from "@/components/Loader"
 import { useEffect, useRef, useState } from "react"
@@ -9,11 +10,10 @@ import { signOut } from "firebase/auth"
 import { auth, db } from "@/lib/firebase"
 import { deleteField, doc, getDoc, onSnapshot, setDoc } from "firebase/firestore"
 import { resizeImageToDataUrl } from "@/lib/image"
-import { Lock, LogOut, ChevronRight } from "lucide-react"
-import { FiUser, FiEdit2, FiAlertCircle, FiCheckCircle, FiMapPin, FiFileText, FiTarget, FiGlobe, FiCreditCard } from "react-icons/fi"
+import { Camera, ChevronRight, Globe, Lock, LogOut, Store } from "lucide-react"
 import { FaInstagram, FaXTwitter } from "react-icons/fa6"
 import HomeHeader from "@/components/HomeHeader"
-import TechBackdrop from "@/components/TechBackdrop"
+
 import StoreBottomNav from "@/components/StoreBottomNav"
 import { isSubscriptionActive, subscriptionPlanLabel } from "@/lib/subscription-client"
 
@@ -409,645 +409,196 @@ export default function StoreMyPage() {
     <>
     {/* 下地(方眼 + 金のにじみ)。プレイヤー側・店舗の他画面と同じものを敷く。 */}
     <main className="store-mypage min-h-screen pb-32" style={{ background: "transparent", position: 'relative', zIndex: 1 }}>
-      <style>{`
-        @keyframes slideUp {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        /* 立ち上がり。上から順に点いていくように見せる。 */
-        .animate-slideUp {
-          animation: techReveal 0.5s cubic-bezier(.22,1,.36,1) both;
-          animation-delay: var(--tech-reveal-delay, 0s);
-        }
-        /* 面は紙の質感。上端の線は使わない(CLAUDE.md) */
-        .profile-card { position: relative; overflow: hidden }
-        /* 見出しは二重スラッシュ付きの等幅。下の罫が左から引かれる。 */
-        .con-title {
-          position: relative; display: inline-flex; align-items: center; gap: 8px;
-          font-family: var(--stack-mono); letter-spacing: 0.06em;
-          padding-bottom: 8px;
-        }
-        .con-title::before { content: "//"; color: var(--accent-ink); opacity: .75; font-size: 0.6em; }
-        .con-title::after {
-          content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
-          background: var(--hairline);
-          transform-origin: left center;
-          animation: techDraw .7s cubic-bezier(.22,1,.36,1) both;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-slideUp { animation: none; }
-          .con-title::after { animation: none; }
-        }
-      `}</style>
       <HomeHeader homePath="/home/store" myPagePath="/home/store/mypage" variant="store" />
 
       <div className="pc-wide pc-cols2 pc-span-first page-w gutter mx-auto">
-        {/* 端末の見出し。稼働ドットで「開いている」ことを示す。 */}
-        <div className="pt-[32px] flex items-center justify-between">
-          <h1 className="con-title text-[22px] font-semibold text-label tech-caret">店舗設定</h1>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span className="tech-status-dot" />
-            <span className="tech-label" style={{ fontSize: 9, color: 'var(--label3)' }}>STORE</span>
-          </span>
-        </div>
+        <h1 className="font-display term-prompt tech-caret" style={{ padding: '32px 4px 16px', fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.3, color: 'var(--label)' }}>店舗設定</h1>
 
         {/* PC では左にプロフィールと SNS、右にブラインド・サブスクリプション・アカウント(オーナー指定)。
             スマホでは囲みを display: contents にして、これまでどおり縦 1 列(並び順は CSS の order)。 */}
         <div className="sm-col sm-col-left">
-          {/* Profile Card */}
-          <div className="sm-profile mt-6 section-card profile-card animate-slideUp tech-corners" style={{ ['--tech-reveal-delay' as string]: '0.04s' } as React.CSSProperties}>
-            {/* Icon Section */}
-            <div className="tx-obsidian-ivory flex items-center gap-4" style={{ margin: "calc(clamp(16px, 5vw, 24px) * -1) calc(clamp(16px, 5vw, 24px) * -1) 0", padding: "24px clamp(16px, 5vw, 24px)" }}>
-              <div className="relative shrink-0">
-                {previewUrl || profile.iconUrl ? (
-                  <img
-                    src={previewUrl ?? profile.iconUrl}
-                    alt="icon"
-                    className="h-[72px] w-[72px] rounded-full object-cover ring-1 ring-[#D4910A]/25"
-                  />
-                ) : (
-                  <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#FCF7DD] text-[#16150F]">
-                    <FiUser size={32} />
-                  </div>
-                )}
-                {savingIcon && (
-                  <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40">
-                    <Loader size={32} light />
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={openIconPicker}
-                  className="absolute -bottom-3 -right-3 flex h-11 w-11 items-center justify-center active:scale-95"
-                  aria-label="アイコンを編集"
-                >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full fill-key"><FiEdit2 size={14} /></span>
-                </button>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <p className="line-clamp-2 text-[20px] font-semibold leading-snug text-label">{profile.name ?? ""}</p>
-                <p className="mt-1 truncate text-[12px] text-label2">{email}</p>
-              </div>
+          {/* 店舗のアイコンと名前 */}
+          <div className="sm-profile">
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '8px 0 24px' }}>
+              <button type="button" onClick={openIconPicker} disabled={savingIcon} aria-label="アイコンを編集" className="pressable" style={{ position: 'relative', width: 104, height: 104, padding: 0, border: 0, borderRadius: '50%', background: 'none', cursor: 'pointer' }}>
+                {previewUrl || profile.iconUrl
+                  ? <img src={previewUrl ?? profile.iconUrl} alt="" style={{ width: 104, height: 104, borderRadius: '50%', objectFit: 'cover', boxShadow: '0 0 0 1px var(--hairline), 0 10px 28px -10px rgba(58,50,16,0.5)' }} />
+                  : <span style={{ width: 104, height: 104, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--paper)', boxShadow: '0 0 0 1px var(--hairline)', color: 'var(--label3)' }}><Store size={40} strokeWidth={1.6} aria-hidden /></span>}
+                {savingIcon && <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40"><Loader size={32} light /></span>}
+                <span className="fill-key" style={{ position: 'absolute', right: 0, bottom: 0, width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 0 3px #FCF7DD' }}><Camera size={16} strokeWidth={2.2} aria-hidden /></span>
+              </button>
+              <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
+              <p style={{ marginTop: 16, fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.3, overflowWrap: 'anywhere', color: 'var(--label)' }}>{profile.name ?? ""}</p>
+              <p style={{ marginTop: 4, fontSize: 13, color: 'var(--label3)', overflowWrap: 'anywhere' }}>{email}</p>
             </div>
 
-            {/* Editable Fields */}
-            <div className="mt-6 space-y-4">
-              {/* Store Name */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-[12px] font-medium text-label2">店舗名</p>
-                  {editingField !== "name" && (
-                    <RingButton label="店舗名を編集" onClick={() => setEditingField("name")} icon={<FiEdit2 />} />
-                  )}
-                </div>
-                {editingField === "name" ? (
-                  <input
-                    type="text"
-                    value={draftName}
-                    onChange={e => setDraftName(e.target.value)}
-                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
-                    autoFocus
-                  />
-                ) : (
-                  <p className="text-[15px] text-label">{profile.name ?? ""}</p>
-                )}
-              </div>
-
-              {/* Description */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <FiFileText size={14} className="text-label3" />
-                    <p className="text-[12px] font-medium text-label2">店舗の説明</p>
-                  </div>
-                  {editingField !== "description" && (
-                    <RingButton label="店舗の説明を編集" onClick={() => setEditingField("description")} icon={<FiEdit2 />} />
-                  )}
-                </div>
-                {editingField === "description" ? (
-                  <textarea
-                    value={draftDescription}
-                    onChange={e => setDraftDescription(e.target.value)}
-                    className="h-24 w-full px-4 py-4 text-[15px] outline-none resize-none" style={{ borderRadius: 18, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
-                    autoFocus
-                  />
-                ) : (
-                  <p className="text-[14px] text-label leading-relaxed">{profile.description ?? ""}</p>
-                )}
-              </div>
-
-              {/* Postal Code */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <FiMapPin size={14} className="text-label3" />
-                    <p className="text-[12px] font-medium text-label2">郵便番号</p>
-                  </div>
-                  {editingField !== "postalCode" && (
-                    <RingButton label="郵便番号を編集" onClick={() => setEditingField("postalCode")} icon={<FiEdit2 />} />
-                  )}
-                </div>
-                {editingField === "postalCode" ? (
-                  <input
-                    type="text"
-                    value={draftPostalCode}
-                    onChange={e => setDraftPostalCode(e.target.value)}
-                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
-                    autoFocus
-                  />
-                ) : (
-                  <p className="text-[14px] text-label">{profile.postalCode ?? ""}</p>
-                )}
-              </div>
-
-              {/* Address Line */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-[12px] font-medium text-label2">住所、丁目</p>
-                  {editingField !== "addressLine" && (
-                    <RingButton label="住所を編集" onClick={() => setEditingField("addressLine")} icon={<FiEdit2 />} />
-                  )}
-                </div>
-                {editingField === "addressLine" ? (
-                  <input
-                    type="text"
-                    value={draftAddressLine}
-                    onChange={e => setDraftAddressLine(e.target.value)}
-                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
-                    autoFocus
-                  />
-                ) : (
-                  <p className="text-[14px] text-label">{profile.addressLine ?? ""}</p>
-                )}
-              </div>
-
-              {/* Address Detail */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-[12px] font-medium text-label2">番地、マンション名、号室など</p>
-                  {editingField !== "addressDetail" && (
-                    <RingButton label="番地を編集" onClick={() => setEditingField("addressDetail")} icon={<FiEdit2 />} />
-                  )}
-                </div>
-                {editingField === "addressDetail" ? (
-                  <input
-                    type="text"
-                    value={draftAddressDetail}
-                    onChange={e => setDraftAddressDetail(e.target.value)}
-                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
-                    autoFocus
-                  />
-                ) : (
-                  <p className="text-[14px] text-label">{profile.addressDetail ?? ""}</p>
-                )}
-              </div>
+            <div className="f-group">
+              {([
+                ["name", "店舗名", profile.name],
+                ["description", "店舗の説明", profile.description],
+                ["postalCode", "郵便番号", profile.postalCode],
+                ["addressLine", "住所、丁目", profile.addressLine],
+                ["addressDetail", "番地・建物名", profile.addressDetail],
+              ] as const).map(([key, label, value]) => (
+                <button key={key} type="button" className="f-row" onClick={() => { setError(""); setEditingField(key) }} aria-label={`${label}を編集`}>
+                  <span style={{ flexShrink: 0 }}>{label}</span>
+                  <span className="f-v" style={{ overflowWrap: 'anywhere', ...(key === 'description' ? { overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', fontSize: 14 } as React.CSSProperties : {}) }}>{value || '未設定'}</span>
+                  <ChevronRight size={17} className="f-chev" aria-hidden />
+                </button>
+              ))}
             </div>
-
-            {/* Messages */}
-            {error && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FBE9E4] border border-[#C62828]/20 px-4 py-4">
-                <FiAlertCircle className="text-[#C62828] shrink-0" size={18} />
-                <p className="text-[13px] text-[#C62828] font-medium">{error}</p>
-              </div>
-            )}
-            {success && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F2A900] px-4 py-4 animate-slideUp">
-                <FiCheckCircle className="text-[var(--accent-ink)] shrink-0" size={18} />
-                <p className="text-[13px] text-[var(--accent-ink)] font-medium">{success}</p>
-              </div>
-            )}
-
-            {/* Save Button */}
-            {editingField && (
-              <div className="mt-6 flex gap-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditingField(null)
-                    setError("")
-                  }}
-                  className="a-btn a-btn-glass" style={{ flex: 1 }}
-                >
-                  キャンセル
-                </button>
-                <button
-                  type="button"
-                  onClick={saveProfile}
-                  disabled={saving}
-                  className="a-btn a-btn-filled" style={{ flex: 1 }}
-                >
-                  {saving ? "保存中..." : "保存する"}
-                </button>
-              </div>
-            )}
+            {error && !editingField && <Note ok={false}>{error}</Note>}
+            {success && <Note ok>{success}</Note>}
           </div>
 
-          {/* SNS Links Card */}
-          <div className="sm-sns mt-4 section-card profile-card animate-slideUp">
-            <div className="flex items-center gap-2 mb-4">
-              <FiGlobe className="text-[var(--accent-ink)]" size={18} />
-              <p className="text-[16px] font-semibold text-label">SNS・外部リンク</p>
+          {/* SNS */}
+          <div className="sm-sns">
+            <p className="f-h">SNS・外部リンク</p>
+            <div className="f-group">
+              {([
+                [<FaInstagram key="i" size={18} />, 'Instagram URL', draftInstagram, setDraftInstagram, 'https://www.instagram.com/yourstore'],
+                [<FaXTwitter key="x" size={17} />, 'X URL', draftSnsX, setDraftSnsX, 'https://x.com/yourstore'],
+                [<Globe key="w" size={18} strokeWidth={2} />, 'Webサイト URL', draftSnsWeb, setDraftSnsWeb, 'https://yourstore.com'],
+              ] as const).map(([icon, label, value, set, ph]) => (
+                <label key={label} className="f-row has-ico">
+                  <span className="f-i" aria-hidden style={{ color: 'var(--label)' }}>{icon}</span>
+                  <input type="url" value={value} onChange={e => set(e.target.value)} aria-label={label} placeholder={ph} style={{ flex: 1, textAlign: 'left' }} />
+                </label>
+              ))}
+              <button type="button" onClick={saveSns} disabled={snsSaving} className="f-row is-main is-center">{snsSaving ? "保存中..." : "SNSリンクを保存"}</button>
             </div>
-            <p className="text-[13px] text-label2 mb-4">入力したリンクはプレイヤーのスケジュール画面に表示されます</p>
-
-            <div className="space-y-4">
-              <div>
-                <label className="flex items-center gap-2 text-[11px] font-medium text-label2 mb-2">
-                  <FaInstagram size={13} className="text-label" />Instagram URL
-                </label>
-                <input
-                  type="url"
-                  value={draftInstagram}
-                  onChange={e => setDraftInstagram(e.target.value)}
-                  aria-label="Instagram URL" placeholder="https://www.instagram.com/yourstore"
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
-                />
-              </div>
-              <div>
-                <label className="flex items-center gap-2 text-[11px] font-medium text-label2 mb-2">
-                  <FaXTwitter size={13} className="text-label" />X（旧Twitter）URL
-                </label>
-                <input
-                  type="url"
-                  value={draftSnsX}
-                  onChange={e => setDraftSnsX(e.target.value)}
-                  aria-label="X URL" placeholder="https://x.com/yourstore"
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
-                />
-              </div>
-              <div>
-                <label className="flex items-center gap-2 text-[11px] font-medium text-label2 mb-2">
-                  <FiGlobe size={13} className="text-label" />Webサイト URL
-                </label>
-                <input
-                  type="url"
-                  value={draftSnsWeb}
-                  onChange={e => setDraftSnsWeb(e.target.value)}
-                  aria-label="Webサイト URL" placeholder="https://yourstore.com"
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
-                />
-              </div>
-            </div>
-
-            {snsError && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FBE9E4] border border-[#C62828]/20 px-4 py-2">
-                <FiAlertCircle className="text-[#C62828] shrink-0" size={16} />
-                <p className="text-[12px] text-[#C62828] font-medium">{snsError}</p>
-              </div>
-            )}
-            {snsSuccess && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F2A900] px-4 py-2">
-                <FiCheckCircle className="text-[var(--accent-ink)] shrink-0" size={16} />
-                <p className="text-[12px] text-[var(--accent-ink)] font-medium">{snsSuccess}</p>
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={saveSns}
-              disabled={snsSaving}
-              className="rr-btn is-gold is-block mt-4" style={{ minHeight: 48 }}
-            >
-              {snsSaving ? "保存中..." : "SNSリンクを保存"}
-            </button>
+            <p className="f-note">入力したリンクはプレイヤーのスケジュール画面に表示されます</p>
+            {snsError && <Note ok={false}>{snsError}</Note>}
+            {snsSuccess && <Note ok>{snsSuccess}</Note>}
           </div>
 
         </div>
         <div className="sm-col sm-col-right">
-          {/* Blind Settings Card */}
-          <div className="sm-blind mt-4 section-card profile-card animate-slideUp">
-            <div className="flex items-center gap-2 mb-4">
-              <FiTarget className="text-[var(--accent-ink)]" size={18} />
-              <p className="text-[16px] font-semibold text-label">ブラインド設定</p>
+          {/* ブラインド */}
+          <div className="sm-blind">
+            <p className="f-h">ブラインド設定</p>
+            <div className="f-group">
+              <label className="f-row"><span style={{ flexShrink: 0 }}>SB</span><input type="number" inputMode="numeric" min={0} value={blindSb} onChange={e => setBlindSb(e.target.value)} aria-label="SB" placeholder="例: 5" style={{ flex: 1 }} /></label>
+              <label className="f-row"><span style={{ flexShrink: 0 }}>BB</span><input type="number" inputMode="numeric" min={0} value={blindBb} onChange={e => setBlindBb(e.target.value)} aria-label="BB" placeholder="例: 10" style={{ flex: 1 }} /></label>
+              <button type="button" onClick={saveBlindSettings} className="f-row is-main is-center">ブラインドを保存</button>
             </div>
-            <p className="text-[13px] text-label2 mb-4">空欄で保存すると解除されます</p>
-          
-            <div className="flex items-center gap-4">
-              <div className="flex-1">
-                <label className="block text-[11px] font-medium text-label2 mb-2">SB</label>
-                <input
-                  type="number"
-                  min={0}
-                  value={blindSb}
-                  onChange={e => setBlindSb(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
-                  aria-label="SB" placeholder="例: 5"
-                />
-              </div>
-              <div className="pt-6 text-label3">-</div>
-              <div className="flex-1">
-                <label className="block text-[11px] font-medium text-label2 mb-2">BB</label>
-                <input
-                  type="number"
-                  min={0}
-                  value={blindBb}
-                  onChange={e => setBlindBb(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
-                  aria-label="BB" placeholder="例: 10"
-                />
-              </div>
-            </div>
-
-            {blindError && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FBE9E4] border border-[#C62828]/20 px-4 py-2">
-                <FiAlertCircle className="text-[#C62828] shrink-0" size={16} />
-                <p className="text-[12px] text-[#C62828] font-medium">{blindError}</p>
-              </div>
-            )}
-            {blindSuccess && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F2A900] px-4 py-2">
-                <FiCheckCircle className="text-[var(--accent-ink)] shrink-0" size={16} />
-                <p className="text-[12px] text-[var(--accent-ink)] font-medium">{blindSuccess}</p>
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={saveBlindSettings}
-              className="rr-btn is-gold is-block mt-4" style={{ minHeight: 48 }}
-            >
-              ブラインドを保存
-            </button>
+            <p className="f-note">空欄で保存すると解除されます</p>
+            {blindError && <Note ok={false}>{blindError}</Note>}
+            {blindSuccess && <Note ok>{blindSuccess}</Note>}
           </div>
 
-          {/* Subscription Card */}
-          <div className="sm-sub mt-4 section-card profile-card animate-slideUp" style={isManager ? { display: 'none' } : undefined}>
-            <div className="flex items-center gap-2 mb-4">
-              <FiCreditCard className="text-[var(--accent-ink)]" size={18} />
-              <p className="text-[16px] font-semibold text-label">サブスクリプション</p>
-            </div>
-
+          {/* サブスクリプション */}
+          <div className="sm-sub" style={isManager ? { display: 'none' } : undefined}>
+            <p className="f-h">サブスクリプション</p>
             {subscription ? (
               <>
-                <div className="space-y-4 mb-6">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[13px] text-label2">プラン</span>
-                    <span className="text-[14px] font-semibold text-label">
-                      {subscriptionPlanLabel(subscription)}
-                      {subscription.provider !== "admin_free" && (
-                        <span className="ml-2 text-[12px] font-normal text-label2">
-                          {subscription.interval === "yearly" ? "年払い" : "月払い"}
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-[13px] text-label2">ステータス</span>
-                    {isSubscriptionActive(subscription) && !subscription.cancelAtPeriodEnd && (
-                      <span className="text-[13px] font-semibold text-[#1E7B34]">有効</span>
-                    )}
-                    {isSubscriptionActive(subscription) && subscription.cancelAtPeriodEnd && (
-                      <span className="text-[13px] font-semibold text-[#8A4B00]">キャンセル予定</span>
-                    )}
-                    {subscription.status === "past_due" && (
-                      <span className="text-[13px] font-semibold text-[#C62828]">支払い失敗</span>
-                    )}
-                    {!isSubscriptionActive(subscription) && subscription.status !== "past_due" && (
-                      <span className="text-[13px] font-semibold text-label2">停止中</span>
-                    )}
+                <div className="f-group">
+                  <div className="f-row"><span className="f-l">プラン</span>
+                    <span className="f-v"><b style={{ color: 'var(--label)' }}>{subscriptionPlanLabel(subscription)}</b>{subscription.provider !== "admin_free" && ` ${subscription.interval === "yearly" ? "年払い" : "月払い"}`}</span></div>
+                  <div className="f-row"><span className="f-l">ステータス</span>
+                    {isSubscriptionActive(subscription) && !subscription.cancelAtPeriodEnd && <span className="f-v" style={{ fontWeight: 600, color: '#1E7B34' }}>有効</span>}
+                    {isSubscriptionActive(subscription) && subscription.cancelAtPeriodEnd && <span className="f-v" style={{ fontWeight: 600, color: '#8A4B00' }}>キャンセル予定</span>}
+                    {subscription.status === "past_due" && <span className="f-v" style={{ fontWeight: 600, color: '#C62828' }}>支払い失敗</span>}
+                    {!isSubscriptionActive(subscription) && subscription.status !== "past_due" && <span className="f-v" style={{ fontWeight: 600 }}>停止中</span>}
                   </div>
                   {subscription.currentPeriodEnd && (
-                    <div className="flex justify-between items-center">
-                      <span className="text-[13px] text-label2">
-                        {subscription.provider === "admin_free"
-                          ? "無料期間終了日"
-                          : subscription.cancelAtPeriodEnd ? "終了日" : "次回更新日"}
-                      </span>
-                      <span className="text-[13px] text-label">
-                        {new Date(subscription.currentPeriodEnd * 1000).toLocaleString("ja-JP", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })}
-                      </span>
-                    </div>
+                    <div className="f-row"><span style={{ flexShrink: 0 }}>{subscription.provider === "admin_free" ? "無料期間終了日" : subscription.cancelAtPeriodEnd ? "終了日" : "次回更新日"}</span>
+                      <span className="f-v">{new Date(subscription.currentPeriodEnd * 1000).toLocaleString("ja-JP", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span></div>
                   )}
-                </div>
-
-                {billingError && (
-                  <div className="mb-4 flex items-center gap-2 rounded-2xl bg-[#FBE9E4] border border-[#C62828]/20 px-4 py-2">
-                    <FiAlertCircle className="text-[#C62828] shrink-0" size={16} />
-                    <p className="text-[12px] text-[#C62828] font-medium">{billingError}</p>
-                  </div>
-                )}
-                {billingSuccess && (
-                  <div className="mb-4 flex items-center gap-2 rounded-2xl bg-[#E4F0DC] border border-[#1E7B34]/20 px-4 py-2">
-                    <FiCheckCircle className="text-[#1E7B34] shrink-0" size={16} />
-                    <p className="text-[12px] text-[#1E7B34] font-medium">{billingSuccess}</p>
-                  </div>
-                )}
-
-                <div className="space-y-2">
-                  {subscription.provider === "admin_free" ? (
-                    <p className="text-[12px] text-label2 text-center px-2">
-                      運営による無料期間が適用されています。終了日を過ぎると自動的に停止します。
-                    </p>
-                  ) : subscription.provider === "apple_iap" ? (
-                    <>
-                      <a
-                        href="itms-apps://apps.apple.com/account/subscriptions"
-                        className="h-11 w-full flex items-center justify-center rounded-2xl border-2 border-gray-200 bg-white text-[14px] font-semibold text-label hover:bg-gray-50 transition-all"
-                      >
-                        サブスクリプションを管理（App Store）
-                      </a>
-                      <p className="text-[12px] text-label2 text-center px-2">
-                        ご契約はApp Storeで管理されています。変更・キャンセルはiOSの「設定」アプリまたはApp Storeから行えます。
-                      </p>
-                    </>
+                  {subscription.provider === "admin_free" ? null : subscription.provider === "apple_iap" ? (
+                    <a href="itms-apps://apps.apple.com/account/subscriptions" className="f-row is-main"><span className="f-l">サブスクリプションを管理（App Store）</span><ChevronRight size={17} className="f-chev" aria-hidden /></a>
                   ) : subscription.provider === "google_play" ? (
-                    <>
-                      <a
-                        href="https://play.google.com/store/account/subscriptions"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="h-11 w-full flex items-center justify-center rounded-2xl border-2 border-gray-200 bg-white text-[14px] font-semibold text-label hover:bg-gray-50 transition-all"
-                      >
-                        サブスクリプションを管理（Google Play）
-                      </a>
-                      <p className="text-[12px] text-label2 text-center px-2">
-                        ご契約はGoogle Playで管理されています。変更・キャンセルはPlayストアから行えます。
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <button
-                        type="button"
-                        onClick={openPortal}
-                        disabled={billingLoading}
-                        className="rr-btn is-gold is-block"
-                      >
-                        {billingLoading ? "処理中..." : "カードを変更"}
-                      </button>
-                      {subscription.status === "active" && !subscription.cancelAtPeriodEnd && (
-                        <button
-                          type="button"
-                          onClick={() => setShowCancelConfirm(true)}
-                          disabled={billingLoading}
-                          className="rr-btn is-danger is-block"
-                        >
-                          サブスクリプションをキャンセル
-                        </button>
-                      )}
-                      {subscription.status === "active" && subscription.cancelAtPeriodEnd && (
-                        <button
-                          type="button"
-                          onClick={resumeSubscription}
-                          disabled={billingLoading}
-                          className="rr-btn is-solid is-block"
-                        >
-                          {billingLoading ? "処理中..." : "サブスクリプションを再開"}
-                        </button>
-                      )}
-                    </>
-                  )}
-                  {!isSubscriptionActive(subscription) && (
-                    <button
-                      type="button"
-                      onClick={() => router.push("/home/store/billing")}
-                      disabled={billingLoading}
-                      className="rr-btn is-solid is-block"
-                    >
-                      プランを再開する
-                    </button>
-                  )}
+                    <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer" className="f-row is-main"><span className="f-l">サブスクリプションを管理（Google Play）</span><ChevronRight size={17} className="f-chev" aria-hidden /></a>
+                  ) : (<>
+                    <button type="button" onClick={openPortal} disabled={billingLoading} className="f-row is-main">{billingLoading ? "処理中..." : "カードを変更"}</button>
+                    {subscription.status === "active" && !subscription.cancelAtPeriodEnd && (
+                      <button type="button" onClick={() => setShowCancelConfirm(true)} disabled={billingLoading} className="f-row is-red">サブスクリプションをキャンセル</button>
+                    )}
+                    {subscription.status === "active" && subscription.cancelAtPeriodEnd && (
+                      <button type="button" onClick={resumeSubscription} disabled={billingLoading} className="f-row is-main">{billingLoading ? "処理中..." : "サブスクリプションを再開"}</button>
+                    )}
+                  </>)}
                 </div>
+                {subscription.provider === "admin_free" && <p className="f-note">運営による無料期間が適用されています。終了日を過ぎると自動的に停止します。</p>}
+                {subscription.provider === "apple_iap" && <p className="f-note">ご契約はApp Storeで管理されています。変更・キャンセルはiOSの「設定」アプリまたはApp Storeから行えます。</p>}
+                {subscription.provider === "google_play" && <p className="f-note">ご契約はGoogle Playで管理されています。変更・キャンセルはPlayストアから行えます。</p>}
+                {billingError && <Note ok={false}>{billingError}</Note>}
+                {billingSuccess && <Note ok>{billingSuccess}</Note>}
+                {!isSubscriptionActive(subscription) && (
+                  <button type="button" onClick={() => router.push("/home/store/billing")} disabled={billingLoading} className="a-cap is-main" style={{ width: '100%', marginTop: 16 }}>プランを再開する</button>
+                )}
               </>
             ) : (
-              <div className="text-center py-4">
-                <p className="text-[13px] text-label2 mb-4">有効なサブスクリプションがありません</p>
-                <button
-                  type="button"
-                  onClick={() => router.push("/home/store/billing")}
-                  className="rr-btn is-solid is-block"
-                >
-                  プランを選択
-                </button>
+              <div className="f-group">
+                <p style={{ padding: '20px 16px 4px', textAlign: 'center', fontSize: 14, color: 'var(--label2)' }}>有効なサブスクリプションがありません</p>
+                <div style={{ padding: 16 }}><button type="button" onClick={() => router.push("/home/store/billing")} className="a-cap is-main" style={{ width: '100%' }}>プランを選択</button></div>
               </div>
             )}
           </div>
-
-          {/* Cancel Subscription Confirm Modal */}
-          {showCancelConfirm && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center a-scrim px-4">
-              <div className="a-dialog w-full max-w-sm p-6">
-                <div className="flex items-center gap-4 mb-4">
-                  <FiAlertCircle className="shrink-0 text-[#C62828]" size={24} />
-                  <h2 className="text-[18px] font-semibold text-label">キャンセル確認</h2>
-                </div>
-                <p className="text-[14px] text-label2 leading-relaxed">
-                  サブスクリプションをキャンセルしますか？<br />
-                  期間終了まで引き続きご利用いただけます。
-                </p>
-                <div className="mt-6 flex gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setShowCancelConfirm(false)}
-                    disabled={billingLoading}
-                    className="rr-btn is-mute" style={{ flex: 1, minHeight: 48 }}
-                  >
-                    戻る
-                  </button>
-                  <button
-                    type="button"
-                    onClick={cancelSubscription}
-                    disabled={billingLoading}
-                    className="rr-btn is-danger-solid" style={{ flex: 1, minHeight: 48 }}
-                  >
-                    {billingLoading ? "処理中..." : "キャンセルする"}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* アカウントの操作。ログアウトは黒い塊にせず、ほかのカードと同じ白い面にそろえる(オーナー指定)。
               アカウント削除はボタンにせず、カードの下に小さな文字で置く(押し間違いを防ぎ、主役を奪わない)。 */}
-          <div className="sm-account mt-4">
-            <div className="section-card profile-card animate-slideUp" style={{ padding: 0 }}>
-              <button
-                type="button"
-                onClick={() => router.push("/home/store/mypage/password")}
-                className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 56, padding: '0 24px', background: 'none', border: 'none', borderBottom: '1px solid var(--sep)', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}
-              >
-                <Lock size={18} strokeWidth={2} style={{ color: 'var(--accent-ink)', flexShrink: 0 }} aria-hidden />
-                <span style={{ flex: 1, fontSize: 15, fontWeight: 600, color: 'var(--label)' }}>パスワード変更</span>
-                <ChevronRight size={18} strokeWidth={2} style={{ color: 'var(--label3)' }} aria-hidden />
+          <div className="sm-account" style={{ marginTop: 28 }}>
+            <div className="f-group">
+              <button type="button" onClick={() => router.push("/home/store/mypage/password")} className="f-row has-ico">
+                <span className="f-i"><Lock size={18} strokeWidth={2} aria-hidden /></span><span className="f-l">パスワード変更</span><ChevronRight size={17} className="f-chev" aria-hidden />
               </button>
-              <button
-                type="button"
-                onClick={logout}
-                className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 56, padding: '0 24px', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}
-              >
-                <LogOut size={18} strokeWidth={2} style={{ color: 'var(--accent-ink)', flexShrink: 0 }} aria-hidden />
-                <span style={{ flex: 1, fontSize: 15, fontWeight: 600, color: 'var(--label)' }}>ログアウト</span>
-                <ChevronRight size={18} strokeWidth={2} style={{ color: 'var(--label3)' }} aria-hidden />
+              <button type="button" onClick={logout} className="f-row has-ico">
+                <span className="f-i"><LogOut size={18} strokeWidth={2} aria-hidden /></span><span className="f-l">ログアウト</span>
               </button>
             </div>
             <div style={{ textAlign: 'center', marginTop: 16, display: isManager ? 'none' : undefined }}>
-              <button
-                type="button"
-                onClick={() => setShowDeleteConfirm(true)}
-                style={{ minHeight: 44, padding: '0 16px', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12, color: '#C62828', textDecoration: 'underline', textUnderlineOffset: 3 }}
-              >
-                アカウントを削除
-              </button>
+              <button type="button" onClick={() => setShowDeleteConfirm(true)} className="a-txt" style={{ fontSize: 13, fontWeight: 400, color: '#C62828' }}>アカウントを削除</button>
             </div>
           </div>
 
         </div>
-
-        {/* Delete Confirmation Modal */}
-        {showDeleteConfirm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center a-scrim px-4">
-            <div className="a-dialog w-full max-w-sm p-6">
-              <div className="flex items-center gap-4 mb-4">
-                <FiAlertCircle className="shrink-0 text-[#C62828]" size={24} />
-                <h2 className="text-[18px] font-semibold text-label">アカウント削除</h2>
-              </div>
-              <p className="text-[14px] text-label2 leading-relaxed">
-                本当にアカウントを削除しますか？
-              </p>
-              <div className="mt-4 bg-[#FBE9E4] rounded-2xl p-4 border border-[#C62828]/20">
-                <p className="text-[13px] text-[#C62828] font-medium">この操作は取り消せません</p>
-                <p className="text-[12px] text-label2 mt-1">• 保持チップやレートも失われます</p>
-                <p className="text-[12px] text-label2">• すべてのデータが完全に削除されます</p>
-              </div>
-              <div className="mt-6 flex gap-4">
-                <button
-                  type="button"
-                  onClick={() => setShowDeleteConfirm(false)}
-                  disabled={isDeleting}
-                  className="rr-btn is-mute" style={{ flex: 1, minHeight: 48 }}
-                >
-                  キャンセル
-                </button>
-                <button
-                  type="button"
-                  onClick={deleteAccount}
-                  disabled={isDeleting}
-                  className="rr-btn is-danger-solid" style={{ flex: 1, minHeight: 48 }}
-                >
-                  {isDeleting ? "削除中..." : "削除する"}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* 1 項目ずつの編集 */}
+      <AppleSheet open={!!editingField} onClose={() => {
+        // やめたら書きかけを戻す(残すと、次に別の欄を保存したとき住所へ混ざる)
+        setDraftName(profile.name ?? ""); setDraftDescription(profile.description ?? ""); setDraftPostalCode(profile.postalCode ?? "")
+        setDraftAddressLine(profile.addressLine ?? ""); setDraftAddressDetail(profile.addressDetail ?? "")
+        setEditingField(null); setError("")
+      }} locked={saving} zIndex={300}
+        title={editingField ? FIELD_LABEL[editingField] : ''} confirm={{ onClick: saveProfile, busy: saving, label: "保存する" }}>
+        <div className="f-group">
+          <div className={editingField === "description" ? "f-row is-stack" : "f-row"} style={{ padding: '4px 16px' }}>
+            {editingField === "name" && <input type="text" aria-label="店舗名" value={draftName} onChange={e => setDraftName(e.target.value)} style={{ flex: 1, textAlign: 'left' }} autoFocus />}
+            {editingField === "description" && <textarea aria-label="店舗の説明" value={draftDescription} onChange={e => setDraftDescription(e.target.value)} rows={5} style={{ resize: 'none' }} autoFocus />}
+            {editingField === "postalCode" && <input type="text" aria-label="郵便番号" value={draftPostalCode} onChange={e => setDraftPostalCode(e.target.value)} style={{ flex: 1, textAlign: 'left' }} autoFocus />}
+            {editingField === "addressLine" && <input type="text" aria-label="住所、丁目" value={draftAddressLine} onChange={e => setDraftAddressLine(e.target.value)} style={{ flex: 1, textAlign: 'left' }} autoFocus />}
+            {editingField === "addressDetail" && <input type="text" aria-label="番地、マンション名、号室など" value={draftAddressDetail} onChange={e => setDraftAddressDetail(e.target.value)} style={{ flex: 1, textAlign: 'left' }} autoFocus />}
+          </div>
+        </div>
+        {editingField === "addressDetail" && <p className="f-note">番地、マンション名、号室など</p>}
+        {error && <Note ok={false}>{error}</Note>}
+      </AppleSheet>
+
+      <AppleDialog open={showCancelConfirm} onClose={() => setShowCancelConfirm(false)} dismissible={!billingLoading} title="サブスクリプションをキャンセルしますか？" message="期間終了まで引き続きご利用いただけます。"
+        actions={[
+          { label: '戻る', onClick: () => setShowCancelConfirm(false), disabled: billingLoading },
+          { label: billingLoading ? '処理中...' : 'キャンセルする', kind: 'danger', onClick: cancelSubscription, disabled: billingLoading },
+        ]} />
+
+      <AppleDialog open={showDeleteConfirm} onClose={() => setShowDeleteConfirm(false)} dismissible={!isDeleting} title="本当にアカウントを削除しますか？"
+        message="この操作は取り消せません。保持チップやレートも失われ、すべてのデータが完全に削除されます。"
+        actions={[
+          { label: 'キャンセル', onClick: () => setShowDeleteConfirm(false), disabled: isDeleting },
+          { label: isDeleting ? '削除中...' : '削除する', kind: 'danger', onClick: deleteAccount, disabled: isDeleting },
+        ]} />
 
       {/* Bottom Navigation */}
       <StoreBottomNav />
     </main>
     </>
   )
+}
+
+const FIELD_LABEL = { name: "店舗名", description: "店舗の説明", postalCode: "郵便番号", addressLine: "住所、丁目", addressDetail: "番地・建物名" } as const
+
+/** 保存できた・できなかったの一行 */
+function Note({ ok, children }: { ok: boolean; children: React.ReactNode }) {
+  return <p role={ok ? "status" : "alert"} className="f-note" style={{ fontWeight: 600, color: ok ? "#1E7B34" : "#C62828" }}>{children}</p>
 }

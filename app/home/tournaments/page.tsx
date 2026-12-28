@@ -2,12 +2,12 @@
 
 import PageHead from "@/components/PageHead"
 import Loader from "@/components/Loader"
-import { useDragToClose } from "@/lib/useDragToClose"
-import BackButton from "@/components/BackButton"
+import AppleSheet from "@/components/AppleSheet"
+
 import { useEffect, useState } from "react"
 import { auth, db } from "@/lib/firebase"
 import { collection, doc, getDoc, getDocs } from "firebase/firestore"
-import { FiArrowLeft, FiAward, FiShare2, FiTrendingUp } from "react-icons/fi"
+import {   FiShare2, FiTrendingUp } from "react-icons/fi"
 import { useRouter } from "next/navigation"
 
 // ── Canvas helpers ────────────────────────────────────────────
@@ -172,7 +172,6 @@ async function generateTournamentCard(opts: {
 
 export default function TournamentHistoryPage() {
   // 下から出る画面を指で下に引いて閉じられるように(見た目は元のまま)
-  const detailSheetDrag = useDragToClose(() => setSelectedItem(null))
   const router = useRouter()
   const [userId, setUserId] = useState<string | null>(null)
   const [history, setHistory] = useState<any[]>([])
@@ -341,7 +340,7 @@ export default function TournamentHistoryPage() {
                 <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-label2">
                   <span>Cost: <b className="tech-num text-label">{cost.toFixed(1)}</b></span>
                   <span>Reward: <b className="tech-num text-label">{reward.toFixed(1)}</b></span>
-                  <span className="ml-auto text-label3">タップで詳細 →</span>
+                  <span className="ml-auto text-label3">タップで詳細</span>
                 </span>
               </button>
             )
@@ -357,62 +356,40 @@ export default function TournamentHistoryPage() {
       </div>
 
       {/* ── トナメ詳細 + シェアシート ── */}
-      {selectedItem && (() => {
-        const { entryCount, reentryCount, addonCount, entryFee, reentryFee, addonFee, prize, rank, buyin, cost, reward } = computeStats(selectedItem)
-        const roi = cost > 0 ? ((reward - cost) / cost * 100) : 0
-        const isITM = rank !== '-' && rank !== ''
+      {(() => {
+        const st = selectedItem ? computeStats(selectedItem) : null
+        const roi = st && st.cost > 0 ? ((st.reward - st.cost) / st.cost * 100) : 0
+        const isITM = !!st && st.rank !== '-' && st.rank !== ''
+        const kv = (l: string, v: React.ReactNode, strong = false) => <div className="f-row" style={{ minHeight: 44, fontSize: 14, fontWeight: strong ? 700 : 400 }}><span className="f-l">{l}</span><span className="f-v" style={strong ? { color: 'var(--label)' } : undefined}>{v}</span></div>
         return (
-          <div style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
-            onClick={() => setSelectedItem(null)}>
-            <div ref={detailSheetDrag} className="tour-sheet" style={{ background: 'var(--paper)', borderRadius: '28px 28px 0 0', width: '100%', maxWidth: 480, padding: '16px clamp(16px, 5vw, 24px) calc(24px + env(safe-area-inset-bottom, 0px))', maxHeight: '88dvh', overflowY: 'auto' }}
-              onClick={e => e.stopPropagation()}>
-              <div style={{ width: 36, height: 4, borderRadius: 2, background: 'rgba(58,50,16,0.18)', margin: '0 auto 24px' }} />
-
-              {/* Sheet header */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16 }}>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ fontSize: 18, fontWeight: 700, color: '#1C1C1E', lineHeight: 1.3, marginBottom: 4 }}>{selectedItem.tournamentName ?? ""}</p>
-                  <p style={{ fontSize: 12, color: 'var(--label3)' }}>{formatDateTime(selectedItem.startedAt?.seconds)} · {selectedItem.storeName ?? ""}</p>
-                </div>
-                {isITM && (
-                  <span className={`k-rank is-${rank}`} style={{ marginLeft: 16, width: 'auto', minWidth: 48, height: 32, padding: '0 12px', borderRadius: 16, fontSize: 15 }}>{rank}位</span>
-                )}
-              </div>
-
-              <div className="k-stats mb-4" style={{ ['--n' as string]: 2 } as React.CSSProperties}>
-                <div>
-                  <p className="k-stat-l">獲得チップ</p>
-                  <p className="k-stat-v is-lg">{isITM ? prize.toLocaleString() : '-'}</p>
-                </div>
-                <div>
-                  <p className="k-stat-l">ROI</p>
-                  <p className="k-stat-v is-lg" style={{ color: roi > 0 ? '#1E7B34' : roi < 0 ? '#C62828' : 'var(--label3)' }}>
-                    {cost > 0 ? `${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%` : '-'}
-                  </p>
-                </div>
-              </div>
-
-              <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: 16, marginBottom: 24 }}>
-                <p className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--label3)', marginBottom: 4 }}>Buy-in 内訳</p>
-                {entryCount > 0 && <p className="k-kv"><span>Entry</span><span>{entryFee.toLocaleString()} × {entryCount}回</span></p>}
-                {reentryCount > 0 && <p className="k-kv"><span>Re-entry</span><span>{reentryFee.toLocaleString()} × {reentryCount}回</span></p>}
-                {addonCount > 0 && <p className="k-kv"><span>Add-on</span><span>{addonFee.toLocaleString()} × {addonCount}回</span></p>}
-                <p className="k-kv" style={{ color: 'var(--label)', fontWeight: 700 }}><span>合計出費</span><span>{buyin.toLocaleString()}</span></p>
-                <p className="k-kv"><span>Cost</span><span>{cost.toFixed(2)}</span></p>
-                <p className="k-kv"><span>Reward</span><span>{reward.toFixed(2)}</span></p>
-              </div>
-
-              {/* Share button */}
-              <button type="button" onClick={() => shareTournamentCard(selectedItem)} disabled={sharingCard}
-                className="rr-btn is-solid is-block min-h-[48px]">
-                {sharingCard
-                  ? <Loader size={24} light />
-                  : <FiShare2 size={17} />
-                }
+          <AppleSheet open={!!selectedItem} onClose={() => setSelectedItem(null)} zIndex={300} maxWidth={480} title="大会の結果"
+            footer={
+              <button type="button" className="a-cap is-main" onClick={() => { if (selectedItem) void shareTournamentCard(selectedItem) }} disabled={sharingCard}>
+                {sharingCard ? <Loader size={22} light /> : <FiShare2 size={17} />}
                 {sharingCard ? '生成中...' : 'この結果をシェア'}
               </button>
-            </div>
-          </div>
+            }>
+            {selectedItem && st && (<>
+              <div style={{ padding: '0 4px 20px' }}>
+                <p style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.3, letterSpacing: '-0.02em', color: 'var(--label)' }}>{selectedItem.tournamentName ?? ""}</p>
+                <p style={{ marginTop: 4, fontSize: 13, color: 'var(--label3)' }}>{formatDateTime(selectedItem.startedAt?.seconds)} · {selectedItem.storeName ?? ""}</p>
+              </div>
+              <div className="f-group" style={{ display: 'grid', gridTemplateColumns: isITM ? 'auto 1fr 1fr' : '1fr 1fr', gap: 16, padding: 16, alignItems: 'start' }}>
+                {isITM && <div><p className="f-sub">順位</p><p className="tech-num" style={{ fontSize: 24, fontWeight: 700, lineHeight: '30px', letterSpacing: '-0.03em', color: 'var(--accent-ink)' }}>{st.rank}位</p></div>}
+                <div><p className="f-sub">獲得チップ</p><p className="tech-num" style={{ fontSize: 20, fontWeight: 700, lineHeight: '30px', letterSpacing: '-0.02em' }}>{isITM ? st.prize.toLocaleString() : '-'}</p></div>
+                <div><p className="f-sub">ROI</p><p className="tech-num" style={{ fontSize: 20, fontWeight: 700, lineHeight: '30px', letterSpacing: '-0.02em', color: roi > 0 ? '#1E7B34' : roi < 0 ? '#C62828' : 'var(--label3)' }}>{st.cost > 0 ? `${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%` : '-'}</p></div>
+              </div>
+              <p className="f-h">Buy-in 内訳</p>
+              <div className="f-group">
+                {st.entryCount > 0 && kv('Entry', `${st.entryFee.toLocaleString()} × ${st.entryCount}回`)}
+                {st.reentryCount > 0 && kv('Re-entry', `${st.reentryFee.toLocaleString()} × ${st.reentryCount}回`)}
+                {st.addonCount > 0 && kv('Add-on', `${st.addonFee.toLocaleString()} × ${st.addonCount}回`)}
+                {kv('合計出費', st.buyin.toLocaleString(), true)}
+                {kv('Cost', st.cost.toFixed(2))}
+                {kv('Reward', st.reward.toFixed(2))}
+              </div>
+            </>)}
+          </AppleSheet>
         )
       })()}
     </main>

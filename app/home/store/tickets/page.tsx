@@ -14,8 +14,8 @@ import dynamic from 'next/dynamic'
 import {
   collection, doc, getDoc, getDocs, limit, onSnapshot, query, where,
 } from 'firebase/firestore'
-import { FiEdit2, FiTrash2, FiX } from 'react-icons/fi'
-import { QrCode, Search, Ticket } from 'lucide-react'
+import {   FiX } from 'react-icons/fi'
+import { QrCode, ChevronDown, Search, Ticket } from 'lucide-react'
 import { auth, db } from '@/lib/firebase'
 import HomeHeader from '@/components/HomeHeader'
 import StoreBottomNav from '@/components/StoreBottomNav'
@@ -116,7 +116,7 @@ export default function StoreTicketsPage() {
     return (
       <main className="min-h-screen" style={{ padding: 24 }}>
         <p style={{ fontSize: 14, color: 'var(--label)' }}>この画面は店舗のオーナーと権限のある人だけが開けます。</p>
-        <button type="button" className="rr-btn is-gold" style={{ marginTop: 16 }} onClick={() => router.push('/home')}>ホームへ</button>
+        <button type="button" className="a-cap" style={{ marginTop: 16 }} onClick={() => router.push('/home')}>ホームへ</button>
       </main>
     )
   }
@@ -128,7 +128,7 @@ export default function StoreTicketsPage() {
     <main className="min-h-screen pb-28" style={{ background: 'transparent' }}>
       <HomeHeader homePath="/home/store" myPagePath="/home/store/mypage" variant="store" menuItems={getCommonMenuItems(router, 'store')} />
 
-      <div className="pc-wide mx-auto max-w-sm px-6">
+      <div className="pc-wide page-w gutter mx-auto">
         <PageHead title="チケット" onBack={() => router.push('/home/store')} right={tab === 'tickets' && <AddButton label="チケットを作る" onClick={() => { setEditErr(''); setEditing({ id: null, data: { ...EMPTY, usableStoreIds: storeId ? [storeId] : [] } }) }} />} />
 
         <div className="rr-seg" style={{ marginTop: 16 }}>
@@ -139,30 +139,30 @@ export default function StoreTicketsPage() {
         {tab === 'tickets' ? (
           templates === null ? <div style={{ display: 'flex', justifyContent: 'center', padding: 40 }}><Loader /></div>
           : templates.length === 0 ? (
-            <div className="rr-dots" style={{ marginTop: 16, padding: '32px 24px', textAlign: 'center' }}>
-              <Ticket size={32} strokeWidth={2} color="var(--label3)" aria-hidden style={{ margin: '0 auto 8px' }} />
-              <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--label)', margin: 0 }}>チケットはまだありません</p>
-              <p style={{ fontSize: 13, color: 'var(--label2)', margin: '8px 0 0' }}>右上の + で作ると、ここから何人にでも付与できます。</p>
+            <div className="rr-dots f-empty" style={{ marginTop: 16 }}>
+              <Ticket size={36} strokeWidth={1.6} aria-hidden style={{ margin: '0 auto 12px' }} />
+              <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)' }}>チケットはまだありません</p>
+              <p>右上の + で作ると、ここから何人にでも付与できます。</p>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 16 }}>
               {templates.map(t => (
-                <div key={t.id} className="section-card" style={{ padding: 16 }}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <p className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)', letterSpacing: '0.12em', margin: 0 }}>TICKET</p>
-                      <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', margin: '4px 0 0', wordBreak: 'break-word' }}>{t.name}</p>
-                      {t.description && <p style={{ fontSize: 12, color: 'var(--label2)', margin: '4px 0 0', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{t.description}</p>}
-                      <p className="tech-num" style={{ fontSize: 11, color: 'var(--label2)', margin: '8px 0 0' }}>期限: {expiryLabel(t)}</p>
-                      <p style={{ fontSize: 11, color: 'var(--label2)', margin: '4px 0 0' }}>使える店: {t.usableStoreIds.map(id => nameOf.get(id) ?? '(削除された店舗)').join(' / ')}</p>
-                    </div>
-                    <RingButton label={`${t.name}を編集`} icon={<FiEdit2 />} onClick={() => { setEditErr(''); setEditing({ id: t.id, data: { name: t.name, description: t.description ?? '', expiryMode: t.expiryMode, expiryValue: t.expiryValue ?? 30, expiryUnit: t.expiryUnit ?? 'day', expiryDate: t.expiryDate ?? null, usableStoreIds: t.usableStoreIds ?? [] } }) }} />
-                    <RingButton label={`${t.name}を削除`} icon={<FiTrash2 />} onClick={() => setConfirmReq({
+                <div key={t.id} className="f-group">
+                  <div style={{ padding: '14px 16px 12px' }}>
+                    <p className="tech-label" style={{ fontSize: 10, color: 'var(--accent-ink)', letterSpacing: '0.12em' }}>TICKET</p>
+                    <p style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.01em', lineHeight: 1.35, color: 'var(--label)', margin: '2px 0 0', wordBreak: 'break-word' }}>{t.name}</p>
+                    {t.description && <p style={{ fontSize: 14, color: 'var(--label2)', margin: '4px 0 0', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{t.description}</p>}
+                    <p className="tech-num" style={{ fontSize: 12, color: 'var(--label3)', margin: '10px 0 0' }}>期限: {expiryLabel(t)}</p>
+                    <p style={{ fontSize: 12, color: 'var(--label3)', margin: '2px 0 0' }}>使える店: {t.usableStoreIds.map(id => nameOf.get(id) ?? '(削除された店舗)').join(' / ')}</p>
+                  </div>
+                  <div className="f-row" style={{ padding: 4, gap: 0 }}>
+                    <button type="button" className="a-txt" style={{ flex: 1 }} onClick={() => setGranting(t)}>付与する</button>
+                    <button type="button" className="a-txt" style={{ flex: 1, color: 'var(--label)', fontWeight: 400 }} aria-label={`${t.name}を編集`} onClick={() => { setEditErr(''); setEditing({ id: t.id, data: { name: t.name, description: t.description ?? '', expiryMode: t.expiryMode, expiryValue: t.expiryValue ?? 30, expiryUnit: t.expiryUnit ?? 'day', expiryDate: t.expiryDate ?? null, usableStoreIds: t.usableStoreIds ?? [] } }) }}>編集</button>
+                    <button type="button" className="a-txt" style={{ flex: 1, color: '#C62828', fontWeight: 400 }} aria-label={`${t.name}を削除`} onClick={() => setConfirmReq({
                       title: 'チケットを削除しますか?', message: `「${t.name}」を一覧から消します。すでに付与した分はプレイヤーの手元に残ります。`, action: '削除', destructive: true,
                       run: async () => { if (storeId) { try { await deleteTemplate(storeId, t.id); showToast('削除しました', 'ok') } catch { showToast('削除できませんでした', 'error') } } },
-                    })} />
+                    })}>削除</button>
                   </div>
-                  <button type="button" className="rr-btn is-solid is-block" style={{ marginTop: 16 }} onClick={() => setGranting(t)}>付与する</button>
                 </div>
               ))}
             </div>
@@ -174,68 +174,58 @@ export default function StoreTicketsPage() {
 
       {/* 作る・編集 */}
       <AppleSheet open={!!editing} onClose={() => setEditing(null)} maxWidth={480} maxHeightVh={94}
-        title={<span style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)' }}>{editing?.id ? 'チケットを編集' : 'チケットを作る'}</span>}>
-        {ed && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 24 }}>
-            {editing?.id && <p style={{ fontSize: 12, color: 'var(--label2)', margin: 0 }}>変えた内容は、これから付与する分だけに使われます(付与済みのチケットはそのまま)。</p>}
-            <label style={{ display: 'block' }}>
-              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--label2)' }}>名前</span>
-              <input value={ed.name} onChange={e => setEd({ name: e.target.value })} maxLength={40} placeholder="例: 参加費無料"
-                style={{ display: 'block', width: '100%', height: 44, padding: '0 16px', marginTop: 8, fontSize: 14 }} />
+        title={editing?.id ? 'チケットを編集' : 'チケットを作る'} locked={saving}
+        confirm={{ onClick: () => void save(), busy: saving, label: editing?.id ? '保存する' : '作る' }}>
+        {ed && (<>
+          <div className="f-group">
+            <label className="f-row"><span style={{ flexShrink: 0 }}>名前</span>
+              <input value={ed.name} onChange={e => setEd({ name: e.target.value })} maxLength={40} placeholder="例: 参加費無料" style={{ flex: 1 }} /></label>
+            <label className="f-row is-stack">
+              <span className="f-l">詳細({ed.description.length}/200)</span>
+              <textarea value={ed.description} onChange={e => setEd({ description: e.target.value.slice(0, 200) })} rows={3} placeholder="例: 土日のデイリートーナメントで 1 回使えます" style={{ resize: 'none' }} />
             </label>
-            <label style={{ display: 'block' }}>
-              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--label2)' }}>詳細({ed.description.length}/200)</span>
-              <textarea value={ed.description} onChange={e => setEd({ description: e.target.value.slice(0, 200) })} rows={3} placeholder="例: 土日のデイリートーナメントで 1 回使えます"
-                style={{ display: 'block', width: '100%', padding: '8px 16px', marginTop: 8, fontSize: 14, resize: 'none' }} />
-            </label>
-            <div>
-              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--label2)' }}>有効期限</span>
-              <div className="rr-seg" style={{ marginTop: 8 }}>
+          </div>
+          {editing?.id && <p className="f-note">変えた内容は、これから付与する分だけに使われます(付与済みのチケットはそのまま)。</p>}
+
+          <p className="f-h">有効期限</p>
+          <div className="f-group">
+            <div style={{ padding: 12 }}>
+              <div className="rr-seg">
                 {([['relative', '付与から'], ['date', '日付で'], ['none', '無期限']] as [ExpiryMode, string][]).map(([m, l]) => (
                   <button key={m} type="button" aria-pressed={ed.expiryMode === m} onClick={() => setEd({ expiryMode: m })}>{l}</button>
                 ))}
               </div>
-              {ed.expiryMode === 'relative' && (
-                <div style={{ display: 'flex', gap: 8, marginTop: 8, alignItems: 'center' }}>
-                  <input type="number" inputMode="numeric" min={1} value={ed.expiryValue ?? ''} onChange={e => setEd({ expiryValue: e.target.value === '' ? null : Number(e.target.value) })}
-                    style={{ width: 96, height: 44, padding: '0 16px', fontSize: 14 }} />
-                  <div className="rr-seg" style={{ flex: 1 }}>
-                    <button type="button" aria-pressed={ed.expiryUnit !== 'month'} onClick={() => setEd({ expiryUnit: 'day' })}>日</button>
-                    <button type="button" aria-pressed={ed.expiryUnit === 'month'} onClick={() => setEd({ expiryUnit: 'month' })}>ヶ月</button>
-                  </div>
+            </div>
+            {ed.expiryMode === 'relative' && (
+              <div className="f-row">
+                <input type="number" inputMode="numeric" min={1} aria-label="期間" value={ed.expiryValue ?? ''} onChange={e => setEd({ expiryValue: e.target.value === '' ? null : Number(e.target.value) })} style={{ flex: 1, textAlign: 'left' }} />
+                <div className="rr-seg" style={{ width: 150 }}>
+                  <button type="button" aria-pressed={ed.expiryUnit !== 'month'} onClick={() => setEd({ expiryUnit: 'day' })}>日</button>
+                  <button type="button" aria-pressed={ed.expiryUnit === 'month'} onClick={() => setEd({ expiryUnit: 'month' })}>ヶ月</button>
                 </div>
-              )}
-              {ed.expiryMode === 'date' && (
-                <input type="date" value={ed.expiryDate ?? ''} onChange={e => setEd({ expiryDate: e.target.value || null })}
-                  style={{ display: 'block', width: '100%', height: 44, padding: '0 16px', marginTop: 8, fontSize: 14 }} />
-              )}
-              <p className="tech-num" style={{ fontSize: 11, color: 'var(--label2)', margin: '8px 0 0' }}>{expiryLabel(ed)}</p>
-            </div>
-            <div>
-              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--label2)' }}>使える店舗</span>
-              <div className="ios-card" style={{ marginTop: 8, overflow: 'hidden' }}>
-                {group.map((g, i) => {
-                  const on = ed.usableStoreIds.includes(g.id)
-                  return (
-                    <button key={g.id} type="button" role="checkbox" aria-checked={on} className="rr-row"
-                      onClick={() => setEd({ usableStoreIds: on ? ed.usableStoreIds.filter(x => x !== g.id) : [...ed.usableStoreIds, g.id] })}
-                      style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 48, padding: '0 16px', border: 'none', borderTop: i ? '1px solid var(--sep)' : 'none', background: 'none', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
-                      <span style={{ flex: 1, fontSize: 14, color: 'var(--label)' }}>{g.name}{g.id === storeId ? '(この店)' : ''}</span>
-                      <CheckMark on={on} />
-                    </button>
-                  )
-                })}
               </div>
-            </div>
-            {editErr && <p style={{ fontSize: 13, color: '#C62828', margin: 0 }}>{editErr}</p>}
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" className="rr-btn is-mute" style={{ flex: 1 }} onClick={() => setEditing(null)}>キャンセル</button>
-              <button type="button" className="rr-btn is-solid" style={{ flex: 2 }} disabled={saving} onClick={() => void save()}>
-                {saving ? <Loader size={20} light /> : editing?.id ? '保存する' : '作る'}
-              </button>
-            </div>
+            )}
+            {ed.expiryMode === 'date' && (
+              <label className="f-row"><span style={{ flexShrink: 0 }}>期限の日</span>
+                <input type="date" value={ed.expiryDate ?? ''} onChange={e => setEd({ expiryDate: e.target.value || null })} style={{ flex: 1 }} /></label>
+            )}
           </div>
-        )}
+          <p className="f-note tech-num">{expiryLabel(ed)}</p>
+
+          <p className="f-h">使える店舗</p>
+          <div className="f-group">
+            {group.map(g => {
+              const on = ed.usableStoreIds.includes(g.id)
+              return (
+                <button key={g.id} type="button" role="checkbox" aria-checked={on} className="f-row"
+                  onClick={() => setEd({ usableStoreIds: on ? ed.usableStoreIds.filter(x => x !== g.id) : [...ed.usableStoreIds, g.id] })}>
+                  <span className="f-l">{g.name}{g.id === storeId ? '(この店)' : ''}</span><CheckMark on={on} />
+                </button>
+              )
+            })}
+          </div>
+          {editErr && <p role="alert" className="f-note" style={{ fontWeight: 600, color: '#C62828' }}>{editErr}</p>}
+        </>)}
       </AppleSheet>
 
       {granting && storeId && uid && (
@@ -324,13 +314,9 @@ function GrantSheet({ template, storeId, storeName, groupIds, usableStoreNames, 
   const Row = ({ p }: { p: PickPlayer }) => {
     const on = picked.some(x => x.uid === p.uid)
     return (
-      <button type="button" role="checkbox" aria-checked={on} className="rr-row" onClick={() => toggle(p)}
-        style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 52, padding: '4px 16px', border: 'none', borderRadius: 12, background: on ? 'rgba(242, 169, 0,0.08)' : 'none', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
-        <PlayerAvatar src={p.iconUrl} size={32} />
-        <span style={{ flex: 1, minWidth: 0 }}>
-          <span style={{ display: 'block', fontSize: 14, fontWeight: 600, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name || '名前未設定'}</span>
-          {p.playerId && <span className="tech-num" style={{ fontSize: 11, color: 'var(--label2)' }}>@{p.playerId}</span>}
-        </span>
+      <button type="button" role="checkbox" aria-checked={on} className="f-row has-ico" onClick={() => toggle(p)}>
+        <PlayerAvatar src={p.iconUrl} size={36} />
+        <span className="f-l">{p.name || '名前未設定'}{p.playerId && <small className="tech-num">@{p.playerId}</small>}</span>
         <CheckMark on={on} />
       </button>
     )
@@ -339,56 +325,49 @@ function GrantSheet({ template, storeId, storeName, groupIds, usableStoreNames, 
   return (
     <>
       <AppleSheet open onClose={onClose} maxWidth={520} maxHeightVh={94} zIndex={200}
-        title={<span style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)' }}>「{template.name}」を付与</span>}
-        footer={
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '8px 0' }}>
-            <span style={{ fontSize: 12, color: 'var(--label2)' }}>1 人</span>
-            <StepButton kind="minus" onClick={() => setCount(c => Math.max(1, c - 1))} disabled={count <= 1} label="枚数を減らす" />
-            <span className="tech-num" style={{ fontSize: 18, fontWeight: 800, color: 'var(--label)', minWidth: 24, textAlign: 'center' }}>{count}</span>
-            <StepButton kind="plus" onClick={() => setCount(c => Math.min(99, c + 1))} label="枚数を増やす" />
-            <span style={{ fontSize: 12, color: 'var(--label2)' }}>枚</span>
-            <button type="button" className="rr-btn is-solid" style={{ flex: 1 }} disabled={busy || picked.length === 0} onClick={() => void run()}>
-              {busy ? <Loader size={20} light /> : `${picked.length} 人に付与`}
-            </button>
+        title="付与する" subtitle={template.name} locked={busy}
+        right={<RingButton label="QR を読む" icon={<QrCode />} onClick={() => setScan(true)} />}
+        pinned={<>
+          <div className="f-search">
+            <Search size={18} strokeWidth={2} aria-hidden />
+            <input type="search" value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') void search() }}
+              placeholder="名前(前から)・ID で検索" aria-label="名前・ID で検索" />
+            <button type="button" className="a-txt" onClick={() => void search()}>検索</button>
           </div>
-        }>
-        <div style={{ paddingBottom: 16 }}>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <div style={{ position: 'relative', flex: 1 }}>
-              <Search size={16} strokeWidth={2} color="var(--label2)" aria-hidden style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 1 }} />
-              <input type="search" value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') void search() }}
-                placeholder="名前(前から)・ID で検索" aria-label="名前・ID で検索"
-                style={{ width: '100%', height: 44, paddingLeft: 40, paddingRight: 16, fontSize: 14 }} />
-            </div>
-            <button type="button" className="rr-btn is-gold is-sm" onClick={() => void search()}>検索</button>
-            <RingButton label="QR を読む" icon={<QrCode />} onClick={() => setScan(true)} />
-          </div>
-
           {picked.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
+            <div style={{ display: 'flex', gap: 8, marginTop: 8, overflowX: 'auto', scrollbarWidth: 'none' }}>
               {picked.map(p => (
-                <button key={p.uid} type="button" className="rr-pill" onClick={() => toggle(p)} aria-label={`${p.name}を外す`}
-                  style={{ minHeight: 36, padding: '0 16px', letterSpacing: 0, textTransform: 'none', fontSize: 12 }}>
-                  <PlayerAvatar src={p.iconUrl} size={20} />{p.name || '名前未設定'}<FiX size={12} aria-hidden />
+                <button key={p.uid} type="button" className="a-cap" onClick={() => toggle(p)} aria-label={`${p.name}を外す`} style={{ minHeight: 44, padding: '0 14px 0 8px', fontSize: 14, flexShrink: 0 }}>
+                  <PlayerAvatar src={p.iconUrl} size={26} />{p.name || '名前未設定'}<FiX size={14} aria-hidden />
                 </button>
               ))}
             </div>
           )}
+        </>}
+        footer={
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <StepButton kind="minus" onClick={() => setCount(c => Math.max(1, c - 1))} disabled={count <= 1} label="枚数を減らす" />
+            <span className="tech-num" style={{ fontSize: 20, fontWeight: 700, color: 'var(--label)', minWidth: 48, textAlign: 'center' }}>{count}<span style={{ fontSize: 12, fontWeight: 400, color: 'var(--label2)' }}> 枚</span></span>
+            <StepButton kind="plus" onClick={() => setCount(c => Math.min(99, c + 1))} label="枚数を増やす" />
+            <button type="button" className="a-cap is-main" style={{ flex: 1, marginLeft: 8 }} disabled={busy || picked.length === 0} onClick={() => void run()}>
+              {busy ? <Loader size={20} light /> : `${picked.length} 人に付与`}
+            </button>
+          </div>
+        }>
+        {searching ? <div style={{ display: 'flex', justifyContent: 'center', padding: 16 }}><Loader size={32} /></div>
+          : results && (<>
+            <p className="f-h tech-label">SEARCH RESULT</p>
+            <div className="f-group">
+              {results.length === 0 ? <p className="f-empty" style={{ padding: 24 }}>見つかりませんでした</p> : results.map(p => <Row key={p.uid} p={p} />)}
+            </div>
+          </>)}
 
-          {searching ? <div style={{ display: 'flex', justifyContent: 'center', padding: 16 }}><Loader size={32} /></div>
-            : results && (
-              <div style={{ marginTop: 16 }}>
-                <p className="tech-label" style={{ fontSize: 10, color: 'var(--label2)', letterSpacing: '0.12em', margin: '0 0 4px' }}>SEARCH RESULT</p>
-                {results.length === 0 ? <p className="rr-empty" style={{ fontSize: 13, color: 'var(--label2)', margin: '8px 0' }}>見つかりませんでした</p>
-                  : results.map(p => <Row key={p.uid} p={p} />)}
-              </div>
-            )}
-
-          <p className="tech-label" style={{ fontSize: 10, color: 'var(--label2)', letterSpacing: '0.12em', margin: '16px 0 4px' }}>来たことのある人</p>
-          {visited === null ? <div style={{ display: 'flex', justifyContent: 'center', padding: 16 }}><Loader size={32} /></div>
-            : visited.length === 0 ? <p className="rr-empty" style={{ fontSize: 13, color: 'var(--label2)', margin: '8px 0' }}>まだいません。上の検索か QR で選べます。</p>
-            : visited.map(p => <Row key={p.uid} p={p} />)}
-        </div>
+        <p className="f-h">来たことのある人</p>
+        {visited === null ? <div style={{ display: 'flex', justifyContent: 'center', padding: 16 }}><Loader size={32} /></div> : (
+          <div className="f-group">
+            {visited.length === 0 ? <p className="f-empty" style={{ padding: 24 }}>まだいません。上の検索か QR で選べます。</p> : visited.map(p => <Row key={p.uid} p={p} />)}
+          </div>
+        )}
       </AppleSheet>
       {scan && <QRScanner onScan={onScan} onClose={() => setScan(false)} />}
     </>
@@ -408,44 +387,38 @@ function GrantHistory({ storeId, grants, onConfirm }: { storeId: string | null; 
 
   if (grants === null) return <div style={{ display: 'flex', justifyContent: 'center', padding: 40 }}><Loader /></div>
   if (grants.length === 0) return (
-    <div className="rr-dots" style={{ marginTop: 16, padding: '32px 24px', textAlign: 'center' }}>
-      <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--label)', margin: 0 }}>まだ付与していません</p>
-    </div>
+    <p className="rr-dots f-empty" style={{ marginTop: 16, fontSize: 17, fontWeight: 700, color: 'var(--label)' }}>まだ付与していません</p>
   )
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 16 }}>
+    <div className="f-group" style={{ marginTop: 16 }}>
       {grants.map(g => {
         const open = openId === g.id
         const list = tickets[g.id]
         const revoked = new Set(g.revokedIds ?? [])
         return (
-          <div key={g.id} className="section-card" style={{ padding: 0, overflow: 'hidden' }}>
-            <button type="button" className="rr-row" aria-expanded={open} onClick={() => setOpenId(open ? null : g.id)}
-              style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 56, padding: '8px 16px', border: 'none', background: 'none', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
-              <PlayerAvatar src={g.playerIconUrl} size={32} />
-              <span style={{ flex: 1, minWidth: 0 }}>
-                <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{g.playerName || '名前未設定'}</span>
-                <span style={{ display: 'block', fontSize: 12, color: 'var(--label2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{g.name} × {g.count}{revoked.size ? `(取り消し ${revoked.size})` : ''}</span>
-                <span className="tech-num" style={{ fontSize: 10, color: 'var(--label2)' }}>{fmtDate(g.createdAt)}</span>
-              </span>
+          <div key={g.id} className="border-t border-[var(--hairline)] first:border-t-0">
+            <button type="button" className="f-row" aria-expanded={open} onClick={() => setOpenId(open ? null : g.id)}>
+              <PlayerAvatar src={g.playerIconUrl} size={36} />
+              <span className="f-l">{g.playerName || '名前未設定'}<small>{g.name} × {g.count}{revoked.size ? `(取り消し ${revoked.size})` : ''}</small><small className="tech-num" style={{ margin: 0 }}>{fmtDate(g.createdAt)}</small></span>
+              <ChevronDown size={18} className="f-chev" aria-hidden style={{ transition: 'transform 0.2s', transform: open ? 'rotate(180deg)' : 'none' }} />
             </button>
             {open && (
-              <div style={{ borderTop: '1px solid var(--sep)', padding: '8px 16px 16px' }}>
+              <div style={{ padding: '0 8px 8px 64px' }}>
                 {!list ? <div style={{ display: 'flex', justifyContent: 'center', padding: 8 }}><Loader size={28} /></div> : list.map((t, i) => {
                   const state = revoked.has(t.id) || !t.exists ? 'revoked' : t.isUsed ? 'used' : 'unused'
                   return (
                     <div key={t.id} style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 48, borderTop: i ? '1px solid var(--sep)' : 'none' }}>
                       <span className="tech-num" style={{ fontSize: 12, color: 'var(--label2)', width: 28 }}>#{i + 1}</span>
-                      <span className="tech-label" style={{ flex: 1, fontSize: 10, letterSpacing: '0.1em', color: state === 'used' ? '#1E7B34' : state === 'revoked' ? 'var(--label2)' : 'var(--accent-ink)' }}>
+                      <span className="tech-label" style={{ flex: 1, fontSize: 11, letterSpacing: '0.06em', color: state === 'used' ? '#1E7B34' : state === 'revoked' ? 'var(--label2)' : 'var(--accent-ink)' }}>
                         {state === 'used' ? `USED ${fmtDate(t.usedAt)}` : state === 'revoked' ? 'REVOKED' : 'UNUSED'}
                       </span>
                       {state === 'unused' && (
                         <>
-                          <button type="button" className="rr-btn is-green is-sm" onClick={() => onConfirm({
+                          <button type="button" className="a-txt" style={{ color: '#1E7B34' }} onClick={() => onConfirm({
                             title: '使用済みにしますか?', message: `${g.playerName || 'プレイヤー'} の「${g.name}」を使用済みにします。`, action: '使用済みにする',
                             run: async () => { try { await markTicketUsed(g.uid, t.id); await reload(g); showToast('使用済みにしました', 'ok') } catch { showToast('変更できませんでした', 'error') } },
                           })}>使用</button>
-                          <button type="button" className="rr-btn is-danger is-sm" onClick={() => onConfirm({
+                          <button type="button" className="a-txt" style={{ color: '#C62828' }} onClick={() => onConfirm({
                             title: '取り消しますか?', message: `${g.playerName || 'プレイヤー'} の手元から「${g.name}」を 1 枚回収します。`, action: '取り消す', destructive: true,
                             run: async () => { if (!storeId) return; try { await revokeTickets(storeId, g, [t.id]); showToast('取り消しました', 'ok') } catch { showToast('取り消せませんでした', 'error') } },
                           })}>取消</button>

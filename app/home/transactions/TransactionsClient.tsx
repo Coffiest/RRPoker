@@ -2,14 +2,14 @@
 
 import PageHead from "@/components/PageHead"
 import { User } from 'lucide-react'
-import { useDragToClose } from "@/lib/useDragToClose"
+import AppleSheet from "@/components/AppleSheet"
 import { useEffect, useMemo, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { auth, db } from "@/lib/firebase"
 import HomeHeader from "@/components/HomeHeader"
 import PlayerBottomNav from "@/components/PlayerBottomNav"
 import ChipDisclaimer from "@/components/ChipDisclaimer"
-import TechBackdrop from "@/components/TechBackdrop"
+
 import {
   collection,
   doc,
@@ -17,7 +17,7 @@ import {
   serverTimestamp,
   setDoc,
 } from "firebase/firestore"
-import { FiArrowLeft, FiArrowDownCircle, FiArrowUpCircle, FiAlertCircle, FiCheckCircle } from "react-icons/fi"
+import {  FiArrowDownCircle, FiArrowUpCircle, FiAlertCircle, FiCheckCircle } from "react-icons/fi"
 import { BsQrCodeScan } from "react-icons/bs"
 import { QRCodeSVG } from "qrcode.react"
 
@@ -88,7 +88,6 @@ const CSS = `
 
 export default function TransactionsClient() {
   // 下から出る画面を指で下に引いて閉じられるように(見た目は元のまま)
-  const withdrawSheetDrag = useDragToClose(() => setIsWithdrawModalOpen(false))
   const router = useRouter()
   const searchParams = useSearchParams()
   const initialMode = searchParams.get("mode") === "withdraw" ? "withdraw" : "deposit"
@@ -324,21 +323,9 @@ export default function TransactionsClient() {
         <PageHead title="チップの預入・引出" className="term-prompt-arrow" />
 
         {/* iOS Segmented Control */}
-        <div className="tx-slide-2" style={{ display: 'flex', background: '#E6E0C8', borderRadius: 11, padding: 4, marginBottom: 16 }}>
+        <div className="rr-seg tx-slide-2" style={{ marginBottom: 16 }}>
           {(['deposit', 'withdraw'] as const).map(m => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => { setMode(m); setError("") }}
-              style={{
-                flex: 1, height: 36, borderRadius: 8, border: 'none', cursor: 'pointer',
-                background: mode === m ? '#fff' : 'transparent',
-                boxShadow: mode === m ? '0 1px 4px rgba(0,0,0,0.14), 0 0 0 0.5px rgba(0,0,0,0.04)' : 'none',
-                fontSize: 14, fontWeight: 600,
-                color: mode === m ? '#1C1C1E' : 'var(--label3)',
-                transition: 'all 0.2s cubic-bezier(0.22,1,0.36,1)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-              }}
+            <button key={m} type="button" onClick={() => { setMode(m); setError("") }} aria-pressed={mode === m}
             >
               {m === 'deposit' ? <><FiArrowDownCircle size={14} />あずける</> : <><FiArrowUpCircle size={14} />ひきだす</>}
             </button>
@@ -401,7 +388,7 @@ export default function TransactionsClient() {
             <button
               type="button"
               onClick={clearAmount}
-              style={{ marginTop: 8, width: '100%', height: 44, borderRadius: 12, background: '#F6F1DE', border: 'none', fontSize: 14, fontWeight: 500, color: 'var(--label3)', cursor: 'pointer' }}
+              style={{ marginTop: 8, width: '100%', height: 46, borderRadius: 999, background: 'rgba(120, 106, 48, 0.13)', border: 'none', fontSize: 14, fontWeight: 500, color: 'var(--label3)', cursor: 'pointer' }}
             >
               <span className="tech-label">CLEAR</span>
             </button>
@@ -426,7 +413,7 @@ export default function TransactionsClient() {
             <button
               type="button"
               onClick={submit}
-              style={{ width: '100%', height: 54, borderRadius: 16, background: 'var(--fill-key)', border: 'none', fontSize: 16, fontWeight: 700, color: '#fff', cursor: 'pointer', boxShadow: '0 4px 16px rgba(0,0,0,0.16)', letterSpacing: '0.3px' }}
+              style={{ width: '100%', height: 52, borderRadius: 999, background: 'var(--fill-key)', border: 'none', fontSize: 16, fontWeight: 700, color: '#fff', cursor: 'pointer', letterSpacing: '0' }}
             >
               {mode === 'deposit' ? 'あずける（申請）' : 'ひきだす（申請）'}
             </button>
@@ -438,52 +425,19 @@ export default function TransactionsClient() {
       <PlayerBottomNav />
 
       {/* Withdraw bottom-sheet modal */}
-      {isWithdrawModalOpen && (
-        <>
-          <div
-            onClick={() => setIsWithdrawModalOpen(false)}
-            style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.42)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)', zIndex: 998 }}
-          />
-          <div ref={withdrawSheetDrag}
-            className="tx-sheet"
-            style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 999, background: 'var(--paper)', borderRadius: '24px 24px 0 0', padding: '8px 24px 48px' }}
-          >
-            {/* Handle bar */}
-            <div style={{ width: 36, height: 4, borderRadius: 2, background: '#CFC8AC', margin: '8px auto 24px' }} />
-
-            <h2 style={{ fontSize: 18, fontWeight: 700, color: '#1C1C1E', textAlign: 'center', marginBottom: 24 }}>引き出し確認</h2>
-
-            <div style={{ background: '#FCF7DD', borderRadius: 18, padding: '24px', textAlign: 'center', marginBottom: 24 }}>
-              <p style={{ fontSize: 12, color: 'var(--label3)', marginBottom: 8, fontWeight: 500 }}>ディーラーに見せてください</p>
-              <p style={{ fontSize: 52, fontWeight: 800, color: 'var(--accent-ink)', letterSpacing: '-1.5px', lineHeight: 1.1 }}>
-                {fmtChip(Number(amount || 0))}
-              </p>
-            </div>
-
-            {error && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#FBE9E4', borderRadius: 12, padding: '8px 16px', marginBottom: 16 }}>
-                <FiAlertCircle color="#FF3B30" size={16} style={{ flexShrink: 0 }} />
-                <p style={{ fontSize: 13, fontWeight: 500, color: '#FF3B30' }}>{error}</p>
-              </div>
-            )}
-
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button
-                onClick={() => setIsWithdrawModalOpen(false)}
-                style={{ flex: 1, height: 52, borderRadius: 16, background: '#F6F1DE', border: 'none', fontSize: 15, fontWeight: 600, color: '#3C3C43', cursor: 'pointer' }}
-              >
-                キャンセル
-              </button>
-              <button
-                onClick={confirmWithdraw}
-                style={{ flex: 1, height: 52, borderRadius: 16, background: 'var(--fill-key)', border: 'none', fontSize: 15, fontWeight: 700, color: '#fff', cursor: 'pointer', boxShadow: '0 4px 14px rgba(0,0,0,0.16)' }}
-              >
-                確認完了
-              </button>
-            </div>
+      <AppleSheet open={isWithdrawModalOpen} onClose={() => setIsWithdrawModalOpen(false)} zIndex={998} title="引き出し確認"
+        footer={
+          <div className="is-row">
+            <button type="button" className="a-cap" onClick={() => setIsWithdrawModalOpen(false)}>キャンセル</button>
+            <button type="button" className="a-cap is-main" onClick={confirmWithdraw}>確認完了</button>
           </div>
-        </>
-      )}
+        }>
+        <div style={{ padding: '24px 0 32px', textAlign: 'center' }}>
+          <p style={{ fontSize: 13, color: 'var(--label2)', marginBottom: 8 }}>ディーラーに見せてください</p>
+          <p className="tech-num" style={{ fontSize: 'clamp(40px, 15vw, 60px)', fontWeight: 700, letterSpacing: '-0.045em', lineHeight: 1.1, color: 'var(--accent-ink)' }}>{fmtChip(Number(amount || 0))}</p>
+          {error && <p role="alert" style={{ marginTop: 16, fontSize: 13, fontWeight: 600, color: '#C62828' }}>{error}</p>}
+        </div>
+      </AppleSheet>
     </main>
     </>
   )

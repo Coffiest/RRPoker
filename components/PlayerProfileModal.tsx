@@ -1,13 +1,12 @@
 'use client'
 
-import { Clock, MapPin, Spade, Trophy, Users } from 'lucide-react'
+import { Clock, MapPin, Spade, Users } from 'lucide-react'
 import PlayerAvatar from "@/components/PlayerAvatar"
 import Loader from "@/components/Loader"
-import { useDragToClose } from "@/lib/useDragToClose"
+import AppleSheet from "@/components/AppleSheet"
 import { useEffect, useState } from 'react'
 import { db } from '@/lib/firebase'
 import { doc, getDoc, getDocs, collection } from 'firebase/firestore'
-import { FiUser } from 'react-icons/fi'
 
 type PlayerData = {
   name?: string
@@ -53,8 +52,6 @@ function calcStats(docs: any[]): Stats {
 }
 
 export default function PlayerProfileModal({ uid, onClose }: Props) {
-  // 下から出る画面を指で下に引いて閉じられるように(見た目は元のまま)
-  const sheetDrag = useDragToClose(() => onClose())
   const [loading, setLoading] = useState(true)
   const [player, setPlayer] = useState<PlayerData | null>(null)
   const [stats, setStats] = useState<Stats>({ plays: 0, itmCount: 0, totalCost: 0, totalReward: 0 })
@@ -104,8 +101,6 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
     void load()
   }, [uid])
 
-  if (!uid) return null
-
   const itmRate = stats.plays > 0 && Number.isFinite(stats.itmCount) ? (stats.itmCount / stats.plays * 100).toFixed(1) : null
   const roi = stats.totalCost > 0
     ? ((stats.totalReward / stats.totalCost) * 100).toFixed(1)
@@ -117,145 +112,55 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
     ? rr < 45 ? '< 45' : rr.toFixed(2)
     : '—'
 
+  const details = player ? [
+    { icon: player.affiliationIconUrl
+        // eslint-disable-next-line @next/next/no-img-element -- 店舗のアイコン(data URL)
+        ? <img src={player.affiliationIconUrl} alt="" style={{ width: 26, height: 26, borderRadius: '50%', objectFit: 'cover' }} />
+        : <Users size={20} strokeWidth={2} aria-hidden />, label: '所属', value: player.affiliation },
+    { icon: <MapPin size={20} strokeWidth={2} aria-hidden />, label: '地域', value: player.region },
+    { icon: <Spade size={20} strokeWidth={2} aria-hidden />, label: '好きなハンド', value: player.favoriteHand },
+    { icon: <Clock size={20} strokeWidth={2} aria-hidden />, label: 'ポーカー歴', value: player.pokerHistory },
+  ].filter(r => r.value) : []
+
   return (
-    <div
-      style={{
-        position: 'fixed', inset: 0, zIndex: 500,
-        background: 'rgba(0,0,0,0.45)',
-        backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
-        display: 'flex', alignItems: 'flex-end', justifyContent: 'center',
-      }}
-      onClick={onClose}
-    >
-      <div ref={sheetDrag}
-        style={{
-          width: '100%', maxWidth: 440,
-          background: 'var(--paper)',
-          borderRadius: '24px 24px 0 0',
-          maxHeight: '88vh',
-          display: 'flex', flexDirection: 'column',
-          paddingBottom: 'max(24px, env(safe-area-inset-bottom))',
-        }}
-        onClick={e => e.stopPropagation()}
-      >
-        {/* ドラッグハンドル */}
-        <div style={{ width: 36, height: 4, borderRadius: 99, background: '#CFC8AC', margin: '16px auto 0', flexShrink: 0 }} />
-
-        <div style={{ overflowY: 'auto', flex: 1, padding: '24px 24px 8px' }}>
-          {loading ? (
-            <div style={{ textAlign: 'center', padding: '56px 0' }}>
-              <div style={{ display: "flex", justifyContent: "center" }}><Loader /></div>
-            </div>
-          ) : player === null ? (
-            <div style={{ textAlign: 'center', padding: '56px 0' }}>
-              <p style={{ fontSize: 13, color: 'var(--label3)' }}>プレイヤー情報を取得できませんでした</p>
-            </div>
-          ) : (
-            <>
-              {/* ── アバター + 名前 */}
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, marginBottom: 24 }}>
-                <div style={{
-                  width: 84, height: 84, borderRadius: '50%',
-                  overflow: 'hidden', background: '#F6F1DE',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  border: '3px solid rgba(242, 169, 0,0.25)',
-                  flexShrink: 0,
-                }}>
-                  {player.iconUrl
-                    ? <img src={player.iconUrl} alt={player.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    : <PlayerAvatar size={84} radius={0} />
-                  }
-                </div>
-                <div style={{ textAlign: 'center' }}>
-                  <p style={{ fontSize: 20, fontWeight: 700, color: '#1C1C1E', letterSpacing: '-0.4px' }}>
-                    {player.name || 'プレイヤー'}
-                  </p>
-                  {player.playerId && (
-                    <p style={{ fontSize: 13, color: 'var(--label3)', marginTop: 4 }}>{player.playerId}</p>
-                  )}
-                </div>
-              </div>
-
-              {/* ── RR Rating カード */}
-              <div style={{
-                background: '#FBF1C0',
-                border: '1px solid rgba(242, 169, 0,0.25)',
-                borderRadius: 20,
-                padding: '16px 24px',
-                marginBottom: 16,
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              }}>
-                <div>
-                  <p className="tech-label tech-label-bracket" style={{ fontSize: 10, color: 'var(--accent-ink)', marginBottom: 8 }}>
-                    RR Rating
-                  </p>
-                  <p className="tech-num" style={{ fontSize: 34, fontWeight: 800, color: '#1C1C1E', letterSpacing: '-1px', lineHeight: 1 }}>
-                    {rrDisplay}
-                  </p>
-                </div>
-                <div style={{
-                  width: 54, height: 54, borderRadius: '50%',
-                  background: 'var(--fill-key)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  flexShrink: 0,
-                }}>
-                  <Trophy size={24} strokeWidth={2} color="var(--accent-ink)" aria-hidden />
-                </div>
-              </div>
-
-              {/* ── トナメ統計グリッド */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 16 }}>
-                {[
-                  { label: '参加回数', value: stats.plays > 0 ? `${stats.plays}回` : '—' },
-                  { label: 'インマネ率', value: itmRate ? `${itmRate}%` : '—' },
-                  { label: 'ROI', value: roi ? `${roi}%` : '—' },
-                ].map(({ label, value }) => (
-                  <div key={label} style={{
-                    background: '#F6F1DE', borderRadius: 16,
-                    padding: '16px 8px', textAlign: 'center',
-                  }}>
-                    <p style={{ fontSize: 10, fontWeight: 600, color: 'var(--label3)', letterSpacing: '0.03em', marginBottom: 8 }}>
-                      {label}
-                    </p>
-                    <p className="tech-num" style={{ fontSize: 16, fontWeight: 700, color: '#1C1C1E', letterSpacing: '-0.4px' }}>
-                      {value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* ── プロフィール詳細 */}
-              {(player.affiliation || player.region || player.favoriteHand || player.pokerHistory) && (
-                <div style={{ background: '#F6F1DE', borderRadius: 20, overflow: 'hidden' }}>
-                  {[
-                    { icon: player.affiliationIconUrl
-                        // eslint-disable-next-line @next/next/no-img-element -- 店舗のアイコン(data URL)
-                        ? <img src={player.affiliationIconUrl} alt="" style={{ width: 24, height: 24, borderRadius: '50%', objectFit: 'cover' }} />
-                        : <Users size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: '所属', value: player.affiliation },
-                    { icon: <MapPin size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: '地域', value: player.region },
-                    { icon: <Spade size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: '好きなハンド', value: player.favoriteHand },
-                    { icon: <Clock size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: 'ポーカー歴', value: player.pokerHistory },
-                  ].filter(r => r.value).map(({ icon, label, value }, i, arr) => (
-                    <div key={label} style={{
-                      padding: '16px 16px',
-                      borderBottom: i < arr.length - 1 ? '1px solid rgba(0,0,0,0.06)' : 'none',
-                      display: 'flex', alignItems: 'center', gap: 16,
-                    }}>
-                      <span style={{ display: 'flex', flexShrink: 0 }}>{icon}</span>
-                      <div>
-                        <p style={{ fontSize: 10, color: 'var(--label3)', fontWeight: 600, marginBottom: 4, letterSpacing: '0.03em' }}>
-                          {label}
-                        </p>
-                        <p style={{ fontSize: 14, fontWeight: 600, color: '#1C1C1E' }}>{value}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
+    <AppleSheet open={!!uid} onClose={onClose} zIndex={500} title={player?.playerId ?? 'プロフィール'}>
+      {loading ? (
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '80px 0' }}><Loader /></div>
+      ) : player === null ? (
+        <p className="f-empty" style={{ padding: '64px 0' }}>プレイヤー情報を取得できませんでした</p>
+      ) : (<>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, padding: '4px 0 24px', textAlign: 'center' }}>
+          <PlayerAvatar src={player.iconUrl} size={96} />
+          <p style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.3, color: 'var(--label)', overflowWrap: 'anywhere' }}>{player.name || 'プレイヤー'}</p>
         </div>
-      </div>
-    </div>
+
+        <div className="f-group" style={{ textAlign: 'center' }}>
+          <div style={{ padding: '18px 16px 16px' }}>
+            <p className="tech-label" style={{ fontSize: 11, color: 'var(--label3)' }}>RR Rating</p>
+            <p className="tech-num" style={{ fontSize: 48, fontWeight: 700, letterSpacing: '-0.05em', lineHeight: 1.15, color: 'var(--accent-ink)' }}>{rrDisplay}</p>
+          </div>
+          <div className="f-tiles" style={{ borderTop: '1px solid var(--hairline)' }}>
+            {[
+              { label: '参加回数', value: stats.plays > 0 ? `${stats.plays}回` : '—' },
+              { label: 'インマネ率', value: itmRate ? `${itmRate}%` : '—' },
+              { label: 'ROI', value: roi ? `${roi}%` : '—' },
+            ].map(({ label, value }) => (
+              <div key={label} style={{ padding: '12px 4px' }}>
+                <p style={{ fontSize: 12, color: 'var(--label3)' }}>{label}</p>
+                <p className="tech-num" style={{ marginTop: 2, fontSize: 18, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--label)' }}>{value}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {details.length > 0 && (
+          <div className="f-group" style={{ marginTop: 16 }}>
+            {details.map(({ icon, label, value }) => (
+              <div key={label} className="f-row has-ico"><span className="f-i">{icon}</span><span style={{ flexShrink: 0 }}>{label}</span><span className="f-v">{value}</span></div>
+            ))}
+          </div>
+        )}
+      </>)}
+    </AppleSheet>
   )
 }

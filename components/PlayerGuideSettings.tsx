@@ -109,50 +109,35 @@ export default function PlayerGuideSettings({ storeId }: { storeId: string }) {
 
   const full = files.length >= GUIDE_MAX_FILES
   return (
-    <div>
-      <div className="flex items-center justify-between">
-        <span className="text-[14px]" style={{ color: '#1D1D1F' }}>プレイヤーズガイドを出す</span>
+    <>
+      <div className="f-row">
+        <span className="f-l">プレイヤーズガイドを出す</span>
         <button type="button" role="switch" aria-checked={enabled} onClick={() => void toggle()} className="a-switch" aria-label="プレイヤーズガイドを出す" />
       </div>
-
-      {files.length > 0 && (
-        <ul style={{ listStyle: 'none', margin: '16px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {files.map(f => (
-            <li key={f.id} style={{ display: 'flex', alignItems: 'center', gap: 16, padding: 8, borderRadius: 12, background: 'var(--fill)' }}>
-              <a href={f.url} target="_blank" rel="noopener noreferrer" aria-label={`${f.name}を開く`}><GuideThumb f={f} size={44} /></a>
-              <span style={{ flex: 1, minWidth: 0 }}>
-                <span style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.name}</span>
-                <span className="con-mono" style={{ fontSize: 11, color: 'var(--label3)' }}>{formatBytes(f.size)}</span>
-              </span>
-              <button type="button" onClick={() => void remove(f)} aria-label={`${f.name}を削除`}
-                style={{ width: 44, height: 44, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                <Trash2 size={18} strokeWidth={2} color="#C62828" aria-hidden />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-
+      {files.map(f => (
+        <div key={f.id} className="f-row" style={{ paddingRight: 4 }}>
+          <a href={f.url} target="_blank" rel="noopener noreferrer" aria-label={`${f.name}を開く`}><GuideThumb f={f} size={44} /></a>
+          <span className="f-l" style={{ overflowWrap: 'anywhere' }}>{f.name}<small className="tech-num">{formatBytes(f.size)}</small></span>
+          <button type="button" className="a-txt" onClick={() => void remove(f)} aria-label={`${f.name}を削除`} style={{ width: 44 }}>
+            <Trash2 size={18} strokeWidth={2} color="#C62828" aria-hidden style={{ margin: '0 auto' }} />
+          </button>
+        </div>
+      ))}
       {!full && (
-        <div
+        <button type="button" className="f-row is-main" disabled={!!progress}
           onDragOver={e => { e.preventDefault(); setOver(true) }}
           onDragLeave={() => setOver(false)}
           onDrop={e => { e.preventDefault(); setOver(false); void addFiles(Array.from(e.dataTransfer.files)) }}
-          onClick={() => !progress && inputRef.current?.click()}
-          role="button" tabIndex={0} aria-label="プレイヤーズガイドのファイルを追加"
-          onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click() }}
-          style={{ marginTop: 16, minHeight: 96, borderRadius: 14, border: `1.5px dashed ${over ? '#F2A900' : 'rgba(58,50,16,0.25)'}`, background: over ? 'rgba(242, 169, 0,0.08)' : 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 16, cursor: progress ? 'default' : 'pointer', textAlign: 'center' }}>
+          onClick={() => inputRef.current?.click()}
+          style={over ? { background: 'rgba(242, 169, 0, 0.18)' } : undefined}>
+          <Upload size={20} strokeWidth={2} aria-hidden style={{ flexShrink: 0 }} />
           {progress
-            ? <span className="con-mono" style={{ fontSize: 12, color: 'var(--label2)' }}>アップロード中 {progress.pct}% · {progress.name}</span>
-            : <>
-                <Upload size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />
-                <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--label)' }}>ファイルを選ぶ / ここにドラッグ</span>
-                <span style={{ fontSize: 11, color: 'var(--label3)' }}>PDF・画像 / 1 つ 20MB まで / あと {GUIDE_MAX_FILES - files.length} つ</span>
-              </>}
-        </div>
+            ? <span className="f-l tech-num" style={{ overflowWrap: 'anywhere' }}>アップロード中 {progress.pct}%<small>{progress.name}</small></span>
+            : <span className="f-l">ファイルを追加<small style={{ fontWeight: 400 }}>PDF・画像 / 1 つ 20MB まで / あと {GUIDE_MAX_FILES - files.length} つ。ドラッグでも入れられます</small></span>}
+        </button>
       )}
       <input ref={inputRef} type="file" accept={GUIDE_ACCEPT} multiple hidden
         onChange={e => { const l = Array.from(e.target.files ?? []); e.target.value = ''; if (l.length) void addFiles(l) }} />
-    </div>
+    </>
   )
 }

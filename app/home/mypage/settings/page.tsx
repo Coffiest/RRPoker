@@ -1,5 +1,6 @@
 "use client"
 
+import { ChevronRight } from "lucide-react"
 import PageHead from "@/components/PageHead"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
@@ -94,89 +95,39 @@ export default function UserSettingsPage() {
       <div className="pc-form page-w gutter mx-auto">
         <PageHead title="プロフィール編集" />
 
-        <div className="section-card">
-          <label className="k-label">ユーザー名</label>
-          <input aria-label="ユーザー名"
-            type="text"
-            value={name}
-            onChange={e => setName(e.target.value)}
-            className="mt-2 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[16px]"
-          />
-
-          <div className="mt-4" />
-          <label className="k-label">アイコン画像</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={e => setFile(e.target.files?.[0] ?? null)}
-            className="mt-2 w-full text-[14px]"
-          />
-
-          <button
-            type="button"
-            onClick={saveProfile}
-            className="mt-4 rr-btn is-solid is-block min-h-[48px]"
-          >
-            プロフィールを保存
-          </button>
+        <div className="f-group">
+          <label className="f-row"><span style={{ flexShrink: 0 }}>ユーザー名</span>
+            <input type="text" value={name} onChange={e => setName(e.target.value)} style={{ flex: 1 }} /></label>
+            <label className="f-row" style={{ cursor: 'pointer' }}>
+              <span style={{ flexShrink: 0 }}>アイコン画像</span>
+              <span className="f-v" style={{ overflowWrap: 'anywhere' }}>{file ? file.name : '画像を選ぶ'}</span>
+              <ChevronRight size={17} className="f-chev" aria-hidden />
+              <input type="file" accept="image/*" aria-label="アイコン画像" onChange={e => setFile(e.target.files?.[0] ?? null)} className="sr-only" />
+            </label>
+          <button type="button" onClick={saveProfile} className="f-row is-main is-center">プロフィールを保存</button>
         </div>
+        {error && <p role="alert" className="f-note" style={{ fontWeight: 600, color: '#C62828' }}>{error}</p>}
+        {success && <p role="status" className="f-note" style={{ fontWeight: 600, color: '#1E7B34' }}>{success}</p>}
 
-        {error && <p className="mt-4 text-center text-[13px] text-[#C62828]">{error}</p>}
-        {success && <p className="mt-4 text-center text-[13px] text-[#1E7B34]">{success}</p>}
-
-        <div className="mt-6 section-card">
-          <label className="k-label">{t('settings.language')}</label>
-          <p className="mt-1 text-[11px] text-label3">{t('settings.languageNote')}</p>
-          <div className="rr-seg mt-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
-            {([{ v: 'ja' as Language, label: t('common.japanese') }, { v: 'en' as Language, label: t('common.english') }]).map(opt => (
-              <button
-                key={opt.v}
-                type="button"
-                onClick={() => setLanguage(opt.v)}
-                aria-pressed={language === opt.v}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+        <p className="f-h" style={{ marginTop: 32 }}>{t('settings.language')}</p>
+        <div className="rr-seg">
+          {([{ v: 'ja' as Language, label: t('common.japanese') }, { v: 'en' as Language, label: t('common.english') }]).map(opt => (
+            <button key={opt.v} type="button" onClick={() => setLanguage(opt.v)} aria-pressed={language === opt.v}>{opt.label}</button>
+          ))}
         </div>
+        <p className="f-note">{t('settings.languageNote')}</p>
 
-        <div className="mt-4 section-card">
-          <label className="k-label">位置情報の利用</label>
-          <p className="mt-1 text-[11px] text-label3">近くの店舗を距離順に表示するために使用します</p>
-          <div className="rr-seg mt-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
-            <button
-              type="button"
-              onClick={() => updateGeoConsent("granted")}
-              aria-pressed={geoConsent === "granted"}
-            >
-              使う
-            </button>
-            <button
-              type="button"
-              onClick={() => updateGeoConsent("declined")}
-              aria-pressed={geoConsent === "declined"}
-            >
-              使わない
-            </button>
-          </div>
+        <p className="f-h" style={{ marginTop: 32 }}>位置情報の利用</p>
+        <div className="rr-seg">
+          <button type="button" onClick={() => updateGeoConsent("granted")} aria-pressed={geoConsent === "granted"}>使う</button>
+          <button type="button" onClick={() => updateGeoConsent("declined")} aria-pressed={geoConsent === "declined"}>使わない</button>
         </div>
+        <p className="f-note">近くの店舗を距離順に表示するために使用します</p>
 
-        <button
-          type="button"
-          onClick={() => router.push('/home/mypage/password')}
-          className="mt-6 rr-btn is-solid is-block min-h-[48px]"
-        >
-          パスワード変更
-        </button>
-
-        <button
-          type="button"
-          onClick={() => window.open('/privacy', '_blank')}
-          className="mt-4 rr-btn is-mute is-block min-h-[48px]"
-        >
-          {t('common.privacyPolicy')}
-        </button>
+        <div className="f-group" style={{ marginTop: 32 }}>
+          <button type="button" onClick={() => router.push('/home/mypage/password')} className="f-row"><span className="f-l">パスワード変更</span><ChevronRight size={17} className="f-chev" aria-hidden /></button>
+          <button type="button" onClick={() => window.open('/privacy', '_blank')} className="f-row"><span className="f-l">{t('common.privacyPolicy')}</span><ChevronRight size={17} className="f-chev" aria-hidden /></button>
+        </div>
 
         {/* アカウント連携ボタン削除済み */}
       </div>
