@@ -496,7 +496,7 @@ for (const p of payouts) {
                       <button
                         onClick={() => setRows(prev => prev.map((x, i) => i === idx ? { ...x, showText: !x.showText } : x))}
                         aria-label="景品・メモを書く" aria-pressed={r.showText}
-                        style={{ width: 36, height: 44, borderRadius: 10, border: 'none', background: r.showText ? 'rgba(240,199,1,0.15)' : '#fff', color: r.showText ? 'var(--accent-ink)' : 'var(--label3)', fontSize: 18, fontWeight: 700, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                        style={{ width: 36, height: 44, borderRadius: 10, border: 'none', background: r.showText ? 'rgba(242, 169, 0,0.15)' : '#fff', color: r.showText ? 'var(--accent-ink)' : 'var(--label3)', fontSize: 18, fontWeight: 700, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                       >＋</button>
                     </div>
                     {pickerRow === idx && (
@@ -613,7 +613,7 @@ function PlayerPickerList({ participants, taken, value, onPick }: {
           const used = taken.includes(p.id)
           return (
             <button key={p.id} type="button" disabled={used} onClick={() => onPick(p.id)}
-              style={{ width: '100%', minHeight: 36, display: 'flex', alignItems: 'center', gap: 8, padding: '0 8px', border: 'none', borderRadius: 8, background: p.id === value ? 'rgba(240,199,1,0.12)' : 'none', textAlign: 'left', cursor: used ? 'default' : 'pointer', fontFamily: 'inherit', opacity: used ? 0.45 : 1 }}>
+              style={{ width: '100%', minHeight: 36, display: 'flex', alignItems: 'center', gap: 8, padding: '0 8px', border: 'none', borderRadius: 8, background: p.id === value ? 'rgba(242, 169, 0,0.12)' : 'none', textAlign: 'left', cursor: used ? 'default' : 'pointer', fontFamily: 'inherit', opacity: used ? 0.45 : 1 }}>
               <PlayerAvatar src={p.iconUrl} size={22} />
               <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: '#1C1C1E', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
               {p.isTemp && <span className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)' }}>TEMP</span>}

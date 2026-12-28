@@ -158,7 +158,7 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
                   width: 84, height: 84, borderRadius: '50%',
                   overflow: 'hidden', background: '#F6F1DE',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  border: '3px solid rgba(240,199,1,0.25)',
+                  border: '3px solid rgba(242, 169, 0,0.25)',
                   flexShrink: 0,
                 }}>
                   {player.iconUrl
@@ -179,7 +179,7 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
               {/* ── RR Rating カード */}
               <div style={{
                 background: '#FBF1C0',
-                border: '1px solid rgba(240,199,1,0.25)',
+                border: '1px solid rgba(242, 169, 0,0.25)',
                 borderRadius: 20,
                 padding: '16px 24px',
                 marginBottom: 16,

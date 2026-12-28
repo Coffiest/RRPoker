@@ -198,7 +198,7 @@ export default function StoreOnboardingPage() {
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold: #F0C701; --gold-dk: var(--accent-ink);
+          --gold: #F2A900; --gold-dk: var(--accent-ink);
            --sep: rgba(58,50,16,0.12); --red: #FF3B30;
         }
         @keyframes so-fade-up {
@@ -214,8 +214,8 @@ export default function StoreOnboardingPage() {
           50%     { box-shadow: 0 6px 36px rgba(0,0,0,0.16); }
         }
         @keyframes so-icon-ring {
-          0%,100% { box-shadow: 0 0 0 3px rgba(240,199,1,0.25), 0 4px 20px rgba(0,0,0,0.16); }
-          50%     { box-shadow: 0 0 0 4px rgba(240,199,1,0.4),  0 4px 28px rgba(0,0,0,0.16); }
+          0%,100% { box-shadow: 0 0 0 3px rgba(242, 169, 0,0.25), 0 4px 20px rgba(0,0,0,0.16); }
+          50%     { box-shadow: 0 0 0 4px rgba(242, 169, 0,0.4),  0 4px 28px rgba(0,0,0,0.16); }
         }
         @keyframes spin { to { transform: rotate(360deg); } }
         .so-appear { opacity: 0; animation: so-fade-up .5s cubic-bezier(.22,1,.36,1) forwards; }
@@ -237,7 +237,7 @@ export default function StoreOnboardingPage() {
         input[type=number] { -moz-appearance: textfield; }
         .so-field:focus-within {
           border-color: var(--accent-ink);
-          box-shadow: 0 0 0 3px rgba(240,199,1,0.12);
+          box-shadow: 0 0 0 3px rgba(242, 169, 0,0.12);
           background: white;
         }
         .so-field.field-error {
@@ -296,8 +296,8 @@ export default function StoreOnboardingPage() {
             </svg>
           </div>
 
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.1)', border: '1px solid rgba(240,199,1,0.25)', borderRadius: 99, padding: '4px 16px', marginBottom: 16, position: 'relative', zIndex: 1 }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#F0C701', display: 'inline-block' }} />
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(242, 169, 0,0.1)', border: '1px solid rgba(242, 169, 0,0.25)', borderRadius: 99, padding: '4px 16px', marginBottom: 16, position: 'relative', zIndex: 1 }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#F2A900', display: 'inline-block' }} />
             <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-ink)', letterSpacing: '0.16em', textTransform: 'uppercase' }}>店舗プロフィール設定</span>
           </div>
 
@@ -317,7 +317,7 @@ export default function StoreOnboardingPage() {
             className="so-icon-ring"
             style={{
               width: 90, height: 90, borderRadius: '50%',
-              background: previewUrl ? 'transparent' : 'rgba(240,199,1,0.1)',
+              background: previewUrl ? 'transparent' : 'rgba(242, 169, 0,0.1)',
               border: 'none', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               position: 'relative',
@@ -364,7 +364,7 @@ export default function StoreOnboardingPage() {
           </div>
 
           {/* 住所は任意 */}
-          <p style={{ fontSize: 11, color: 'var(--label2)', lineHeight: 1.6, marginBottom: 16, background: 'rgba(240,199,1,0.08)', border: '1px solid rgba(240,199,1,0.25)', borderRadius: 12, padding: '8px 16px' }}>
+          <p style={{ fontSize: 11, color: 'var(--label2)', lineHeight: 1.6, marginBottom: 16, background: 'rgba(242, 169, 0,0.08)', border: '1px solid rgba(242, 169, 0,0.25)', borderRadius: 12, padding: '8px 16px' }}>
             {t('storeOnboarding.addressOptionalNote')}
           </p>
 

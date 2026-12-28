@@ -83,7 +83,7 @@ export function ConsoleLine({
   const dark = tone === 'dark'
   const color =
     kind === 'cmd' ? (dark ? 'rgba(255,255,255,0.92)' : '#1C1C1E')
-    : kind === 'ok' ? '#F0C701'
+    : kind === 'ok' ? '#F2A900'
     : kind === 'note' ? (dark ? 'rgba(255,255,255,0.32)' : 'rgba(58,50,16,0.40)')
     : (dark ? 'rgba(255,255,255,0.62)' : 'rgba(58,50,16,0.62)')
 

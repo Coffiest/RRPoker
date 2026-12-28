@@ -550,7 +550,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
   }, [level, nextLevel])
 
   // ── Shared input style for modal ─────────────────────────────────────────
-  const modalInput = "rounded-xl px-4 py-2 text-[13px] text-center text-gray-900 outline-none border border-gray-200 bg-white focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/15 transition-all"
+  const modalInput = "rounded-xl px-4 py-2 text-[13px] text-center text-gray-900 outline-none border border-gray-200 bg-white focus:border-[#C8820A] focus:ring-2 focus:ring-[#C8820A]/15 transition-all"
 
   // ════════════════════════════════════════════════════════════════════════
   return (
@@ -622,13 +622,13 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
               <div className="flex items-center gap-6">
                 <div className="h-px flex-1" style={{ background: "linear-gradient(to right, transparent, #E8E8E8)" }} />
                 {level?.type === "level" && (
-                  <span className="text-[22px] font-black tracking-[0.45em] uppercase text-[var(--accent-ink)] flex-shrink-0">
+                  <span className="text-[22px] font-black tracking-[0.45em] uppercase text-[#C8820A] flex-shrink-0">
                     {/* 番号はレベルだけを数える(ブレイク・待機を数えない) */}
                     LEVEL&nbsp;{levelNumberAt(levelsToUse, liveLevelIndex) ?? liveLevelIndex + 1}
                   </span>
                 )}
                 {level?.type === "waiting" && (
-                  <span className="text-[22px] font-black tracking-[0.45em] uppercase text-[var(--accent-ink)] flex-shrink-0">
+                  <span className="text-[22px] font-black tracking-[0.45em] uppercase text-[#C8820A] flex-shrink-0">
                     WAITING&nbsp;FOR&nbsp;START
                   </span>
                 )}
@@ -651,7 +651,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
                   style={{ background: "rgba(255,255,255,0.76)", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }}
                 >
                   <span
-                    className="text-[86px] font-black tracking-[0.18em] text-[var(--accent-ink)]"
+                    className="text-[86px] font-black tracking-[0.18em] text-[#C8820A]"
                     style={{ textShadow: "0 2px 24px rgba(200,130,10,0.28)" }}
                   >
                     PAUSE
@@ -660,13 +660,13 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
               )}
               {isPresetSelected ? (
                 <div className="flex items-center justify-center timer-num">
-                  <span className="text-[200px] font-light leading-none text-[var(--accent-ink)]">
+                  <span className="text-[200px] font-light leading-none text-[#C8820A]">
                     {minutes.toString().padStart(2, "0")}
                   </span>
-                  <span className={`text-[140px] font-light leading-none text-[var(--accent-ink)] mx-2 ${isRunning ? "colon-blink" : "opacity-20"}`}>
+                  <span className={`text-[140px] font-light leading-none text-[#C8820A] mx-2 ${isRunning ? "colon-blink" : "opacity-20"}`}>
                     :
                   </span>
-                  <span className="text-[200px] font-light leading-none text-[var(--accent-ink)]">
+                  <span className="text-[200px] font-light leading-none text-[#C8820A]">
                     {seconds.toString().padStart(2, "0")}
                   </span>
                 </div>
@@ -686,7 +686,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
                       横に縮める(transform: scaleX)だけにして、合成だけで動かす(電池対策・2026-11-16) */}
                   <div
                     className="h-full w-full"
-                    style={{ transform: `scaleX(${Math.max(0, Math.min(100, progress)) / 100})`, transformOrigin: "left center", transition: "transform 1s linear", willChange: "transform", background: "var(--fill-key)" }}
+                    style={{ transform: `scaleX(${Math.max(0, Math.min(100, progress)) / 100})`, transformOrigin: "left center", transition: "transform 1s linear", willChange: "transform", background: "linear-gradient(90deg,#A06500,#C8820A)" }}
                   />
                 </div>
               )}
@@ -696,14 +696,14 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
             <div className="flex-none flex flex-col justify-center px-12 py-8">
               {/* Per-level / per-break comment */}
               {isPresetSelected && level?.comment && (
-                <p className="text-center text-[28px] font-black tracking-[0.4em] uppercase text-[var(--accent-ink)] mb-4">
+                <p className="text-center text-[28px] font-black tracking-[0.4em] uppercase text-[#C8820A] mb-4">
                   {level.comment}
                 </p>
               )}
               {level?.type === "waiting" ? (
                 /* ── WAITING FOR START(自動スタートの開始前 30 分。lib/waitingLevel.ts) ── */
                 <div style={{ display: "grid", gridTemplateColumns: "max-content 1fr", columnGap: infoColGap, rowGap: "clamp(32px, 5vh, 64px)", alignItems: "center" }}>
-                  <p style={{ gridColumn: "1 / -1" }} className="text-[56px] font-bold tracking-[0.3em] text-[var(--accent-ink)] text-center">
+                  <p style={{ gridColumn: "1 / -1" }} className="text-[56px] font-bold tracking-[0.3em] text-[#C8820A] text-center">
                     WAITING FOR START
                   </p>
                   <div style={{ gridColumn: "1 / -1", height: "1px", background: "#C4C4C4" }} />
@@ -722,7 +722,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
               ) : level?.type === "break" ? (
                 /* ── BREAK SCREEN ─────────────────────────────────────────────── */
                 <div style={{ display: "grid", gridTemplateColumns: "max-content 1fr 1px auto", columnGap: infoColGap, rowGap: "clamp(32px, 5vh, 64px)", alignItems: "center" }}>
-                  <p style={{ gridColumn: "1 / -1" }} className="text-[60px] font-bold tracking-[0.5em] text-[var(--accent-ink)] text-center">
+                  <p style={{ gridColumn: "1 / -1" }} className="text-[60px] font-bold tracking-[0.5em] text-[#C8820A] text-center">
                     — B R E A K —
                   </p>
                   <div style={{ gridColumn: "1 / -1", height: "1px", background: "#C4C4C4" }} />
@@ -742,7 +742,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
                           <span>NEXT</span><span>BREAK</span>
                         </span>
                         {hasNextBreak
-                          ? <span className="text-[72px] font-bold text-[var(--accent-ink)] timer-num leading-none">
+                          ? <span className="text-[72px] font-bold text-[#C8820A] timer-num leading-none">
                               {nextBreakMin.toString().padStart(2, "0")}:{nextBreakSec.toString().padStart(2, "0")}
                             </span>
                           : <span className="text-[36px] font-medium text-label3 leading-none">None.</span>
@@ -756,7 +756,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
                         <span>NEXT</span><span>BREAK</span>
                       </span>
                       {hasNextBreak
-                        ? <span className="text-[72px] font-bold text-[var(--accent-ink)] timer-num leading-none">
+                        ? <span className="text-[72px] font-bold text-[#C8820A] timer-num leading-none">
                             {nextBreakMin.toString().padStart(2, "0")}:{nextBreakSec.toString().padStart(2, "0")}
                           </span>
                         : <span className="text-[36px] font-medium text-label3 leading-none">None.</span>
@@ -807,7 +807,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
                           <span>NEXT</span><span>BREAK</span>
                         </span>
                         {hasNextBreak
-                          ? <span className="text-[72px] font-bold text-[var(--accent-ink)] timer-num leading-none">
+                          ? <span className="text-[72px] font-bold text-[#C8820A] timer-num leading-none">
                               {nextBreakMin.toString().padStart(2, "0")}:{nextBreakSec.toString().padStart(2, "0")}
                             </span>
                           : <span className="text-[36px] font-medium text-label3 leading-none">None.</span>
@@ -822,7 +822,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
                         <span>NEXT</span><span>BREAK</span>
                       </span>
                       {hasNextBreak
-                        ? <span className="text-[72px] font-bold text-[var(--accent-ink)] timer-num leading-none">
+                        ? <span className="text-[72px] font-bold text-[#C8820A] timer-num leading-none">
                             {nextBreakMin.toString().padStart(2, "0")}:{nextBreakSec.toString().padStart(2, "0")}
                           </span>
                         : <span className="text-[36px] font-medium text-label3 leading-none">None.</span>
@@ -884,7 +884,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
               <p className="text-[22px] font-black tracking-[0.4em] uppercase text-gray-700 mb-2">Prize Pool</p>
               <div className="flex items-baseline gap-2">
                 <span className="text-[14px] font-black tracking-[0.3em] uppercase text-gray-700">TOTAL</span>
-                <span className="text-[34px] font-normal text-[var(--accent-ink)] timer-num leading-none">
+                <span className="text-[34px] font-normal text-[#C8820A] timer-num leading-none">
                   {totalPrize.toLocaleString()}
                 </span>
               </div>
@@ -957,7 +957,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
               <input
                 value={presetName}
                 onChange={e => setPresetName(e.target.value)}
-                className="w-full rounded-2xl px-4 py-2 text-[14px] text-gray-900 outline-none border border-gray-200 focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/15 transition-all"
+                className="w-full rounded-2xl px-4 py-2 text-[14px] text-gray-900 outline-none border border-gray-200 focus:border-[#C8820A] focus:ring-2 focus:ring-[#C8820A]/15 transition-all"
                 placeholder="例: 通常トーナメント"
               />
             </div>
@@ -1013,7 +1013,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
                         <button
                           type="button"
                           onClick={() => setEditingCommentIdx(editingCommentIdx === idx ? null : idx)}
-                          className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-all ${lv.comment ? "bg-[#F0C701]/15 text-[var(--accent-ink)] border border-[#F0C701]/30" : "bg-gray-200 text-label3 hover:bg-gray-300"}`}
+                          className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-all ${lv.comment ? "bg-[#C8820A]/15 text-[#C8820A] border border-[#C8820A]/30" : "bg-gray-200 text-label3 hover:bg-gray-300"}`}
                         >
                           {lv.comment ? lv.comment : "＋"}
                         </button>
@@ -1031,7 +1031,7 @@ const [isPresetModalOpen, setIsPresetModalOpen] = useState(false)
                           placeholder="コメントを入力..."
                           value={lv.comment ?? ""}
                           onChange={e => setLevels(ls => ls.map((l, i) => i !== idx ? l : { ...l, comment: e.target.value || null }))}
-                          className="flex-1 text-[12px] rounded-xl px-4 py-2 border border-gray-200 bg-white focus:border-[#F0C701] focus:outline-none transition-all"
+                          className="flex-1 text-[12px] rounded-xl px-4 py-2 border border-gray-200 bg-white focus:border-[#C8820A] focus:outline-none transition-all"
                           autoFocus={editingCommentIdx === idx}
                         />
                         <button

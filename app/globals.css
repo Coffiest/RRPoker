@@ -8,7 +8,7 @@
    - Space Grotesk  … 等幅と骨格を共有する幾何学サンセリフ。見出し・ロゴ用。
    Fontjoy の指針「共通のテーマを持ちつつ心地よいコントラスト」に沿った組み合わせ。
 
-   配色はイエロー #F0C701・ブラック #000000・アイボリー #FCF7DD の 3 色(オーナー指定・2026-12-28)。
+   配色はイエロー #F2A900・ブラック #000000・アイボリー #FCF7DD の 3 色(オーナー指定・2026-12-28)。
    ========================================================================== */
 
 /* 拡大・縮小(ピンチ・ダブルタップ)は全画面で受け付けない(オーナー指定)。
@@ -59,22 +59,22 @@ html, body {
   --stack-display: var(--font-space), var(--font-jetbrains), var(--font-jp), sans-serif;
 
   /* テック装飾用。既存テーマ色のみで構成 */
-  --tech-gold: #F0C701;
-  --tech-gold-deep: #7A6100;
+  --tech-gold: #F2A900;
+  --tech-gold-deep: #D4910A;
   --tech-line: rgba(58, 50, 16, 0.055);
   --tech-line-strong: rgba(58, 50, 16, 0.16);
 
   /* ── 配色の実体(2026-12-28)。画面に直接書かず、必ずここを使う ──
-     --yellow     面・印・罫。文字には使わない(白地で 1.6:1 しかない)
-     --accent-ink 白・アイボリーの上の「黄色の文字」。同じ色相のまま、読める濃さ(5.9:1)まで沈めたもの。
-                  黒い面(.on-ink)の中では自動で #F0C701 に変わる
+     --yellow     面・印・罫。オーナー指定の元の黄色(2026-12-28 に #F0C701 から戻した)
+     --accent-ink 白・アイボリーの上の「黄色の文字」。これも元の濃い側の黄色。小さい長文には使わない(白地で 2.7:1)。
+                  黒い面(.on-ink)の中では自動で #F2A900 に変わる
      --fill-key   主なボタン・丸ボタンの面。黄色い革の粒。上の文字は白(オーナー確定 2026-12-28: 黄色だった物を黒に変えない)
      --fill-ink   黒い革の粒。柄の上に文字を置くときの板だけに使う */
-  --yellow: #F0C701;
+  --yellow: #F2A900;
   --ink: #12110C;
   --ivory: #FCF7DD;
-  --accent-ink: #7A6100;
-  --fill-key: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F0C701;
+  --accent-ink: #D4910A;
+  --fill-key: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F2A900;
   --paper: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
   --card-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
   --fill-ink: url(/textures/grain-ink.webp) 0 0 / 128px 128px #12110C;
@@ -86,6 +86,10 @@ html, body {
   --font-sans: var(--stack-mono);
   --font-mono: var(--stack-mono);
   --font-display: var(--stack-display);
+}
+
+/* inline にしない(変数のまま使わせる)。タイマー本体だけ元の灰に戻すため */
+@theme {
   /* Tailwind の灰は青みがあってアイボリーの上で浮くので、同じ明るさの暖かい灰にそろえる */
   --color-gray-50: #FCF9EC;
   --color-gray-100: #F4EFDC;
@@ -98,6 +102,16 @@ html, body {
   --color-gray-800: #24221A;
   --color-gray-900: #16150F;
 }
+/* タイマー本体は元のまま(オーナー指示 2026-12-28)。app/home/store/timer/layout.tsx が付ける */
+.timer-original {
+  --color-gray-50: oklch(98.5% .002 247.839); --color-gray-100: oklch(96.7% .003 264.542); --color-gray-200: oklch(92.8% .006 264.531);
+  --color-gray-300: oklch(87.2% .01 258.338); --color-gray-400: oklch(70.7% .022 261.325); --color-gray-500: oklch(55.1% .027 264.364);
+  --color-gray-600: oklch(44.6% .03 256.802); --color-gray-700: oklch(37.3% .034 259.733); --color-gray-800: oklch(27.8% .033 256.848);
+  --color-gray-900: oklch(21% .034 264.665);
+  --tech-line: rgba(17, 24, 39, 0.07); overflow-wrap: normal;
+}
+.timer-original :is(h1, h2, h3, p) { text-wrap: wrap; word-break: normal }
+@layer base { .timer-original .flex > *, .timer-original .grid > *, .timer-original .flex > .shrink-0 { min-width: auto } }
 
 /* ── 文字色(全画面共通・ここだけが実体) ─────────────────────────────
    このアプリは白基調の明るい画面だけで作っている。以前ここに
@@ -119,7 +133,7 @@ html, body {
 
 /* 黒い面。中の文字色をまとめて明るくする */
 .on-ink {
-  --accent-ink: #F0C701;
+  --accent-ink: #F2A900;
   --label: #FCF7DD;
   --label2: rgba(252, 247, 221, 0.78);
   --label3: rgba(252, 247, 221, 0.62);
@@ -128,12 +142,12 @@ html, body {
   color: #FCF7DD;
 }
 .fill-key { background: var(--fill-key); color: #fff }
-.fill-key, .rr-btn.is-solid, .gold-btn { text-shadow: 0 1px 2px rgba(92, 70, 0, 0.5) }
+.fill-key, .rr-btn.is-solid, .gold-btn { text-shadow: 0 1px 2px rgba(104, 66, 0, 0.5) }
 .fill-ink { background: var(--fill-ink); color: #fff }
 /* 黄色い面。文字は白(オーナー確定)。白が黄色に溶けないよう、濃い黄土色の影で輪郭を出す */
 .on-yellow {
   --accent-ink: #fff; --label: #fff; --label2: #fff; --label3: #fff; --hairline: rgba(255, 255, 255, 0.4);
-  color: #fff; text-shadow: 0 0 1px rgba(92, 70, 0, 0.75), 0 1px 3px rgba(92, 70, 0, 0.55);
+  color: #fff; text-shadow: 0 0 1px rgba(104, 66, 0, 0.75), 0 1px 3px rgba(104, 66, 0, 0.55);
 }
 .on-ink .rr-help { background: rgba(252, 247, 221, 0.14); box-shadow: none }
 .text-label { color: var(--label); }
@@ -308,9 +322,9 @@ body {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(240,199,1, 0.10) 48%,
-    rgba(240,199,1, 0.16) 50%,
-    rgba(240,199,1, 0.10) 52%,
+    rgba(242, 169, 0, 0.10) 48%,
+    rgba(242, 169, 0, 0.16) 50%,
+    rgba(242, 169, 0, 0.10) 52%,
     transparent 100%
   );
   transform: translateY(-100%);
@@ -348,9 +362,9 @@ body {
 }
 
 @keyframes techPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(240,199,1,0.55); }
-  70%  { box-shadow: 0 0 0 7px rgba(240,199,1,0); }
-  100% { box-shadow: 0 0 0 0 rgba(240,199,1,0); }
+  0%   { box-shadow: 0 0 0 0 rgba(242, 169, 0,0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(242, 169, 0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 169, 0,0); }
 }
 
 @keyframes techScan {
@@ -584,9 +598,9 @@ body {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(240,199,1, 0.055) 48%,
-    rgba(240,199,1, 0.10) 50%,
-    rgba(240,199,1, 0.055) 52%,
+    rgba(242, 169, 0, 0.055) 48%,
+    rgba(242, 169, 0, 0.10) 50%,
+    rgba(242, 169, 0, 0.055) 52%,
     transparent 100%
   );
   transform: translateY(-100%);
@@ -623,7 +637,7 @@ body {
    ここで一元化する。各画面はこのクラスを当てるだけにして、同じ操作が
    同じ見え方・同じ手応えになるようにする。
 
-   変えないもの: テーマ色(#F0C701)と書体(--stack-mono / --stack-display)。
+   変えないもの: テーマ色(#F2A900)と書体(--stack-mono / --stack-display)。
    変えるもの:   輪郭(角丸→カプセル)、素材(白い板→ガラス)、
                  階層(枠線→影と透過)、動き(一定時間→スプリング)、
                  字間(一律→寸法ごと)。
@@ -644,8 +658,8 @@ body {
   --a-r-xl: 28px;
 
   /* 色。金はテーマのまま。灰は iOS のラベル階層に合わせる。 */
-  --a-gold: #F0C701;
-  --a-gold-deep: #7A6100;
+  --a-gold: #F2A900;
+  --a-gold-deep: #D4910A;
   --a-surface: #fff;
   --a-surface-2: #F6F1DE;
   --a-sep: rgba(58,50,16, 0.09);
@@ -737,11 +751,11 @@ body {
 
 /* 淡色。金を薄く敷く。主でも副でもない、その場の操作に使う。 */
 .a-btn-tinted {
-  background: rgba(240,199,1, 0.14);
+  background: rgba(242, 169, 0, 0.14);
   color: var(--accent-ink);
-  box-shadow: inset 0 0 0 1px rgba(240,199,1,0.16);
+  box-shadow: inset 0 0 0 1px rgba(242, 169, 0,0.16);
 }
-.a-btn-tinted:active { background: rgba(240,199,1, 0.24) }
+.a-btn-tinted:active { background: rgba(242, 169, 0, 0.24) }
 
 /* 文字だけ。退く側に使う。 */
 .a-btn-bare {
@@ -947,7 +961,7 @@ button.a-row:active { background: rgba(58,50,16, 0.07) }
 }
 @media (prefers-contrast: more) {
   .a-card, .a-list { box-shadow: inset 0 0 0 1px rgba(58,50,16,0.32) }
-  .a-btn-tinted { background: rgba(240,199,1,0.24); color: var(--accent-ink) }
+  .a-btn-tinted { background: rgba(242, 169, 0,0.24); color: var(--accent-ink) }
   .a-btn-glass, .a-glass, .a-glass-thick, .a-sheet, .a-dialog {
     background: #fff; backdrop-filter: none;  }
 }
@@ -956,7 +970,7 @@ button.a-row:active { background: rgba(58,50,16, 0.07) }
    9. 地
    真っ白の上ではガラスが成立しない(透ける先が無い)。iOS のグループ背景に
    あたる淡い灰を敷き、上端にだけテーマの金をごく薄く落として奥行きを作る。
-   新しい色は足していない。使っているのは #F0C701 と灰だけ。
+   新しい色は足していない。使っているのは #F2A900 と灰だけ。
    -------------------------------------------------------------------------- */
 .a-app-bg {
   position: relative;
@@ -1002,7 +1016,7 @@ button.a-row:active { background: rgba(58,50,16, 0.07) }
   background: #fff;
   border: none;
   color: var(--a-label);
-  box-shadow: inset 0 0 0 1.5px #F0C701;
+  box-shadow: inset 0 0 0 1.5px #F2A900;
   transition: transform var(--a-press), background-color 240ms var(--a-spring);
 }
 .outline-gold-btn:hover { background: rgba(255, 255, 255, 0.72) }
@@ -1043,7 +1057,7 @@ button.a-row:active { background: rgba(58,50,16, 0.07) }
    タイポグラフィ / ガラス / 粒子・モーション / スクロール連動 —— を、
    外部の生成物を持ち込まずに、この地の色と金だけで組む。
 
-   足していない色は無い。使うのは #F0C701 と灰だけ。書体も変えない。
+   足していない色は無い。使うのは #F2A900 と灰だけ。書体も変えない。
    動かすのは、位置・不透明度・ぼかし・字幅だけ。
    ========================================================================== */
 
@@ -1061,9 +1075,9 @@ button.a-row:active { background: rgba(58,50,16, 0.07) }
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(38% 30% at 22% 18%, rgba(240,199,1, 0.11) 0%, transparent 70%),
-    radial-gradient(32% 26% at 78% 32%, rgba(240,199,1, 0.07) 0%, transparent 72%),
-    radial-gradient(44% 34% at 50% 88%, rgba(240,199,1, 0.05) 0%, transparent 74%);
+    radial-gradient(38% 30% at 22% 18%, rgba(242, 169, 0, 0.11) 0%, transparent 70%),
+    radial-gradient(32% 26% at 78% 32%, rgba(242, 169, 0, 0.07) 0%, transparent 72%),
+    radial-gradient(44% 34% at 50% 88%, rgba(242, 169, 0, 0.05) 0%, transparent 74%);
   animation: aAurora 48s ease-in-out infinite;
   will-change: transform;
 }
@@ -1221,9 +1235,9 @@ html.pc .pc-sidebar {
 }
 .pc-side-item:hover { background: rgba(58,50,16, 0.06); color: var(--label) }
 .pc-side-item:active { transform: scale(0.98) }
-.pc-side-item:focus-visible { outline: 2px solid #F0C701; outline-offset: 2px }
+.pc-side-item:focus-visible { outline: 2px solid #F2A900; outline-offset: 2px }
 /* 選ばれている項目は、白地に金の文字(ブランドの金・オーナー確定)と淡い金の面で示す。 */
-.pc-side-item.is-active { background: rgba(240, 199, 1, 0.2); color: var(--accent-ink) }
+.pc-side-item.is-active { background: rgba(242, 169, 0, 0.2); color: var(--accent-ink) }
 .pc-side-item.is-active .pc-side-sub { color: rgba(252,247,221,0.72) }
 .pc-side-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0 }
 .pc-side-label { font-family: var(--stack-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.06em }
@@ -1320,7 +1334,7 @@ html.pc .pc-dash > .pd-full { grid-column: 1 / -1 }
 .tt-dark .text-gray-700, .tt-dark .text-gray-600, .tt-dark .text-gray-500, .tt-dark .text-label3 { color: var(--tt-sub) !important }
 .tt-dark .text-gray-200 { color: rgba(255, 255, 255, 0.55) !important } /* contrast-ok: 80px の飾り文字(WELCOME) */
 .tt-dark { --accent-ink: var(--tt-accent) }
-.tt-dark .bg-\[\#F0C701\] { background: var(--tt-accent) !important }
+.tt-dark .bg-\[\#F2A900\] { background: var(--tt-accent) !important }
 .tt-dark .tech-grid { opacity: 0.12 !important }
 .tt-dark .pause-badge { background: rgba(0, 0, 0, 0.45) !important }
 /* 画像はそのまま敷く(オーナー指定)。文字に影を付けて読めるようにする */
@@ -1339,7 +1353,7 @@ html.pc .pc-dash > .pd-full { grid-column: 1 / -1 }
 .rr-spin { position: absolute; left: 50%; top: 50%; width: 16.66%; height: 16.66%; transform: translate(-50%, -50%) }
 .rr-spin > i {
   position: absolute; width: 50%; height: 150%; left: 25%; top: -25%; border-radius: 2px;
-  background: var(--rr-loader-color, #F0C701);
+  background: var(--rr-loader-color, #F2A900);
   transform: rotate(var(--r)) translate(0, 150%);
   animation: rr-spin-pulse 1s var(--d) infinite ease;
 }
@@ -1376,9 +1390,9 @@ input:is([type="text"], [type="email"], [type="password"], [type="number"], [typ
 textarea:not(.rr-input-plain):is(:hover, :focus),
 select:not(.rr-input-plain):is(:hover, :focus) {
   outline: none !important;
-  border-color: rgba(240,199,1,0.45) !important;
+  border-color: rgba(242, 169, 0,0.45) !important;
   background: #fff !important;
-  box-shadow: 0 0 0 4px rgba(240,199,1,0.12) !important;
+  box-shadow: 0 0 0 4px rgba(242, 169, 0,0.12) !important;
 }
 input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placeholder { color: var(--label2) !important; opacity: 1 }
 /* 入力欄を囲む枠で見た目を作っている画面(登録など)は、枠の側を同じ見た目にし、中の欄は素通しにする */
@@ -1386,7 +1400,7 @@ input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placehol
 .rr-input-shell { border: 2px solid transparent !important; border-radius: 8px !important; background: #F6F1DE !important; box-shadow: none !important; transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease }
 .field-wrap:hover, .sr-field:hover, .bs-field:hover, .so-field:hover, .rr-input-shell:hover,
 .field-wrap.focused, .sr-field:focus-within, .bs-field:focus-within, .so-field:focus-within,
-.rr-input-shell:focus-within { border-color: rgba(240,199,1,0.45) !important; background: #fff !important; box-shadow: 0 0 0 4px rgba(240,199,1,0.12) !important }
+.rr-input-shell:focus-within { border-color: rgba(242, 169, 0,0.45) !important; background: #fff !important; box-shadow: 0 0 0 4px rgba(242, 169, 0,0.12) !important }
 .field-wrap.has-error { border-color: #E53E3A !important; box-shadow: 0 0 0 4px rgba(229,62,58,0.12) !important }
 .field-wrap.has-ok { border-color: #2E9E5B !important; box-shadow: 0 0 0 4px rgba(46,158,91,0.12) !important }
 :is(.field-wrap, .sr-field, .bs-field, .so-field, .rr-input-shell) :is(input[type], input:not([type]), textarea, select):not(.rr-input-plain),
@@ -1416,7 +1430,7 @@ input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placehol
   display: flex; align-items: center; justify-content: center; transition-duration: 0.2s; pointer-events: none; letter-spacing: 0.5px;
 }
 .rr-help .rr-help-tip::before {
-  position: absolute; content: ""; width: 8px; height: 8px; background-color: #F0C701;
+  position: absolute; content: ""; width: 8px; height: 8px; background-color: #F2A900;
   transform: rotate(45deg); bottom: -3px; transition-duration: 0.3s; z-index: -1;
 }
 .rr-help-hit:hover .rr-help-tip { top: -32px; opacity: 1; transition-duration: 0.3s }
@@ -1432,7 +1446,7 @@ input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placehol
   transition: opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms, transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
 }
 .rr-back::after {
-  content: ""; position: absolute; border-radius: 50%; inset: 4px; border: 3px solid #F0C701; transform: scale(1.3);
+  content: ""; position: absolute; border-radius: 50%; inset: 4px; border: 3px solid #F2A900; transform: scale(1.3);
   transition: opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); opacity: 0;
 }
 .rr-back:hover::before, .rr-back:focus-visible::before, .rr-back:active::before {
@@ -1461,8 +1475,8 @@ input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placehol
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   transition: all 0.5s ease;
 }
-.rr-pill:hover { letter-spacing: 3px; background-color: #F0C701; color: #fff; box-shadow: rgb(0 0 0 / 18%) 0px 7px 29px 0px }
-.rr-pill:active { letter-spacing: 3px; background-color: #F0C701; color: #fff; box-shadow: rgb(0 0 0 / 20%) 0px 0px 0px 0px; transform: translateY(4px); transition: 100ms }
+.rr-pill:hover { letter-spacing: 3px; background-color: #F2A900; color: #fff; box-shadow: rgb(0 0 0 / 18%) 0px 7px 29px 0px }
+.rr-pill:active { letter-spacing: 3px; background-color: #F2A900; color: #fff; box-shadow: rgb(0 0 0 / 20%) 0px 0px 0px 0px; transform: translateY(4px); transition: 100ms }
 .rr-pill:disabled { opacity: 0.5; cursor: default }
 
 /* ── 線のボタン(by himanshu9682)。線は金、描く面は白。幅は親に合わせる ── */
@@ -1562,9 +1576,9 @@ html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .rr-btn.is-block { display: flex; width: 100% }
 .rr-btn.is-sm { min-height: 44px; padding: 0 16px; font-size: 12px; letter-spacing: 1.5px }
 /* 金: 字は黒、塗ると金に白い字(金の面の上の字は白) */
-.rr-btn.is-gold { --rr-btn-c: #F0C701; --rr-btn-fg: #1C1C1E }
+.rr-btn.is-gold { --rr-btn-c: #F2A900; --rr-btn-fg: #1C1C1E }
 /* 金で塗ったまま(主な操作)。乗せると濃い金が広がる */
-.rr-btn.is-solid { --rr-btn-c: #C9A300; --rr-btn-fg: #fff; background: var(--fill-key); border-color: #F0C701 }
+.rr-btn.is-solid { --rr-btn-c: #C9A300; --rr-btn-fg: #fff; background: var(--fill-key); border-color: #F2A900 }
 .rr-btn.is-danger { --rr-btn-c: #C62828; --rr-btn-fg: #C62828 }
 .rr-btn.is-danger-solid { --rr-btn-c: #8E1B1B; --rr-btn-fg: #fff; background: #C62828; border-color: #C62828 }
 .rr-btn.is-green { --rr-btn-c: #1E7B34; --rr-btn-fg: #1E7B34 }
@@ -1575,7 +1589,7 @@ html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 
  /* 暗い操作バーの丸いアイコンボタン(店舗ホームのタイマー全画面): 乗せると金の輪、押すと縮む */
 .rr-ctl > div { transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.1s ease-out }
-.rr-ctl:hover > div { box-shadow: 0 0 0 2px #F0C701 }
+.rr-ctl:hover > div { box-shadow: 0 0 0 2px #F2A900 }
 .rr-ctl:active > div { transform: scale(0.92) }
 
 /* 見出しの右の緑のチェック(確定): 乗せると少し大きく光り、押すと縮む */
@@ -1585,7 +1599,7 @@ html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 
 /* ── チェックボックス(by Tsiangana)。金で塗り、白いチェックが描かれる ── */
 .ios-checkbox {
-  --checkbox-size: 24px; --checkbox-color: #F0C701; --checkbox-bg: rgba(240,199,1,0.4); --checkbox-border: #8C8772;
+  --checkbox-size: 24px; --checkbox-color: #F2A900; --checkbox-bg: rgba(242, 169, 0,0.4); --checkbox-border: #8C8772;
   position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
   user-select: none; -webkit-tap-highlight-color: transparent; flex-shrink: 0;
 }
@@ -1634,26 +1648,26 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 .rr-add-ico { display: inline-flex; flex-shrink: 0; transition: transform 0.3s }
 :is(button, a):is(:hover, :focus-visible) .rr-add-ico { transform: rotate(90deg) }
 :is(button, a):is(:hover, :focus-visible) .rr-add-ico svg { fill: var(--accent-ink); stroke: #fff }
-:is(button, a):is(:hover, :focus-visible) .rr-add-ico svg path:first-child { stroke: #F0C701 }
+:is(button, a):is(:hover, :focus-visible) .rr-add-ico svg path:first-child { stroke: #F2A900 }
 /* 一覧の行のボタン: 乗せると薄い金、押すと少し縮む */
 .rr-row { transition: background-color 0.18s ease, transform 0.1s ease-out }
-.rr-row:hover:not(:disabled) { background-color: rgba(240,199,1,0.07) !important }
-.rr-row:active:not(:disabled) { transform: scale(0.99); background-color: rgba(240,199,1,0.12) !important }
+.rr-row:hover:not(:disabled) { background-color: rgba(242, 169, 0,0.07) !important }
+.rr-row:active:not(:disabled) { transform: scale(0.99); background-color: rgba(242, 169, 0,0.12) !important }
 
 /* ── 丸の + ボタン(by mRcOol7)。乗せると 90 度回って金で塗られ、+ は白 ── */
 .rr-add { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; background: none; cursor: pointer; outline: none; transition: transform 0.3s; -webkit-tap-highlight-color: transparent }
 .rr-add svg { display: block; stroke: var(--accent-ink); fill: none; transition: fill 0.3s, stroke 0.3s }
 .rr-add:is(:hover, :focus-visible) { transform: rotate(90deg) }
 .rr-add:is(:hover, :focus-visible) svg { fill: var(--accent-ink); stroke: #fff }
-.rr-add:is(:hover, :focus-visible) svg path:first-child { stroke: #F0C701 }
-.rr-add:active svg { fill: #F0C701; stroke: #fff; transition-duration: 0s }
+.rr-add:is(:hover, :focus-visible) svg path:first-child { stroke: #F2A900 }
+.rr-add:active svg { fill: #F2A900; stroke: #fff; transition-duration: 0s }
 .rr-add:disabled { opacity: 0.45; cursor: default; transform: none }
 
 /* ── お気に入りの星(by andrew-demchenk0)。灰の星、選ぶと金。乗せると少し大きく ── */
 .rr-fav { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent }
 .rr-fav svg { fill: #8E8E93; transition: all 0.3s }
 .rr-fav:hover svg, .rr-fav:focus-visible svg { transform: scale(1.1) }
-.rr-fav[aria-pressed="true"] svg { fill: #F0C701; stroke: #7A6100; stroke-width: 12px }
+.rr-fav[aria-pressed="true"] svg { fill: #F2A900; stroke: #D4910A; stroke-width: 12px }
 .rr-fav:active svg { transform: scale(0.9) }
 
 /* ── 空の状態の下地(by Yaya12085 の水玉。白黒を薄くした) ── */
@@ -1672,7 +1686,7 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
   transition: 0.3s ease-in-out; animation: rr-hand-idle 1s 3 ease-in-out; /* 揺れは最初の 3 回だけ(SVG のゆがみの効果は重い。電池対策・2026-11-16) */
 }
 .rr-hand .highlight {
-  position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(240,199,1,0.5);
+  position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(242, 169, 0,0.5);
   stroke-width: 10; stroke-linecap: round; pointer-events: none; stroke-dasharray: 1000; stroke-dashoffset: 1000;
   transition: stroke-dashoffset 0.5s ease-in-out;
 }
@@ -1682,10 +1696,10 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 .rr-hand:hover .highlight { stroke-dashoffset: 0 }
 .rr-hand:hover .button-cosm { rotate: -15deg }
 .rr-hand:active { box-shadow: inset #1C1C1Ef1 4px 4px 0 1px; rotate: -2.5deg; animation: rr-hand-active 1s infinite ease-in-out }
-.rr-hand:active .highlight { stroke-dashoffset: 1000; animation: rr-hand-hl 5s infinite, rr-hand-col 0.5s forwards; stroke: rgba(240,199,1,0.5) }
+.rr-hand:active .highlight { stroke-dashoffset: 1000; animation: rr-hand-hl 5s infinite, rr-hand-col 0.5s forwards; stroke: rgba(242, 169, 0,0.5) }
 .rr-hand:active .button-cosm { fill: #1C1C1Ef1; rotate: -135deg; animation: none }
 @keyframes rr-hand-idle { 0% { filter: url(#handDrawnNoise) } 50% { rotate: 2.5deg; filter: url(#handDrawnNoise2) } 100% { filter: url(#handDrawnNoise) } }
-@keyframes rr-hand-col { 0% { stroke: rgba(240,199,1,0.5) } 100% { stroke: rgba(240,199,1,0.6) } }
+@keyframes rr-hand-col { 0% { stroke: rgba(242, 169, 0,0.5) } 100% { stroke: rgba(242, 169, 0,0.6) } }
 @keyframes rr-hand-hl { 0% { stroke-dashoffset: 0 } 25% { stroke-dashoffset: 1000 } 50% { stroke-dashoffset: 1000 } 100% { stroke-dashoffset: 0 } }
 @keyframes rr-hand-hover {
   0% { rotate: 0deg; filter: url(#handDrawnNoise); translate: 0 0 } 25% { rotate: -1deg; filter: url(#handDrawnNoise2); translate: 0 -2px }
@@ -1748,7 +1762,7 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/modern-goat-58
  * MIT License, Copyright (c) chase2k25 (chandu.exe) */
 .tx-paper { background: url(/textures/paper.webp) 0 0 / 128px 128px #fff }
-.tx-yellow { background: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F0C701 }
+.tx-yellow { background: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F2A900 }
 
 /* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/lovely-jellyfish-59 (pulse)
  * MIT License, Copyright (c) chase2k25 (chandu.exe) */
@@ -1758,17 +1772,17 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* 明るい面の質感。元が黄色・白だった看板は、色を変えずに凹凸だけを付ける(オーナー確定 2026-12-28) */
 .tx-pulse-ivory { background: url(/textures/pulse-ivory.webp) 60% 30% / cover #FAF5DD }
 .tx-obsidian-ivory { background: url(/textures/obsidian-ivory.webp) 50% 40% / cover #FAF5DD }
-.tx-ripple-yellow { background: url(/textures/ripple-yellow.webp) 40% 30% / cover #E0B600 }
+.tx-ripple-yellow { background: url(/textures/ripple-yellow.webp) 40% 30% / cover #DE9A00 }
 
 /* From Uiverse.io by csemszepp - https://uiverse.io/csemszepp/neat-parrot-45
  * MIT License, Copyright (c) Temani Afif - https://css-pattern.com/, https://github.com/Afif13 */
 .tx-waves {
-  --s: 72px; --c1: #F0C701; --c2: #F7DC52;
+  --s: 72px; --c1: #F2A900; --c2: #FFC53D;
   --_g: var(--c2) 6% 14%, var(--c1) 16% 24%, var(--c2) 26% 34%, var(--c1) 36% 44%, var(--c2) 46% 54%,
     var(--c1) 56% 64%, var(--c2) 66% 74%, var(--c1) 76% 84%, var(--c2) 86% 94%;
   background:
-    radial-gradient(100% 100% at 100% 0, var(--c1) 4%, var(--_g), rgba(122,97,0,0.34) 96%, transparent),
-    radial-gradient(100% 100% at 0 100%, transparent, rgba(122,97,0,0.34) 4%, var(--_g), var(--c1) 96%) var(--c1);
+    radial-gradient(100% 100% at 100% 0, var(--c1) 4%, var(--_g), rgba(138, 92, 0,0.34) 96%, transparent),
+    radial-gradient(100% 100% at 0 100%, transparent, rgba(138, 92, 0,0.34) 4%, var(--_g), var(--c1) 96%) var(--c1);
   background-size: var(--s) var(--s);
 }
 
@@ -1785,7 +1799,7 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* From Uiverse.io by denverdelamasa - https://uiverse.io/denverdelamasa/quick-shrimp-54
  * MIT License, Copyright (c) denverdelamasa (wyane) */
 .tx-strands {
-  --k: 240,199,1;
+  --k: 242, 169, 0;
   background:
     radial-gradient(at bottom right, rgba(var(--k),0.92) 0 6.25px, rgba(var(--k),0.08) 6.25px 12.5px, rgba(var(--k),0.6) 12.5px 18.75px, rgba(var(--k),0.1) 18.75px 25px, rgba(var(--k),0.14) 25px 31.25px, rgba(var(--k),0.6) 31.25px 37.5px, rgba(var(--k),0.08) 37.5px 43.75px, transparent 43.75px 50px),
     radial-gradient(at top left, transparent 0 6.25px, rgba(var(--k),0.08) 6.25px 12.5px, rgba(var(--k),0.6) 12.5px 18.75px, rgba(var(--k),0.14) 18.75px 25px, rgba(var(--k),0.1) 25px 31.25px, rgba(var(--k),0.6) 31.25px 37.5px, rgba(var(--k),0.08) 37.5px 43.75px, rgba(var(--k),0.92) 43.75px 50px, transparent 50px 125px);
@@ -1797,7 +1811,7 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* 透明度を下げる・コントラストを上げる設定では、柄をやめて無地にする */
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
   .tx-obsidian { background: #000 }
-  .tx-ripple-yellow { background: #F0C701 }
+  .tx-ripple-yellow { background: #F2A900 }
   .tx-pulse-ivory, .tx-obsidian-ivory { background: #FCF7DD }
   .tx-paper, .section-card, .con-panel, .a-card, .a-list { background-image: none }
 }
@@ -1838,8 +1852,8 @@ button.k-row:active { opacity: 0.55 }
 .k-rank.is-2 { box-shadow: inset 0 0 0 1.5px var(--label); color: var(--label) }
 .k-rank.is-3 { box-shadow: inset 0 0 0 1px #8C8772; color: var(--label) }
 
-.k-chip { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; white-space: nowrap; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; line-height: 1.6; color: var(--accent-ink); background: rgba(240, 199, 1, 0.18) }
-.on-ink .k-chip { background: rgba(240, 199, 1, 0.14) }
+.k-chip { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; white-space: nowrap; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; line-height: 1.6; color: var(--accent-ink); background: rgba(242, 169, 0, 0.18) }
+.on-ink .k-chip { background: rgba(242, 169, 0, 0.14) }
 
 .k-ico { width: 44px; height: 44px; margin: -4px; border: 0; padding: 4px; background: none; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--label); cursor: pointer; text-decoration: none; transition: transform var(--a-press) }
 .k-ico > span { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px var(--hairline); background: #fff }
@@ -1853,7 +1867,7 @@ button.k-row:active { opacity: 0.55 }
 .k-day-n { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--stack-mono); font-size: 19px; font-weight: 600; letter-spacing: -0.04em; transition: transform var(--a-press) }
 .k-day:active .k-day-n { transform: scale(0.92) }
 .k-day.is-on .k-day-n { background: var(--fill-key); color: #fff; font-weight: 700 }
-.k-day-dot { width: 5px; height: 5px; border-radius: 50%; background: #F0C701; box-shadow: 0 0 0 1px rgba(122, 97, 0, 0.5) }
+.k-day-dot { width: 5px; height: 5px; border-radius: 50%; background: #F2A900; box-shadow: 0 0 0 1px rgba(138, 92, 0, 0.5) }
 
 /* 下の階層の画面の見出し(components/PageHead.tsx) */
 .k-head { display: flex; align-items: center; gap: 12px; padding: 16px 0 24px; min-width: 0 }

@@ -469,7 +469,7 @@ export default function StoreMyPage() {
                   <img
                     src={previewUrl ?? profile.iconUrl}
                     alt="icon"
-                    className="h-[72px] w-[72px] rounded-full object-cover ring-1 ring-[#7A6100]/25"
+                    className="h-[72px] w-[72px] rounded-full object-cover ring-1 ring-[#D4910A]/25"
                   />
                 ) : (
                   <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#FCF7DD] text-[#16150F]">
@@ -625,7 +625,7 @@ export default function StoreMyPage() {
               </div>
             )}
             {success && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F0C701] px-4 py-4 animate-slideUp">
+              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F2A900] px-4 py-4 animate-slideUp">
                 <FiCheckCircle className="text-[var(--accent-ink)] shrink-0" size={18} />
                 <p className="text-[13px] text-[var(--accent-ink)] font-medium">{success}</p>
               </div>
@@ -674,7 +674,7 @@ export default function StoreMyPage() {
                   value={draftInstagram}
                   onChange={e => setDraftInstagram(e.target.value)}
                   aria-label="Instagram URL" placeholder="https://www.instagram.com/yourstore"
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
                 />
               </div>
               <div>
@@ -686,7 +686,7 @@ export default function StoreMyPage() {
                   value={draftSnsX}
                   onChange={e => setDraftSnsX(e.target.value)}
                   aria-label="X URL" placeholder="https://x.com/yourstore"
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
                 />
               </div>
               <div>
@@ -698,7 +698,7 @@ export default function StoreMyPage() {
                   value={draftSnsWeb}
                   onChange={e => setDraftSnsWeb(e.target.value)}
                   aria-label="Webサイト URL" placeholder="https://yourstore.com"
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
                 />
               </div>
             </div>
@@ -710,7 +710,7 @@ export default function StoreMyPage() {
               </div>
             )}
             {snsSuccess && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F0C701] px-4 py-2">
+              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F2A900] px-4 py-2">
                 <FiCheckCircle className="text-[var(--accent-ink)] shrink-0" size={16} />
                 <p className="text-[12px] text-[var(--accent-ink)] font-medium">{snsSuccess}</p>
               </div>
@@ -744,7 +744,7 @@ export default function StoreMyPage() {
                   min={0}
                   value={blindSb}
                   onChange={e => setBlindSb(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
                   aria-label="SB" placeholder="例: 5"
                 />
               </div>
@@ -756,7 +756,7 @@ export default function StoreMyPage() {
                   min={0}
                   value={blindBb}
                   onChange={e => setBlindBb(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
                   aria-label="BB" placeholder="例: 10"
                 />
               </div>
@@ -769,7 +769,7 @@ export default function StoreMyPage() {
               </div>
             )}
             {blindSuccess && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F0C701] px-4 py-2">
+              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F2A900] px-4 py-2">
                 <FiCheckCircle className="text-[var(--accent-ink)] shrink-0" size={16} />
                 <p className="text-[12px] text-[var(--accent-ink)] font-medium">{blindSuccess}</p>
               </div>

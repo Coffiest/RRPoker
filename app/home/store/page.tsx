@@ -1625,12 +1625,12 @@ export default function StorePage() {
                   onTouchEnd={cancelLongPress}
                   onTouchMove={cancelLongPress}
                 >
-                  <img src={store.iconUrl} alt={store.name} style={{ width: 60, height: 60, borderRadius: '50%', objectFit: 'cover', boxShadow: '0 0 0 1px rgba(122,97,0,0.22)' }}/>
+                  <img src={store.iconUrl} alt={store.name} style={{ width: 60, height: 60, borderRadius: '50%', objectFit: 'cover', boxShadow: '0 0 0 1px rgba(138, 92, 0,0.22)' }}/>
                   <div style={{ position: 'absolute', bottom: 2, right: 2, width: 12, height: 12, borderRadius: '50%', background: '#34C759', border: '2px solid #FCF7DD' }} className="pulse"/>
                 </div>
               ) : (
                 <div
-                  style={{ width: 60, height: 60, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, color: 'white', fontWeight: 800, flexShrink: 0, boxShadow: '0 0 0 1px rgba(122,97,0,0.22)', cursor: 'pointer' }}
+                  style={{ width: 60, height: 60, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, color: 'white', fontWeight: 800, flexShrink: 0, boxShadow: '0 0 0 1px rgba(138, 92, 0,0.22)', cursor: 'pointer' }}
                   onClick={handleIconTap}
                   onTouchStart={startLongPress}
                   onTouchEnd={cancelLongPress}
@@ -1688,7 +1688,7 @@ export default function StorePage() {
             <div style={{ maxHeight: switcherOpen ? 80 : 0, overflow: 'hidden', transition: 'max-height 0.3s cubic-bezier(0.4,0,0.2,1)' }}>
               <div style={{ borderTop: '1px solid var(--sep)', display: 'flex', alignItems: 'center', gap: 8, padding: '8px 16px' }}>
                 {ownedStores.map(s => (
-                  <button key={s.id} onClick={() => switchStore(s.id)} style={{ width: 46, height: 46, borderRadius: '50%', padding: 0, border: 'none', cursor: 'pointer', flexShrink: 0, outline: s.id === storeId ? '2.5px solid #F0C701' : '2px solid transparent', outlineOffset: 2, background: 'transparent', transition: 'outline .15s' }}>
+                  <button key={s.id} onClick={() => switchStore(s.id)} style={{ width: 46, height: 46, borderRadius: '50%', padding: 0, border: 'none', cursor: 'pointer', flexShrink: 0, outline: s.id === storeId ? '2.5px solid #F2A900' : '2px solid transparent', outlineOffset: 2, background: 'transparent', transition: 'outline .15s' }}>
                     {s.iconUrl
                       ? <img src={s.iconUrl} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}/>
                       : <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, color: 'white', fontWeight: 800 }}>店</div>
@@ -1709,7 +1709,7 @@ export default function StorePage() {
                 <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--label2)', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 16 }}>アカウント切替</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {ownedStores.map(s => (
-                    <button key={s.id} onClick={() => switchStore(s.id)} className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 8, background: s.id === storeId ? 'rgba(240,199,1,0.08)' : 'transparent', border: 'none', cursor: 'pointer', borderRadius: 12, padding: '8px 8px', width: '100%', textAlign: 'left' }}>
+                    <button key={s.id} onClick={() => switchStore(s.id)} className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 8, background: s.id === storeId ? 'rgba(242, 169, 0,0.08)' : 'transparent', border: 'none', cursor: 'pointer', borderRadius: 12, padding: '8px 8px', width: '100%', textAlign: 'left' }}>
                       {s.iconUrl
                         ? <img src={s.iconUrl} alt={s.name} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}/>
                         : <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, color: 'white', fontWeight: 800, flexShrink: 0 }}>店</div>
@@ -1881,7 +1881,7 @@ export default function StorePage() {
                             ? <FiPause size={20} style={{ color: '#fff' }} />
                             : <FiPlay size={20} style={{ color: '#fff', marginLeft: 4 }} />}
                         </div>
-                        <span style={{ ...labelStyle, color: 'rgba(240,199,1,0.8)' }}>
+                        <span style={{ ...labelStyle, color: 'rgba(242, 169, 0,0.8)' }}>
                           {timerRunning[et.id] ? 'PAUSE' : 'START'}
                         </span>
                       </button>
@@ -1963,7 +1963,7 @@ export default function StorePage() {
                   <input type="range" min={0} max={7200} step={10}
                     value={adjustSeconds[et.id] ?? 0}
                     onChange={e => setAdjustSeconds(p => ({ ...p, [et.id]: Number(e.target.value) }))}
-                    style={{ width: '100%', accentColor: '#F0C701', height: 5, borderRadius: 2.5, cursor: 'pointer' }}
+                    style={{ width: '100%', accentColor: '#F2A900', height: 5, borderRadius: 2.5, cursor: 'pointer' }}
                   />
 
                   {/* Quick Adjust Buttons */}
@@ -2067,7 +2067,7 @@ export default function StorePage() {
                   <input type="range" min={0} max={7200} step={10} aria-label="残り時間"
                     value={adjustSeconds[t.id] ?? 0}
                     onChange={e => setAdjustSeconds(p => ({ ...p, [t.id]: Number(e.target.value) }))}
-                    style={{ width: '100%', accentColor: '#F0C701', cursor: 'pointer' }} />
+                    style={{ width: '100%', accentColor: '#F2A900', cursor: 'pointer' }} />
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     {[{ label: '-1分', diff: -60 }, { label: '+1分', diff: 60 }, { label: '-10秒', diff: -10 }, { label: '+10秒', diff: 10 }].map(b => (
                       <button key={b.label} type="button" onClick={() => updateAdjustTime(t.id, b.diff)}
@@ -2119,7 +2119,7 @@ export default function StorePage() {
                     ))}
                   </div>
                   {withdrawOtherOpenId === req.id && (
-                    <div style={{ marginTop: 8, background: 'rgba(240,199,1,0.07)', border: '1px solid rgba(240,199,1,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ marginTop: 8, background: 'rgba(242, 169, 0,0.07)', border: '1px solid rgba(242, 169, 0,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
                       <RrCheckbox checked={withdrawOtherNetGain} onChange={setWithdrawOtherNetGain} style={{ fontSize: 13, color: 'var(--label)', fontWeight: 500 }}>純増する</RrCheckbox>
                       <input value={withdrawOtherComment} onChange={e => setWithdrawOtherComment(e.target.value)}
                         style={{ height: 40, borderRadius: 10, border: '1.5px solid var(--sep)', background: '#fff', padding: '0 16px', fontSize: 14, outline: 'none', color: 'var(--label)' }}
@@ -2173,7 +2173,7 @@ export default function StorePage() {
                     ))}
                   </div>
                   {depositOtherOpenId === req.id && (
-                    <div style={{ marginTop: 8, background: 'rgba(240,199,1,0.07)', border: '1px solid rgba(240,199,1,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ marginTop: 8, background: 'rgba(242, 169, 0,0.07)', border: '1px solid rgba(242, 169, 0,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
                       <RrCheckbox checked={depositOtherNetGain} onChange={setDepositOtherNetGain} style={{ fontSize: 13, color: 'var(--label)', fontWeight: 500 }}>純増する</RrCheckbox>
                       <input value={depositOtherComment} onChange={e => setDepositOtherComment(e.target.value)}
                         style={{ height: 40, borderRadius: 10, border: '1.5px solid var(--sep)', background: '#fff', padding: '0 16px', fontSize: 14, outline: 'none', color: 'var(--label)' }}
@@ -2275,7 +2275,7 @@ export default function StorePage() {
                     {filteredPlayers.map((p, i) => (
                       <button key={p.id} onClick={() => selectPlayer(p.id)}
                         style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '16px 16px', textAlign: 'left', background: 'none', border: 'none', borderBottom: i < filteredPlayers.length - 1 ? '1px solid var(--sep)' : 'none', cursor: 'pointer', transition: 'background 0.15s ease' }}
-                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(240,199,1,0.02)'}
+                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(242, 169, 0,0.02)'}
                         onMouseLeave={e => e.currentTarget.style.background = 'none'}
                       >
                         <PlayerAvatar src={p.iconUrl} size={28} />
@@ -2429,7 +2429,7 @@ export default function StorePage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {adjustModalPlayer.iconUrl
                   ? <img src={adjustModalPlayer.iconUrl} alt="" style={{ width: 38, height: 38, borderRadius: '50%', objectFit: 'cover' }}/>
-                  : <div style={{ width: 38, height: 38, borderRadius: 10, background: 'rgba(240,199,1,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  : <div style={{ width: 38, height: 38, borderRadius: 10, background: 'rgba(242, 169, 0,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <FiUser size={16} style={{ color: 'var(--accent-ink)' }}/>
                     </div>
                 }

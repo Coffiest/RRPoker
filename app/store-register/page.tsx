@@ -40,7 +40,7 @@ export default function StoreRegisterPage() {
   })()
   const pwMatch = confirmPassword.length > 0 && password === confirmPassword
   const pwMismatch = confirmPassword.length > 0 && password !== confirmPassword
-  const strengthColor = ['#333', '#FF3B30', '#FF9500', '#F0C701', '#34C759'][pwStrength]
+  const strengthColor = ['#333', '#FF3B30', '#FF9500', '#F2A900', '#34C759'][pwStrength]
   const strengthLabel = ['', '弱い', '普通', '強い', '非常に強い'][pwStrength]
 
   // 背景のにじみは動かさない(電池対策・2026-12-23)。以前は毎コマ(rAF)状態を書き換え、
@@ -102,8 +102,8 @@ export default function StoreRegisterPage() {
             <strong style={{ color: 'var(--label)' }}>{email}</strong> 宛に確認メールを送信しました。<br />
             メール内のリンクをクリックしてアカウントを有効化してください。
           </p>
-          <div style={{ background: 'rgba(240,199,1,0.08)', border: '1px solid rgba(240,199,1,0.2)', borderRadius: 14, padding: '16px 16px', marginBottom: 24, textAlign: 'left' }}>
-            <p style={{ fontSize: 12, color: 'rgba(240,199,1,0.85)', fontWeight: 600, lineHeight: 1.7 }}>
+          <div style={{ background: 'rgba(242, 169, 0,0.08)', border: '1px solid rgba(242, 169, 0,0.2)', borderRadius: 14, padding: '16px 16px', marginBottom: 24, textAlign: 'left' }}>
+            <p style={{ fontSize: 12, color: 'rgba(242, 169, 0,0.85)', fontWeight: 600, lineHeight: 1.7 }}>
               <Mail size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />メールが届かない場合は迷惑メールフォルダをご確認ください。<br />
               <Store size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />メール認証後、ログインすると店舗情報の登録に進みます。
             </p>
@@ -157,7 +157,7 @@ export default function StoreRegisterPage() {
         }
         .sr-field:focus-within {
           border-color: var(--accent-ink);
-          box-shadow: 0 0 0 3px rgba(240,199,1,0.18), 0 0 20px rgba(0,0,0,0.08);
+          box-shadow: 0 0 0 3px rgba(242, 169, 0,0.18), 0 0 20px rgba(0,0,0,0.08);
           background: #F6F1DE;
         }
         .sr-field.field-error {
@@ -199,7 +199,7 @@ export default function StoreRegisterPage() {
       {/* 背景 orb */}
       <div style={{ position: 'fixed', inset: 0, zIndex: 0, overflow: 'hidden', pointerEvents: 'none' }}>
         {/* 上部グロー帯 */}
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(240,199,1,0.3), transparent)' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(242, 169, 0,0.3), transparent)' }} />
       </div>
 
       {/* ヘッダー */}
@@ -220,7 +220,7 @@ export default function StoreRegisterPage() {
         {/* Hero */}
         <div className="sr-appear sr-d1" style={{ textAlign: 'center', padding: '40px 0 32px' }}>
           {/* ストアバッジ */}
-          <div className="sr-badge-anim" style={{ width: 76, height: 76, borderRadius: 24, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 0 0 12px rgba(240,199,1,0.08), 0 0 48px rgba(0,0,0,0.16)' }}>
+          <div className="sr-badge-anim" style={{ width: 76, height: 76, borderRadius: 24, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 0 0 12px rgba(242, 169, 0,0.08), 0 0 48px rgba(0,0,0,0.16)' }}>
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
               <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               <polyline points="9,22 9,12 15,12 15,22" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -228,8 +228,8 @@ export default function StoreRegisterPage() {
           </div>
 
           {/* 店舗専用ラベル */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.12)', border: '1px solid rgba(240,199,1,0.3)', borderRadius: 99, padding: '4px 16px', marginBottom: 16 }}>
-            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F0C701', display: 'inline-block', boxShadow: '0 0 6px rgba(0,0,0,0.16)' }} />
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(242, 169, 0,0.12)', border: '1px solid rgba(242, 169, 0,0.3)', borderRadius: 99, padding: '4px 16px', marginBottom: 16 }}>
+            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F2A900', display: 'inline-block', boxShadow: '0 0 6px rgba(0,0,0,0.16)' }} />
             <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--accent-ink)', letterSpacing: '0.16em', textTransform: 'uppercase' }}>店舗専用アカウント登録</span>
           </div>
 
@@ -414,7 +414,7 @@ export default function StoreRegisterPage() {
             { icon: <Timer size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, title: 'ブラインドタイマー', desc: 'プリセット管理付きのスマートタイマー' },
           ].map((f, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '8px 0', borderBottom: i < 3 ? '1px solid rgba(58,50,16,0.14)' : 'none' }}>
-              <div style={{ width: 36, height: 36, borderRadius: 11, background: 'rgba(240,199,1,0.1)', border: '1px solid rgba(240,199,1,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>{f.icon}</div>
+              <div style={{ width: 36, height: 36, borderRadius: 11, background: 'rgba(242, 169, 0,0.1)', border: '1px solid rgba(242, 169, 0,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>{f.icon}</div>
               <div>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)' }}>{f.title}</p>
                 <p style={{ fontSize: 11, color: 'var(--label3)', marginTop: 4 }}>{f.desc}</p>

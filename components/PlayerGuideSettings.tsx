@@ -141,7 +141,7 @@ export default function PlayerGuideSettings({ storeId }: { storeId: string }) {
           onClick={() => !progress && inputRef.current?.click()}
           role="button" tabIndex={0} aria-label="プレイヤーズガイドのファイルを追加"
           onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click() }}
-          style={{ marginTop: 16, minHeight: 96, borderRadius: 14, border: `1.5px dashed ${over ? '#F0C701' : 'rgba(58,50,16,0.25)'}`, background: over ? 'rgba(240,199,1,0.08)' : 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 16, cursor: progress ? 'default' : 'pointer', textAlign: 'center' }}>
+          style={{ marginTop: 16, minHeight: 96, borderRadius: 14, border: `1.5px dashed ${over ? '#F2A900' : 'rgba(58,50,16,0.25)'}`, background: over ? 'rgba(242, 169, 0,0.08)' : 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 16, cursor: progress ? 'default' : 'pointer', textAlign: 'center' }}>
           {progress
             ? <span className="con-mono" style={{ fontSize: 12, color: 'var(--label2)' }}>アップロード中 {progress.pct}% · {progress.name}</span>
             : <>

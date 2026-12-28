@@ -79,7 +79,7 @@ export default function DealerConfirmSheet({
         {/* 上端の金の線。店舗側の面と同じ意匠。 */}
         <div style={{
           height: 3,
-          background: 'linear-gradient(90deg, transparent, #F0C701 40%, #F7DC52 50%, #F0C701 60%, transparent)',
+          background: 'linear-gradient(90deg, transparent, #F2A900 40%, #FFC53D 50%, #F2A900 60%, transparent)',
         }} />
 
         <div style={{ padding: '16px 24px 24px' }}>

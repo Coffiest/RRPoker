@@ -270,7 +270,7 @@ function BlindList({ t }: { t: LiveTournament }) {
         return (
           <div key={i} style={{
             display: 'flex', alignItems: 'center', gap: 16, minHeight: 40, padding: '0 16px', borderRadius: 10,
-            background: now ? 'rgba(240,199,1,0.12)' : isBreak ? 'var(--fill)' : 'transparent',
+            background: now ? 'rgba(242, 169, 0,0.12)' : isBreak ? 'var(--fill)' : 'transparent',
             fontFamily: 'var(--stack-mono)', fontSize: 13, color: 'var(--label)',
           }}>
             <span style={{ width: 64, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: now ? 'var(--accent-ink)' : 'var(--label2)' }}>

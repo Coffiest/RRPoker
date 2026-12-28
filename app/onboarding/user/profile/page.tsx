@@ -308,7 +308,7 @@ export default function UserProfileOnboardingPage() {
         .field-input:focus {
           border-color: var(--accent-ink);
           background: #fffdf7;
-          box-shadow: 0 0 0 3px rgba(240,199,1,0.12);
+          box-shadow: 0 0 0 3px rgba(242, 169, 0,0.12);
         }
         .field-input.has-error {
           border-color: #f87171;
@@ -324,7 +324,7 @@ export default function UserProfileOnboardingPage() {
         }
         .divider-line {
           height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(240,199,1,0.18), transparent);
+          background: linear-gradient(90deg, transparent, rgba(242, 169, 0,0.18), transparent);
         }
         .btn-primary {
           background: var(--fill-key);
@@ -344,7 +344,7 @@ export default function UserProfileOnboardingPage() {
           width: 96px;
           height: 96px;
           border-radius: 9999px;
-          border: 2.5px dashed #F0C701;
+          border: 2.5px dashed #F2A900;
           background: #FCF7DD;
           cursor: pointer;
           transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
@@ -354,7 +354,7 @@ export default function UserProfileOnboardingPage() {
         }
         .icon-ring:hover, .icon-ring.hovered {
           border-color: var(--accent-ink);
-          box-shadow: 0 0 0 4px rgba(240,199,1,0.12);
+          box-shadow: 0 0 0 4px rgba(242, 169, 0,0.12);
           transform: scale(1.03);
         }
         .icon-ring.has-image {
@@ -493,7 +493,7 @@ export default function UserProfileOnboardingPage() {
 
             {/* ? 説明パネル */}
             {showIdInfo && (
-              <div className="mb-4 rounded-2xl p-4" style={{ background: '#FCF7DD', border: '1px solid rgba(240,199,1,0.25)' }}>
+              <div className="mb-4 rounded-2xl p-4" style={{ background: '#FCF7DD', border: '1px solid rgba(242, 169, 0,0.25)' }}>
                 <p className="text-[12px] font-semibold mb-2" style={{ color: 'var(--accent-ink)' }}>Player ID とは？</p>
                 <ul className="space-y-2">
                   {[
@@ -648,7 +648,7 @@ export default function UserProfileOnboardingPage() {
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {['1年未満', '1〜3年', '3〜5年', '5年以上'].map(opt => (
                 <button key={opt} type="button" onClick={() => setPokerHistory(p => p === opt ? '' : opt)}
-                  style={{ minHeight: 44, padding: '0 16px', borderRadius: 999, border: 'none', background: pokerHistory === opt ? 'rgba(240,199,1,0.16)' : 'rgba(120,106,48,0.10)', boxShadow: pokerHistory === opt ? 'inset 0 0 0 1.5px #F0C701' : 'none', fontSize: 13, fontWeight: 600, color: pokerHistory === opt ? 'var(--accent-ink)' : 'var(--label)', cursor: 'pointer', fontFamily: 'inherit' }}>
+                  style={{ minHeight: 44, padding: '0 16px', borderRadius: 999, border: 'none', background: pokerHistory === opt ? 'rgba(242, 169, 0,0.16)' : 'rgba(120,106,48,0.10)', boxShadow: pokerHistory === opt ? 'inset 0 0 0 1.5px #F2A900' : 'none', fontSize: 13, fontWeight: 600, color: pokerHistory === opt ? 'var(--accent-ink)' : 'var(--label)', cursor: 'pointer', fontFamily: 'inherit' }}>
                   {opt}
                 </button>
               ))}

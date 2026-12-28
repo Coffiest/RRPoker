@@ -109,7 +109,7 @@ function CouponCard({ coupon, onUse, isUsed }: { coupon: Coupon; onUse: () => vo
       {/* ミシン目区切り */}
       <div style={{
         width: 0, flexShrink: 0,
-        borderLeft: "2px dashed rgba(122,97,0,0.3)",
+        borderLeft: "2px dashed rgba(138, 92, 0,0.3)",
       }} />
 
       {/* コンテンツ */}
@@ -398,7 +398,7 @@ export default function TicketsPage() {
           >
             <div style={{ width: 36, height: 4, borderRadius: 99, background: "#CFC8AC", margin: "0 auto 24px" }} />
 
-            <div style={{ width: 56, height: 56, borderRadius: 16, background: "rgba(240,199,1,0.12)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+            <div style={{ width: 56, height: 56, borderRadius: 16, background: "rgba(242, 169, 0,0.12)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
               <FiCreditCard size={26} color="var(--accent-ink)" />
             </div>
             <p className="font-display" style={{ fontSize: 18, fontWeight: 700, color: "#1C1C1E", textAlign: "center", marginBottom: 8 }}>

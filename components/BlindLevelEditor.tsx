@@ -173,7 +173,7 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
 
       <ol style={{ listStyle: 'none', margin: 0, padding: 0, marginBottom: 16, background: 'url(/textures/paper.webp) 0 0 / 128px 128px #fff', borderRadius: 16, overflow: 'hidden', boxShadow: '0 0 0 1px var(--hairline)' }}>
         {levels.map((lv, idx) => (
-          <li key={idx} style={{ padding: '6px 8px', borderTop: idx ? '1px solid var(--hairline)' : 'none', background: (lv.type === 'break' && lv.rc) || idx === endIdx ? 'rgba(240,199,1,0.2)' : lv.type === 'break' ? '#FCF7DD' : 'transparent' }}>
+          <li key={idx} style={{ padding: '6px 8px', borderTop: idx ? '1px solid var(--hairline)' : 'none', background: (lv.type === 'break' && lv.rc) || idx === endIdx ? 'rgba(242, 169, 0,0.2)' : lv.type === 'break' ? '#FCF7DD' : 'transparent' }}>
             {idx === endIdx && (
               <p style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '0 0 8px 4px', fontSize: 11, fontWeight: 700, color: 'var(--accent-ink)' }}>
                 <FlagIcon size={14} /> 終了予定(ヘッズアップのアベレージが 10BB を切る)
@@ -248,7 +248,7 @@ export default function BlindLevelEditor({ levels, onChange, showAddButtons = fa
       )}
 
       <style>{`
-        .ble-input:focus { box-shadow: inset 0 0 0 2px #F0C701; background: #fff; }
+        .ble-input:focus { box-shadow: inset 0 0 0 2px #F2A900; background: #fff; }
         .ble-press { -webkit-tap-highlight-color: transparent; transition: transform 100ms ease-out, background-color 100ms ease-out; }
         .ble-press:active { transform: scale(0.97); }
         .ble-row:active { background: rgba(58,50,16,0.06); }

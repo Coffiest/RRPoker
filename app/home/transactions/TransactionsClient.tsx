@@ -68,7 +68,7 @@ const CSS = `
     transform: scale(0.93);
     background: var(--fill-key);
     color: #fff;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 3px rgba(240,199,1,0.18);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 3px rgba(242, 169, 0,0.18);
   }
   @media (prefers-reduced-motion: reduce) {
     .tx-key { animation: none; }
@@ -80,7 +80,7 @@ const CSS = `
   }
   .qr-scan-line {
     position: absolute; left: 4px; right: 4px; height: 2px;
-    background: linear-gradient(90deg, transparent, #F0C701, transparent);
+    background: linear-gradient(90deg, transparent, #F2A900, transparent);
     animation: qr-scan-line 2.2s ease-in-out 3;
     border-radius: 2px;
   }
@@ -261,8 +261,8 @@ export default function TransactionsClient() {
 
           {/* QR card */}
           <div className="tx-slide-2" style={{ background: 'var(--paper)', borderRadius: 22, padding: '32px 24px 24px', boxShadow: 'var(--card-shadow)', textAlign: 'center' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.1)', border: '1px solid rgba(240,199,1,0.25)', borderRadius: 99, padding: '4px 16px', marginBottom: 24 }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F0C701', display: 'inline-block' }} />
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(242, 169, 0,0.1)', border: '1px solid rgba(242, 169, 0,0.25)', borderRadius: 99, padding: '4px 16px', marginBottom: 24 }}>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F2A900', display: 'inline-block' }} />
               <span className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--accent-ink)' }}>入店QRコード</span>
             </div>
 
@@ -288,7 +288,7 @@ export default function TransactionsClient() {
 
             {/* Player info */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: '#F6F1DE', borderRadius: 16, padding: '16px 16px', textAlign: 'left' }}>
-              <div style={{ width: 44, height: 44, borderRadius: '50%', border: '2px solid #F0C701', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ width: 44, height: 44, borderRadius: '50%', border: '2px solid #F2A900', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 {userIconUrl
                   ? <img src={userIconUrl} alt={userName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   : <User size={18} strokeWidth={2} color="var(--label3)" aria-hidden />
@@ -415,7 +415,7 @@ export default function TransactionsClient() {
             </div>
           )}
           {message && (
-            <div style={{ margin: '0 16px 16px', display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.10)', borderRadius: 12, padding: '8px 16px' }}>
+            <div style={{ margin: '0 16px 16px', display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(242, 169, 0,0.10)', borderRadius: 12, padding: '8px 16px' }}>
               <FiCheckCircle color="var(--accent-ink)" size={16} style={{ flexShrink: 0 }} />
               <p style={{ fontSize: 13, fontWeight: 500, color: 'var(--accent-ink)' }}>{message}</p>
             </div>

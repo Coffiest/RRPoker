@@ -118,21 +118,21 @@ export default function QRScanner({ onScan, onClose }: Props) {
         <div style={{ position: 'absolute', top: 'calc(50% - 120px)', left: 0, width: 'calc(50% - 120px)', height: 240, background: 'rgba(0,0,0,0.6)' }} />
         <div style={{ position: 'absolute', top: 'calc(50% - 120px)', right: 0, width: 'calc(50% - 120px)', height: 240, background: 'rgba(0,0,0,0.6)' }} />
         {[
-          { top: 'calc(50% - 120px)', left: 'calc(50% - 120px)', borderTop: '3px solid #F0C701', borderLeft: '3px solid #F0C701' },
-          { top: 'calc(50% - 120px)', right: 'calc(50% - 120px)', borderTop: '3px solid #F0C701', borderRight: '3px solid #F0C701' },
-          { bottom: 'calc(50% - 120px)', left: 'calc(50% - 120px)', borderBottom: '3px solid #F0C701', borderLeft: '3px solid #F0C701' },
-          { bottom: 'calc(50% - 120px)', right: 'calc(50% - 120px)', borderBottom: '3px solid #F0C701', borderRight: '3px solid #F0C701' },
+          { top: 'calc(50% - 120px)', left: 'calc(50% - 120px)', borderTop: '3px solid #F2A900', borderLeft: '3px solid #F2A900' },
+          { top: 'calc(50% - 120px)', right: 'calc(50% - 120px)', borderTop: '3px solid #F2A900', borderRight: '3px solid #F2A900' },
+          { bottom: 'calc(50% - 120px)', left: 'calc(50% - 120px)', borderBottom: '3px solid #F2A900', borderLeft: '3px solid #F2A900' },
+          { bottom: 'calc(50% - 120px)', right: 'calc(50% - 120px)', borderBottom: '3px solid #F2A900', borderRight: '3px solid #F2A900' },
         ].map((s, i) => (
           <div key={i} style={{ position: 'absolute', width: 28, height: 28, animation: 'scan-frame-pulse 2s ease-in-out infinite', ...s }} />
         ))}
-        <div style={{ position: 'absolute', top: 'calc(50% - 120px)', left: 'calc(50% - 120px)', width: 240, height: 2, background: 'linear-gradient(90deg, transparent, #F0C701, transparent)', animation: 'scan-beam 2s ease-in-out infinite', borderRadius: 2 }} />
+        <div style={{ position: 'absolute', top: 'calc(50% - 120px)', left: 'calc(50% - 120px)', width: 240, height: 2, background: 'linear-gradient(90deg, transparent, #F2A900, transparent)', animation: 'scan-beam 2s ease-in-out infinite', borderRadius: 2 }} />
 
         {/* 照準線。光学系の測距レティクルを模した中央十字 */}
-        <div style={{ position: 'absolute', top: '50%', left: 'calc(50% - 10px)', width: 20, height: 1, background: 'rgba(240,199,1,0.5)' }} />
-        <div style={{ position: 'absolute', top: 'calc(50% - 10px)', left: '50%', width: 1, height: 20, background: 'rgba(240,199,1,0.5)' }} />
+        <div style={{ position: 'absolute', top: '50%', left: 'calc(50% - 10px)', width: 20, height: 1, background: 'rgba(242, 169, 0,0.5)' }} />
+        <div style={{ position: 'absolute', top: 'calc(50% - 10px)', left: '50%', width: 1, height: 20, background: 'rgba(242, 169, 0,0.5)' }} />
 
         {/* 走査枠の目盛り */}
-        <div className="tech-label" style={{ position: 'absolute', top: 'calc(50% - 142px)', left: 'calc(50% - 120px)', color: 'rgba(240,199,1,0.75)' }}>SCAN</div>
+        <div className="tech-label" style={{ position: 'absolute', top: 'calc(50% - 142px)', left: 'calc(50% - 120px)', color: 'rgba(242, 169, 0,0.75)' }}>SCAN</div>
         <div className="tech-label" style={{ position: 'absolute', top: 'calc(50% - 142px)', right: 'calc(50% - 120px)', color: 'rgba(255,255,255,0.35)' }}>240×240</div>
       </div>
 

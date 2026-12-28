@@ -123,9 +123,9 @@ export default function UserWelcomePage() {
           to   { opacity:1; transform:translateY(0); }
         }
         @keyframes pulse-ring {
-          0%   { box-shadow: 0 0 0 0 rgba(240,199,1,0.35); }
-          70%  { box-shadow: 0 0 0 14px rgba(240,199,1,0); }
-          100% { box-shadow: 0 0 0 0 rgba(240,199,1,0); }
+          0%   { box-shadow: 0 0 0 0 rgba(242, 169, 0,0.35); }
+          70%  { box-shadow: 0 0 0 14px rgba(242, 169, 0,0); }
+          100% { box-shadow: 0 0 0 0 rgba(242, 169, 0,0); }
         }
         .d1 { opacity:0; animation: slideUp 0.5s ease-out 0.05s forwards; }
         .d2 { opacity:0; animation: slideUp 0.5s ease-out 0.18s forwards; }
@@ -152,7 +152,7 @@ export default function UserWelcomePage() {
         }
         .feature-item.active {
           background: #FBF1C0;
-          border-color: rgba(240,199,1,0.35);
+          border-color: rgba(242, 169, 0,0.35);
           box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         .tip-box {
@@ -167,14 +167,14 @@ export default function UserWelcomePage() {
         }
         .divider-line {
           height:1px;
-          background: linear-gradient(90deg, transparent, rgba(240,199,1,0.18), transparent);
+          background: linear-gradient(90deg, transparent, rgba(242, 169, 0,0.18), transparent);
         }
         .dot {
           width:6px; height:6px; border-radius:9999px;
-          background: rgba(240,199,1,0.25);
+          background: rgba(242, 169, 0,0.25);
           transition: background 0.25s, transform 0.25s;
         }
-        .dot.active { background:#F0C701; transform:scale(1.3); }
+        .dot.active { background:#F2A900; transform:scale(1.3); }
       `}</style>
 
       <div className="mx-auto max-w-sm">
@@ -224,7 +224,7 @@ export default function UserWelcomePage() {
                 key={i}
                 className={`feature-item flex items-start gap-4 rounded-2xl border px-4 py-4 ${
                   i === featureIndex
-                    ? 'active border-[#F0C701]'
+                    ? 'active border-[#F2A900]'
                     : 'border-transparent'
                 }`}
               >
@@ -260,7 +260,7 @@ export default function UserWelcomePage() {
             className="rounded-2xl px-4 py-4 flex items-start gap-2"
             style={{
               background: '#FBF1C0',
-              border: '1px solid rgba(240,199,1,0.2)',
+              border: '1px solid rgba(242, 169, 0,0.2)',
             }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="mt-1 flex-shrink-0">

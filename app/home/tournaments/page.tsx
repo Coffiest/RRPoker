@@ -61,7 +61,7 @@ async function generateTournamentCard(opts: {
 
   // Decorative glow
   if (isITM) {
-    ctx.fillStyle = 'rgba(240,199,1,0.07)'
+    ctx.fillStyle = 'rgba(242, 169, 0,0.07)'
     ctx.beginPath(); ctx.arc(W * 0.8, H * 0.2, 160, 0, Math.PI * 2); ctx.fill()
   } else {
     ctx.fillStyle = 'rgba(255,255,255,0.02)'
@@ -70,8 +70,8 @@ async function generateTournamentCard(opts: {
 
   // Gold top bar
   const goldGrad = ctx.createLinearGradient(0, 0, W, 0)
-  goldGrad.addColorStop(0, '#F0C701')
-  goldGrad.addColorStop(1, '#F0C701')
+  goldGrad.addColorStop(0, '#F2A900')
+  goldGrad.addColorStop(1, '#F2A900')
   ctx.fillStyle = goldGrad
   ctx.fillRect(0, 0, W, 5)
 
@@ -83,11 +83,11 @@ async function generateTournamentCard(opts: {
   if (isITM) {
     const rankCX = W - 58, rankCY = 82, rankR = 36
     const rankGrad = ctx.createLinearGradient(rankCX - rankR, rankCY - rankR, rankCX + rankR, rankCY + rankR)
-    rankGrad.addColorStop(0, '#F0C701'); rankGrad.addColorStop(1, '#F0C701')
+    rankGrad.addColorStop(0, '#F2A900'); rankGrad.addColorStop(1, '#F2A900')
     ctx.fillStyle = rankGrad
     ctx.beginPath(); ctx.arc(rankCX, rankCY, rankR, 0, Math.PI * 2); ctx.fill()
     // Shadow ring
-    ctx.strokeStyle = 'rgba(240,199,1,0.3)'; ctx.lineWidth = 6
+    ctx.strokeStyle = 'rgba(242, 169, 0,0.3)'; ctx.lineWidth = 6
     ctx.beginPath(); ctx.arc(rankCX, rankCY, rankR + 5, 0, Math.PI * 2); ctx.stroke()
     ctx.font = `800 ${opts.rank.length > 2 ? 13 : 16}px ${FONT}`
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'
@@ -126,8 +126,8 @@ async function generateTournamentCard(opts: {
     {
       label: '獲得',
       value: opts.prize > 0 ? opts.prize.toLocaleString() : '-',
-      color: isITM ? 'rgba(240,199,1,0.14)' : 'rgba(255,255,255,0.06)',
-      valueColor: isITM ? '#F0C701' : '#FFFFFF',
+      color: isITM ? 'rgba(242, 169, 0,0.14)' : 'rgba(255,255,255,0.06)',
+      valueColor: isITM ? '#F2A900' : '#FFFFFF',
     },
     {
       label: 'ROI',
