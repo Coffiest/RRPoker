@@ -1011,7 +1011,7 @@ export default function TournamentsPage() {
 // ── 見た目の部品 ───────────────────────────────────────────────────────────
 
 
-const PAPER = "url(/textures/paper.webp) 0 0 / 128px 128px #fff"
+const PAPER = "var(--paper)"
 const card: React.CSSProperties = {
   background: PAPER, borderRadius: 20, overflow: 'hidden',
   boxShadow: '0 0 0 1px var(--hairline), 0 1px 2px rgba(58,50,16,0.05), 0 12px 24px -16px rgba(58,50,16,0.22)',
@@ -1029,7 +1029,7 @@ const rowInput: React.CSSProperties = {
   fontSize: 16, color: 'var(--label)', textAlign: 'right', fontFamily: 'inherit', padding: '0 12px',
 }
 const numInput: React.CSSProperties = {
-  height: 44, borderRadius: 12, border: 'none', background: '#F6F1DE',
+  height: 44, borderRadius: 12, border: 'none', background: 'var(--well)',
   fontSize: 16, fontWeight: 600, color: 'var(--label)', outline: 'none', textAlign: 'center', minWidth: 0,
   boxSizing: 'border-box', fontVariantNumeric: 'tabular-nums', fontFamily: 'inherit', width: '100%',
 }
@@ -1079,7 +1079,7 @@ function StatusBadge({ status }: { status: string }) {
 
 function Chip({ icon, children }: { icon?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, padding: '4px 8px', borderRadius: 8, background: '#F6F1DE', color: 'var(--label2)' }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, padding: '4px 8px', borderRadius: 8, background: 'var(--well)', color: 'var(--label2)' }}>
       {icon}{children}
     </span>
   )

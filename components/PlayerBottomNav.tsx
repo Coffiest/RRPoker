@@ -11,7 +11,7 @@ import { NotebookPen, Percent, Plus } from 'lucide-react'
 import Popover from '@/components/Popover'
 import PlayerQRModal from '@/app/components/PlayerQRModal'
 import { hapticTap } from '@/lib/haptics'
-import { EDGE_PADDING, computeNavLayout, indicatorCenterRatio } from '@/lib/navLayout'
+import { EDGE_PADDING, computeNavLayout } from '@/lib/navLayout'
 
 /**
  * プレイヤー用のフッターメニュー。
@@ -36,15 +36,6 @@ const TOOLS_ITEMS = [
 const TAB_COUNT = 3
 /** 中央(QR)の位置。 */
 const CENTER_INDEX = 1
-
-const GLASS: React.CSSProperties = {
-  borderRadius: 9999,
-  background: 'rgba(255,253,244,0.86)',
-  backdropFilter: 'blur(20px) saturate(1.4)',
-  WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
-  border: 'none',
-  boxShadow: '0 0 0 1px rgba(58,50,16,0.14), 0 8px 24px -8px rgba(58,50,16,0.34)',
-}
 
 /** パスから選択中のタブを決める。 */
 export function activeTabFor(pathname: string): TabKey {
@@ -130,7 +121,7 @@ export default function PlayerBottomNav() {
           width: L.tabWidth, flexShrink: 0, background: 'none', border: 'none', cursor: 'pointer',
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: L.itemGap,
           padding: 0, overflow: 'hidden', minHeight: 44, justifyContent: 'center',
-          color: isActive ? 'var(--label)' : 'var(--label2)',
+          color: 'var(--label)',
           fontWeight: isActive ? 700 : 400,
         }}
       >
@@ -190,33 +181,17 @@ export default function PlayerBottomNav() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: L.navGap }}>
 
           {/* ── メインピル ── */}
-          <div style={{
-            ...GLASS,
+          <div className="lg-dock" style={{
+            ['--n' as string]: TAB_COUNT, ['--i' as string]: activeIndex,
             width: L.pillWidth,
             flexShrink: 0,
-            position: 'relative',
             display: 'flex',
             alignItems: 'center',
             height: L.navH,
             padding: 0,
-            overflow: 'hidden',
           }}>
-            {/* 選択中タブの背後の円 */}
-            <div style={{
-              position: 'absolute',
-              left: `calc(${indicatorCenterRatio(activeIndex, TAB_COUNT) * 100}% - ${L.indicatorSize / 2}px)`,
-              top: '50%',
-              transform: 'translateY(-50%)',
-              width: L.indicatorSize,
-              height: L.indicatorSize,
-              borderRadius: '50%',
-              background: 'rgba(242, 169, 0,0.34)',
-              opacity: activeIndex === CENTER_INDEX ? 0 : 1,
-              transition: transition
-                ? 'left 0.4s cubic-bezier(0.32,0.72,0,1), opacity 0.25s ease'
-                : 'opacity 0.25s ease',
-              pointerEvents: 'none',
-            }} />
+            {/* 選択中の列の下を滑る板。真ん中(QR)のときは QR の丸の輪で示すので消す */}
+            <span aria-hidden="true" className={`lg-glider${transition ? '' : ' is-first'}`} style={{ opacity: activeIndex === CENTER_INDEX ? 0 : 1 }} />
 
             {sideTab('home', 'HOME', '/home', FiHome)}
 
@@ -240,7 +215,7 @@ export default function PlayerBottomNav() {
                 background: 'var(--fill-key)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0,
-                boxShadow: activeTab === 'action' ? '0 0 0 3px rgba(242, 169, 0,0.35)' : 'none',
+                boxShadow: activeTab === 'action' ? 'var(--lg-key-rim), 0 0 0 3px rgba(242, 169, 0,0.35)' : 'var(--lg-key-rim)',
                 transition: 'box-shadow 0.35s ease',
               }}>
                 <MdQrCode2 size={Math.round(L.iconSize * 1.1)} style={{ color: '#fff' }} />
@@ -262,20 +237,16 @@ export default function PlayerBottomNav() {
               }}
               aria-expanded={toolsOpen}
               aria-label="ツール"
+              className="lg-orb pressable"
               style={{
-                ...GLASS,
                 width: L.navH, height: L.navH,
                 border: 'none', cursor: 'pointer',
                 display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                 gap: 4, padding: 0,
-                boxShadow: toolsOpen
-                  ? '0 0 0 2px #12110C'
-                  : GLASS.boxShadow,
-                transition: 'box-shadow 0.2s ease',
               }}
             >
               <Plus size={Math.max(16, Math.round(19 * L.scale))} strokeWidth={2.4} aria-hidden style={{ transform: toolsOpen ? 'rotate(45deg)' : 'none', transition: 'transform 220ms cubic-bezier(0.32,0.72,0,1)' }} />
-              <span style={{ fontSize: Math.max(7, Math.round(8 * L.scale)), fontWeight: 700, color: 'var(--label2)', letterSpacing: '0.06em', lineHeight: 1 }}>TOOLS</span>
+              <span style={{ fontSize: Math.max(7, Math.round(8 * L.scale)), fontWeight: 700, color: 'var(--label)', letterSpacing: '0.06em', lineHeight: 1 }}>TOOLS</span>
             </button>
           </div>
         </div>

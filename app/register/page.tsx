@@ -32,7 +32,6 @@ export default function RegisterPage() {
   const [pwFocus, setPwFocus] = useState(false)
   const [cpwFocus, setCpwFocus] = useState(false)
 
-  const [scrollY, setScrollY] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [step, setStep] = useState<'form' | 'sent'>('form')
 
@@ -49,12 +48,6 @@ export default function RegisterPage() {
   const pwMatch = confirmPassword.length > 0 && password === confirmPassword
   const pwMismatch = confirmPassword.length > 0 && password !== confirmPassword
 
-
-  useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
@@ -105,7 +98,6 @@ export default function RegisterPage() {
       setError("Appleサインインに失敗しました")
     } finally { setAppleLoading(false) }
   }
-  const headerElevated = scrollY > 8
 
   const strengthLabel = ['', '弱い', 'まあまあ', '強い', 'とても強い'][pwStrength]
   const strengthColor = ['', '#FF3B30', '#FF9500', '#34C759', '#30D158'][pwStrength]
@@ -179,7 +171,7 @@ export default function RegisterPage() {
         }
 
         .field-wrap{
-          position:relative; border-radius:14px; background:#F6F1DE;
+          position:relative; border-radius:14px; background:var(--well);
           border:1.5px solid transparent;
           transition:border-color .18s, background .18s, box-shadow .18s; overflow:hidden;
         }
@@ -269,14 +261,14 @@ export default function RegisterPage() {
       </div>
 
       {/* ── Header ── */}
-      <header className="sticky top-0 z-50 border-b"
-        style={{ background: 'var(--paper)', borderBottomColor:headerElevated?'rgba(58,50,16,0.12)':'rgba(58,50,16,0.05)', transition:'background .2s, border-color .2s', position:'relative', zIndex:50 }}
+      <header className="sticky top-0 z-50 lg-bar"
+        style={{ position:'relative', zIndex:50 }}
       >
         <div style={{ maxWidth:480, margin: '0 auto', padding: '0 24px', minHeight:64, display:'flex', alignItems:'center', justifyContent:'space-between' }}>
           <button type="button" onClick={() => router.push('/')}
             style={{ display:'flex', alignItems:'center', gap: 0, background:'none', border:'none', cursor:'pointer', padding: 0 }}
           >
-            <img src="/logo.png" alt="RRPoker" style={{ height:60, width:60, mixBlendMode:'multiply' }}/>
+            <img src="/logo-mark-clear.png" alt="RRPoker" style={{ height:60, width:60 }}/>
             <span style={{ fontSize:18, fontWeight:700, color:'#1C1C1E', letterSpacing:'-0.2px' }}>RRPOKER</span>
           </button>
           <div style={{ display:'flex', alignItems:'center', gap: 8 }}>
@@ -299,7 +291,7 @@ export default function RegisterPage() {
         <div style={{ paddingTop: 40, paddingBottom: 24, textAlign:'center' }}>
           <div className="logo-wrap" style={{ display:'inline-block', marginBottom: 16 }}>
             <div style={{ position:'relative', display:'inline-block' }}>
-              <img src="/logo.png" alt="RRPoker"
+              <img src="/logo-mark-clear.png" alt="RRPoker"
                 style={{ width:76, height:76, borderRadius:22, objectFit:'cover', position:'relative', zIndex:1, boxShadow:'0 8px 28px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.1)', display:'block' }}
               />
             </div>
@@ -344,7 +336,7 @@ export default function RegisterPage() {
             {/* ソーシャル登録 — 丸アイコン */}
             <div style={{ display:'flex', justifyContent:'center', gap: 24, marginBottom: 16 }}>
               <button aria-label="Googleでログイン" onClick={handleGoogleRegister} disabled={isLoading || googleLoading}
-                style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(58,50,16,0.15)', background:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.07)', transition:'transform .13s, box-shadow .13s', flexShrink:0 }}
+                style={{ width:52, height:52, borderRadius:'50%', border:'none', boxShadow:'var(--lg-rim), 0 4px 12px -5px rgba(58,50,16,0.4)', background:'var(--lg-chip)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', transition:'transform .13s, box-shadow .13s', flexShrink:0 }}
               >
                 {googleLoading
                   ? <Loader size={24} />
@@ -526,7 +518,7 @@ export default function RegisterPage() {
         <div className="appear d6" style={{ marginTop: 24, textAlign:'center' }}>
           <div className="divider-line" style={{ marginBottom: 16 }}/>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap: 8, marginBottom: 8 }}>
-            <img src="/logo.png" alt="RRPoker" style={{ width:24, height:24, borderRadius:7, objectFit:'cover' }}/>
+            <img src="/logo-mark-clear.png" alt="RRPoker" style={{ width:24, height:24, borderRadius:7, objectFit:'cover' }}/>
             <span style={{ fontSize:12, fontWeight:700, color:'var(--label2)' }}>RRPOKER</span>
           </div>
           <p style={{ fontSize:10, color:'var(--label3)', marginBottom: 4 }}>ver 1.11.0 </p>

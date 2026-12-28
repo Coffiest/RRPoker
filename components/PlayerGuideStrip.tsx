@@ -56,7 +56,7 @@ export default function PlayerGuideStrip({ storeId }: { storeId: string }) {
         {open && (
           <div>
             {isPdf(open)
-              ? <iframe src={open.url} title={open.name} style={{ width: '100%', height: '62dvh', border: 'none', borderRadius: 16, background: '#F6F1DE' }} />
+              ? <iframe src={open.url} title={open.name} style={{ width: '100%', height: '62dvh', border: 'none', borderRadius: 16, background: 'var(--well)' }} />
               // eslint-disable-next-line @next/next/no-img-element -- Storage の画像
               : <img src={open.url} alt={open.name} style={{ width: '100%', height: 'auto', borderRadius: 16, display: 'block' }} />}
           </div>

@@ -270,9 +270,9 @@ export default function StoreOnboardingPage() {
       `}</style>
 
       {/* ヘッダー */}
-      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'var(--paper)', borderBottom: '1px solid rgba(58,50,16,0.08)' }}>
+      <header className="lg-bar" style={{ position: 'sticky', top: 0, zIndex: 50 }}>
         <div style={{ maxWidth: 480, margin: '0 auto', padding: '0 24px', minHeight: 56, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-          <img src="/logo.png" alt="RRPoker" style={{ width: 26, height: 26, borderRadius: 8, objectFit: 'cover' }} />
+          <img src="/logo-mark-clear.png" alt="RRPoker" style={{ width: 26, height: 26, borderRadius: 8, objectFit: 'cover' }} />
           <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)' }}>RRPOKER</span>
         </div>
       </header>

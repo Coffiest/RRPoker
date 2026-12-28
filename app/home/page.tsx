@@ -221,10 +221,10 @@ function GraphShelf({
           <FiBarChart2 className="text-[15px] text-[var(--accent-ink)]" />
           <p className="text-[15px] font-bold text-label">{sectionTitle}</p>
         </div>
-        <div className="flex gap-1">
+        <div className="rr-seg" role="group" aria-label="期間" style={{ width: 232 }}>
           {(["7", "1m", "all"] as const).map(tab => (
-            <button key={tab} type="button" onClick={() => { onPeriodChange(tab); closeTooltip() }}
-              className={`hit min-h-[36px] whitespace-nowrap rounded-full px-3 text-[11px] font-semibold ${periodTab === tab ? "fill-key" : "text-label2"}`}>
+            <button key={tab} type="button" aria-pressed={periodTab === tab} onClick={() => { onPeriodChange(tab); closeTooltip() }}
+              style={{ fontSize: 11, padding: 0, whiteSpace: "nowrap" }}>
               {tab === "7" ? "直近7回" : tab === "1m" ? "1ヶ月" : "全期間"}
             </button>
           ))}
@@ -1504,7 +1504,7 @@ const medalClass = (rank: number) => {
           background:radial-gradient(circle,rgba(255,255,255,0.15) 0%,transparent 70%); border-radius:50%;
         }
         .rr-ranking-item {
-          background:rgba(255,255,255,0.85); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+          background:rgba(255,255,255,0.85); 
           border:1px solid rgba(242, 169, 0,0.1); border-radius:16px; padding:16px 16px;
           box-shadow:0 1px 3px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,1);
           transition:all 0.2s cubic-bezier(0.4,0,0.2,1);
@@ -1527,7 +1527,6 @@ const medalClass = (rank: number) => {
         .ticker { font-variant-numeric:tabular-nums; letter-spacing:0.02em; }
 
         /* ── モーダル ── */
-        .a-scrim { background:rgba(0,0,0,0.3); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
 
         /* ── 追加ユーティリティ ── */
         .divider-gold { height:1px; background:linear-gradient(90deg,transparent,rgba(242, 169, 0,0.2),transparent); }
@@ -2253,7 +2252,7 @@ const medalClass = (rank: number) => {
                           {entry.flyerUrl && (
                             // eslint-disable-next-line @next/next/no-img-element -- data URL / 外部 URL のチラシ
                             <img src={entry.flyerUrl} alt={`${entry.name || 'トーナメント'}のチラシ`} loading="lazy"
-                              style={{ display: 'block', width: '100%', maxHeight: 220, objectFit: 'cover', background: '#F6F1DE', borderRadius: 12, marginBottom: 12 }} />
+                              style={{ display: 'block', width: '100%', maxHeight: 220, objectFit: 'cover', background: 'var(--well)', borderRadius: 12, marginBottom: 12 }} />
                           )}
                           {/* 時刻表の形: 左に開始時刻、右に大会 */}
                           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
@@ -2266,7 +2265,7 @@ const medalClass = (rank: number) => {
                                 {entry.repeatWeekly && <span className="k-chip" style={{ marginTop: 2 }}>毎週</span>}
                               </div>
                               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4, minWidth: 0 }}>
-                                <span style={{ width: 20, height: 20, borderRadius: '50%', overflow: 'hidden', background: '#F6F1DE', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                <span style={{ width: 20, height: 20, borderRadius: '50%', overflow: 'hidden', background: 'var(--well)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                   {entry.storeIconUrl
                                     ? <img src={entry.storeIconUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                     : <Store size={12} strokeWidth={2} color="var(--label3)" aria-hidden />}

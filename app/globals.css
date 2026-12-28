@@ -74,9 +74,23 @@ html, body {
   --ink: #12110C;
   --ivory: #FCF7DD;
   --accent-ink: #D4910A;
-  --fill-key: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F2A900;
-  --paper: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
-  --card-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
+  /* ── リキッドグラス(オーナー指示・2026-12-28「全画面を Apple のリキッドグラスに」)。実体はここだけ ──
+     --paper        カード・組の面。半透明で、下の地が透ける(ぼかしは付けない。地は動かない)
+     --lg-float     浮いている面(ヘッダー・フッター・吹き出し)。薄い塗り+本物のぼかし(値は変数にしない。Safari で効かなくなる)
+     --lg-bar       ヘッダー。小さい字が乗るので --lg-float より少し濃い
+     --lg-sheet     シート・確認・右のメニュー。面が大きいので少し厚い
+     --lg-rim       ガラスの縁。左上と右下の細い光で厚みを出す。ただの灰色の枠線を引かない
+     --lg-chip      副のボタン・丸いボタン */
+  --lg-rim: inset 0 0 0 0.5px rgba(255, 255, 255, 0.75), inset 1.5px 1.5px 1px -1px #fff, inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.95), inset 0 0 14px rgba(255, 255, 255, 0.45), 0 0 0 0.5px rgba(88, 70, 10, 0.22);
+  --lg-float: linear-gradient(160deg, rgba(255, 254, 248, 0.68), rgba(255, 254, 248, 0.56) 55%, rgba(255, 254, 248, 0.64));
+  --lg-bar: linear-gradient(180deg, rgba(255, 253, 244, 0.82), rgba(255, 253, 244, 0.68));
+  --lg-sheet: linear-gradient(170deg, rgba(255, 253, 244, 0.86), rgba(252, 247, 228, 0.74));
+  --lg-chip: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.32) 60%, rgba(255, 255, 255, 0.55));
+  --lg-key-rim: inset 0 0 0 0.5px rgba(255, 255, 255, 0.45), inset 1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.95), inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.6), 0 4px 14px -6px rgba(150, 96, 0, 0.55);
+  --fill-key: linear-gradient(170deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 48%, rgba(140, 84, 0, 0.12)), url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F2A900;
+  --paper: linear-gradient(165deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.44) 55%, rgba(255, 255, 255, 0.6));
+  --card-shadow: var(--lg-rim), 0 12px 28px -18px rgba(88, 70, 10, 0.5);
+  --well: rgba(122, 104, 40, 0.1);
   --fill-ink: url(/textures/grain-ink.webp) 0 0 / 128px 128px #12110C;
   --hairline: rgba(58, 50, 16, 0.13);
 }
@@ -109,6 +123,10 @@ html, body {
   --color-gray-600: oklch(44.6% .03 256.802); --color-gray-700: oklch(37.3% .034 259.733); --color-gray-800: oklch(27.8% .033 256.848);
   --color-gray-900: oklch(21% .034 264.665);
   --tech-line: rgba(17, 24, 39, 0.07); overflow-wrap: normal;
+  --fill-key: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F2A900;
+  --paper: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
+  --card-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
+  --well: #F6F1DE;
 }
 .timer-original :is(h1, h2, h3, p) { text-wrap: wrap; word-break: normal }
 @layer base { .timer-original .flex > *, .timer-original .grid > *, .timer-original .flex > .shrink-0 { min-width: auto } }
@@ -581,8 +599,8 @@ body {
 /* 面。紙のカードではなく、計器の板に見せる */
 .con-panel {
   position: relative;
-  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
-  box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
+  background: var(--paper);
+  box-shadow: var(--card-shadow);
   border-radius: 20px;
   border: none;
   overflow: hidden;
@@ -821,15 +839,15 @@ body {
    見出しは面の外に、小さく開いた字で置く(iOS のグループ表)。
    -------------------------------------------------------------------------- */
 .a-card {
-  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
-  box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
+  background: var(--paper);
+  box-shadow: var(--card-shadow);
   border-radius: var(--a-r-lg);
 }
 .a-card-raised { box-shadow: var(--a-shadow-md) }
 
 .a-list {
-  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
-  box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
+  background: var(--paper);
+  box-shadow: var(--card-shadow);
   border-radius: var(--a-r-lg);
   overflow: hidden;
 }
@@ -991,8 +1009,8 @@ button.a-row:active { background: rgba(58,50,16, 0.07) }
 /* 面。白い紙ではなくガラス。下の色が透け、上端に光が溜まる。枠線は引かない */
 .section-card {
   position: relative;
-  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
-  box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
+  background: var(--paper);
+  box-shadow: var(--card-shadow);
   border-radius: 20px;
   padding: clamp(16px, 5vw, 24px);
 }
@@ -1013,10 +1031,10 @@ button.a-row:active { background: rgba(58,50,16, 0.07) }
 /* 副の操作。金の枠線ではなく、透過と光の縁で並列を示す */
 .outline-gold-btn {
   border-radius: var(--a-capsule);
-  background: #fff;
+  background: var(--lg-chip);
   border: none;
   color: var(--a-label);
-  box-shadow: inset 0 0 0 1.5px #F2A900;
+  box-shadow: inset 0 0 0 1.5px #F2A900, inset 1.5px 3px 1px -1px #fff;
   transition: transform var(--a-press), background-color 240ms var(--a-spring);
 }
 .outline-gold-btn:hover { background: rgba(255, 255, 255, 0.72) }
@@ -1045,9 +1063,6 @@ button.a-row:active { background: rgba(58,50,16, 0.07) }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .a-glass         { background: rgba(255, 255, 255, 0.62); backdrop-filter: blur(24px) saturate(190%) }
   .a-glass-thick   { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(40px) saturate(200%) }
-  .a-sheet         { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(40px) saturate(200%) }
-  .a-dialog        { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(40px) saturate(200%) }
-  .a-scrim         { backdrop-filter: blur(3px) }
 }
 
 /* ==========================================================================
@@ -1212,9 +1227,8 @@ html.pc .pc-sidebar {
   position: fixed; top: 0; left: 0; bottom: 0; z-index: 90;
   width: 248px; flex-direction: column; gap: 4px;
   padding: 24px 16px;
-  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
-  border-right: 1px solid var(--sep, rgba(58,50,16, 0.12));
-  box-shadow: 0 0 24px rgba(0, 0, 0, 0.04);
+  background: var(--lg-float); backdrop-filter: blur(26px) saturate(190%) brightness(1.25);
+  box-shadow: var(--lg-rim), 0 0 24px rgba(88, 70, 10, 0.08);
   overflow-y: auto;
 }
 .pc-side-brand {
@@ -1514,7 +1528,7 @@ html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
  *   元の CSS と使い道の一覧は docs/DESIGN_PARTS.md。新しく足す画面も必ずこの部品を使う。
  *   .rr-btn(by Gaurav-WebDev)     文字のボタン。枠だけのカプセルで、乗せる・押すと左上の点が広がって塗られる
  *   .ios-checkbox(by Tsiangana)   チェックボックス(components/RrCheckbox.tsx)
- *   .rr-seg(by Yaya12085)         2〜4 択の切り替え(セグメント)
+ *   .rr-seg(by chase2k25)         切り替え(ガラスの箱と滑る板。下の「ガラスの切り替え」)
  *   .rr-expand(by AbanoubMagdy1)  開く・たたむの印(components/ExpandIcon.tsx)
  *   .rr-add(by mRcOol7)           丸の + ボタン(components/AddButton.tsx)
  *   .rr-dots(by Yaya12085)        空の状態の下地(水玉)
@@ -1584,23 +1598,6 @@ html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .ios-checkbox.is-disabled { opacity: 0.45; cursor: default }
 @keyframes rr-check-bounce { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.1) } }
 
-/* ── 切り替え(by Yaya12085)。灰の溝の中で、選んだものだけ白い面と太字 ── */
-.rr-seg {
-  position: relative; display: flex; flex-wrap: wrap; gap: 0; box-sizing: border-box;
-  border-radius: 0.5rem; background: #F1EBD3; box-shadow: inset 0 0 0 1px var(--hairline);
-  padding: 0.25rem; width: 100%; font-size: 13px;
-}
-.rr-seg > button, .rr-seg > .rr-seg-item {
-  flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 36px; padding: 0.5rem 0.5rem; border: none; border-radius: 0.5rem; background: transparent;
-  color: var(--label2); font-family: inherit; font-size: inherit; font-weight: 500; cursor: pointer;
-  transition: all 0.15s ease-in-out;
-}
-.rr-seg > :is(button, .rr-seg-item):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on) {
-  background: #fff; font-weight: 700; color: var(--label); box-shadow: 0 0 0 1px var(--hairline), 0 1px 3px rgba(0,0,0,0.1);
-}
-.rr-seg > button:active { transform: scale(0.98) }
-
 /* ── 開く・たたむの印(by AbanoubMagdy1)。たたんでいると +、開くと縦の線が倒れて − ── */
 .rr-expand { position: relative; display: inline-block; flex-shrink: 0; width: 26px; height: 26px; border-radius: 6px; background: rgba(216,216,216,0.6); transition: background 0.2s }
 button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) }
@@ -1635,10 +1632,10 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 .rr-fav[aria-pressed="true"] svg { fill: #F2A900; stroke: #D4910A; stroke-width: 12px }
 .rr-fav:active svg { transform: scale(0.9) }
 
-/* ── 空の状態の下地(by Yaya12085 の水玉。白黒を薄くした) ── */
+/* ── 空の状態の下地。柄の無いガラス(水玉は並ぶと波に見えたのでやめた) ── */
 .rr-dots {
-  background: var(--tx-beads); border-radius: 20px;
-  box-shadow: 0 0 0 1px var(--hairline);
+  background: var(--paper); border-radius: 20px;
+  box-shadow: var(--lg-rim);
 }
 
 /* ── 手描き風のボタン(by AatreyuShau)。トップの「今すぐはじめる」だけ(app/page.tsx)。
@@ -1690,10 +1687,10 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 @media (max-width: 480px) { .section-hd::before, .con-hd::before { position: static; margin-right: 0 } }
 /* 06: 入れ子のカードは影を外す(面の重なりは 1 段まで) */
 :is(.section-card, .profile-card, .ios-card, .a-card, .sheet-card) :is(.section-card, .profile-card, .ios-card, .a-card) { box-shadow: none !important }
-/* 空の状態の文(「○○はありません」など)。波紋(.rr-dots)の上に置く(オーナー指定・2026-11-10「もっと色んなところで」) */
+/* 空の状態の文(「○○はありません」など)。1 行でも、ガラスの枠に入れる */
 .rr-empty {
-  display: block; text-align: center; padding: 24px 16px !important; border-radius: 16px;
-  background: var(--tx-beads); box-shadow: 0 0 0 1px var(--hairline);
+  display: block; text-align: center; padding: 24px 16px !important; border-radius: 20px;
+  background: var(--paper); box-shadow: var(--lg-rim);
 }
 
 /* 横向き全画面(components/RotatedFullscreen.tsx)の操作バー・閉じるボタン。
@@ -1708,34 +1705,31 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* ════════════════════════════════════════════════════════════════════════
  * 質感(オーナー指定・2026-12-28)。「ただの黄色・ただの白」の面を作らないための素材。
  *
- *   重い SVG フィルターの模様(.face-balance .face-store と紙・革の粒)は、画面では計算せず、
+ *   重い SVG フィルターの模様(.face-balance と革の粒)は、画面では計算せず、
  *   scripts/render-textures.cjs で先に描いた画像を敷くだけにしている(電池対策。docs/BATTERY.md)。
- *   残り(水玉)は CSS だけの模様。色はアプリの 3 色。
+ *   色はアプリの 3 色。
  *
  *   模様は「何の面か」の印。1 つの役割に 1 つの模様、1 つの模様に 1 つの役割(オーナー指示・2026-12-28)。
  *     .app-bg       画面の地(アイボリーの革)全画面共通。components/TechBackdrop.tsx だけが使う
  *     .face-rating  トナメ偏差値(偏差値の山) components/RatingFace.tsx だけが使う
  *     .face-balance 残高・バンクロール(黒曜石)
- *     .face-store   店の看板(アイボリーの稲妻)。店名とアイコンを大きく出す面
- *     .rr-empty / .rr-dots  空の状態(水玉)
- *     .fill-key     主なボタン(革の粒)
- *     .tx-paper     それ以外のすべてのカード(紙)
- *   新しいカードは、上の役割に当てはまらなければ紙にする。元の色は変えない(オーナー確定)。
+ *     .face-store   店の看板(透明なガラス)。店名とアイコンを大きく出す面
+ *     .rr-empty / .rr-dots  空の状態(無地のガラス)
+ *     .fill-key     主なボタン(黄色いガラス)
+ *     .tx-paper     それ以外のすべてのカード(ガラス --paper)
+ *   新しいカードは、上の役割に当てはまらなければ無地のガラスにする。元の色は変えない(オーナー確定)。
  * ════════════════════════════════════════════════════════════════════════ */
 
 /* From Uiverse.io by 3pple10 - https://uiverse.io/3pple10/stale-emu-55
  * MIT License, Copyright (c) chase2k25 (chandu.exe), 3pple10 */
-.face-balance { background: url(/textures/obsidian.webp) 60% 40% / cover #0B0A07 }
+.face-balance { background: url(/textures/obsidian.webp) 60% 40% / cover #0B0A07; box-shadow: inset 0 0 0 0.5px rgba(252, 247, 221, 0.3), inset 1.5px 1.5px 1px -1px rgba(252, 247, 221, 0.7), inset -1.5px -1.5px 1px -1px rgba(252, 247, 221, 0.4) }
 
 /* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/modern-goat-58
  * MIT License, Copyright (c) chase2k25 (chandu.exe) */
-.tx-paper { background: url(/textures/paper.webp) 0 0 / 128px 128px #fff }
+.tx-paper { background: var(--paper) }
 
-/* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/lovely-jellyfish-59 (pulse)
- * MIT License, Copyright (c) chase2k25 (chandu.exe) */
-
-/* 明るい面の質感。元が黄色・白だった看板は、色を変えずに凹凸だけを付ける(オーナー確定 2026-12-28) */
-.face-store { background: url(/textures/pulse-ivory.webp) 60% 30% / cover #FAF5DD }
+/* 店の看板は、紙よりも透明で、右下だけ黄色が差すガラス。偏差値は黄色いガラス */
+.face-store { background: linear-gradient(150deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 45%, rgba(255, 226, 140, 0.35)) }
 .face-rating {
   position: relative; isolation: isolate;
   background: linear-gradient(165deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 45%, rgba(140, 84, 0, 0.16)), var(--fill-key);
@@ -1749,26 +1743,24 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* 画面の地。革の粒(modern-goat-58。クレジットは上)に、上からの光だけを足す */
 .app-bg {
   background:
-    linear-gradient(#FFFDF4, rgba(255, 253, 244, 0) 420px),
+    linear-gradient(155deg, #FFFDF4, rgba(255, 246, 208, 0.2) 38%, rgba(242, 169, 0, 0.13) 72%, rgba(255, 253, 244, 0.5)),
     url(/textures/grain-ivory.webp) 0 0 / 128px 128px #F8F2D6;
 }
 
-/* From Uiverse.io by MikeAndrewDesigner - https://uiverse.io/MikeAndrewDesigner/fuzzy-duck-40
- * MIT License, Copyright (c) MikeAndrewDesigner (Mike Andrew) */
-:root {
-  --tx-beads:
-    radial-gradient(25% 25% at 25% 25%, #FEFCF2 99%, transparent 101%) 28px 28px / 56px 56px,
-    radial-gradient(25% 25% at 25% 25%, #FEFCF2 99%, transparent 101%) 0 0 / 56px 56px,
-    radial-gradient(50% 50%, #FBF7E3 98%, transparent) 0 0 / 28px 28px,
-    repeating-conic-gradient(#FBF7E3 0 50%, #FEFCF2 0 100%) 14px 0 / 56px 28px;
+/* ぼかせない端末では、半透明だと後ろの文字が重なって読めないので、浮く面だけ不透明にする */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --lg-float: #FFFDF6; --lg-bar: #FFFDF6; --lg-sheet: #F8F2DD }
 }
-
-/* 透明度を下げる・コントラストを上げる設定では、柄をやめて無地にする */
+/* 透明度を下げる・コントラストを上げる設定では、ガラスも柄もやめて無地にする */
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root {
+    --paper: #FFFDF6; --lg-float: #FFFDF6; --lg-bar: #FFFDF6; --lg-sheet: #F8F2DD; --lg-chip: #fff;
+    --lg-rim: 0 0 0 1px rgba(58, 50, 16, 0.4); --well: #EFE8CE;
+  }
   .app-bg { background: #FCF7DD }
   .face-balance { background: #000 }
   .face-rating { background: #F2A900 }
-  .face-store,   .tx-paper, .section-card, .con-panel, .a-card, .a-list { background-image: none }
+  .face-store { background: #FFFDF6 }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -1811,7 +1803,7 @@ button.k-row:active { opacity: 0.55 }
 .on-ink .k-chip { background: rgba(242, 169, 0, 0.14) }
 
 .k-ico { width: 44px; height: 44px; margin: -4px; border: 0; padding: 4px; background: none; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--label); cursor: pointer; text-decoration: none; transition: transform var(--a-press) }
-.k-ico > span { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px var(--hairline); background: #fff }
+.k-ico > span { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--lg-rim), 0 3px 10px -4px rgba(58, 50, 16, 0.4); background: var(--lg-chip) }
 .on-ink .k-ico > span { background: rgba(252, 247, 221, 0.08) }
 .k-ico:active { transform: scale(0.92) }
 
@@ -1846,9 +1838,8 @@ p { text-wrap: pretty }
 .page-w { width: 100%; max-width: 448px }
 @media (min-width: 700px) { .page-w { max-width: 640px } }
 
-/* シートと確認画面は、透けないアイボリーの紙にする。後ろの文字が透けて灰色ににごるのを防ぎ、ぼかしの負荷も無くす */
-.a-dialog { background: url(/textures/paper.webp) 0 0 / 128px 128px #fff !important; backdrop-filter: none !important }
-.a-sheet:not(.is-bare) { background: var(--sheet-bg); backdrop-filter: none !important }
+/* シート・確認・右のメニューは厚いガラス。後ろは形と色だけが透け、文字は読めなくなるまでぼかす */
+.a-dialog, .a-sheet, .a-drawer { background: var(--lg-sheet); backdrop-filter: blur(26px) saturate(190%) brightness(1.25); box-shadow: var(--lg-rim), var(--a-shadow-lg) }
 
 /* 押せる範囲を 44px 以上にする。見た目の大きさは変えず、透明な当たり判定だけを広げる(Apple HIG) */
 .hit, .rr-seg > button, .rr-pill, .sp-hit, .sp-btn, .a-switch, .gold-btn { position: relative }
@@ -1869,7 +1860,6 @@ p { text-wrap: pretty }
  *   吹き出し       components/Popover.tsx      押した物のそばに出る説明・内訳・メニュー
  *   面の色は淡いアイボリー、中身は白い組(.f-group)に入れる。組の中にもう一つ箱を作らない。
  * ════════════════════════════════════════════════════════════════════════ */
-:root { --sheet-bg: #F8F2DD }
 .a-sheet-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; min-height: 60px; padding: 8px 12px; flex-shrink: 0 }
 .a-sheet-nav:has(.a-sheet-right > .is-wide) { grid-template-columns: 44px minmax(0, 1fr) auto }
 .a-sheet-ttl { min-width: 0; text-align: center }
@@ -1879,7 +1869,7 @@ p { text-wrap: pretty }
 .a-sheet-pinned { flex-shrink: 0; padding: 4px 16px 12px }
 .a-sheet-body { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; touch-action: pan-y; -webkit-overflow-scrolling: touch }
 .a-sheet-body.is-last { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) }
-.a-sheet-foot { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--sheet-bg); box-shadow: 0 -1px 0 var(--hairline) }
+.a-sheet-foot { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -1px 0 var(--hairline) }
 .a-sheet-foot .is-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px }
 /* PC では下から出さず、画面の中央に置く */
 html.pc .a-sheet-wrap { align-items: center !important }
@@ -1888,14 +1878,14 @@ html.pc .a-sheet-wrap .a-grabber { visibility: hidden }
 
 /* 丸いボタン(閉じる・戻る・確定・編集)。見た目 36px、押せる範囲 44px */
 .a-round { width: 44px; height: 44px; padding: 4px; border: 0; background: none; flex-shrink: 0; display: inline-flex; cursor: pointer; color: var(--label); -webkit-tap-highlight-color: transparent }
-.a-round > span { flex: 1; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--hairline), 0 2px 8px -3px rgba(58, 50, 16, 0.28); transition: transform 180ms var(--a-spring), background-color var(--a-press) }
+.a-round > span { flex: 1; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--lg-chip); box-shadow: var(--lg-rim), 0 3px 10px -4px rgba(58, 50, 16, 0.4); transition: transform 180ms var(--a-spring), background-color var(--a-press) }
 .a-round > span > svg { width: 18px; height: 18px; flex-shrink: 0 }
 .a-round:active > span { transform: scale(0.9); background: #F1EBD3; transition-duration: 60ms }
 .a-round:focus-visible { outline: none }
 .a-round:focus-visible > span { outline: 2px solid #12110C; outline-offset: 2px }
 .a-round:disabled { opacity: 0.4; cursor: default }
 .a-round.is-ok { color: #fff }
-.a-round.is-ok > span { background: #1E7B34; box-shadow: none }
+.a-round.is-ok > span { background: linear-gradient(170deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 50%), #1E7B34; box-shadow: inset 1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.8), inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.4) }
 .a-round.is-ok:active > span { background: #185F29 }
 .a-round.is-light { color: #fff }
 .a-round.is-light > span { background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22) }
@@ -1907,7 +1897,7 @@ html.pc .a-sheet-wrap .a-grabber { visibility: hidden }
 .a-txt:disabled { opacity: 0.4 }
 
 /* 白い組と行(設定アプリと同じ作り)。左に名前・右に値。行の間だけ細い線 */
-.f-group { background: var(--paper); border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--hairline) }
+.f-group { background: var(--paper); border-radius: 22px; overflow: hidden; box-shadow: var(--lg-rim) }
 .f-group + .f-group, .f-note + .f-group { margin-top: 20px }
 .f-h { margin: 20px 16px 8px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--label2) }
 .a-sheet-body > .f-h:first-child { margin-top: 4px }
@@ -1942,7 +1932,7 @@ button.f-row:active, a.f-row:active { background-color: rgba(58, 50, 16, 0.07) }
 .f-row.is-stack textarea { width: 100%; resize: vertical }
 
 /* カプセルのボタン */
-.a-cap { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.25; cursor: pointer; -webkit-tap-highlight-color: transparent; background: rgba(120, 106, 48, 0.13); color: var(--label); transition: transform 200ms var(--a-spring), filter var(--a-press) }
+.a-cap { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.25; cursor: pointer; -webkit-tap-highlight-color: transparent; background: var(--lg-chip); box-shadow: var(--lg-rim), 0 4px 12px -6px rgba(58, 50, 16, 0.4); color: var(--label); transition: transform 200ms var(--a-spring), filter var(--a-press) }
 .a-cap.is-main { background: var(--fill-key); color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(104, 66, 0, 0.5) }
 .a-cap.is-danger { background: #C62828; color: #fff; font-weight: 700 }
 .a-cap:active { transform: scale(0.96); filter: brightness(0.94); transition-duration: 60ms }
@@ -1967,7 +1957,7 @@ button.f-row:active, a.f-row:active { background-color: rgba(58, 50, 16, 0.07) }
 .a-dlg .f-group, .a-dlg input { text-align: left }
 
 /* 吹き出し */
-.a-pop { border-radius: 20px; background: var(--paper); color: var(--label); box-shadow: 0 0 0 1px var(--hairline), 0 12px 40px -8px rgba(58, 50, 16, 0.38); animation: aPopIn 260ms var(--a-spring) both; font-size: 13px; line-height: 1.65 }
+.a-pop { border-radius: 24px; background: var(--lg-sheet); backdrop-filter: blur(26px) saturate(190%) brightness(1.25); color: var(--label); box-shadow: var(--lg-rim), 0 12px 40px -8px rgba(58, 50, 16, 0.38); animation: aPopIn 260ms var(--a-spring) both; font-size: 13px; line-height: 1.65 }
 @keyframes aPopIn { from { transform: scale(0.72); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes aPopOut { to { transform: scale(0.86); opacity: 0 } }
 .a-pop.is-out { animation: aPopOut 150ms ease-in both; pointer-events: none }
@@ -1988,42 +1978,101 @@ button.f-row:active, a.f-row:active { background-color: rgba(58, 50, 16, 0.07) }
 
 /* 文字のボタン(.rr-btn)。形はカプセル、ふだんは枠ではなく淡い面で見せる。塗りが広がる動きは
    マウスのときだけ(指で押したあと、暗い色のまま残る不具合があった)。タイマー本体の中は元のまま。 */
-.rr-btn:not(.timer-original *) { border: 0; min-height: 46px; padding: 0 20px; border-radius: 999px; background: rgba(120, 106, 48, 0.13); font-size: 14px; font-weight: 700; letter-spacing: 0; transition: transform 200ms var(--a-spring), color 0.3s, filter var(--a-press) }
+.rr-btn:not(.timer-original *) { border: 0; min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--lg-chip); box-shadow: var(--lg-rim), 0 4px 12px -6px rgba(58, 50, 16, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0; transition: transform 200ms var(--a-spring), color 0.3s, filter var(--a-press) }
 .rr-btn.is-sm:not(.timer-original *) { min-height: 44px; padding: 0 16px; font-size: 13px; letter-spacing: 0 }
 .rr-btn.is-gold:not(.timer-original *) { background: rgba(242, 169, 0, 0.18) }
 .rr-btn.is-solid:not(.timer-original *) { background: var(--fill-key); --rr-btn-c: #D4910A }
-.rr-btn.is-danger:not(.timer-original *) { background: rgba(198, 40, 40, 0.1) }
+.rr-btn.is-danger:not(.timer-original *) { background: rgba(198, 40, 40, 0.07) }
 .rr-btn.is-danger-solid:not(.timer-original *) { background: #C62828 }
-.rr-btn.is-green:not(.timer-original *) { background: rgba(30, 123, 52, 0.12) }
+.rr-btn.is-green:not(.timer-original *) { background: rgba(30, 123, 52, 0.07) }
 .rr-btn.is-on-dark:not(.timer-original *) { background: rgba(255, 255, 255, 0.16) }
-.rr-btn:active:not(:disabled):not(.timer-original *) { transform: scale(0.96); filter: brightness(0.94); box-shadow: none; transition-duration: 60ms }
+.rr-btn:active:not(:disabled):not(.timer-original *) { transform: scale(0.96); filter: brightness(0.94); transition-duration: 60ms }
 .rr-btn:focus-visible:not(.timer-original *) { outline: 2px solid #12110C; outline-offset: 2px; box-shadow: none }
 @media not all and (hover: hover) {
-  .rr-btn:is(:hover, :active, :focus-visible):not(:disabled):not(.timer-original *) { color: var(--rr-btn-fg); box-shadow: none }
+  .rr-btn:is(:hover, :active, :focus-visible):not(:disabled):not(.timer-original *) { color: var(--rr-btn-fg); box-shadow: var(--lg-rim) }
   .rr-btn:is(:hover, :active, :focus-visible):not(:disabled):not(.timer-original *)::after { visibility: hidden; transform: none }
   .rr-pill:hover { letter-spacing: 1px; background-color: #fff; color: inherit; box-shadow: rgb(0 0 0 / 5%) 0 0 8px }
   .rr-line:hover { letter-spacing: 2px }
 }
-/* 切り替え: 溝はカプセル、選んだものだけ白く浮く */
-.rr-seg { border-radius: 999px; background: rgba(120, 106, 48, 0.14); box-shadow: none; padding: 3px; flex-wrap: nowrap }
-.rr-seg > button, .rr-seg > .rr-seg-item { border-radius: 999px; min-height: 38px; line-height: 1.25 }
-.rr-seg > :is(button, .rr-seg-item):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on) { box-shadow: 0 1px 4px rgba(58, 50, 16, 0.22) }
+/* ── ガラスの切り替え(オーナー支給・2026-12-28)。全部のタブ切り替え(.rr-seg)とフッター(.lg-dock)で同じもの ──
+ * From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/slimy-chipmunk-97
+ * MIT License, Copyright (c) chase2k25 (chandu.exe)
+ *
+ * 薄いガラスの箱の中を、光る板が弾みながら滑る(動きと時間は元のまま)。変えたのは次の点。
+ *   - 板の位置と幅は CSS だけで決める。--n は項目の数、--i は選んだ番号(:has で読む)。画面側は aria-pressed などを付けるだけ
+ *   - 板の色は元の「ゴールド」をアプリの黄色にし、半透明にした。明るい地なので文字は黒(白は読めない)
+ *   - ぼかしは、下を中身が流れるフッターだけに付ける(電池対策。docs/BATTERY.md) */
+.rr-seg, .lg-dock { --n: 3; --i: -1; --p: 3px; position: relative; isolation: isolate }
+.rr-seg {
+  display: flex; flex-wrap: nowrap; box-sizing: border-box; width: 100%; padding: var(--p); border-radius: 999px; font-size: 13px;
+  background: linear-gradient(170deg, rgba(122, 104, 40, 0.15), rgba(122, 104, 40, 0.07));
+  box-shadow: inset 1px 1px 4px rgba(88, 70, 10, 0.16), inset -1px -1px 3px rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(255, 255, 255, 0.8);
+}
+.rr-seg::after, .lg-glider {
+  content: ""; position: absolute; z-index: -1; top: var(--p); bottom: var(--p); left: var(--p);
+  width: calc((100% - 2 * var(--p)) / var(--n)); border-radius: 999px; pointer-events: none;
+  transform: translateX(calc(var(--i) * 100%));
+  background: linear-gradient(135deg, rgba(255, 214, 92, 0.42), rgba(242, 169, 0, 0.72));
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.7), inset 1.5px 1.5px 1px -1px #fff, inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.8), inset 0 0 10px rgba(255, 235, 150, 0.4), 0 2px 12px -2px rgba(242, 169, 0, 0.5);
+  transition: transform 0.5s cubic-bezier(0.37, 1.95, 0.66, 0.56), opacity 0.3s ease-in-out;
+}
+.rr-seg:not(:has(> :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on)))::after { opacity: 0 }
+.rr-seg:has(> :nth-child(2):last-child) { --n: 2 }
+.rr-seg:has(> :nth-child(3):last-child) { --n: 3 }
+.rr-seg:has(> :nth-child(4):last-child) { --n: 4 }
+.rr-seg:has(> :nth-child(5):last-child) { --n: 5 }
+.rr-seg:has(> :nth-child(6):last-child) { --n: 6 }
+.rr-seg:has(> :nth-child(7):last-child) { --n: 7 }
+.rr-seg:has(> :nth-child(8):last-child) { --n: 8 }
+.rr-seg:has(> :nth-child(1):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on)) { --i: 0 }
+.rr-seg:has(> :nth-child(2):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on)) { --i: 1 }
+.rr-seg:has(> :nth-child(3):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on)) { --i: 2 }
+.rr-seg:has(> :nth-child(4):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on)) { --i: 3 }
+.rr-seg:has(> :nth-child(5):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on)) { --i: 4 }
+.rr-seg:has(> :nth-child(6):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on)) { --i: 5 }
+.rr-seg:has(> :nth-child(7):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on)) { --i: 6 }
+.rr-seg:has(> :nth-child(8):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on)) { --i: 7 }
+.rr-seg > button, .rr-seg > .rr-seg-item {
+  flex: 1 1 0; min-width: 0; min-height: 38px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px;
+  border: 0; border-radius: 999px; background: none; color: var(--label2); font-family: inherit; font-size: inherit; font-weight: 600; line-height: 1.25; cursor: pointer; transition: color 0.3s ease-in-out, transform 0.15s ease-out;
+}
+.rr-seg > button:active { transform: scale(0.96) }
+.rr-seg > :is(button, .rr-seg-item):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on) { background: none; box-shadow: none; color: var(--label) }
+
+/* フッター。画面の下に浮くガラス。中身が下を流れるので、ここだけ本物のぼかしを付ける */
+.lg-dock, .lg-orb {
+  border-radius: 999px; background: var(--lg-float); backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: var(--lg-rim), 0 14px 32px -12px rgba(58, 50, 16, 0.5);
+}
+.lg-dock { --p: 5px }
+/* 板は、押す列の中に四方 --p ずつ余白を取って収める */
+.lg-dock > .lg-glider { width: calc(100% / var(--n) - 2 * var(--p)); transform: translateX(calc(var(--i) * (100% + 2 * var(--p)))) }
+.lg-dock > .lg-glider.is-first { transition: none }
+
+/* ヘッダー。ぼかしは ::before に付ける(本体に付けると、中の position: fixed の基準がヘッダーになってしまう) */
+.lg-bar { isolation: isolate }
+.lg-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lg-bar); backdrop-filter: blur(12px) saturate(180%); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.8), 0 0.5px 0 rgba(88, 70, 10, 0.2) }
+
+/* 黄色いボタン。どこに --fill-key を使っても、縁の光が付く */
+:is(.fill-key, .gold-btn, .a-btn-filled, .a-cap.is-main, .rr-btn.is-solid, [style*="--fill-key"]):not(.timer-original *) { box-shadow: var(--lg-key-rim) }
+
+@media (prefers-reduced-motion: reduce) { .rr-seg::after, .lg-glider { transition: opacity 0.2s ease } }
 
 /* 検索の欄(シートの見出しの下) */
-.f-search { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 8px 0 16px; border-radius: 999px; background: var(--paper); box-shadow: 0 0 0 1px var(--hairline); color: var(--label3) }
+.f-search { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 8px 0 16px; border-radius: 999px; background: var(--paper); box-shadow: var(--lg-rim); color: var(--label3) }
 .f-search:focus-within { box-shadow: 0 0 0 2px #F2A900 }
 .f-search > input, .f-search > input:is(:hover, :focus) { flex: 1; min-width: 0; min-height: 44px; border: 0 !important; outline: none; background: none !important; box-shadow: none !important; padding: 0 !important; font: inherit; font-size: 16px; color: var(--label) }
 .f-chev { flex-shrink: 0; color: var(--label3) }
 .f-empty { padding: 48px 24px; text-align: center; font-size: 14px; line-height: 1.7; color: var(--label3); text-wrap: balance }
 
 /* 一瞬だけ出る知らせ */
-.a-toast { display: flex; align-items: center; gap: 8px; width: max-content; max-width: min(380px, calc(100vw - 32px)); min-height: 48px; padding: 12px 20px; border-radius: 24px; background: var(--paper); box-shadow: 0 0 0 1px var(--hairline), 0 12px 32px -8px rgba(58, 50, 16, 0.36); font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--label); transform: translateX(-50%); animation: aToastIn 320ms var(--a-spring) both }
+.a-toast { display: flex; align-items: center; gap: 8px; width: max-content; max-width: min(380px, calc(100vw - 32px)); min-height: 48px; padding: 12px 20px; border-radius: 24px; background: var(--lg-sheet); backdrop-filter: blur(26px) saturate(190%) brightness(1.25); box-shadow: var(--lg-rim), 0 12px 32px -8px rgba(58, 50, 16, 0.36); font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--label); transform: translateX(-50%); animation: aToastIn 320ms var(--a-spring) both }
 .a-toast > svg { flex-shrink: 0 }
 @keyframes aToastIn { from { opacity: 0; transform: translateX(-50%) scale(0.9) } to { opacity: 1; transform: translateX(-50%) } }
 
 /* 右から出るメニュー */
 .a-drawer-wrap { position: fixed; inset: 0; z-index: 1000 }
-.a-drawer { position: absolute; top: 0; right: 0; height: 100%; width: min(84%, 360px); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); background: var(--sheet-bg); border-radius: 28px 0 0 28px; box-shadow: var(--a-shadow-lg); transition: transform 380ms var(--a-spring) }
+.a-drawer { position: absolute; top: 0; right: 0; height: 100%; width: min(84%, 360px); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); border-radius: 28px 0 0 28px; transition: transform 380ms var(--a-spring) }
 @starting-style { .a-drawer { transform: translateX(100%) } }
 .a-drawer-wrap.is-out { pointer-events: none }
 .a-drawer-wrap.is-out > .a-drawer { transform: translateX(100%); transition-duration: 260ms }

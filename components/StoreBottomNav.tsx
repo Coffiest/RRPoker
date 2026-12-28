@@ -7,20 +7,7 @@ import { hapticTap } from '@/lib/haptics'
 
 type ActiveTab = 'home' | 'action' | 'mypage'
 
-const IND_LEFT: Record<ActiveTab, string> = {
-  home:   'calc(100% / 6 - 24px)',
-  action: 'calc(50% - 24px)',
-  mypage: 'calc(5 * 100% / 6 - 24px)',
-}
-
-const GLASS: React.CSSProperties = {
-  borderRadius: 9999,
-  background: 'rgba(255,253,244,0.86)',
-  backdropFilter: 'blur(20px) saturate(1.4)',
-  WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
-  border: 'none',
-  boxShadow: '0 0 0 1px rgba(58,50,16,0.14), 0 8px 24px -8px rgba(58,50,16,0.34)',
-}
+const INDEX: Record<ActiveTab, number> = { home: 0, action: 1, mypage: 2 }
 
 function getActiveTab(pathname: string): ActiveTab {
   if (pathname.startsWith('/home/store/mypage') || pathname.startsWith('/home/store/settings')) return 'mypage'
@@ -33,8 +20,8 @@ export default function StoreBottomNav() {
   const pathname = usePathname()
   const activeTab = getActiveTab(pathname)
 
-  const [indLeft,    setIndLeft]    = useState(IND_LEFT[activeTab])
-  const [indVisible, setIndVisible] = useState(activeTab !== 'action')
+  // 画面ごとに作り直されるので、前にいたタブから滑らせる
+  const [shown, setShown] = useState<ActiveTab>(activeTab)
   const [transition, setTransition] = useState(false)
 
   useEffect(() => {
@@ -42,45 +29,29 @@ export default function StoreBottomNav() {
     const prev = stored ?? activeTab
 
     setTransition(false)
-    setIndLeft(IND_LEFT[prev])
-    setIndVisible(prev !== 'action')
+    setShown(prev)
 
     requestAnimationFrame(() => requestAnimationFrame(() => {
       setTransition(true)
-      setIndLeft(IND_LEFT[activeTab])
-      setIndVisible(activeTab !== 'action')
+      setShown(activeTab)
     }))
 
     sessionStorage.setItem('rrpoker.nav.store', activeTab)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const col = (tab: ActiveTab) => ({
-    color: activeTab === tab ? 'var(--label)' : 'var(--label2)',
+    color: 'var(--label)',
     fontWeight: activeTab === tab ? 700 : 400,
   })
 
   return (
     <nav className="pc-hide fixed left-0 right-0 z-[80] gutter" style={{ bottom: 'max(20px, env(safe-area-inset-bottom, 0px))' }}>
       <div
-        className="mx-auto max-w-[400px] relative grid grid-cols-3 items-center"
-        style={{ ...GLASS, padding: '12px 0' }}
+        className="lg-dock mx-auto max-w-[400px] grid grid-cols-3 items-center"
+        style={{ ['--i' as string]: INDEX[shown], padding: '8px 0' }}
       >
-        {/* Sliding indicator */}
-        <div style={{
-          position: 'absolute',
-          left: indLeft,
-          top: '50%',
-          transform: 'translateY(-50%)',
-          width: 48,
-          height: 48,
-          borderRadius: '50%',
-          background: 'rgba(242, 169, 0,0.34)',
-          opacity: indVisible ? 1 : 0,
-          transition: transition
-            ? 'left 0.4s cubic-bezier(0.32,0.72,0,1), opacity 0.25s ease'
-            : 'opacity 0.25s ease',
-          pointerEvents: 'none',
-        }} />
+        {/* 選択中の列の下を滑る板。真ん中のときは + の丸の輪で示すので消す */}
+        <span aria-hidden="true" className={`lg-glider${transition ? '' : ' is-first'}`} style={{ opacity: shown === 'action' ? 0 : 1 }} />
 
         {/* Home */}
         <button
@@ -106,7 +77,7 @@ export default function StoreBottomNav() {
               background: 'var(--fill-key)',
               border: 'none',
               cursor: 'pointer',
-              boxShadow: activeTab === 'action' ? '0 0 0 3px rgba(242, 169, 0,0.35)' : 'none',
+              boxShadow: activeTab === 'action' ? 'var(--lg-key-rim), 0 0 0 3px rgba(242, 169, 0,0.35)' : 'var(--lg-key-rim)',
               transition: 'box-shadow 0.35s ease',
             }}
           >

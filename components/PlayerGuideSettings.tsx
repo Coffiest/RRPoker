@@ -19,7 +19,7 @@ import {
 
 export function GuideThumb({ f, size = 48 }: { f: GuideFile; size?: number }) {
   return (
-    <span style={{ width: size, height: size, borderRadius: 10, overflow: 'hidden', flexShrink: 0, background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px rgba(58,50,16,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 4 }}>
+    <span style={{ width: size, height: size, borderRadius: 10, overflow: 'hidden', flexShrink: 0, background: 'var(--well)', boxShadow: 'inset 0 0 0 1px rgba(58,50,16,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 4 }}>
       {isPdf(f)
         ? <>
             <FileText size={Math.round(size * 0.42)} strokeWidth={2} color="#C62828" aria-hidden />

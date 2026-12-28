@@ -48,7 +48,7 @@ const CSS = `
   .tx-sheet { animation: sheetUp 0.36s cubic-bezier(0.32,0.72,0,1) both; }
   /* キーは等幅・桁揃えの数字で打つ。打鍵したキーだけ金色に沈む。 */
   .tx-key {
-    background: #fff;
+    background: var(--lg-chip);
     border: none;
     border-radius: 14px;
     height: 58px;
@@ -57,7 +57,7 @@ const CSS = `
     font-size: 22px;
     font-weight: 600;
     color: #111;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.10), 0 0 0 0.5px rgba(0,0,0,0.06);
+    box-shadow: var(--lg-rim), 0 3px 10px -5px rgba(58,50,16,0.4);
     transition: transform 0.1s, box-shadow 0.1s, background 0.12s, color 0.12s;
     cursor: pointer;
     /* 立ち上がりで1つずつ点いていく。--tech-reveal-delay を各キーに与える。 */
@@ -72,11 +72,6 @@ const CSS = `
   }
   @media (prefers-reduced-motion: reduce) {
     .tx-key { animation: none; }
-  }
-  .glass-nav {
-    background: rgba(255,255,255,0.72);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
   }
   .qr-scan-line {
     position: absolute; left: 4px; right: 4px; height: 2px;
@@ -275,7 +270,7 @@ export default function TransactionsClient() {
                     style={{ display: 'block' }}
                   />
                 ) : (
-                  <div style={{ width: 210, height: 210, background: '#F6F1DE', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 210, height: 210, background: 'var(--well)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <BsQrCodeScan size={48} color="var(--label3)" />
                   </div>
                 )}
@@ -284,7 +279,7 @@ export default function TransactionsClient() {
             </div>
 
             {/* Player info */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: '#F6F1DE', borderRadius: 16, padding: '16px 16px', textAlign: 'left' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: 'var(--well)', borderRadius: 16, padding: '16px 16px', textAlign: 'left' }}>
               <div style={{ width: 44, height: 44, borderRadius: '50%', border: '2px solid #F2A900', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 {userIconUrl
                   ? <img src={userIconUrl} alt={userName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />

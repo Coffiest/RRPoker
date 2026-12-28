@@ -31,7 +31,6 @@ export default function LoginPage() {
   const [emailFocus, setEmailFocus] = useState(false)
   const [pwFocus, setPwFocus] = useState(false)
   const [success, setSuccess] = useState(false)
-  const [scrollY, setScrollY] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [adminModalOpen, setAdminModalOpen] = useState(false)
   const [adminPw, setAdminPw] = useState("")
@@ -39,12 +38,6 @@ export default function LoginPage() {
   const [adminLoading, setAdminLoading] = useState(false)
 
 
-
-  useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
@@ -164,7 +157,6 @@ export default function LoginPage() {
     } finally { setAppleLoading(false) }
   }
 
-  const headerElevated = scrollY > 8
 
   return (
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
@@ -245,7 +237,7 @@ export default function LoginPage() {
         /* ── Form fields ── */
         .field-wrap {
           position:relative; border-radius:14px;
-          background:#F6F1DE;
+          background:var(--well);
           border:1.5px solid transparent;
           transition:border-color .18s, background .18s, box-shadow .18s;
           overflow:hidden;
@@ -374,11 +366,8 @@ export default function LoginPage() {
           HEADER（HomeHeader完全準拠）
       ════════════════════════════════════ */}
       <header
-        className="sticky top-0 z-50 border-b"
+        className="sticky top-0 z-50 lg-bar"
         style={{
-          background: 'var(--paper)',
-          borderBottomColor: headerElevated ? 'rgba(58,50,16,0.12)' : 'rgba(58,50,16,0.05)',
-          transition:'background .2s, border-color .2s',
           position:'relative', zIndex:50,
         }}
       >
@@ -387,7 +376,7 @@ export default function LoginPage() {
           <button type="button" onClick={() => router.push('/')}
             style={{ display:'flex', alignItems:'center', gap: 0, background:'none', border:'none', cursor:'pointer', padding: 0 }}
           >
-            <img src="/logo.png" alt="RRPoker" style={{ height:60, width:60, mixBlendMode:'multiply' }}/>
+            <img src="/logo-mark-clear.png" alt="RRPoker" style={{ height:60, width:60 }}/>
             <span className="font-display" style={{ fontSize:18, fontWeight:700, color:'#1C1C1E', letterSpacing:'-0.2px' }}>RRPOKER</span>
           </button>
 
@@ -415,7 +404,7 @@ export default function LoginPage() {
         <div style={{ paddingTop: 48, paddingBottom: 32, textAlign:'center' }}>
           <div className="logo-wrap" style={{ display:'inline-block', marginBottom: 16 }}>
             <div style={{ position:'relative', display:'inline-block' }}>
-              <img src="/logo.png" alt="RRPoker"
+              <img src="/logo-mark-clear.png" alt="RRPoker"
                 style={{ width:80, height:80, borderRadius:24, objectFit:'cover', position:'relative', zIndex:1, boxShadow:'0 8px 28px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.1)', display:'block' }}
               />
             </div>
@@ -447,7 +436,7 @@ export default function LoginPage() {
             {/* ソーシャルログイン — 丸アイコン */}
             <div style={{ display:'flex', justifyContent:'center', gap: 24, marginBottom: 16 }}>
               <button aria-label="Googleでログイン" onClick={handleGoogleLogin} disabled={loading || googleLoading}
-                style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(58,50,16,0.15)', background:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.07)', transition:'transform .13s, box-shadow .13s', flexShrink:0 }}
+                style={{ width:52, height:52, borderRadius:'50%', border:'none', boxShadow:'var(--lg-rim), 0 4px 12px -5px rgba(58,50,16,0.4)', background:'var(--lg-chip)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', transition:'transform .13s, box-shadow .13s', flexShrink:0 }}
               >
                 {googleLoading
                   ? <Loader size={24} />
@@ -621,7 +610,7 @@ export default function LoginPage() {
         <div className="appear d6" style={{ marginTop: 32, textAlign:'center' }}>
           <div className="divider-line" style={{ marginBottom: 16 }}/>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap: 8, marginBottom: 8 }}>
-            <img src="/logo.png" alt="RRPoker" style={{ width:24, height:24, borderRadius:7, objectFit:'cover' }}/>
+            <img src="/logo-mark-clear.png" alt="RRPoker" style={{ width:24, height:24, borderRadius:7, objectFit:'cover' }}/>
             <span style={{ fontSize:12, fontWeight:700, color:'var(--label2)' }}>RRPOKER</span>
           </div>
           <p style={{ fontSize:10, color:'var(--label3)', marginBottom: 4 }}>ver 1.11.0</p>

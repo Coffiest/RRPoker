@@ -41,5 +41,6 @@ CSS の infinite でも setInterval でもないため、それまでの検査�
 
 ログインして各画面を開き、5 秒待ってから 8 秒の `LayoutCount`(配置の回数)と `TaskDuration` を測る。
 - 何も操作していないのに配置が 1 秒に 1 回を大きく超える画面は、どこかがずっと動いている。`document.getAnimations()` で動いているアニメを、Performance のトレースで毎コマの処理を探す。
+- ぼかしを付けるのは、中身の上に浮く面だけ(ヘッダー・フッター・開いている間のシートや吹き出し)。流れの中のカードは半透明の塗りだけにする(2026-12-28)。
 - 測れないもの: iPhone の描画(GPU)。PC の Chrome は iPhone の WebKit と描き方が違い、ぼかし(backdrop-filter)などの重さは再現できない。iPhone での発熱が続くときは、Mac の Safari の Web インスペクタを iPhone につないで「タイムライン」で測る。
 

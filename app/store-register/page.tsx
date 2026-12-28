@@ -150,7 +150,7 @@ export default function StoreRegisterPage() {
         .sr-badge-anim { animation: sr-badge-in .6s cubic-bezier(.22,1,.36,1) .1s both; }
         .sr-field {
           position: relative; display: flex; align-items: center;
-          background: #F6F1DE;
+          background: var(--well);
           border: 1.5px solid rgba(58,50,16,0.14);
           border-radius: 14px; height: 52px;
           transition: border-color .18s, box-shadow .18s, background .18s;
@@ -158,7 +158,7 @@ export default function StoreRegisterPage() {
         .sr-field:focus-within {
           border-color: var(--accent-ink);
           box-shadow: 0 0 0 3px rgba(242, 169, 0,0.18), 0 0 20px rgba(0,0,0,0.08);
-          background: #F6F1DE;
+          background: var(--well);
         }
         .sr-field.field-error {
           border-color: #FF3B30 !important;
@@ -192,7 +192,7 @@ export default function StoreRegisterPage() {
           border-top-color: #fff; border-radius: 50%;
           animation: spin .7s linear infinite;
         }
-        .sr-divider { height: 1px; background: #F6F1DE; }
+        .sr-divider { height: 1px; background: var(--well); }
         button { -webkit-tap-highlight-color: transparent; }
       `}</style>
 
@@ -203,11 +203,11 @@ export default function StoreRegisterPage() {
       </div>
 
       {/* ヘッダー */}
-      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'var(--paper)', borderBottom: '1px solid rgba(58,50,16,0.14)' }}>
+      <header className="lg-bar" style={{ position: 'sticky', top: 0, zIndex: 50 }}>
         <div style={{ maxWidth: 480, margin: '0 auto', padding: '0 24px', minHeight: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <BackButton />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <img src="/logo.png" alt="RRPoker" style={{ width: 26, height: 26, borderRadius: 8, objectFit: 'cover' }} />
+            <img src="/logo-mark-clear.png" alt="RRPoker" style={{ width: 26, height: 26, borderRadius: 8, objectFit: 'cover' }} />
             <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--label2)' }}>RRPOKER</span>
           </div>
           <div style={{ width: 52 }} />
@@ -258,7 +258,7 @@ export default function StoreRegisterPage() {
           {/* ソーシャル登録 — 丸アイコン */}
           <div style={{ display:'flex', justifyContent:'center', gap: 24, marginBottom: 16 }}>
             <button aria-label="Googleでログイン" onClick={handleGoogleRegister} disabled={isLoading || googleLoading}
-              style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(58,50,16,0.14)', background:'#F6F1DE', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.18)', transition:'transform .13s, opacity .13s', flexShrink:0 }}
+              style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(58,50,16,0.14)', background:'var(--well)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.18)', transition:'transform .13s, opacity .13s', flexShrink:0 }}
             >
               {googleLoading
                 ? <Loader size={24} />
@@ -285,9 +285,9 @@ export default function StoreRegisterPage() {
 
           {/* or 区切り */}
           <div style={{ display:'flex', alignItems:'center', gap: 8, marginBottom: 16 }}>
-            <div style={{ height:1, background:'#F6F1DE', flex:1 }}/>
+            <div style={{ height:1, background:'var(--well)', flex:1 }}/>
             <span style={{ fontSize:11, fontWeight:600, color:'var(--label3)', letterSpacing:'0.04em' }}>または</span>
-            <div style={{ height:1, background:'#F6F1DE', flex:1 }}/>
+            <div style={{ height:1, background:'var(--well)', flex:1 }}/>
           </div>
 
           {/* メール */}
@@ -427,7 +427,7 @@ export default function StoreRegisterPage() {
         <div className="sr-appear sr-d4" style={{ textAlign: 'center', marginTop: 8 }}>
           <div className="sr-divider" style={{ marginBottom: 16 }} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 8 }}>
-            <img src="/logo.png" alt="RRPoker" style={{ width: 20, height: 20, borderRadius: 6, objectFit: 'cover', opacity: 0.6 }} />
+            <img src="/logo-mark-clear.png" alt="RRPoker" style={{ width: 20, height: 20, borderRadius: 6, objectFit: 'cover', opacity: 0.6 }} />
             <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--label3)' }}>RRPOKER</span>
           </div>
           <p style={{ fontSize: 10, color: 'var(--label3)' }}>プレイヤーとして登録する場合は</p>

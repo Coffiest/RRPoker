@@ -61,14 +61,7 @@ export default function TopPage() {
   const [tipIndex, setTipIndex] = useState(0)
   const [tipVisible, setTipVisible] = useState(true)
   const [featureVisible, setFeatureVisible] = useState(true)
-  const [scrollY, setScrollY] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -98,7 +91,6 @@ export default function TopPage() {
   }, [menuOpen])
 
   const f = FEATURES[featureIndex]
-  const headerElevated = scrollY > 10
 
   return (
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
@@ -209,7 +201,7 @@ export default function TopPage() {
           padding:16px; transition:background .12s;
         }
         .stat-row:not(:last-child){ border-bottom:1px solid var(--sep); }
-        .stat-row:active{ background:#F6F1DE; }
+        .stat-row:active{ background:var(--well); }
 
         .dot-ind{
           width:6px; height:6px; border-radius:50%;
@@ -232,19 +224,14 @@ export default function TopPage() {
           HEADER（HomeHeader完全準拠）
       ════════════════════════════════ */}
       <header
-        className="sticky top-0 z-50 border-b border-gray-100"
-        style={{
-          background: 'var(--paper)',
-          borderBottomColor: headerElevated ? 'rgba(58,50,16,0.12)' : 'rgba(58,50,16,0.06)',
-          transition: 'background .2s, border-color .2s',
-        }}
+        className="sticky top-0 z-50 lg-bar"
       >
         <div style={{ maxWidth:480, margin: '0 auto', padding: '0 24px', minHeight:64, display:'flex', alignItems:'center', justifyContent:'space-between' }}>
           {/* 左：ロゴ */}
           <button type="button" onClick={() => {}}
             style={{ display:'flex', alignItems:'center', gap: 0, background:'none', border:'none', cursor:'default', padding: 0 }}
           >
-            <img src="/logo.png" alt="RRPoker logo" style={{ height:60, width:60, mixBlendMode:'multiply' }} />
+            <img src="/logo-mark-clear.png" alt="RRPoker logo" style={{ height:60, width:60 }} />
             <span className="font-display" style={{ fontSize:18, fontWeight:700, color:'#1C1C1E', letterSpacing:'-0.2px' }}>RRPOKER</span>
           </button>
 
@@ -449,7 +436,7 @@ export default function TopPage() {
       <section style={{ padding: '0 24px 48px', maxWidth:480, margin: '0 auto' }}>
         <div className="d7 ios-card" style={{ padding: 24, textAlign:'center' }}>
           <div style={{ display:'flex', justifyContent:'center', marginBottom: 16 }}>
-            <img src="/logo.png" alt="RRPoker" className="pop" style={{ width:64, height:64, borderRadius:18, objectFit:'cover', boxShadow:'0 6px 20px rgba(0,0,0,0.16)' }}/>
+            <img src="/logo-mark-clear.png" alt="RRPoker" className="pop" style={{ width:64, height:64, borderRadius:18, objectFit:'cover', boxShadow:'0 6px 20px rgba(0,0,0,0.16)' }}/>
           </div>
           <h2 style={{ fontSize:20, fontWeight:800, color:'var(--label)', letterSpacing:'-0.4px', marginBottom: 8 }}>
             RRPokerをはじめよう
@@ -471,7 +458,7 @@ export default function TopPage() {
       <footer style={{ padding: '0 24px 48px', textAlign:'center', maxWidth:480, margin: '0 auto' }}>
         <div style={{ height:1, background:'var(--sep)', marginBottom: 24 }}/>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap: 8, marginBottom: 16 }}>
-          <img src="/logo.png" alt="RRPoker" style={{ width:28, height:28, borderRadius:8, objectFit:'cover' }}/>
+          <img src="/logo-mark-clear.png" alt="RRPoker" style={{ width:28, height:28, borderRadius:8, objectFit:'cover' }}/>
           <span style={{ fontSize:13, fontWeight:700, color:'var(--label2)' }}>RRPOKER</span>
         </div>
         <p style={{ fontSize:10, color:'var(--label3)', marginBottom: 4 }}>ver 1.11.0</p>
