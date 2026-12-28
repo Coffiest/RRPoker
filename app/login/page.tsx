@@ -1,5 +1,6 @@
 'use client'
 
+import RatingFace, { RatingRank } from '@/components/RatingFace'
 import MenuDrawer from '@/components/MenuDrawer'
 import AppleDialog from '@/components/AppleDialog'
 import { useState, useEffect } from "react"
@@ -594,22 +595,16 @@ export default function LoginPage() {
           {/* 実際のホーム(app/home/page.tsx の統合カード)と同じ金の面・同じ並び。
               以前は黒いバンクロールのカードで、ログイン後の画面と違っていた。 */}
           <div className="section-card" style={{ padding: 0, overflow:'hidden', animation:'card-float 4.5s ease-in-out 3' }}>
-            <div className="on-yellow tx-ripple-yellow" style={{ padding: '16px clamp(16px, 5vw, 24px) 24px', position:'relative', overflow:'hidden' }}>
-              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom: 16, position:'relative', zIndex:1 }}>
-                <span className="tech-label" style={{ fontSize:9, color:'#fff', letterSpacing:'0.20em' }}>RATING / TOURNAMENT</span>
+            <RatingFace
+              right={
                 <span style={{ display:'flex', alignItems:'center', gap: 8 }}>
                   <span className="tech-status-dot" style={{ background:'#fff' }} />
-                  <span className="tech-label" style={{ fontSize:9, color:'#fff' }}>ONLINE</span>
+                  <span className="tech-label" style={{ fontSize:9 }}>ONLINE</span>
                 </span>
-              </div>
-              <p className="term-prompt-arrow" style={{ fontFamily:'var(--stack-mono)', fontSize:11, fontWeight:700, letterSpacing:'0.14em', color:'#fff', marginBottom: 8, position:'relative', zIndex:1 }}>トナメ偏差値</p>
-              <div style={{ display:'flex', alignItems:'flex-end', gap: 8, position:'relative', zIndex:1 }}>
-                <p className="tech-num" style={{ fontSize:'clamp(46px, 16vw, 60px)', fontWeight:700, lineHeight:0.95, letterSpacing:'-0.06em', color:'#fff' }}>58.20</p>
-                <div style={{ marginBottom: 8, padding: '0 0 0 4px' }}>
-                  <p className="tech-num" style={{ fontSize:11.5, fontWeight:700, color:'#fff' }}><span className="tech-label" style={{ fontSize:9, opacity:0.6, marginRight: 4 }}>RANK</span>12</p>
-                </div>
-              </div>
-            </div>
+              }
+              value="58.20"
+              after={<RatingRank rank={12} />}
+            />
             <div className="k-stats" style={{ padding: '16px clamp(16px, 5vw, 24px)' }}>
               {[['参加数','14回'],['インマネ率','35.71%'],['ROI','122.4%']].map(([k,v]) => (
                 <div key={k}>

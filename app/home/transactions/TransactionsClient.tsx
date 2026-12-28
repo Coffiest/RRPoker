@@ -235,7 +235,6 @@ export default function TransactionsClient() {
   if (storeId === undefined) {
     return (
       <>
-      {/* 下地(方眼 + 金のにじみ)。ログイン画面と同じものを敷く。 */}
       <main style={{ minHeight: '100svh', background: "transparent", position: 'relative', zIndex: 1 }}>
         <style>{CSS}</style>
         <HomeHeader homePath="/home" myPagePath="/home/mypage" />
@@ -250,7 +249,6 @@ export default function TransactionsClient() {
     const qrValue = uid ? `rrpoker:checkin:${uid}` : ""
     return (
       <>
-      {/* 下地(方眼 + 金のにじみ)。ログイン画面と同じものを敷く。 */}
       <main style={{ minHeight: '100svh', background: "transparent", position: 'relative', zIndex: 1, paddingBottom: 104 }}>
         <style>{CSS}</style>
         <HomeHeader homePath="/home" myPagePath="/home/mypage" />
@@ -312,7 +310,6 @@ export default function TransactionsClient() {
 
   return (
     <>
-      {/* 下地(方眼 + 金のにじみ)。ログイン画面と同じものを敷く。 */}
       <main style={{ minHeight: '100svh', background: "transparent", position: 'relative', zIndex: 1, paddingBottom: 104 }}>
       <style>{CSS}</style>
       <HomeHeader homePath="/home" myPagePath="/home/mypage" />
@@ -332,11 +329,11 @@ export default function TransactionsClient() {
           ))}
         </div>
 
-        {/* Main Card。四隅のトンボと方眼で「計器の面」に見せる。 */}
+        {/* Main Card。四隅のトンボで「計器の面」に見せる。 */}
         <div className="tx-slide-3 tech-corners" style={{ background: 'var(--paper)', borderRadius: 22, overflow: 'hidden', boxShadow: 'var(--card-shadow)' }}>
 
           {/* Amount display */}
-          <div className="tech-dots" style={{ padding: '24px 24px 16px', borderBottom: '0.5px solid #F6F1DE', textAlign: 'center', backgroundPosition: 'center' }}>
+          <div style={{ padding: '24px 24px 16px', borderBottom: '0.5px solid #F6F1DE', textAlign: 'center' }}>
             <p className="tech-label tech-label-bracket" style={{ color: 'var(--label3)', marginBottom: 8 }}>
               {mode === 'deposit' ? 'あずけるチップ数' : 'ひきだすチップ数'}
             </p>

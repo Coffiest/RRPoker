@@ -13,7 +13,7 @@ export default function TermsPage() {
         <h1 className="font-display term-prompt-arrow text-2xl font-bold text-label mb-2">利用規約</h1>
         <p className="text-xs text-label3 mb-8">最終更新日: 2026年8月31日</p>
 
-        <div className="space-y-8 text-sm leading-7 text-label">
+        <div className="section-card space-y-8 text-sm leading-7 text-label">
           <section>
             <p>
               本利用規約（以下「本規約」）は、RRPoker（以下「当サービス」）の利用条件を定めるものです。利用者は本規約に同意の上、当サービスを利用するものとします。

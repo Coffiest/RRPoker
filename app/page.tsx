@@ -1,5 +1,6 @@
 'use client'
 
+import RatingFace, { RatingRank } from '@/components/RatingFace'
 import MenuDrawer from '@/components/MenuDrawer'
 import { ChartColumn, ClipboardList, Lightbulb, Medal, NotebookPen, Store, Trophy, Wallet, Zap } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -394,7 +395,7 @@ export default function TopPage() {
       ════════════════════════════════ */}
       <section style={{ padding: '0 24px 16px', maxWidth:480, margin: '0 auto' }}>
         <p className="section-hd d5">バンクロール</p>
-        <div className="d5 on-ink tx-obsidian" style={{
+        <div className="d5 on-ink face-balance" style={{
           borderRadius:22, padding: 24, position:'relative', overflow:'hidden',
           boxShadow:'0 8px 32px rgba(0,0,0,0.18)',
         }}>
@@ -418,16 +419,7 @@ export default function TopPage() {
       <section style={{ padding: '0 24px 16px', maxWidth:480, margin: '0 auto' }}>
         <p className="section-hd d5">RR Rating（トナメ偏差値）</p>
         <div className="d6 ios-card" style={{ overflow:'hidden' }}>
-          <div className="on-yellow tx-ripple-yellow" style={{ padding: '24px', position:'relative', overflow:'hidden' }}>
-            <p style={{ fontSize:10, fontWeight:700, letterSpacing: '0.16em', textTransform:'uppercase', color:'#fff', marginBottom: 4, position:'relative', zIndex:1 }}>あなたのトナメ偏差値</p>
-            <div style={{ display:'flex', alignItems:'flex-end', gap: 8, position:'relative', zIndex:1 }}>
-              <p style={{ fontSize:40, fontWeight:900, color:'white', letterSpacing:'-1px', lineHeight:1 }}>65.75</p>
-              <div style={{ background:'rgba(255,255,255,0.22)', borderRadius:99, padding: '4px 8px', marginBottom: 4 }}>
-                <p style={{ fontSize:11, fontWeight:700, color:'white' }}>全国 12位</p>
-              </div>
-            </div>
-            <p style={{ fontSize:11, color:'#fff', marginTop: 4, position:'relative', zIndex:1 }}>ROI: 122.4% · インマネ率: 34.2%</p>
-          </div>
+          <RatingFace value="65.75" after={<RatingRank rank={12} />} note="ROI: 122.4% · インマネ率: 34.2%" />
           <div style={{ padding: '16px 16px' }}>
             <p style={{ fontSize:12, color:'var(--label2)', lineHeight:1.65 }}>
               ROIとインマネ率から計算されるトーナメントの実力指数。参加した回数が増えるほど精度が上がります。

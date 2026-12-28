@@ -530,12 +530,9 @@ export default function TournamentsPage() {
       <div className="pc-page page-w gutter" style={{ margin: '0 auto' }}>
 
         {/* 大見出し + 主な操作 */}
-        <header style={{ ...card, margin: '16px 0 32px' }}>
-          {/* 柄(アイボリーに黄色の糸)の上に、紙の板で見出しを置く */}
-          <div className="tx-strands" style={{ padding: 16 }}>
-            <h1 className="font-display term-prompt tech-caret tx-paper" style={{ display: 'inline-block', maxWidth: '100%', fontSize: 'clamp(19px, 6vw, 24px)', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.2, margin: 0, padding: '12px 16px', borderRadius: 12, color: 'var(--label)' }}>cd tournaments</h1>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: 16 }}>
+        <header style={{ margin: '0 0 32px' }}>
+          <h1 className="font-display term-prompt tech-caret" style={{ padding: '32px 4px 16px', fontSize: 'clamp(19px, 6vw, 24px)', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.3, margin: 0, color: 'var(--label)' }}>cd tournaments</h1>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <button type="button" onClick={openCreate} className="a-cap is-main" style={{ flex: '1 0 auto', padding: '0 16px' }}>
               <PlusIcon size={20} strokeWidth={2.5} /> トーナメントを作成
             </button>

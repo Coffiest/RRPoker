@@ -1469,7 +1469,6 @@ export default function StorePage() {
 
   return (
     <>
-    {/* 下地(方眼 + 金のにじみ)。プレイヤー側と同じものを敷く。 */}
     <main className="min-h-[100dvh] w-full max-w-full overflow-x-hidden pb-32" style={{ background: "transparent", position: 'relative', zIndex: 1 }}>
       <style>{`
         :root {
@@ -1630,7 +1629,7 @@ export default function StorePage() {
               if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && dx > 0) setSwitcherOpen(p => !p)
             }}
           >
-            <div className="tx-pulse-ivory" style={{ padding: '24px clamp(16px, 5vw, 24px)', display: 'flex', alignItems: 'center', gap: 16 }}>
+            <div className="face-store" style={{ padding: '24px clamp(16px, 5vw, 24px)', display: 'flex', alignItems: 'center', gap: 16 }}>
               {/* Store icon — double-tap to toggle switcher, long-press to show picker */}
               {store?.iconUrl ? (
                 <div

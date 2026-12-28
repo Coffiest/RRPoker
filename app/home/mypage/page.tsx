@@ -1,5 +1,6 @@
 "use client"
 
+import RatingFace from '@/components/RatingFace'
 import Loader from "@/components/Loader"
 import { Clock, MapPin, Spade, Users } from 'lucide-react'
 import PlayerAvatar from "@/components/PlayerAvatar"
@@ -182,17 +183,26 @@ async function generateProfileCard(opts: {
   ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1
   ctx.beginPath(); ctx.moveTo(24, 294); ctx.lineTo(W - 24, 294); ctx.stroke()
 
-  // RR Rating
-  ctx.font = `600 11px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.textAlign = 'center'
-  ctx.fillText('トナメ偏差値', W / 2, 315)
-  const ratingGrad = ctx.createLinearGradient(0, 320, 0, 395)
-  ratingGrad.addColorStop(0, '#F2A900'); ratingGrad.addColorStop(1, '#F2A900')
-  ctx.fillStyle = ratingGrad
-  ctx.font = `800 68px ${FONT}`
-  ctx.fillText(opts.rrRating.toFixed(1), W / 2, 395)
+  // トナメ偏差値。画面と同じ黄色い波紋の面(RatingFace)に白い文字
+  ctx.save()
+  roundRectCanvas(ctx, 20, 298, W - 40, 108, 16); ctx.clip()
+  ctx.fillStyle = '#DE9A00'; ctx.fillRect(20, 298, W - 40, 108)
+  try {
+    const tex = new Image()
+    await new Promise<void>((res, rej) => { tex.onload = () => res(); tex.onerror = () => rej(new Error('img')); tex.src = '/textures/ripple-yellow.webp' })
+    const k = Math.max((W - 40) / tex.width, 108 / tex.height)
+    ctx.drawImage(tex, 20 - (tex.width * k - (W - 40)) * 0.4, 298 - (tex.height * k - 108) * 0.3, tex.width * k, tex.height * k)
+  } catch { /* 画像が読めないときは無地の黄色 */ }
+  ctx.shadowColor = 'rgba(104, 66, 0, 0.55)'; ctx.shadowBlur = 3 * dpr; ctx.shadowOffsetY = dpr
+  ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'
+  ctx.font = `600 11px ${FONT}`
+  ctx.fillText('トナメ偏差値', W / 2, 322)
+  ctx.font = `800 64px ${FONT}`
+  ctx.fillText(opts.rrRating.toFixed(2), W / 2, 386)
+  ctx.restore()
 
   // Stats box
-  const statsY = 436
+  const statsY = 442
   ctx.fillStyle = 'rgba(255,255,255,0.05)'
   roundRectCanvas(ctx, 20, statsY - 24, W - 40, 60, 16); ctx.fill()
   const statsItems = [
@@ -459,7 +469,6 @@ export default function MyPage() {
   return (
     <>
     <>
-    {/* 下地(方眼 + 金のにじみ)。ログイン画面と同じものを敷く。 */}
     <main style={{ minHeight: '100dvh', background: "transparent", position: 'relative', zIndex: 1, paddingBottom: 120 }}>
       <style>{`
         @keyframes slideUp {
@@ -499,26 +508,20 @@ export default function MyPage() {
         {/* ── プロフィールカード ── */}
         <div data-tutorial="mypage-profile" className="mp-card a-card mp-animate tech-corners" style={{ marginBottom: 24, overflow: 'hidden', ['--tech-reveal-delay' as string]: '0.02s' } as React.CSSProperties}>
 
-          {/* 帯。黄色の波(.tx-waves)。文字は黄色い板の上に白で置く */}
-          <div className="tx-waves" style={{ minHeight: 128, padding: 12, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
-            <button type="button" onClick={shareProfileCard} disabled={sharingProfile} className="fill-key pressable"
-              style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, border: 'none', borderRadius: 12, padding: '0 16px', cursor: 'pointer', flexShrink: 0 }}>
-              {sharingProfile ? <Loader size={20} light /> : <FiShare2 size={15} style={{ color: '#fff' }} />}
-              <span className="tech-label" style={{ fontSize: 10, color: '#fff' }}>SHARE</span>
-            </button>
-
-            <div className="on-yellow fill-key" style={{ borderRadius: 14, padding: '12px 16px', textAlign: 'right' }}>
-              <p className="term-prompt-arrow" style={{ fontFamily: 'var(--stack-mono)', fontSize: 10, fontWeight: 600, color: 'var(--label2)', letterSpacing: '0.08em', marginBottom: 4 }}>トナメ偏差値</p>
-              <p className="tech-num" style={{ fontSize: tourStats.plays === 0 ? 24 : 'clamp(32px, 10.5vw, 44px)', fontWeight: 700, lineHeight: 1, letterSpacing: '-0.05em', color: '#fff' }}>
-                {tourStats.plays === 0 ? "集計中" : (profile.rrRating ?? 0)}
-              </p>
-              {tourStats.plays === 0 && (
-                <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 9, color: 'var(--label3)', marginTop: 4 }}>
-                  pending results
-                </p>
-              )}
-            </div>
-          </div>
+          {/* 偏差値の面はホームと同じ部品。下にアイコンが重なるので overlap */}
+          <RatingFace
+            overlap
+            right={
+              <button type="button" onClick={shareProfileCard} disabled={sharingProfile} className="fill-key pressable"
+                style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, border: 'none', borderRadius: 999, padding: '0 16px', cursor: 'pointer', flexShrink: 0 }}>
+                {sharingProfile ? <Loader size={20} light /> : <FiShare2 size={15} style={{ color: '#fff' }} />}
+                <span className="tech-label" style={{ fontSize: 10, color: '#fff' }}>SHARE</span>
+              </button>
+            }
+            pending={tourStats.plays === 0}
+            value={tourStats.plays === 0 ? '集計中' : (profile.rrRating ?? 0).toFixed(2)}
+            note={tourStats.plays === 0 ? 'pending results' : undefined}
+          />
 
           {/* アバター */}
           <div style={{ padding: '0 24px', marginTop: -40, marginBottom: 16 }}>

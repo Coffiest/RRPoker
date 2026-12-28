@@ -975,7 +975,7 @@ button.a-row:active { background: rgba(58,50,16, 0.07) }
 .a-app-bg {
   position: relative;
   min-height: 100%;
-  /* 地は塗らない。全画面の下地は TechBackdrop(app/layout.tsx)の方眼に統一する(オーナー指定)。
+  /* 地は塗らない。全画面の下地は TechBackdrop(app/layout.tsx)の波に統一する(オーナー指定)。
      以前はここでベージュのグラデーションを敷いており、ログイン後の画面だけ方眼が隠れていた。 */
   background: transparent;
 }
@@ -1638,6 +1638,7 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* ── 空の状態の下地(by Yaya12085 の水玉。白黒を薄くした) ── */
 .rr-dots {
   background: var(--tx-beads); border-radius: 20px;
+  box-shadow: 0 0 0 1px var(--hairline);
 }
 
 /* ── 手描き風のボタン(by AatreyuShau)。トップの「今すぐはじめる」だけ(app/page.tsx)。
@@ -1692,7 +1693,7 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* 空の状態の文(「○○はありません」など)。波紋(.rr-dots)の上に置く(オーナー指定・2026-11-10「もっと色んなところで」) */
 .rr-empty {
   display: block; text-align: center; padding: 24px 16px !important; border-radius: 16px;
-  background: var(--tx-beads);
+  background: var(--tx-beads); box-shadow: 0 0 0 1px var(--hairline);
 }
 
 /* 横向き全画面(components/RotatedFullscreen.tsx)の操作バー・閉じるボタン。
@@ -1707,27 +1708,28 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* ════════════════════════════════════════════════════════════════════════
  * 質感(オーナー指定・2026-12-28)。「ただの黄色・ただの白」の面を作らないための素材。
  *
- *   重い SVG フィルターの 4 つ(.tx-obsidian* .tx-pulse-ivory .tx-ripple-yellow と紙・革の粒)は、画面では計算せず、
+ *   重い SVG フィルターの模様(.face-balance .face-store .face-rating と紙・革の粒)は、画面では計算せず、
  *   scripts/render-textures.cjs で先に描いた画像を敷くだけにしている(電池対策。docs/BATTERY.md)。
- *   残り 3 つ(波・水玉・糸)は CSS だけの模様。色はアプリの 3 色にし、濃さは場所ごとに --tx-a で変える。
+ *   残り(波・水玉)は CSS だけの模様。色はアプリの 3 色。
  *
- *   使い分け(並べて同じ柄を置かない)
- *     .tx-ripple-yellow   プレイヤーの偏差値(黄色)   .tx-pulse-ivory  店舗ホームの看板(アイボリー)
- *     .tx-obsidian        バンクロール(黒)           .tx-obsidian-ivory 店舗マイページの看板(アイボリー)
- *     .tx-strands         トナメ作成の帯(アイボリー) .tx-waves        プロフィールの帯(黄色)
- *     .rr-empty / .rr-dots 空の状態(水玉)
- *     元の色は変えない。黄色だった面は黄色、白だった面はアイボリー、黒だった面だけ黒にする(オーナー確定)
- *     .tx-paper    白いカード                      .fill-key   主なボタン
+ *   模様は「何の面か」の印。1 つの役割に 1 つの模様、1 つの模様に 1 つの役割(オーナー指示・2026-12-28)。
+ *     .app-bg       画面の地(波)          全画面共通。components/TechBackdrop.tsx だけが使う
+ *     .face-rating  トナメ偏差値(黄色い波紋) components/RatingFace.tsx だけが使う
+ *     .face-balance 残高・バンクロール(黒曜石)
+ *     .face-store   店の看板(アイボリーの稲妻)。店名とアイコンを大きく出す面
+ *     .rr-empty / .rr-dots  空の状態(水玉)
+ *     .fill-key     主なボタン(革の粒)
+ *     .tx-paper     それ以外のすべてのカード(紙)
+ *   新しいカードは、上の役割に当てはまらなければ紙にする。元の色は変えない(オーナー確定)。
  * ════════════════════════════════════════════════════════════════════════ */
 
 /* From Uiverse.io by 3pple10 - https://uiverse.io/3pple10/stale-emu-55
  * MIT License, Copyright (c) chase2k25 (chandu.exe), 3pple10 */
-.tx-obsidian { background: url(/textures/obsidian.webp) 60% 40% / cover #0B0A07 }
+.face-balance { background: url(/textures/obsidian.webp) 60% 40% / cover #0B0A07 }
 
 /* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/modern-goat-58
  * MIT License, Copyright (c) chase2k25 (chandu.exe) */
 .tx-paper { background: url(/textures/paper.webp) 0 0 / 128px 128px #fff }
-.tx-yellow { background: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F2A900 }
 
 /* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/lovely-jellyfish-59 (pulse)
  * MIT License, Copyright (c) chase2k25 (chandu.exe) */
@@ -1735,19 +1737,18 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/proud-husky-30
  * MIT License, Copyright (c) chase2k25 (chandu.exe) */
 /* 明るい面の質感。元が黄色・白だった看板は、色を変えずに凹凸だけを付ける(オーナー確定 2026-12-28) */
-.tx-pulse-ivory { background: url(/textures/pulse-ivory.webp) 60% 30% / cover #FAF5DD }
-.tx-obsidian-ivory { background: url(/textures/obsidian-ivory.webp) 50% 40% / cover #FAF5DD }
-.tx-ripple-yellow { background: url(/textures/ripple-yellow.webp) 40% 30% / cover #DE9A00 }
+.face-store { background: url(/textures/pulse-ivory.webp) 60% 30% / cover #FAF5DD }
+.face-rating { background: url(/textures/ripple-yellow.webp) 40% 30% / cover #DE9A00 }
 
 /* From Uiverse.io by csemszepp - https://uiverse.io/csemszepp/neat-parrot-45
  * MIT License, Copyright (c) Temani Afif - https://css-pattern.com/, https://github.com/Afif13 */
-.tx-waves {
-  --s: 72px; --c1: #F2A900; --c2: #FFC53D;
+.app-bg {
+  --s: 72px; --c1: #FCF7DD; --c2: #F8F1D2; --e: rgba(138, 92, 0, 0.08);
   --_g: var(--c2) 6% 14%, var(--c1) 16% 24%, var(--c2) 26% 34%, var(--c1) 36% 44%, var(--c2) 46% 54%,
     var(--c1) 56% 64%, var(--c2) 66% 74%, var(--c1) 76% 84%, var(--c2) 86% 94%;
   background:
-    radial-gradient(100% 100% at 100% 0, var(--c1) 4%, var(--_g), rgba(138, 92, 0,0.34) 96%, transparent),
-    radial-gradient(100% 100% at 0 100%, transparent, rgba(138, 92, 0,0.34) 4%, var(--_g), var(--c1) 96%) var(--c1);
+    radial-gradient(100% 100% at 100% 0, var(--c1) 4%, var(--_g), var(--e) 96%, transparent),
+    radial-gradient(100% 100% at 0 100%, transparent, var(--e) 4%, var(--_g), var(--c1) 96%) var(--c1);
   background-size: var(--s) var(--s);
 }
 
@@ -1757,28 +1758,16 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
   --tx-beads:
     radial-gradient(25% 25% at 25% 25%, #FEFCF2 99%, transparent 101%) 28px 28px / 56px 56px,
     radial-gradient(25% 25% at 25% 25%, #FEFCF2 99%, transparent 101%) 0 0 / 56px 56px,
-    radial-gradient(50% 50%, #FBF4D2 98%, transparent) 0 0 / 28px 28px,
-    repeating-conic-gradient(#FBF4D2 0 50%, #FEFCF2 0 100%) 14px 0 / 56px 28px;
-}
-
-/* From Uiverse.io by denverdelamasa - https://uiverse.io/denverdelamasa/quick-shrimp-54
- * MIT License, Copyright (c) denverdelamasa (wyane) */
-.tx-strands {
-  --k: 242, 169, 0;
-  background:
-    radial-gradient(at bottom right, rgba(var(--k),0.92) 0 6.25px, rgba(var(--k),0.08) 6.25px 12.5px, rgba(var(--k),0.6) 12.5px 18.75px, rgba(var(--k),0.1) 18.75px 25px, rgba(var(--k),0.14) 25px 31.25px, rgba(var(--k),0.6) 31.25px 37.5px, rgba(var(--k),0.08) 37.5px 43.75px, transparent 43.75px 50px),
-    radial-gradient(at top left, transparent 0 6.25px, rgba(var(--k),0.08) 6.25px 12.5px, rgba(var(--k),0.6) 12.5px 18.75px, rgba(var(--k),0.14) 18.75px 25px, rgba(var(--k),0.1) 25px 31.25px, rgba(var(--k),0.6) 31.25px 37.5px, rgba(var(--k),0.08) 37.5px 43.75px, rgba(var(--k),0.92) 43.75px 50px, transparent 50px 125px);
-  background-blend-mode: multiply;
-  background-size: 50px 50px;
-  background-color: #FCF7DD;
+    radial-gradient(50% 50%, #FBF7E3 98%, transparent) 0 0 / 28px 28px,
+    repeating-conic-gradient(#FBF7E3 0 50%, #FEFCF2 0 100%) 14px 0 / 56px 28px;
 }
 
 /* 透明度を下げる・コントラストを上げる設定では、柄をやめて無地にする */
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
-  .tx-obsidian { background: #000 }
-  .tx-ripple-yellow { background: #F2A900 }
-  .tx-pulse-ivory, .tx-obsidian-ivory { background: #FCF7DD }
-  .tx-paper, .section-card, .con-panel, .a-card, .a-list { background-image: none }
+  .app-bg { background: #FCF7DD }
+  .face-balance { background: #000 }
+  .face-rating { background: #F2A900 }
+  .face-store,   .tx-paper, .section-card, .con-panel, .a-card, .a-list { background-image: none }
 }
 
 /* ════════════════════════════════════════════════════════════════════════

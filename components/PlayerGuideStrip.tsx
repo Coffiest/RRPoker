@@ -27,7 +27,7 @@ export default function PlayerGuideStrip({ storeId }: { storeId: string }) {
 
   if (files.length === 0) return null
   return (
-    <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--sep)', display: 'flex', alignItems: 'center', gap: 16 }}>
+    <div style={{ padding: 16, display: 'flex', alignItems: 'center', gap: 16 }}>
       <p style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, margin: 0, fontSize: 12, fontWeight: 700, color: 'var(--label)' }}>
         <BookOpen size={14} strokeWidth={2} color="var(--accent-ink)" aria-hidden style={{ flexShrink: 0 }} />
         プレイヤーズガイドはこちら

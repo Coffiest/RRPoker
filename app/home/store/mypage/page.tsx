@@ -407,7 +407,6 @@ export default function StoreMyPage() {
 
   return (
     <>
-    {/* 下地(方眼 + 金のにじみ)。プレイヤー側・店舗の他画面と同じものを敷く。 */}
     <main className="store-mypage min-h-screen pb-32" style={{ background: "transparent", position: 'relative', zIndex: 1 }}>
       <HomeHeader homePath="/home/store" myPagePath="/home/store/mypage" variant="store" />
 
@@ -419,7 +418,7 @@ export default function StoreMyPage() {
         <div className="sm-col sm-col-left">
           {/* 店舗のアイコンと名前 */}
           <div className="sm-profile">
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '8px 0 24px' }}>
+            <div className="face-store" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: 24, padding: '24px 16px', borderRadius: 20, boxShadow: 'var(--card-shadow)' }}>
               <button type="button" onClick={openIconPicker} disabled={savingIcon} aria-label="アイコンを編集" className="pressable" style={{ position: 'relative', width: 104, height: 104, padding: 0, border: 0, borderRadius: '50%', background: 'none', cursor: 'pointer' }}>
                 {previewUrl || profile.iconUrl
                   ? <img src={previewUrl ?? profile.iconUrl} alt="" style={{ width: 104, height: 104, borderRadius: '50%', objectFit: 'cover', boxShadow: '0 0 0 1px var(--hairline), 0 10px 28px -10px rgba(58,50,16,0.5)' }} />

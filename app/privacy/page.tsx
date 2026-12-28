@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
         <h1 className="font-display term-prompt-arrow text-2xl font-bold text-label mb-2">プライバシーポリシー</h1>
         <p className="text-xs text-label3 mb-8">最終更新日: 2026年8月31日</p>
 
-        <div className="space-y-8 text-sm leading-7 text-label">
+        <div className="section-card space-y-8 text-sm leading-7 text-label">
           <section>
             <p>
               RRPoker（以下「当サービス」）は、利用者の個人情報を以下の方針に基づき適切に取り扱います。当サービスは必要最小限の情報のみを収集する方針を採っており、プレイヤー登録には氏名（本名）・住所・電話番号は一切不要です。

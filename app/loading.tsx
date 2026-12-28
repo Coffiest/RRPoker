@@ -4,13 +4,13 @@ import Loader from '@/components/Loader'
 
 /**
  * 読み込み画面。
- * 起動シーケンスを流すコンソールに見立て、方眼＋走査線＋シェルプロンプトで構成する。
- * 配色は既存テーマ（白基調・グレー階層・#F0C701）のみ。
+ * 起動シーケンスを流すコンソールに見立て、走査線＋シェルプロンプトで構成する。
+ * 配色は既存テーマ（白基調・グレー階層・#F2A900）のみ。
  */
 export default function Loading() {
   return (
     <div className="min-h-screen flex items-center justify-center px-6">
-      <div className="tech-grid tech-scanline tech-corners w-full max-w-[300px] rounded-[22px] border border-gray-100 bg-white/70 px-6 py-8 shadow-sm">
+      <div className="tx-paper tech-scanline tech-corners w-full max-w-[300px] rounded-[22px] px-6 py-8" style={{ boxShadow: 'var(--card-shadow)' }}>
         {/* 端末のタイトルバー */}
         <div className="flex items-center justify-between">
           <span className="tech-label text-label3 tech-label-bracket">RRPOKER</span>

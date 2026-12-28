@@ -1,5 +1,6 @@
 "use client"
 
+import RatingFace, { RatingRank } from '@/components/RatingFace'
 import { withoutWaiting } from "@/lib/waitingLevel"
 import Loader from "@/components/Loader"
 import { tournamentClocks } from "@/lib/endEstimate"
@@ -1393,7 +1394,6 @@ const medalClass = (rank: number) => {
 
   return (
     <>
-    {/* 下地(方眼 + 金のにじみ)。ログイン画面と同じものを敷く。 */}
     <main className="min-h-screen pb-32" style={{ background: "transparent", position: "relative", zIndex: 1 }}>
       <style>{`
         /* ── アニメーション ── */
@@ -1588,8 +1588,8 @@ const medalClass = (rank: number) => {
         {currentStoreId && currentStore && (
           <div className="pd-full" style={{ marginTop: 24, marginBottom: 0, position: 'relative', zIndex: 1 }}>
           {/* 入店中の店舗カード。下にプレイヤーズガイド(店舗が ON のとき。components/PlayerGuideStrip.tsx) */}
-          <div className="section-card" style={{ padding: 16 }}>
-          <div className="flex items-center gap-4">
+          <div className="section-card" style={{ padding: 0, overflow: 'hidden' }}>
+          <div className="face-store flex items-center gap-4" style={{ padding: 16 }}>
             <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full bg-gray-100">
               {currentStore.iconUrl
                 ? <img src={currentStore.iconUrl} alt="" className="h-full w-full object-cover" />
@@ -1624,20 +1624,29 @@ const medalClass = (rank: number) => {
 
         {/* ════ 統合カード（常時表示） ════ */}
         <div className={`pd-full mt-6 section-card home-boot${showStatsDelta ? ' delta-glow' : ''}`} style={{ padding: 0, overflow: 'hidden', ['--tech-reveal-delay' as string]: '0.02s' } as React.CSSProperties}>
-          {/* 計器盤。黄色い波紋の面(.tx-ripple-yellow)に白い文字。黄色はオーナー確定なので変えない */}
-          <div data-tutorial="rr-card-hero" className="on-yellow tx-ripple-yellow" style={{ padding: '16px clamp(16px, 5vw, 24px) 24px', position: 'relative', overflow: 'hidden' }}>
-
-            {/* 端末のタイトル行 */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, position: 'relative', zIndex: 1 }}>
-              <span className="tech-label" style={{ fontSize: 9, color: 'var(--label2)', letterSpacing: '0.20em' }}>RATING / TOURNAMENT</span>
+          {/* 計器盤。偏差値の面は全画面で components/RatingFace.tsx */}
+          <RatingFace
+            tutorial="rr-card-hero"
+            right={
               <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span className="tech-status-dot" style={{ background: '#fff' }} />
-                <span className="tech-label" style={{ fontSize: 9, color: 'var(--label2)' }}>{currentStoreId ? 'ONLINE' : 'IDLE'}</span>
+                <span className="tech-label" style={{ fontSize: 9 }}>{currentStoreId ? 'ONLINE' : 'IDLE'}</span>
               </span>
-            </div>
-
+            }
+            pending={tournamentStats.plays === 0}
+            value={tournamentStats.plays === 0 ? '集計中' : (animRrRating ?? displayRrRating).toFixed(2)}
+            note={tournamentStats.plays === 0 ? t('tourneyStat.pendingNote') : undefined}
+            after={tournamentStats.plays > 0 && (<>
+                  {showStatsDelta && statsDelta && Math.abs(statsDelta.rrRating) > 0.001 && (
+                    <span className="delta-badge" style={{ fontSize: 13, fontWeight: 800, color: '#fff', background: 'rgba(0,0,0,0.3)', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
+                      {statsDelta.rrRating >= 0 ? '+' : ''}{statsDelta.rrRating.toFixed(2)}
+                    </span>
+                  )}
+                  {rrMyEntry && <RatingRank rank={rrMyEntry.rank} />}
+            </>)}
+          >
             {/* アイデンティティ行 + ? */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, position: 'relative', zIndex: 1 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                 <div style={{ position: 'relative', flexShrink: 0 }}>
                   <div style={{ width: 36, height: 36, borderRadius: '50%', overflow: 'hidden', border: `1.5px solid ${currentStoreId ? 'rgba(52,199,89,0.85)' : 'rgba(255,255,255,0.55)'}`, background: 'rgba(255,255,255,0.18)' }}>
@@ -1673,38 +1682,7 @@ const medalClass = (rank: number) => {
                   }
                 }} />
             </div>
-
-            {/* ラベル */}
-            <p className="term-prompt-arrow" style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', color: 'var(--label2)', marginBottom: 8, position: 'relative', zIndex: 1 }}>トナメ偏差値</p>
-
-            {/* メイン数値 */}
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, position: 'relative', zIndex: 1 }}>
-              {tournamentStats.plays === 0 ? (
-                <div>
-                  <p className="tech-num tech-caret" style={{ fontSize: 34, fontWeight: 800, color: '#fff', lineHeight: 1, letterSpacing: '-0.5px' }}>集計中</p>
-                  <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 10, color: 'var(--label3)', marginTop: 8, lineHeight: 1.6, maxWidth: 240 }}>
-                    {t('tourneyStat.pendingNote')}
-                  </p>
-                </div>
-              ) : (
-                <div style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: 12 }}>
-                  <p className="k-hero-num" style={{ color: "#fff" }}>
-                    {(animRrRating ?? displayRrRating).toFixed(2)}
-                  </p>
-                  {showStatsDelta && statsDelta && Math.abs(statsDelta.rrRating) > 0.001 && (
-                    <span className="delta-badge" style={{ fontSize: 13, fontWeight: 800, color: '#fff', background: 'rgba(0,0,0,0.3)', borderRadius: 99, padding: '4px 8px', whiteSpace: 'nowrap', display: 'inline-block' }}>
-                      {statsDelta.rrRating >= 0 ? '+' : ''}{statsDelta.rrRating.toFixed(2)}
-                    </span>
-                  )}
-                  {rrMyEntry && (
-                    <p className="tech-num" style={{ marginBottom: 4, fontSize: 14, fontWeight: 700, color: '#fff', whiteSpace: 'nowrap' }}>
-                      <span className="tech-label" style={{ fontSize: 9, color: 'var(--label3)', marginRight: 8 }}>RANK</span>{rrMyEntry.rank}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
+          </RatingFace>
 
           {/* スタッツグリッド */}
           <div data-tutorial="stats-grid" style={{ padding: '20px clamp(16px, 5vw, 24px) 16px' }}>
@@ -1862,7 +1840,7 @@ const medalClass = (rank: number) => {
             {/* バンクロールカード(オーナー指定・2026-11-05)。
                  以前は裏返し(3D)のために固定の高さ・濃い影・光の反射を持ち、上下のカードに食い込んでいた。
                  黒い端末の面はそのまま、影・反射・裏返しをやめて平らにし、履歴はカードの中で下に開く。 */}
-            <div data-tutorial="balance-card" className="on-ink tx-obsidian" style={{ position: 'relative', marginTop: 24, borderRadius: 20, overflow: 'hidden' }}>
+            <div data-tutorial="balance-card" className="on-ink face-balance" style={{ position: 'relative', marginTop: 24, borderRadius: 20, overflow: 'hidden' }}>
               <div style={{ position: 'relative', padding: '16px clamp(16px, 5vw, 24px) 24px' }}>
 
                 {/* 端末のタイトルバー */}
