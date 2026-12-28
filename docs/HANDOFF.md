@@ -1,12 +1,16 @@
-# 引き継ぎ(2026-11-02)
+# 引き継ぎ(2026-12-28 更新)
 
 ## いまの状態
-- main は本番(Vercel)に反映済み。この日マージした PR: #47(リエントリーでバスト自動+1を削除)、#48(タイマー合体の拡大・ロゴ左上・賞金自動スクロール・プレイヤー側タイマー・QR・退店制限)、#49(店舗の権限)。
+- main は本番(Vercel)に反映済み。直近は #89(終了時刻を設定・新機能のお知らせ・ログイン前の画面の電池対策)。
+- GitHub Pages への自動公開は削除した(公開先は Vercel だけ。毎回失敗していた)。
+- 大会ガイドは `players-guide/`(第1回)・`players-guide-2/`(第2回)、サークルの活動カレンダーは `fukudai-calendar/`。`data.js` を直して `node players-guide-2/build.js` で作り直す。Vercel には上げない(`.vercelignore`)。
+- Android アプリの土台は `android-app/`。GitHub Actions の `Build Android AAB` で組み立てる。
 - ルールは `CLAUDE.md` にすべて書いてある。最初に必ず読むこと(デザイン・文字色・「ブレイク」・カード上端の線禁止・+画面は触らない・プレイヤーはタイマーを操作できない など)。
 
 ## オーナーの手作業が要るもの(未完了)
 1. ~~Firestore ルールと Cloud Functions の本番反映~~ → 2026-11-03 にオーナーが Mac から実施済み(Functions は Node.js 22 に上げて全 11 個を更新)。以後 functions を変えたら `cd ~/RRPoker && git pull` → `cd functions && npm install && npm run build && cd .. && firebase deploy --only functions`。
-2. **偏差値の再計算**: 管理者の rr-recompute API を一度叩く(または次の大会確定で更新される)。
+2. **偏差値の再計算**: 管理者画面のプレイヤーの一覧にある「偏差値を再計算」を一度押す(次の大会の確定でも更新される)。済んだかは未確認。
+3. **Android アプリの公開**: `android-app/SIGNING.md` の署名の鍵 4 つを GitHub に登録し、`Build Android AAB` を動かして、できたファイルを Google Play Console に上げる。実機での確認もまだ。
 
 ## 次にやる作業
 ### #28 ハンド記録の PokerART 化(2026-11-05 済み)
