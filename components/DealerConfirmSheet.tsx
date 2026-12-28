@@ -79,7 +79,7 @@ export default function DealerConfirmSheet({
         {/* 上端の金の線。店舗側の面と同じ意匠。 */}
         <div style={{
           height: 3,
-          background: 'linear-gradient(90deg, transparent, #F2A900 40%, #FFE07A 50%, #F2A900 60%, transparent)',
+          background: 'linear-gradient(90deg, transparent, #F0C701 40%, #F7DC52 50%, #F0C701 60%, transparent)',
         }} />
 
         <div style={{ padding: '16px 24px 24px' }}>
@@ -91,7 +91,7 @@ export default function DealerConfirmSheet({
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 16 }}>
             <div style={{
               width: 38, height: 38, borderRadius: 999, overflow: 'hidden', flexShrink: 0,
-              background: '#F2F2F7', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              background: '#F6F1DE', display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               {playerIconUrl
                 ? <img src={playerIconUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -128,7 +128,7 @@ export default function DealerConfirmSheet({
               disabled={busy}
               className="con-btn"
               style={{
-                flex: 1, height: 52, borderRadius: 999, background: 'rgba(120,120,128,0.12)', border: 'none',
+                flex: 1, height: 52, borderRadius: 999, background: 'rgba(120,106,48,0.12)', border: 'none',
                 fontSize: 13, fontWeight: 700, color: '#3C3C43', cursor: busy ? 'default' : 'pointer',
                 opacity: busy ? 0.5 : 1,
               }}
@@ -142,9 +142,9 @@ export default function DealerConfirmSheet({
               className="con-btn"
               style={{
                 flex: 1, height: 52, borderRadius: 999, border: 'none',
-                background: 'linear-gradient(135deg,#F2A900,#D4910A)',
+                background: 'var(--fill-key)',
                 fontSize: 13, fontWeight: 800, color: '#fff', cursor: busy ? 'default' : 'pointer',
-                boxShadow: '0 4px 14px rgba(242,169,0,0.38)',
+                boxShadow: '0 4px 14px rgba(0,0,0,0.16)',
                 opacity: busy ? 0.6 : 1,
               }}
             >

@@ -425,35 +425,18 @@ export default function StoreMyPage() {
           animation: techReveal 0.5s cubic-bezier(.22,1,.36,1) both;
           animation-delay: var(--tech-reveal-delay, 0s);
         }
-        /* 紙のカードではなく計器の板に。上端の金の線が読み込み位置を示す。 */
-        /* 面はガラス。枠線をやめ、上端の光と内側の縁で輪郭を出す */
-        .profile-card {
-          position: relative;
-          border-radius: 30px;
-          background: #fff;
-          border: none;
-          box-shadow:
-            inset 0 1px 0 rgba(255,255,255,0.9),
-            inset 0 0 0 1px rgba(255,255,255,0.4),
-            0 2px 8px rgba(0,0,0,0.03),
-            0 14px 38px rgba(0,0,0,0.07);
-          overflow: hidden;
-        }
-        .profile-card::before {
-          display:none; /* カード上端の線は禁止(CLAUDE.md・オーナー確定) */ content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-          background: linear-gradient(90deg,transparent,#F2A900 40%,#FFE07A 50%,#F2A900 60%,transparent);
-          opacity: .55; pointer-events: none;
-        }
+        /* 面は紙の質感。上端の線は使わない(CLAUDE.md) */
+        .profile-card { position: relative; overflow: hidden }
         /* 見出しは二重スラッシュ付きの等幅。下の罫が左から引かれる。 */
         .con-title {
           position: relative; display: inline-flex; align-items: center; gap: 8px;
           font-family: var(--stack-mono); letter-spacing: 0.06em;
           padding-bottom: 8px;
         }
-        .con-title::before { content: "//"; color: #F2A900; opacity: .75; font-size: 0.6em; }
+        .con-title::before { content: "//"; color: var(--accent-ink); opacity: .75; font-size: 0.6em; }
         .con-title::after {
           content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
-          background: linear-gradient(90deg,rgba(242,169,0,0.55),rgba(242,169,0,0.06));
+          background: var(--hairline);
           transform-origin: left center;
           animation: techDraw .7s cubic-bezier(.22,1,.36,1) both;
         }
@@ -461,26 +444,10 @@ export default function StoreMyPage() {
           .animate-slideUp { animation: none; }
           .con-title::after { animation: none; }
         }
-        .glass-card {
-          background: rgba(255, 255, 255, 0.7);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
-        }
-        /* 幕は globals.css の .a-scrim に統一した */
-
-        /* ぼかしが使えない環境で半透明にすると、後ろの文字が透けて読めなくなる。
-           使えるときだけガラスにする。 */
-        @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-          .profile-card {
-            background: rgba(255,255,255,0.66);
-            backdrop-filter: blur(28px) saturate(190%);
-            -webkit-backdrop-filter: blur(28px) saturate(190%);
-          }
-        }
       `}</style>
       <HomeHeader homePath="/home/store" myPagePath="/home/store/mypage" variant="store" />
 
-      <div className="pc-wide pc-cols2 pc-span-first mx-auto max-w-sm px-6">
+      <div className="pc-wide pc-cols2 pc-span-first page-w gutter mx-auto">
         {/* 端末の見出し。稼働ドットで「開いている」ことを示す。 */}
         <div className="pt-[32px] flex items-center justify-between">
           <h1 className="con-title text-[22px] font-semibold text-label tech-caret">店舗設定</h1>
@@ -494,18 +461,18 @@ export default function StoreMyPage() {
             スマホでは囲みを display: contents にして、これまでどおり縦 1 列(並び順は CSS の order)。 */}
         <div className="sm-col sm-col-left">
           {/* Profile Card */}
-          <div className="sm-profile mt-6 profile-card p-6 animate-slideUp tech-corners" style={{ ['--tech-reveal-delay' as string]: '0.04s' } as React.CSSProperties}>
+          <div className="sm-profile mt-6 section-card profile-card animate-slideUp tech-corners" style={{ ['--tech-reveal-delay' as string]: '0.04s' } as React.CSSProperties}>
             {/* Icon Section */}
-            <div className="flex items-center gap-4 pb-6 border-b border-gray-100">
+            <div className="tx-obsidian-ivory flex items-center gap-4" style={{ margin: "calc(clamp(16px, 5vw, 24px) * -1) calc(clamp(16px, 5vw, 24px) * -1) 0", padding: "24px clamp(16px, 5vw, 24px)" }}>
               <div className="relative shrink-0">
                 {previewUrl || profile.iconUrl ? (
                   <img
                     src={previewUrl ?? profile.iconUrl}
                     alt="icon"
-                    className="h-20 w-20 rounded-full object-cover shadow-md border-2 border-white"
+                    className="h-[72px] w-[72px] rounded-full object-cover ring-1 ring-[#7A6100]/25"
                   />
                 ) : (
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-gray-100 to-gray-50 text-[14px] text-label3 border-2 border-white shadow-md">
+                  <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#FCF7DD] text-[#16150F]">
                     <FiUser size={32} />
                   </div>
                 )}
@@ -517,10 +484,10 @@ export default function StoreMyPage() {
                 <button
                   type="button"
                   onClick={openIconPicker}
-                  className="absolute -bottom-1 -right-1 h-8 w-8 rounded-full bg-gradient-to-br from-[#F2A900] to-[#D4910A] shadow-lg flex items-center justify-center text-white hover:from-[#D4910A] hover:to-[#C48509] transition-all active:scale-95"
+                  className="absolute -bottom-3 -right-3 flex h-11 w-11 items-center justify-center active:scale-95"
                   aria-label="アイコンを編集"
                 >
-                  <FiEdit2 size={14} />
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full fill-key"><FiEdit2 size={14} /></span>
                 </button>
                 <input
                   ref={fileInputRef}
@@ -531,9 +498,9 @@ export default function StoreMyPage() {
                 />
               </div>
 
-              <div className="flex-1">
-                <p className="text-[18px] font-semibold text-label">{profile.name ?? ""}</p>
-                <p className="mt-1 text-[13px] text-label2">{email}</p>
+              <div className="min-w-0 flex-1">
+                <p className="line-clamp-2 text-[20px] font-semibold leading-snug text-label">{profile.name ?? ""}</p>
+                <p className="mt-1 truncate text-[12px] text-label2">{email}</p>
               </div>
             </div>
 
@@ -552,7 +519,7 @@ export default function StoreMyPage() {
                     type="text"
                     value={draftName}
                     onChange={e => setDraftName(e.target.value)}
-                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: 'rgba(120,120,128,0.10)', boxShadow: 'inset 0 0 0 1px rgba(242,169,0,0.30)' }}
+                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
                     autoFocus
                   />
                 ) : (
@@ -575,7 +542,7 @@ export default function StoreMyPage() {
                   <textarea
                     value={draftDescription}
                     onChange={e => setDraftDescription(e.target.value)}
-                    className="h-24 w-full px-4 py-4 text-[15px] outline-none resize-none" style={{ borderRadius: 18, border: 'none', background: 'rgba(120,120,128,0.10)', boxShadow: 'inset 0 0 0 1px rgba(242,169,0,0.30)' }}
+                    className="h-24 w-full px-4 py-4 text-[15px] outline-none resize-none" style={{ borderRadius: 18, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
                     autoFocus
                   />
                 ) : (
@@ -599,7 +566,7 @@ export default function StoreMyPage() {
                     type="text"
                     value={draftPostalCode}
                     onChange={e => setDraftPostalCode(e.target.value)}
-                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: 'rgba(120,120,128,0.10)', boxShadow: 'inset 0 0 0 1px rgba(242,169,0,0.30)' }}
+                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
                     autoFocus
                   />
                 ) : (
@@ -620,7 +587,7 @@ export default function StoreMyPage() {
                     type="text"
                     value={draftAddressLine}
                     onChange={e => setDraftAddressLine(e.target.value)}
-                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: 'rgba(120,120,128,0.10)', boxShadow: 'inset 0 0 0 1px rgba(242,169,0,0.30)' }}
+                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
                     autoFocus
                   />
                 ) : (
@@ -641,7 +608,7 @@ export default function StoreMyPage() {
                     type="text"
                     value={draftAddressDetail}
                     onChange={e => setDraftAddressDetail(e.target.value)}
-                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: 'rgba(120,120,128,0.10)', boxShadow: 'inset 0 0 0 1px rgba(242,169,0,0.30)' }}
+                    className="h-12 w-full px-4 text-[15px] outline-none" style={{ borderRadius: 16, border: 'none', background: '#F6F1DE', boxShadow: 'inset 0 0 0 1px #8C8772' }}
                     autoFocus
                   />
                 ) : (
@@ -658,9 +625,9 @@ export default function StoreMyPage() {
               </div>
             )}
             {success && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#F2A900]/10 to-[#D4910A]/10 border border-[#F2A900]/30 px-4 py-4 animate-slideUp">
-                <FiCheckCircle className="text-[#D4910A] shrink-0" size={18} />
-                <p className="text-[13px] text-[#D4910A] font-medium">{success}</p>
+              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F0C701] px-4 py-4 animate-slideUp">
+                <FiCheckCircle className="text-[var(--accent-ink)] shrink-0" size={18} />
+                <p className="text-[13px] text-[var(--accent-ink)] font-medium">{success}</p>
               </div>
             )}
 
@@ -690,9 +657,9 @@ export default function StoreMyPage() {
           </div>
 
           {/* SNS Links Card */}
-          <div className="sm-sns mt-4 profile-card p-6 animate-slideUp">
+          <div className="sm-sns mt-4 section-card profile-card animate-slideUp">
             <div className="flex items-center gap-2 mb-4">
-              <FiGlobe className="text-[#F2A900]" size={18} />
+              <FiGlobe className="text-[var(--accent-ink)]" size={18} />
               <p className="text-[16px] font-semibold text-label">SNS・外部リンク</p>
             </div>
             <p className="text-[13px] text-label2 mb-4">入力したリンクはプレイヤーのスケジュール画面に表示されます</p>
@@ -700,14 +667,14 @@ export default function StoreMyPage() {
             <div className="space-y-4">
               <div>
                 <label className="flex items-center gap-2 text-[11px] font-medium text-label2 mb-2">
-                  <FaInstagram size={13} className="text-[#E1306C]" />Instagram URL
+                  <FaInstagram size={13} className="text-label" />Instagram URL
                 </label>
                 <input
                   type="url"
                   value={draftInstagram}
                   onChange={e => setDraftInstagram(e.target.value)}
-                  placeholder="https://www.instagram.com/yourstore"
-                  className="h-11 w-full rounded-2xl border border-gray-200 bg-white px-4 text-[13px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
+                  aria-label="Instagram URL" placeholder="https://www.instagram.com/yourstore"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
                 />
               </div>
               <div>
@@ -718,20 +685,20 @@ export default function StoreMyPage() {
                   type="url"
                   value={draftSnsX}
                   onChange={e => setDraftSnsX(e.target.value)}
-                  placeholder="https://x.com/yourstore"
-                  className="h-11 w-full rounded-2xl border border-gray-200 bg-white px-4 text-[13px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
+                  aria-label="X URL" placeholder="https://x.com/yourstore"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
                 />
               </div>
               <div>
                 <label className="flex items-center gap-2 text-[11px] font-medium text-label2 mb-2">
-                  <FiGlobe size={13} className="text-blue-500" />Webサイト URL
+                  <FiGlobe size={13} className="text-label" />Webサイト URL
                 </label>
                 <input
                   type="url"
                   value={draftSnsWeb}
                   onChange={e => setDraftSnsWeb(e.target.value)}
-                  placeholder="https://yourstore.com"
-                  className="h-11 w-full rounded-2xl border border-gray-200 bg-white px-4 text-[13px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
+                  aria-label="Webサイト URL" placeholder="https://yourstore.com"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
                 />
               </div>
             </div>
@@ -743,9 +710,9 @@ export default function StoreMyPage() {
               </div>
             )}
             {snsSuccess && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#F2A900]/10 to-[#D4910A]/10 border border-[#F2A900]/30 px-4 py-2">
-                <FiCheckCircle className="text-[#D4910A] shrink-0" size={16} />
-                <p className="text-[12px] text-[#D4910A] font-medium">{snsSuccess}</p>
+              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F0C701] px-4 py-2">
+                <FiCheckCircle className="text-[var(--accent-ink)] shrink-0" size={16} />
+                <p className="text-[12px] text-[var(--accent-ink)] font-medium">{snsSuccess}</p>
               </div>
             )}
 
@@ -762,9 +729,9 @@ export default function StoreMyPage() {
         </div>
         <div className="sm-col sm-col-right">
           {/* Blind Settings Card */}
-          <div className="sm-blind mt-4 profile-card p-6 animate-slideUp">
+          <div className="sm-blind mt-4 section-card profile-card animate-slideUp">
             <div className="flex items-center gap-2 mb-4">
-              <FiTarget className="text-[#F2A900]" size={18} />
+              <FiTarget className="text-[var(--accent-ink)]" size={18} />
               <p className="text-[16px] font-semibold text-label">ブラインド設定</p>
             </div>
             <p className="text-[13px] text-label2 mb-4">空欄で保存すると解除されます</p>
@@ -777,8 +744,8 @@ export default function StoreMyPage() {
                   min={0}
                   value={blindSb}
                   onChange={e => setBlindSb(e.target.value)}
-                  className="h-11 w-full rounded-2xl border border-gray-200 bg-white px-4 text-[15px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
-                  placeholder="例: 5"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
+                  aria-label="SB" placeholder="例: 5"
                 />
               </div>
               <div className="pt-6 text-label3">-</div>
@@ -789,8 +756,8 @@ export default function StoreMyPage() {
                   min={0}
                   value={blindBb}
                   onChange={e => setBlindBb(e.target.value)}
-                  className="h-11 w-full rounded-2xl border border-gray-200 bg-white px-4 text-[15px] outline-none focus:border-[#F2A900] focus:ring-2 focus:ring-[#F2A900]/20 transition-all"
-                  placeholder="例: 10"
+                  className="h-11 w-full rounded-xl border border-gray-200 px-4 text-[16px] outline-none focus:border-[#F0C701] focus:ring-2 focus:ring-[#F0C701]/20 transition-all"
+                  aria-label="BB" placeholder="例: 10"
                 />
               </div>
             </div>
@@ -802,9 +769,9 @@ export default function StoreMyPage() {
               </div>
             )}
             {blindSuccess && (
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#F2A900]/10 to-[#D4910A]/10 border border-[#F2A900]/30 px-4 py-2">
-                <FiCheckCircle className="text-[#D4910A] shrink-0" size={16} />
-                <p className="text-[12px] text-[#D4910A] font-medium">{blindSuccess}</p>
+              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#FCF7DD] border border-[#F0C701] px-4 py-2">
+                <FiCheckCircle className="text-[var(--accent-ink)] shrink-0" size={16} />
+                <p className="text-[12px] text-[var(--accent-ink)] font-medium">{blindSuccess}</p>
               </div>
             )}
 
@@ -818,9 +785,9 @@ export default function StoreMyPage() {
           </div>
 
           {/* Subscription Card */}
-          <div className="sm-sub mt-4 profile-card p-6 animate-slideUp" style={isManager ? { display: 'none' } : undefined}>
+          <div className="sm-sub mt-4 section-card profile-card animate-slideUp" style={isManager ? { display: 'none' } : undefined}>
             <div className="flex items-center gap-2 mb-4">
-              <FiCreditCard className="text-[#F2A900]" size={18} />
+              <FiCreditCard className="text-[var(--accent-ink)]" size={18} />
               <p className="text-[16px] font-semibold text-label">サブスクリプション</p>
             </div>
 
@@ -841,16 +808,16 @@ export default function StoreMyPage() {
                   <div className="flex justify-between items-center">
                     <span className="text-[13px] text-label2">ステータス</span>
                     {isSubscriptionActive(subscription) && !subscription.cancelAtPeriodEnd && (
-                      <span className="text-[13px] font-semibold text-green-600 bg-green-50 px-4 py-1 rounded-full">有効</span>
+                      <span className="text-[13px] font-semibold text-[#1E7B34]">有効</span>
                     )}
                     {isSubscriptionActive(subscription) && subscription.cancelAtPeriodEnd && (
-                      <span className="text-[13px] font-semibold text-orange-600 bg-orange-50 px-4 py-1 rounded-full">キャンセル予定</span>
+                      <span className="text-[13px] font-semibold text-[#8A4B00]">キャンセル予定</span>
                     )}
                     {subscription.status === "past_due" && (
-                      <span className="text-[13px] font-semibold text-red-600 bg-red-50 px-4 py-1 rounded-full">支払い失敗</span>
+                      <span className="text-[13px] font-semibold text-[#C62828]">支払い失敗</span>
                     )}
                     {!isSubscriptionActive(subscription) && subscription.status !== "past_due" && (
-                      <span className="text-[13px] font-semibold text-label2 bg-gray-100 px-4 py-1 rounded-full">停止中</span>
+                      <span className="text-[13px] font-semibold text-label2">停止中</span>
                     )}
                   </div>
                   {subscription.currentPeriodEnd && (
@@ -974,9 +941,7 @@ export default function StoreMyPage() {
             <div className="fixed inset-0 z-50 flex items-center justify-center a-scrim px-4">
               <div className="a-dialog w-full max-w-sm p-6">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="h-12 w-12 rounded-full bg-orange-100 flex items-center justify-center">
-                    <FiAlertCircle className="text-orange-600" size={24} />
-                  </div>
+                  <FiAlertCircle className="shrink-0 text-[#C62828]" size={24} />
                   <h2 className="text-[18px] font-semibold text-label">キャンセル確認</h2>
                 </div>
                 <p className="text-[14px] text-label2 leading-relaxed">
@@ -1008,13 +973,13 @@ export default function StoreMyPage() {
           {/* アカウントの操作。ログアウトは黒い塊にせず、ほかのカードと同じ白い面にそろえる(オーナー指定)。
               アカウント削除はボタンにせず、カードの下に小さな文字で置く(押し間違いを防ぎ、主役を奪わない)。 */}
           <div className="sm-account mt-4">
-            <div className="profile-card animate-slideUp" style={{ padding: 0 }}>
+            <div className="section-card profile-card animate-slideUp" style={{ padding: 0 }}>
               <button
                 type="button"
                 onClick={() => router.push("/home/store/mypage/password")}
                 className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 56, padding: '0 24px', background: 'none', border: 'none', borderBottom: '1px solid var(--sep)', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}
               >
-                <Lock size={18} strokeWidth={2} style={{ color: '#D4910A', flexShrink: 0 }} aria-hidden />
+                <Lock size={18} strokeWidth={2} style={{ color: 'var(--accent-ink)', flexShrink: 0 }} aria-hidden />
                 <span style={{ flex: 1, fontSize: 15, fontWeight: 600, color: 'var(--label)' }}>パスワード変更</span>
                 <ChevronRight size={18} strokeWidth={2} style={{ color: 'var(--label3)' }} aria-hidden />
               </button>
@@ -1023,7 +988,7 @@ export default function StoreMyPage() {
                 onClick={logout}
                 className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 56, padding: '0 24px', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}
               >
-                <LogOut size={18} strokeWidth={2} style={{ color: '#D4910A', flexShrink: 0 }} aria-hidden />
+                <LogOut size={18} strokeWidth={2} style={{ color: 'var(--accent-ink)', flexShrink: 0 }} aria-hidden />
                 <span style={{ flex: 1, fontSize: 15, fontWeight: 600, color: 'var(--label)' }}>ログアウト</span>
                 <ChevronRight size={18} strokeWidth={2} style={{ color: 'var(--label3)' }} aria-hidden />
               </button>
@@ -1046,9 +1011,7 @@ export default function StoreMyPage() {
           <div className="fixed inset-0 z-50 flex items-center justify-center a-scrim px-4">
             <div className="a-dialog w-full max-w-sm p-6">
               <div className="flex items-center gap-4 mb-4">
-                <div className="h-12 w-12 rounded-full bg-red-100 flex items-center justify-center">
-                  <FiAlertCircle className="text-red-600" size={24} />
-                </div>
+                <FiAlertCircle className="shrink-0 text-[#C62828]" size={24} />
                 <h2 className="text-[18px] font-semibold text-label">アカウント削除</h2>
               </div>
               <p className="text-[14px] text-label2 leading-relaxed">

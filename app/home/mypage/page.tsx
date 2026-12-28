@@ -94,14 +94,14 @@ async function generateProfileCard(opts: {
   ctx.fillRect(0, 0, W, H)
 
   // Decorative circles
-  ctx.fillStyle = 'rgba(242,169,0,0.04)'
+  ctx.fillStyle = 'rgba(240,199,1,0.04)'
   ctx.beginPath(); ctx.arc(-30, -30, 150, 0, Math.PI * 2); ctx.fill()
   ctx.beginPath(); ctx.arc(W + 30, H * 0.7, 120, 0, Math.PI * 2); ctx.fill()
 
   // Gold top bar
   const goldGrad = ctx.createLinearGradient(0, 0, W, 0)
-  goldGrad.addColorStop(0, '#F2A900')
-  goldGrad.addColorStop(1, '#D4910A')
+  goldGrad.addColorStop(0, '#F0C701')
+  goldGrad.addColorStop(1, '#F0C701')
   ctx.fillStyle = goldGrad
   ctx.fillRect(0, 0, W, 5)
 
@@ -114,7 +114,7 @@ async function generateProfileCard(opts: {
   // Avatar ring
   const CX = W / 2, CY = 108, R = 46
   const ringGrad = ctx.createLinearGradient(CX - R, CY - R, CX + R, CY + R)
-  ringGrad.addColorStop(0, '#F2A900'); ringGrad.addColorStop(1, '#D4910A')
+  ringGrad.addColorStop(0, '#F0C701'); ringGrad.addColorStop(1, '#F0C701')
   ctx.strokeStyle = ringGrad; ctx.lineWidth = 3
   ctx.beginPath(); ctx.arc(CX, CY, R + 3, 0, Math.PI * 2); ctx.stroke()
 
@@ -164,7 +164,7 @@ async function generateProfileCard(opts: {
     ctx.fillStyle = 'rgba(255,255,255,0.06)'
     roundRectCanvas(ctx, bx, bY, bW, 60, 12); ctx.fill()
     // 絵文字は使わない(デザインルール)。等幅の英字ラベルを金で置く
-    ctx.font = `700 9px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#F2A900'
+    ctx.font = `700 9px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#F0C701'
     ctx.fillText(icon, bx + bW / 2, bY + 21)
     ctx.font = `600 10px ${FONT}`; ctx.fillStyle = '#FFFFFF'
     let v = value
@@ -185,7 +185,7 @@ async function generateProfileCard(opts: {
   ctx.font = `600 11px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.textAlign = 'center'
   ctx.fillText('トナメ偏差値', W / 2, 315)
   const ratingGrad = ctx.createLinearGradient(0, 320, 0, 395)
-  ratingGrad.addColorStop(0, '#F2A900'); ratingGrad.addColorStop(1, '#C97D00')
+  ratingGrad.addColorStop(0, '#F0C701'); ratingGrad.addColorStop(1, '#F0C701')
   ctx.fillStyle = ratingGrad
   ctx.font = `800 68px ${FONT}`
   ctx.fillText(opts.rrRating.toFixed(1), W / 2, 395)
@@ -214,7 +214,7 @@ async function generateProfileCard(opts: {
   if (opts.todayTournamentName) {
     ctx.font = `500 10px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.textAlign = 'center'
     ctx.fillText('今日参加したトナメ', W / 2, statsY + 68)
-    ctx.font = `600 13px ${FONT}`; ctx.fillStyle = '#F2A900'
+    ctx.font = `600 13px ${FONT}`; ctx.fillStyle = '#F0C701'
     ctx.fillText(opts.todayTournamentName, W / 2, statsY + 88)
     ctx.font = `400 10px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.22)'
     ctx.fillText('RR Poker でポーカーライフをシェア', W / 2, H - 18)
@@ -476,32 +476,11 @@ export default function MyPage() {
         .mp-animate { animation: techReveal .5s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--tech-reveal-delay, 0s); }
         @media (prefers-reduced-motion: reduce) { .mp-animate { animation: none; } }
         .mp-sheet   { animation: sheetUp .38s cubic-bezier(.22,1,.36,1) both; }
-        /* 面はガラス。下の地が透け、上端に光が溜まる */
-        .mp-card {
-          background: #fff;
-          box-shadow:
-            inset 0 1px 0 rgba(255,255,255,0.9),
-            inset 0 0 0 1px rgba(255,255,255,0.42),
-            0 2px 8px rgba(0,0,0,0.03),
-            0 14px 38px rgba(0,0,0,0.07);
-          border-radius: 26px;
-          overflow: hidden;
-        }
         /* 行は押した瞬間に沈む(離してからではない) */
-        .mp-card button:active { background: rgba(60,60,67,0.06); }
+        .mp-card button:active { background: rgba(58,50,16,0.06); }
         .mp-row { display: flex; align-items: center; padding: 16px 16px; border-bottom: 1px solid var(--a-sep); }
         .mp-row:last-child { border-bottom: none; }
         button { -webkit-tap-highlight-color: transparent; }
-
-        /* ぼかしが使えない環境で半透明にすると、後ろの文字が透けて読めなくなる。
-           使えるときだけガラスにする。 */
-        @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-          .mp-card {
-            background: rgba(255,255,255,0.68);
-            backdrop-filter: blur(28px) saturate(190%);
-            -webkit-backdrop-filter: blur(28px) saturate(190%);
-          }
-        }
       `}</style>
 
       <HomeHeader
@@ -512,51 +491,36 @@ export default function MyPage() {
 
       {/* Toast */}
       {error && (
-        <div style={{ position: 'fixed', top: 76, left: '50%', transform: 'translateX(-50%)', background: '#4A1010', color: '#fff', padding: '8px 16px', borderRadius: 14, fontSize: 13, fontWeight: 600, zIndex: 200, display: 'flex', alignItems: 'center', gap: 8, boxShadow: '0 4px 20px rgba(74,16,16,0.35)', whiteSpace: 'nowrap' }} className="mp-animate">
+        <div style={{ position: 'fixed', top: 76, left: '50%', transform: 'translateX(-50%)', background: '#4A1010', color: '#fff', padding: '12px 16px', borderRadius: 14, fontSize: 13, fontWeight: 600, zIndex: 200, display: 'flex', alignItems: 'center', gap: 8, width: 'max-content', maxWidth: 'calc(100vw - 32px)' }} className="mp-animate">
           <FiAlertCircle size={15} />{error}
         </div>
       )}
       {success && (
-        <div style={{ position: 'fixed', top: 76, left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(135deg,#F2A900,#D4910A)', color: '#fff', padding: '8px 16px', borderRadius: 14, fontSize: 13, fontWeight: 600, zIndex: 200, display: 'flex', alignItems: 'center', gap: 8, boxShadow: '0 4px 20px rgba(242,169,0,0.35)', whiteSpace: 'nowrap' }} className="mp-animate">
+        <div style={{ position: 'fixed', top: 76, left: '50%', transform: 'translateX(-50%)', background: 'var(--fill-key)', color: '#fff', padding: '12px 16px', borderRadius: 14, fontSize: 13, fontWeight: 600, zIndex: 200, display: 'flex', alignItems: 'center', gap: 8, width: 'max-content', maxWidth: 'calc(100vw - 32px)' }} className="mp-animate">
           <FiCheck size={15} />{success}
         </div>
       )}
 
-      <div className="pc-page" style={{ maxWidth: 430, margin: '0 auto', padding: '16px 16px 0' }}>
+      <div className="pc-page page-w gutter" style={{ margin: '0 auto', paddingTop: 16 }}>
 
         {/* ── プロフィールカード ── */}
-        <div data-tutorial="mypage-profile" className="mp-card mp-animate tech-corners" style={{ marginBottom: 24, boxShadow: '0 2px 12px rgba(0,0,0,0.07)', ['--tech-reveal-delay' as string]: '0.02s' } as React.CSSProperties}>
+        <div data-tutorial="mypage-profile" className="mp-card a-card mp-animate tech-corners" style={{ marginBottom: 24, overflow: 'hidden', ['--tech-reveal-delay' as string]: '0.02s' } as React.CSSProperties}>
 
-          {/* ヘッダーバンド */}
-          {/* 面の色は元のテーマ(金)のまま。ホームの偏差値カードと同じ扱いで、
-              方眼と基板のドットを薄く重ねるだけにする。 */}
-          <div style={{ background: 'linear-gradient(135deg,#F2A900 0%,#C97D00 100%)', height: 110, position: 'relative', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-            <div className="tech-grid" style={{ position: 'absolute', inset: 0, opacity: 0.14, pointerEvents: 'none' }} />
-            <div className="tech-dots" style={{ position: 'absolute', inset: 0, opacity: 0.10, pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', top: -28, left: -18, width: 130, height: 130, borderRadius: '50%', background: 'radial-gradient(circle,rgba(255,255,255,0.18) 0%,transparent 70%)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', bottom: -30, right: 60, width: 90, height: 90, borderRadius: '50%', background: 'radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 70%)', pointerEvents: 'none' }} />
-
-            {/* Share button */}
-            <button type="button" onClick={shareProfileCard} disabled={sharingProfile}
-              style={{ position: 'absolute', top: 12, left: 14, display: 'flex', alignItems: 'center', gap: 4, background: 'rgba(255,255,255,0.22)', border: '1px solid rgba(255,255,255,0.32)', borderRadius: 8, padding: '8px 16px', cursor: 'pointer', backdropFilter: 'blur(8px)', zIndex: 1 }}>
-              {sharingProfile
-                ? <Loader size={20} light />
-                : <FiShare2 size={13} style={{ color: '#fff' }} />
-              }
-              <span className="tech-label" style={{ fontSize: 9.5, color: '#fff' }}>SHARE</span>
+          {/* 帯。黄色の波(.tx-waves)。文字は黄色い板の上に白で置く */}
+          <div className="tx-waves" style={{ minHeight: 128, padding: 12, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
+            <button type="button" onClick={shareProfileCard} disabled={sharingProfile} className="fill-key pressable"
+              style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, border: 'none', borderRadius: 12, padding: '0 16px', cursor: 'pointer', flexShrink: 0 }}>
+              {sharingProfile ? <Loader size={20} light /> : <FiShare2 size={15} style={{ color: '#fff' }} />}
+              <span className="tech-label" style={{ fontSize: 10, color: '#fff' }}>SHARE</span>
             </button>
 
-            <div style={{ position: 'relative', zIndex: 1, textAlign: 'right' }}>
-              <p className="term-prompt-arrow" style={{ fontFamily: 'var(--stack-mono)', fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.72)', letterSpacing: '0.14em', marginBottom: 4 }}>トナメ偏差値</p>
-              <p className="tech-num" style={{
-                fontSize: tourStats.plays === 0 ? 26 : 46, fontWeight: 800, lineHeight: 1, letterSpacing: '-1.5px',
-                color: tourStats.plays === 0 ? 'rgba(255,255,255,0.72)' : '#fff',
-                textShadow: '0 2px 12px rgba(0,0,0,0.14)',
-              }}>
+            <div className="on-yellow fill-key" style={{ borderRadius: 14, padding: '12px 16px', textAlign: 'right' }}>
+              <p className="term-prompt-arrow" style={{ fontFamily: 'var(--stack-mono)', fontSize: 10, fontWeight: 600, color: 'var(--label2)', letterSpacing: '0.08em', marginBottom: 4 }}>トナメ偏差値</p>
+              <p className="tech-num" style={{ fontSize: tourStats.plays === 0 ? 24 : 'clamp(32px, 10.5vw, 44px)', fontWeight: 700, lineHeight: 1, letterSpacing: '-0.05em', color: '#fff' }}>
                 {tourStats.plays === 0 ? "集計中" : (profile.rrRating ?? 0)}
               </p>
               {tourStats.plays === 0 && (
-                <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 9, color: 'rgba(255,255,255,0.58)', marginTop: 4, maxWidth: 170, lineHeight: 1.5 }}>
+                <p className="term-comment" style={{ fontFamily: 'var(--stack-mono)', fontSize: 9, color: 'var(--label3)', marginTop: 4 }}>
                   pending results
                 </p>
               )}
@@ -566,7 +530,7 @@ export default function MyPage() {
           {/* アバター */}
           <div style={{ padding: '0 24px', marginTop: -40, marginBottom: 16 }}>
             <div style={{ position: 'relative', display: 'inline-block' }}>
-              <div style={{ width: 80, height: 80, borderRadius: '50%', border: '3px solid #fff', overflow: 'hidden', background: '#F2F2F7', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 16px rgba(0,0,0,0.18)' }}>
+              <div style={{ width: 80, height: 80, borderRadius: '50%', border: '4px solid #FFFDF6', overflow: 'hidden', background: '#F6F1DE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 {previewUrl || profile.iconUrl
                   ? <img src={previewUrl ?? profile.iconUrl} alt="icon" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   : <PlayerAvatar size={80} radius={0} />
@@ -577,9 +541,11 @@ export default function MyPage() {
                   </div>
                 )}
               </div>
-              <button type="button" onClick={openIconPicker}
-                style={{ position: 'absolute', bottom: 0, right: 0, width: 26, height: 26, borderRadius: '50%', background: '#1C1C1E', border: '2px solid #fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                <FiCamera size={12} style={{ color: '#fff' }} />
+              <button type="button" onClick={openIconPicker} aria-label="アイコンを変更"
+                style={{ position: 'absolute', bottom: -10, right: -10, width: 44, height: 44, background: 'none', border: 'none', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                <span className="fill-key" style={{ width: 28, height: 28, borderRadius: '50%', border: '2px solid #FFFDF6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <FiCamera size={13} style={{ color: '#fff' }} />
+                </span>
               </button>
               <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} style={{ display: 'none' }} />
             </div>
@@ -595,32 +561,32 @@ export default function MyPage() {
                   onChange={e => setDraftName(e.target.value)}
                   onKeyDown={e => { if (e.key === "Enter") saveName(); if (e.key === "Escape") { setDraftName(profile.name ?? ""); setIsEditingName(false) } }}
                   autoFocus
-                  style={{ flex: 1, height: 44, borderRadius: 999, border: 'none', background: 'rgba(120,120,128,0.10)', boxShadow: 'inset 0 0 0 1px rgba(242,169,0,0.32)', padding: '0 16px', fontSize: 16, fontFamily: 'inherit', outline: 'none', color: '#1C1C1E' }}
+                  style={{ flex: 1, height: 44, borderRadius: 999, border: 'none', background: 'rgba(120,106,48,0.10)', boxShadow: 'inset 0 0 0 1px rgba(240,199,1,0.32)', padding: '0 16px', fontSize: 16, fontFamily: 'inherit', outline: 'none', color: 'var(--label)' }}
                   placeholder="名前を入力"
                 />
                 <button type="button" onClick={saveName} disabled={savingName}
-                  style={{ width: 44, height: 44, borderRadius: 999, background: 'linear-gradient(180deg,#FFC53D 0%,#F2A900 46%,#DE9A00 100%)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', opacity: savingName ? 0.6 : 1, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 18px rgba(242,169,0,0.30)' }}>
+                  style={{ width: 44, height: 44, borderRadius: 999, background: 'var(--fill-key)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', opacity: savingName ? 0.6 : 1 }}>
                   <FiCheck size={18} style={{ color: '#fff' }} />
                 </button>
                 <button type="button" onClick={() => { setDraftName(profile.name ?? ""); setIsEditingName(false) }}
-                  style={{ width: 44, height: 44, borderRadius: 999, background: 'rgba(120,120,128,0.12)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                  <FiX size={18} style={{ color: '#3C3C43' }} />
+                  style={{ width: 44, height: 44, borderRadius: 999, background: 'rgba(120,106,48,0.12)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                  <FiX size={18} style={{ color: 'var(--label2)' }} />
                 </button>
               </div>
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                <h2 style={{ fontSize: 22, fontWeight: 700, color: '#1C1C1E', letterSpacing: '-0.4px', margin: 0 }}>{profile.name || "名前未設定"}</h2>
+                <h2 className="line-clamp-2" style={{ fontSize: 22, fontWeight: 700, color: 'var(--label)', letterSpacing: '-0.02em', lineHeight: 1.3, margin: 0, minWidth: 0 }}>{profile.name || "名前未設定"}</h2>
                 <button type="button" onClick={() => { setError(""); setSuccess(""); setIsEditingName(true) }}
-                  style={{ width: 30, height: 30, borderRadius: '50%', background: '#F2F2F7', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                  <FiEdit2 size={14} style={{ color: 'var(--label3)' }} />
+                  aria-label="名前を変更" className="k-ico">
+                  <span><FiEdit2 size={15} /></span>
                 </button>
               </div>
             )}
 
             {/* Player ID */}
             <button type="button" onClick={copyPlayerId}
-              style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(120,120,128,0.10)', borderRadius: 999, padding: '8px 16px', border: 'none', cursor: 'pointer', marginBottom: 16, width: '100%' }}>
-              <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--label3)', fontFamily: 'monospace', flex: 1, textAlign: 'left' }}>{profile.playerId || "@loading"}</span>
+              style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#F6F1DE', borderRadius: 12, minHeight: 44, padding: '0 16px', border: 'none', cursor: 'pointer', marginBottom: 16, width: '100%' }}>
+              <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--label3)', fontFamily: 'var(--stack-mono)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left' }}>{profile.playerId || "@loading"}</span>
               {copySuccess
                 ? <FiCheck size={14} style={{ color: '#34C759', flexShrink: 0 }} />
                 : <FiCopy size={14} style={{ color: 'var(--label3)', flexShrink: 0 }} />
@@ -629,72 +595,66 @@ export default function MyPage() {
           </div>
 
           {/* ── 拡張プロフィール ── */}
-          <div style={{ borderTop: '1px solid rgba(0,0,0,0.06)', padding: '16px 24px 16px' }}>
+          <div style={{ borderTop: '1px solid var(--hairline)', padding: '16px 24px 16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
               <p className="term-comment" style={{ fontSize: 11, fontWeight: 600, color: 'var(--label3)', letterSpacing: '0.06em' }}>プロフィール詳細</p>
               <button type="button"
                 onClick={() => { setDraftRegion(profile.region ?? ""); setDraftFavoriteHand(profile.favoriteHand ?? ""); setDraftPokerHistory(profile.pokerHistory ?? ""); setDraftAffiliation({ affiliation: profile.affiliation ?? "", affiliationStoreId: profile.affiliationStoreId ?? null, affiliationIconUrl: profile.affiliationIconUrl ?? null }); setIsEditingExtProfile(true) }}
-                style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 8, background: '#F2F2F7', border: 'none', cursor: 'pointer' }}>
-                <FiEdit2 size={11} style={{ color: 'var(--label3)' }} />
-                <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--label3)' }}>編集</span>
+                style={{ display: 'flex', alignItems: 'center', gap: 4, minHeight: 44, margin: '-12px -8px -12px 0', padding: '0 8px', background: 'none', border: 'none', cursor: 'pointer' }}>
+                <FiEdit2 size={13} style={{ color: 'var(--accent-ink)' }} />
+                <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent-ink)' }}>編集</span>
               </button>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <div className="k-rows">
               {[
                 { icon: profile.affiliationIconUrl
                     // eslint-disable-next-line @next/next/no-img-element -- 店舗のアイコン(data URL)
                     ? <img src={profile.affiliationIconUrl} alt="" style={{ width: 16, height: 16, borderRadius: '50%', objectFit: 'cover' }} />
-                    : <Users size={14} strokeWidth={2} color="#D4910A" aria-hidden />, label: '所属', value: profile.affiliation },
-                { icon: <MapPin size={14} strokeWidth={2} color="#D4910A" aria-hidden />, label: '地域', value: profile.region },
-                { icon: <Spade size={14} strokeWidth={2} color="#D4910A" aria-hidden />, label: '好きなハンド', value: profile.favoriteHand },
-                { icon: <Clock size={14} strokeWidth={2} color="#D4910A" aria-hidden />, label: 'ポーカー歴', value: profile.pokerHistory },
+                    : <Users size={14} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: '所属', value: profile.affiliation },
+                { icon: <MapPin size={14} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: '地域', value: profile.region },
+                { icon: <Spade size={14} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: '好きなハンド', value: profile.favoriteHand },
+                { icon: <Clock size={14} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: 'ポーカー歴', value: profile.pokerHistory },
               ].map(item => (
-                <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#F2F2F7', borderRadius: 10, padding: '8px 16px' }}>
+                <div key={item.label} className="k-row" style={{ minHeight: 44 }}>
                   <span style={{ display: 'flex', flexShrink: 0 }}>{item.icon}</span>
-                  <div>
-                    <p className="tech-label" style={{ fontSize: 9, color: 'var(--label3)', marginBottom: 4 }}>{item.label}</p>
-                    <p style={{ fontFamily: 'var(--stack-mono)', fontSize: 12, fontWeight: 600, color: item.value ? '#1C1C1E' : 'var(--label3)' }}>{item.value || '未設定'}</p>
-                  </div>
+                  <span style={{ fontSize: 13, color: 'var(--label2)', flexShrink: 0 }}>{item.label}</span>
+                  <span style={{ flex: 1, minWidth: 0, textAlign: 'right', fontSize: 14, fontWeight: 600, color: item.value ? 'var(--label)' : 'var(--label3)' }}>{item.value || '未設定'}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* 誕生日 */}
-          <div style={{ borderTop: '1px solid rgba(0,0,0,0.06)', padding: '16px 24px 16px' }}>
+          <div style={{ borderTop: '1px solid var(--hairline)', padding: '16px 24px 16px' }}>
             <p className="term-comment" style={{ fontSize: 11, fontWeight: 600, color: 'var(--label3)', letterSpacing: '0.06em', marginBottom: 8 }}>誕生日</p>
             {!profile.birthday ? (
               <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <input type="date" value={birthday} onChange={e => setBirthday(e.target.value)}
-                  style={{ flex: 1, height: 40, borderRadius: 10, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 14, fontFamily: 'inherit', color: '#1C1C1E', background: '#fff', outline: 'none' }} />
+                <input type="date" aria-label="誕生日" value={birthday} onChange={e => setBirthday(e.target.value)}
+                  style={{ flex: 1, height: 44, borderRadius: 10, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 14, fontFamily: 'inherit', color: 'var(--label)', background: '#fff', outline: 'none' }} />
                 <button type="button" onClick={saveBirthday}
-                  style={{ height: 42, padding: '0 24px', borderRadius: 999, background: 'linear-gradient(180deg,#FFC53D 0%,#F2A900 46%,#DE9A00 100%)', border: 'none', fontSize: 13, fontWeight: 700, color: '#1C1C1E', cursor: 'pointer', flexShrink: 0, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 18px rgba(242,169,0,0.30)' }}>
+                  style={{ height: 44, padding: '0 24px', borderRadius: 999, background: 'var(--fill-key)', border: 'none', fontSize: 13, fontWeight: 700, color: '#fff', cursor: 'pointer', flexShrink: 0 }}>
                   保存
                 </button>
               </div>
             ) : (
-              <p className="tech-num" style={{ fontSize: 15, fontWeight: 600, color: '#1C1C1E' }}>{profile.birthday}</p>
+              <p className="tech-num" style={{ fontSize: 15, fontWeight: 600, color: 'var(--label)' }}>{profile.birthday}</p>
             )}
             {!profile.birthday && <p style={{ fontSize: 11, color: '#7A2020', marginTop: 8 }}>※一度設定すると変更できません</p>}
           </div>
         </div>
 
         {/* ── 設定リスト ── */}
-        <div data-tutorial="mypage-settings" className="mp-card mp-animate tech-corners" style={{ marginBottom: 24, boxShadow: '0 2px 12px rgba(0,0,0,0.05)', ['--tech-reveal-delay' as string]: '0.10s' } as React.CSSProperties}>
+        <div data-tutorial="mypage-settings" className="mp-card a-card mp-animate tech-corners" style={{ marginBottom: 24, overflow: 'hidden', ['--tech-reveal-delay' as string]: '0.10s' } as React.CSSProperties}>
           <button type="button" onClick={() => router.push("/home/mypage/password")}
-            style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 16, padding: '16px 16px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', borderBottom: '1px solid #F2F2F7' }}>
-            <div style={{ width: 32, height: 32, borderRadius: 9, background: '#1C1C1E', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <FiLock size={15} style={{ color: '#fff' }} />
-            </div>
-            <span style={{ flex: 1, fontSize: 15, fontWeight: 500, color: '#1C1C1E' }}>パスワード変更</span>
+            style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 16, padding: '16px 16px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', borderBottom: '1px solid var(--hairline)' }}>
+            <FiLock size={19} style={{ color: 'var(--label)', flexShrink: 0 }} />
+            <span style={{ flex: 1, fontSize: 15, fontWeight: 500, color: 'var(--label)' }}>パスワード変更</span>
             <FiChevronRight size={16} style={{ color: 'var(--label3)' }} />
           </button>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '16px 16px' }}>
-            <div style={{ width: 32, height: 32, borderRadius: 9, background: '#3C3C43', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <FiUser size={15} style={{ color: '#fff' }} />
-            </div>
+            <FiUser size={19} style={{ color: 'var(--label)', flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
-              <p style={{ fontSize: 15, fontWeight: 500, color: '#1C1C1E', marginBottom: 4 }}>入店中の表示</p>
+              <p style={{ fontSize: 15, fontWeight: 500, color: 'var(--label)', marginBottom: 4 }}>入店中の表示</p>
               <p style={{ fontSize: 11, color: 'var(--label3)' }}>オフにすると「入店中のプレイヤーを見る」に表示されません</p>
             </div>
             <button
@@ -707,27 +667,24 @@ export default function MyPage() {
               }}
               role="switch"
               aria-checked={showInStore}
+              aria-label="入店中の表示"
               className="a-switch"
             />
           </div>
         </div>
 
         {/* ── アカウント操作 ── */}
-        <div className="mp-card mp-animate tech-corners" style={{ marginBottom: 24, boxShadow: '0 2px 12px rgba(0,0,0,0.05)', ['--tech-reveal-delay' as string]: '0.16s' } as React.CSSProperties}>
+        <div className="mp-card a-card mp-animate tech-corners" style={{ marginBottom: 24, overflow: 'hidden', ['--tech-reveal-delay' as string]: '0.16s' } as React.CSSProperties}>
           <button type="button" onClick={logout}
-            style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 16, padding: '16px 16px', background: 'none', borderBottom: '1px solid rgba(0,0,0,0.06)', borderLeft: 'none', borderRight: 'none', borderTop: 'none', cursor: 'pointer', textAlign: 'left' }}>
-            <div style={{ width: 32, height: 32, borderRadius: 9, background: '#3C3C43', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <FiLogOut size={15} style={{ color: '#fff' }} />
-            </div>
-            <span style={{ fontSize: 15, fontWeight: 500, color: '#1C1C1E' }}>ログアウト</span>
+            style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 16, padding: '16px 16px', background: 'none', borderBottom: '1px solid var(--hairline)', borderLeft: 'none', borderRight: 'none', borderTop: 'none', cursor: 'pointer', textAlign: 'left' }}>
+            <FiLogOut size={19} style={{ color: 'var(--label)', flexShrink: 0 }} />
+            <span style={{ fontSize: 15, fontWeight: 500, color: 'var(--label)' }}>ログアウト</span>
             <FiChevronRight size={16} style={{ color: 'var(--label3)', marginLeft: 'auto' }} />
           </button>
           <button type="button" onClick={() => setShowDeleteConfirm(true)}
             style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 16, padding: '16px 16px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}>
-            <div style={{ width: 32, height: 32, borderRadius: 9, background: '#4A1010', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <FiAlertCircle size={15} style={{ color: '#fff' }} />
-            </div>
-            <span style={{ fontSize: 15, fontWeight: 500, color: '#7A2020' }}>アカウントを削除</span>
+            <FiAlertCircle size={19} style={{ color: '#C62828', flexShrink: 0 }} />
+            <span style={{ fontSize: 15, fontWeight: 500, color: '#C62828' }}>アカウントを削除</span>
             <FiChevronRight size={16} style={{ color: 'var(--label3)', marginLeft: 'auto' }} />
           </button>
         </div>
@@ -741,37 +698,37 @@ export default function MyPage() {
           <div ref={extSheetDrag} className="mp-sheet a-sheet" style={{ width: '100%', maxWidth: 480, padding: '16px 24px 48px', maxHeight: '92dvh', overflowY: 'auto' }}
             onClick={e => e.stopPropagation()}>
             <div className="a-grabber" style={{ marginTop: 0, marginBottom: 24 }} />
-            <p style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E', marginBottom: 24 }}>プロフィール詳細を編集</p>
+            <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)', marginBottom: 24 }}>プロフィール詳細を編集</p>
 
             {/* 所属(オーナー指定・2026-11-03) */}
             <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'block' }}><Users size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />所属</label>
+              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center' }}><Users size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />所属</label>
               <AffiliationPicker value={draftAffiliation} onChange={setDraftAffiliation} joinedStoreIds={Array.isArray(profile.joinedStores) ? profile.joinedStores : []} />
             </div>
 
             {/* 地域 */}
             <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'block' }}><MapPin size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />地域</label>
+              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center' }}><MapPin size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />地域</label>
               <input type="text" value={draftRegion} onChange={e => setDraftRegion(e.target.value)}
                 placeholder="例: 東京都" maxLength={30}
-                style={{ width: '100%', height: 44, borderRadius: 12, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 15, color: '#1C1C1E', background: '#F2F2F7', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
+                style={{ width: '100%', height: 44, borderRadius: 12, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 15, color: 'var(--label)', background: '#F6F1DE', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
             </div>
 
             {/* 好きなハンド */}
             <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'block' }}><Spade size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />好きなハンド</label>
+              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center' }}><Spade size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />好きなハンド</label>
               <input type="text" value={draftFavoriteHand} onChange={e => setDraftFavoriteHand(e.target.value)}
                 placeholder="例: AA, KK, AKs" maxLength={20}
-                style={{ width: '100%', height: 44, borderRadius: 12, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 15, color: '#1C1C1E', background: '#F2F2F7', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
+                style={{ width: '100%', height: 44, borderRadius: 12, border: '1.5px solid rgba(0,0,0,0.12)', padding: '0 16px', fontSize: 15, color: 'var(--label)', background: '#F6F1DE', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
             </div>
 
             {/* ポーカー歴 */}
             <div style={{ marginBottom: 32 }}>
-              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'block' }}><Clock size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />ポーカー歴</label>
+              <label style={{ fontSize: 12, color: 'var(--label3)', fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center' }}><Clock size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />ポーカー歴</label>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {['1年未満', '1〜3年', '3〜5年', '5年以上'].map(opt => (
                   <button key={opt} type="button" onClick={() => setDraftPokerHistory(opt)}
-                    style={{ padding: '8px 24px', borderRadius: 999, border: 'none', background: draftPokerHistory === opt ? 'rgba(242,169,0,0.16)' : 'rgba(120,120,128,0.10)', boxShadow: draftPokerHistory === opt ? 'inset 0 0 0 1px rgba(242,169,0,0.30)' : 'none', fontSize: 13, fontWeight: draftPokerHistory === opt ? 700 : 500, color: draftPokerHistory === opt ? '#B57F00' : '#3C3C43', cursor: 'pointer', transition: 'background 240ms cubic-bezier(0.32,0.72,0,1)' }}>
+                    style={{ padding: '8px 24px', borderRadius: 999, border: 'none', minHeight: 44, background: draftPokerHistory === opt ? 'var(--fill-key)' : '#F6F1DE', fontSize: 13, fontWeight: draftPokerHistory === opt ? 700 : 500, color: draftPokerHistory === opt ? '#fff' : 'var(--label2)', cursor: 'pointer', transition: 'background 240ms cubic-bezier(0.32,0.72,0,1)' }}>
                     {opt}
                   </button>
                 ))}
@@ -779,7 +736,7 @@ export default function MyPage() {
             </div>
 
             <button type="button" onClick={saveExtProfile} disabled={savingExtProfile}
-              style={{ width: '100%', height: 52, borderRadius: 16, background: 'linear-gradient(135deg,#F2A900,#D4910A)', border: 'none', fontSize: 15, fontWeight: 700, color: '#fff', cursor: 'pointer', opacity: savingExtProfile ? 0.7 : 1 }}>
+              style={{ width: '100%', height: 52, borderRadius: 16, background: 'var(--fill-key)', border: 'none', fontSize: 15, fontWeight: 700, color: '#fff', cursor: 'pointer', opacity: savingExtProfile ? 0.7 : 1 }}>
               {savingExtProfile ? '保存中...' : '保存する'}
             </button>
           </div>
@@ -798,17 +755,17 @@ export default function MyPage() {
                 <FiAlertCircle size={22} style={{ color: '#fff' }} />
               </div>
               <div>
-                <p style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>アカウント削除</p>
+                <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)' }}>アカウント削除</p>
                 <p style={{ fontSize: 12, color: 'var(--label3)', marginTop: 4 }}>この操作は取り消せません</p>
               </div>
             </div>
             <div style={{ background: 'rgba(74,16,16,0.06)', border: '1px solid rgba(74,16,16,0.15)', borderRadius: 14, padding: '16px 16px', marginBottom: 24 }}>
               <p style={{ fontSize: 13, color: '#7A2020', fontWeight: 600, marginBottom: 4 }}>以下のデータが失われます</p>
-              <p style={{ fontSize: 12, color: '#3C3C43', lineHeight: 1.7 }}>• 保持チップ・レート・戦績<br/>• すべてのアカウント情報</p>
+              <p style={{ fontSize: 12, color: 'var(--label2)', lineHeight: 1.7 }}>• 保持チップ・レート・戦績<br/>• すべてのアカウント情報</p>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <button type="button" onClick={() => setShowDeleteConfirm(false)} disabled={isDeleting}
-                style={{ flex: 1, height: 50, borderRadius: 14, border: '1.5px solid rgba(0,0,0,0.12)', background: '#fff', fontSize: 15, fontWeight: 600, color: '#1C1C1E', cursor: 'pointer', opacity: isDeleting ? 0.6 : 1 }}>
+                style={{ flex: 1, height: 50, borderRadius: 14, border: '1.5px solid rgba(0,0,0,0.12)', background: '#fff', fontSize: 15, fontWeight: 600, color: 'var(--label)', cursor: 'pointer', opacity: isDeleting ? 0.6 : 1 }}>
                 キャンセル
               </button>
               <button type="button" onClick={deleteAccount} disabled={isDeleting}

@@ -94,7 +94,7 @@ export default function WithdrawConfirmClient() {
           <button
             type="button"
             onClick={() => router.replace("/home")}
-            className="mt-6 h-[48px] w-full rounded-[20px] bg-[#F2A900] text-[14px] font-semibold text-label"
+            className="mt-6 h-[48px] w-full rounded-[20px] fill-key text-[14px] font-semibold"
           >
             ホームへ戻る
           </button>
@@ -112,7 +112,7 @@ export default function WithdrawConfirmClient() {
             <button
               type="button"
               onClick={() => router.push("/home/transactions")}
-              className="absolute left-1/2 top-0 flex h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-[#F2A900] text-label shadow-lg"
+              className="absolute left-1/2 top-0 flex h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full fill-key shadow-lg"
               aria-label="チップ移動"
             >
               <FiCreditCard className="text-[22px]" />
@@ -152,7 +152,7 @@ export default function WithdrawConfirmClient() {
         <button
           type="button"
           onClick={confirm}
-          className="mt-6 h-[52px] w-full rounded-[24px] bg-[#F2A900] text-[15px] font-semibold text-label"
+          className="mt-6 h-[52px] w-full rounded-[24px] fill-key text-[15px] font-semibold"
         >
           確認してもらった
         </button>
@@ -171,7 +171,7 @@ export default function WithdrawConfirmClient() {
           <button
             type="button"
             onClick={() => router.push("/home/transactions")}
-            className="absolute left-1/2 top-0 flex h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-[#F2A900] text-label shadow-lg"
+            className="absolute left-1/2 top-0 flex h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full fill-key shadow-lg"
             aria-label="チップ移動"
           >
           

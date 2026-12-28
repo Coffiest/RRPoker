@@ -8,7 +8,7 @@
    - Space Grotesk  … 等幅と骨格を共有する幾何学サンセリフ。見出し・ロゴ用。
    Fontjoy の指針「共通のテーマを持ちつつ心地よいコントラスト」に沿った組み合わせ。
 
-   配色は既存テーマ（白基調・グレー階層・#F2A900 ゴールド）から一切追加しない。
+   配色はイエロー #F0C701・ブラック #000000・アイボリー #FCF7DD の 3 色(オーナー指定・2026-12-28)。
    ========================================================================== */
 
 /* 拡大・縮小(ピンチ・ダブルタップ)は全画面で受け付けない(オーナー指定)。
@@ -59,18 +59,42 @@ html, body {
   --stack-display: var(--font-space), var(--font-jetbrains), var(--font-jp), sans-serif;
 
   /* テック装飾用。既存テーマ色のみで構成 */
-  --tech-gold: #F2A900;
-  --tech-gold-deep: #D4910A;
-  --tech-line: rgba(17, 24, 39, 0.07);
-  --tech-line-strong: rgba(17, 24, 39, 0.14);
-}
+  --tech-gold: #F0C701;
+  --tech-gold-deep: #7A6100;
+  --tech-line: rgba(58, 50, 16, 0.055);
+  --tech-line-strong: rgba(58, 50, 16, 0.16);
 
+  /* ── 配色の実体(2026-12-28)。画面に直接書かず、必ずここを使う ──
+     --yellow     面・印・罫。文字には使わない(白地で 1.6:1 しかない)
+     --accent-ink 白・アイボリーの上の「黄色の文字」。同じ色相のまま、読める濃さ(5.9:1)まで沈めたもの。
+                  黒い面(.on-ink)の中では自動で #F0C701 に変わる
+     --fill-key   主なボタン・丸ボタンの面。黄色い革の粒。上の文字は白(オーナー確定 2026-12-28: 黄色だった物を黒に変えない)
+     --fill-ink   黒い革の粒。柄の上に文字を置くときの板だけに使う */
+  --yellow: #F0C701;
+  --ink: #12110C;
+  --ivory: #FCF7DD;
+  --accent-ink: #7A6100;
+  --fill-key: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F0C701;
+  --fill-ink: url(/textures/grain-ink.webp) 0 0 / 128px 128px #12110C;
+  --hairline: rgba(58, 50, 16, 0.13);
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--stack-mono);
   --font-mono: var(--stack-mono);
   --font-display: var(--stack-display);
+  /* Tailwind の灰は青みがあってアイボリーの上で浮くので、同じ明るさの暖かい灰にそろえる */
+  --color-gray-50: #FCF9EC;
+  --color-gray-100: #F4EFDC;
+  --color-gray-200: #E6E0C8;
+  --color-gray-300: #CFC8AC;
+  --color-gray-400: #8C8772;
+  --color-gray-500: #67645A;
+  --color-gray-600: #4F4C41;
+  --color-gray-700: #3A372C;
+  --color-gray-800: #24221A;
+  --color-gray-900: #16150F;
 }
 
 /* ── 文字色(全画面共通・ここだけが実体) ─────────────────────────────
@@ -79,22 +103,42 @@ html, body {
    色を指定していない文字(例: 店舗詳細シートの見出し)が白い面の上で
    ほぼ白になり読めなかった。ダーク用の上書きは置かない(test/textContrast.test.ts が守る)。
 
-   灰色の文字は次の3段だけを使う。どれも白(#fff)と #F2F2F7 の上で
+   灰色の文字は次の3段だけを使う。どれも白(#fff)と #F6F1DE の上で
    コントラスト比 4.5:1 以上。これより薄い灰色を文字に使わない。
-     --label  : 本文・見出し      #1C1C1E (16:1)
-     --label2 : 補足・ラベル      #545458 (7.5:1)
-     --label3 : 注記・日時・無効  #6E6E73 (5.1:1)                         */
+     --label  : 本文・見出し      #16150F (18:1)
+     --label2 : 補足・ラベル      #4F4C41 (8.6:1)
+     --label3 : 注記・日時・無効  #67645A (5.9:1)                         */
 :root {
   color-scheme: light;
-  --label: #1C1C1E;
-  --label2: #545458;
-  --label3: #6E6E73;
+  --label: #16150F;
+  --label2: #4F4C41;
+  --label3: #67645A;
 }
+
+/* 黒い面。中の文字色をまとめて明るくする */
+.on-ink {
+  --accent-ink: #F0C701;
+  --label: #FCF7DD;
+  --label2: rgba(252, 247, 221, 0.78);
+  --label3: rgba(252, 247, 221, 0.62);
+  --hairline: rgba(252, 247, 221, 0.16);
+  --tech-line-strong: rgba(252, 247, 221, 0.26);
+  color: #FCF7DD;
+}
+.fill-key { background: var(--fill-key); color: #fff }
+.fill-key, .rr-btn.is-solid, .gold-btn { text-shadow: 0 1px 2px rgba(92, 70, 0, 0.5) }
+.fill-ink { background: var(--fill-ink); color: #fff }
+/* 黄色い面。文字は白(オーナー確定)。白が黄色に溶けないよう、濃い黄土色の影で輪郭を出す */
+.on-yellow {
+  --accent-ink: #fff; --label: #fff; --label2: #fff; --label3: #fff; --hairline: rgba(255, 255, 255, 0.4);
+  color: #fff; text-shadow: 0 0 1px rgba(92, 70, 0, 0.75), 0 1px 3px rgba(92, 70, 0, 0.55);
+}
+.on-ink .rr-help { background: rgba(252, 247, 221, 0.14); box-shadow: none }
 .text-label { color: var(--label); }
 .text-label2 { color: var(--label2); }
 .text-label3 { color: var(--label3); }
 
-html { background: #F2F2F7; }
+html { background: #FCF7DD; }
 body {
   /* 下地は TechBackdrop(app/layout.tsx)が全画面に敷く。body は塗らない */
   background: transparent;
@@ -262,9 +306,9 @@ body {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(242, 169, 0, 0.10) 48%,
-    rgba(242, 169, 0, 0.16) 50%,
-    rgba(242, 169, 0, 0.10) 52%,
+    rgba(240,199,1, 0.10) 48%,
+    rgba(240,199,1, 0.16) 50%,
+    rgba(240,199,1, 0.10) 52%,
     transparent 100%
   );
   transform: translateY(-100%);
@@ -302,9 +346,9 @@ body {
 }
 
 @keyframes techPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(242, 169, 0, 0.55); }
-  70%  { box-shadow: 0 0 0 7px rgba(242, 169, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(242, 169, 0, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(240,199,1,0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(240,199,1,0); }
+  100% { box-shadow: 0 0 0 0 rgba(240,199,1,0); }
 }
 
 @keyframes techScan {
@@ -502,7 +546,7 @@ body {
 }
 .con-hd::before {
   content: "//";
-  color: var(--tech-gold, #F2A900);
+  color: var(--tech-gold, var(--accent-ink));
   opacity: 0.75;
 }
 .con-hd::after {
@@ -512,7 +556,7 @@ body {
   bottom: 0;
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, rgba(242, 169, 0, 0.55), rgba(242, 169, 0, 0.06));
+  background: var(--hairline);
   transform-origin: left center;
   animation: techDraw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--tech-reveal-delay, 0.05s);
@@ -521,15 +565,10 @@ body {
 /* 面。紙のカードではなく、計器の板に見せる */
 .con-panel {
   position: relative;
-  /* 白い板ではなくガラス。枠線をやめ、上端の光と内側の縁で輪郭を出す */
-  background: #fff;
-  border-radius: 26px;
+  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
+  box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
+  border-radius: 20px;
   border: none;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
-    0 2px 8px rgba(0, 0, 0, 0.03),
-    0 14px 38px rgba(0, 0, 0, 0.07);
   overflow: hidden;
 }
 
@@ -543,9 +582,9 @@ body {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(242, 169, 0, 0.055) 48%,
-    rgba(242, 169, 0, 0.10) 50%,
-    rgba(242, 169, 0, 0.055) 52%,
+    rgba(240,199,1, 0.055) 48%,
+    rgba(240,199,1, 0.10) 50%,
+    rgba(240,199,1, 0.055) 52%,
     transparent 100%
   );
   transform: translateY(-100%);
@@ -582,7 +621,7 @@ body {
    ここで一元化する。各画面はこのクラスを当てるだけにして、同じ操作が
    同じ見え方・同じ手応えになるようにする。
 
-   変えないもの: テーマ色(#F2A900)と書体(--stack-mono / --stack-display)。
+   変えないもの: テーマ色(#F0C701)と書体(--stack-mono / --stack-display)。
    変えるもの:   輪郭(角丸→カプセル)、素材(白い板→ガラス)、
                  階層(枠線→影と透過)、動き(一定時間→スプリング)、
                  字間(一律→寸法ごと)。
@@ -597,18 +636,18 @@ body {
 
   /* 輪郭。押せるものはカプセル、面は大きく丸める。 */
   --a-capsule: 999px;
-  --a-r-sm: 14px;
-  --a-r-md: 20px;
-  --a-r-lg: 26px;
-  --a-r-xl: 34px;
+  --a-r-sm: 12px;
+  --a-r-md: 16px;
+  --a-r-lg: 20px;
+  --a-r-xl: 28px;
 
   /* 色。金はテーマのまま。灰は iOS のラベル階層に合わせる。 */
-  --a-gold: #F2A900;
-  --a-gold-deep: #B57F00;
+  --a-gold: #F0C701;
+  --a-gold-deep: #7A6100;
   --a-surface: #fff;
-  --a-surface-2: #F2F2F7;
-  --a-sep: rgba(60, 60, 67, 0.09);
-  --a-label: #1C1C1E;
+  --a-surface-2: #F6F1DE;
+  --a-sep: rgba(58,50,16, 0.09);
+  --a-label: var(--label);
   --a-label-2: var(--label2);
   --a-label-3: var(--label3);
 
@@ -678,36 +717,29 @@ body {
 
 /* 塗り。テーマの金。上端の光でカプセルに丸みを出す。 */
 .a-btn-filled {
-  background: linear-gradient(180deg, #FFC53D 0%, #F2A900 46%, #DE9A00 100%);
-  color: #1C1C1E;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.62),
-    inset 0 -1px 0 rgba(120, 80, 0, 0.18),
-    0 6px 18px rgba(242, 169, 0, 0.30);
+  background: var(--fill-key);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(252, 247, 221, 0.16), 0 1px 2px rgba(0, 0, 0, 0.24);
 }
 .a-btn-filled:active {
-  filter: brightness(0.94);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 6px rgba(242,169,0,0.24);
+  filter: brightness(1.35);
 }
 
 /* ガラス。並列の選択肢に使う。下の内容が透けるので、面の上に置ける。 */
 .a-btn-glass {
   background: #fff;
   color: var(--a-label);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
-    0 2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.06);
 }
 .a-btn-glass:active { background: rgba(255, 255, 255, 0.78) }
 
 /* 淡色。金を薄く敷く。主でも副でもない、その場の操作に使う。 */
 .a-btn-tinted {
-  background: rgba(242, 169, 0, 0.14);
-  color: var(--a-gold-deep);
-  box-shadow: inset 0 0 0 1px rgba(242, 169, 0, 0.16);
+  background: rgba(240,199,1, 0.14);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px rgba(240,199,1,0.16);
 }
-.a-btn-tinted:active { background: rgba(242, 169, 0, 0.24) }
+.a-btn-tinted:active { background: rgba(240,199,1, 0.24) }
 
 /* 文字だけ。退く側に使う。 */
 .a-btn-bare {
@@ -716,7 +748,7 @@ body {
   box-shadow: none;
   font-weight: 600;
 }
-.a-btn-bare:active { background: rgba(60, 60, 67, 0.07) }
+.a-btn-bare:active { background: rgba(58,50,16, 0.07) }
 
 /* 取り消せない操作。赤は iOS の systemRed。 */
 .a-btn-danger {
@@ -773,16 +805,16 @@ body {
    見出しは面の外に、小さく開いた字で置く(iOS のグループ表)。
    -------------------------------------------------------------------------- */
 .a-card {
-  background: var(--a-surface);
+  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
+  box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
   border-radius: var(--a-r-lg);
-  box-shadow: var(--a-shadow-sm);
 }
 .a-card-raised { box-shadow: var(--a-shadow-md) }
 
 .a-list {
-  background: var(--a-surface);
+  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
+  box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
   border-radius: var(--a-r-lg);
-  box-shadow: var(--a-shadow-sm);
   overflow: hidden;
 }
 .a-list > * + * { border-top: 1px solid var(--a-sep) }
@@ -802,7 +834,7 @@ body {
   transition: background-color var(--a-press);
 }
 button.a-row { cursor: pointer }
-button.a-row:active { background: rgba(60, 60, 67, 0.07) }
+button.a-row:active { background: rgba(58,50,16, 0.07) }
 
 /* 面の外に置く見出し。 */
 .a-section-hd {
@@ -859,7 +891,7 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
   width: 36px;
   height: 5px;
   border-radius: var(--a-capsule);
-  background: rgba(60, 60, 67, 0.20);
+  background: rgba(58,50,16, 0.20);
   margin: 8px auto 0;
   flex-shrink: 0;
 }
@@ -912,8 +944,8 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
   .a-scrim { backdrop-filter: none }
 }
 @media (prefers-contrast: more) {
-  .a-card, .a-list { box-shadow: inset 0 0 0 1px rgba(60,60,67,0.32) }
-  .a-btn-tinted { background: rgba(242,169,0,0.24); color: #7A5600 }
+  .a-card, .a-list { box-shadow: inset 0 0 0 1px rgba(58,50,16,0.32) }
+  .a-btn-tinted { background: rgba(240,199,1,0.24); color: var(--accent-ink) }
   .a-btn-glass, .a-glass, .a-glass-thick, .a-sheet, .a-dialog {
     background: #fff; backdrop-filter: none;  }
 }
@@ -922,7 +954,7 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
    9. 地
    真っ白の上ではガラスが成立しない(透ける先が無い)。iOS のグループ背景に
    あたる淡い灰を敷き、上端にだけテーマの金をごく薄く落として奥行きを作る。
-   新しい色は足していない。使っているのは #F2A900 と灰だけ。
+   新しい色は足していない。使っているのは #F0C701 と灰だけ。
    -------------------------------------------------------------------------- */
 .a-app-bg {
   position: relative;
@@ -943,30 +975,23 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
 /* 面。白い紙ではなくガラス。下の色が透け、上端に光が溜まる。枠線は引かない */
 .section-card {
   position: relative;
-  background: #fff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
-    0 2px 8px rgba(0, 0, 0, 0.03),
-    0 14px 38px rgba(0, 0, 0, 0.07);
-  border-radius: 30px;
-  padding: 24px;
+  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
+  box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05), 0 10px 24px -16px rgba(58, 50, 16, 0.28);
+  border-radius: 20px;
+  padding: clamp(16px, 5vw, 24px);
 }
 
 /* 主の操作。カプセルにして、押した瞬間に沈む */
 .gold-btn {
   border-radius: var(--a-capsule);
-  background: linear-gradient(180deg, #FFC53D 0%, #F2A900 46%, #DE9A00 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.62),
-    inset 0 -1px 0 rgba(120, 80, 0, 0.18),
-    0 6px 18px rgba(242, 169, 0, 0.30);
+  background: var(--fill-key);
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(252, 247, 221, 0.16), 0 1px 2px rgba(0, 0, 0, 0.24);
   transition: transform var(--a-press), box-shadow 240ms var(--a-spring), filter var(--a-press);
 }
 .gold-btn:active {
   transform: scale(0.965);
-  filter: brightness(0.94);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 6px rgba(242,169,0,0.24);
+  filter: brightness(1.35);
 }
 
 /* 副の操作。金の枠線ではなく、透過と光の縁で並列を示す */
@@ -975,10 +1000,7 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
   background: #fff;
   border: none;
   color: var(--a-label);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
-    0 2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 0 0 1.5px #F0C701;
   transition: transform var(--a-press), background-color 240ms var(--a-spring);
 }
 .outline-gold-btn:hover { background: rgba(255, 255, 255, 0.72) }
@@ -989,7 +1011,7 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
   .gold-btn:active, .outline-gold-btn:active { transform: none }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .section-card, .outline-gold-btn { background: #fff; backdrop-filter: none }
+  .outline-gold-btn { background: #fff }
 }
 
 /* --------------------------------------------------------------------------
@@ -1007,13 +1029,9 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .a-glass         { background: rgba(255, 255, 255, 0.62); backdrop-filter: blur(24px) saturate(190%) }
   .a-glass-thick   { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(40px) saturate(200%) }
-  .a-btn-glass     { background: rgba(255, 255, 255, 0.58); backdrop-filter: blur(22px) saturate(190%) }
   .a-sheet         { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(40px) saturate(200%) }
   .a-dialog        { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(40px) saturate(200%) }
   .a-scrim         { backdrop-filter: blur(3px) }
-  .section-card    { background: rgba(255, 255, 255, 0.66); backdrop-filter: blur(28px) saturate(190%) }
-  .outline-gold-btn{ background: rgba(255, 255, 255, 0.58); backdrop-filter: blur(22px) saturate(190%) }
-  .con-panel       { background: rgba(255, 255, 255, 0.66); backdrop-filter: blur(26px) saturate(190%) }
 }
 
 /* ==========================================================================
@@ -1023,7 +1041,7 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
    タイポグラフィ / ガラス / 粒子・モーション / スクロール連動 —— を、
    外部の生成物を持ち込まずに、この地の色と金だけで組む。
 
-   足していない色は無い。使うのは #F2A900 と灰だけ。書体も変えない。
+   足していない色は無い。使うのは #F0C701 と灰だけ。書体も変えない。
    動かすのは、位置・不透明度・ぼかし・字幅だけ。
    ========================================================================== */
 
@@ -1041,9 +1059,9 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(38% 30% at 22% 18%, rgba(242, 169, 0, 0.11) 0%, transparent 70%),
-    radial-gradient(32% 26% at 78% 32%, rgba(242, 169, 0, 0.07) 0%, transparent 72%),
-    radial-gradient(44% 34% at 50% 88%, rgba(242, 169, 0, 0.05) 0%, transparent 74%);
+    radial-gradient(38% 30% at 22% 18%, rgba(240,199,1, 0.11) 0%, transparent 70%),
+    radial-gradient(32% 26% at 78% 32%, rgba(240,199,1, 0.07) 0%, transparent 72%),
+    radial-gradient(44% 34% at 50% 88%, rgba(240,199,1, 0.05) 0%, transparent 74%);
   animation: aAurora 48s ease-in-out infinite;
   will-change: transform;
 }
@@ -1133,10 +1151,10 @@ button.a-row:active { background: rgba(60, 60, 67, 0.07) }
    動いているものを、数字を読まずに見分けられるようにする。
    -------------------------------------------------------------------------- */
 /* 動いている大会の面。以前は影(box-shadow)をずっと動かしていて、毎コマ描き直していた。止めて、金の光を常に出す(電池対策・2026-11-16) */
-.a-breathe { box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(242,169,0,0.10), 0 14px 42px rgba(242,169,0,0.16) }
+.a-breathe { box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(58, 50, 16, 0.05) }
 @keyframes aBreathe {
   0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(0,0,0,0.03), 0 14px 38px rgba(0,0,0,0.07) }
-  50%      { box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(242,169,0,0.10), 0 14px 42px rgba(242,169,0,0.16) }
+  50%      { box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(0,0,0,0.1), 0 14px 42px rgba(0,0,0,0.16) }
 }
 
 /* --------------------------------------------------------------------------
@@ -1178,10 +1196,8 @@ html.pc .pc-sidebar {
   position: fixed; top: 0; left: 0; bottom: 0; z-index: 90;
   width: 248px; flex-direction: column; gap: 4px;
   padding: 24px 16px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-right: 1px solid var(--sep, rgba(60, 60, 67, 0.12));
+  background: url(/textures/paper.webp) 0 0 / 128px 128px #fff;
+  border-right: 1px solid var(--sep, rgba(58,50,16, 0.12));
   box-shadow: 0 0 24px rgba(0, 0, 0, 0.04);
   overflow-y: auto;
 }
@@ -1192,7 +1208,7 @@ html.pc .pc-sidebar {
 }
 .pc-side-brand > span { display: flex; flex-direction: column; line-height: 1 }
 .pc-side-brand-name { font-family: var(--stack-display); font-size: 16px; font-weight: 700; color: var(--label) }
-.pc-side-brand-sub { font-size: 9px; color: #D4910A; margin-top: 4px }
+.pc-side-brand-sub { font-size: 9px; color: var(--accent-ink); margin-top: 4px }
 .pc-side-section { font-size: 10px; color: var(--label3); padding: 0 8px; margin: 16px 0 4px; font-family: var(--stack-mono) }
 .pc-side-list { display: flex; flex-direction: column; gap: 4px }
 .pc-side-item {
@@ -1201,11 +1217,12 @@ html.pc .pc-sidebar {
   color: var(--label2); cursor: pointer; text-align: left; font-family: inherit;
   transition: background-color 120ms ease-out, color 120ms ease-out;
 }
-.pc-side-item:hover { background: rgba(60, 60, 67, 0.06); color: var(--label) }
+.pc-side-item:hover { background: rgba(58,50,16, 0.06); color: var(--label) }
 .pc-side-item:active { transform: scale(0.98) }
-.pc-side-item:focus-visible { outline: 2px solid #F2A900; outline-offset: 2px }
+.pc-side-item:focus-visible { outline: 2px solid #F0C701; outline-offset: 2px }
 /* 選ばれている項目は、白地に金の文字(ブランドの金・オーナー確定)と淡い金の面で示す。 */
-.pc-side-item.is-active { background: rgba(242, 169, 0, 0.12); color: #D4910A }
+.pc-side-item.is-active { background: rgba(240, 199, 1, 0.2); color: var(--accent-ink) }
+.pc-side-item.is-active .pc-side-sub { color: rgba(252,247,221,0.72) }
 .pc-side-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0 }
 .pc-side-label { font-family: var(--stack-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.06em }
 .pc-side-sub { font-size: 11px; color: var(--label3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
@@ -1300,8 +1317,8 @@ html.pc .pc-dash > .pd-full { grid-column: 1 / -1 }
 .tt-dark .text-gray-900, .tt-dark .text-gray-800 { color: var(--tt-fg) !important }
 .tt-dark .text-gray-700, .tt-dark .text-gray-600, .tt-dark .text-gray-500, .tt-dark .text-label3 { color: var(--tt-sub) !important }
 .tt-dark .text-gray-200 { color: rgba(255, 255, 255, 0.55) !important } /* contrast-ok: 80px の飾り文字(WELCOME) */
-.tt-dark .text-\[\#C8820A\] { color: var(--tt-accent) !important }
-.tt-dark .bg-\[\#C8820A\] { background: var(--tt-accent) !important }
+.tt-dark { --accent-ink: var(--tt-accent) }
+.tt-dark .bg-\[\#F0C701\] { background: var(--tt-accent) !important }
 .tt-dark .tech-grid { opacity: 0.12 !important }
 .tt-dark .pause-badge { background: rgba(0, 0, 0, 0.45) !important }
 /* 画像はそのまま敷く(オーナー指定)。文字に影を付けて読めるようにする */
@@ -1320,7 +1337,7 @@ html.pc .pc-dash > .pd-full { grid-column: 1 / -1 }
 .rr-spin { position: absolute; left: 50%; top: 50%; width: 16.66%; height: 16.66%; transform: translate(-50%, -50%) }
 .rr-spin > i {
   position: absolute; width: 50%; height: 150%; left: 25%; top: -25%; border-radius: 2px;
-  background: var(--rr-loader-color, #D4910A);
+  background: var(--rr-loader-color, #F0C701);
   transform: rotate(var(--r)) translate(0, 150%);
   animation: rr-spin-pulse 1s var(--d) infinite ease;
 }
@@ -1348,26 +1365,26 @@ textarea:not(.rr-input-plain),
 select:not(.rr-input-plain) {
   border: 2px solid transparent !important;
   border-radius: 8px !important;
-  background: #f3f3f4 !important;
+  background: #F6F1DE !important;
   box-shadow: none !important;
-  color: #0d0c22;
+  color: var(--label);
   transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 input:is([type="text"], [type="email"], [type="password"], [type="number"], [type="tel"], [type="search"], [type="url"], [type="date"], [type="time"], [type="datetime-local"], :not([type])):not(.rr-input-plain):is(:hover, :focus),
 textarea:not(.rr-input-plain):is(:hover, :focus),
 select:not(.rr-input-plain):is(:hover, :focus) {
   outline: none !important;
-  border-color: rgba(242,169,0,0.45) !important;
+  border-color: rgba(240,199,1,0.45) !important;
   background: #fff !important;
-  box-shadow: 0 0 0 4px rgba(242,169,0,0.12) !important;
+  box-shadow: 0 0 0 4px rgba(240,199,1,0.12) !important;
 }
 input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placeholder { color: var(--label2) !important; opacity: 1 }
 /* 入力欄を囲む枠で見た目を作っている画面(登録など)は、枠の側を同じ見た目にし、中の欄は素通しにする */
 .field-wrap, .sr-field, .bs-field, .so-field,
-.rr-input-shell { border: 2px solid transparent !important; border-radius: 8px !important; background: #f3f3f4 !important; box-shadow: none !important; transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease }
+.rr-input-shell { border: 2px solid transparent !important; border-radius: 8px !important; background: #F6F1DE !important; box-shadow: none !important; transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease }
 .field-wrap:hover, .sr-field:hover, .bs-field:hover, .so-field:hover, .rr-input-shell:hover,
 .field-wrap.focused, .sr-field:focus-within, .bs-field:focus-within, .so-field:focus-within,
-.rr-input-shell:focus-within { border-color: rgba(242,169,0,0.45) !important; background: #fff !important; box-shadow: 0 0 0 4px rgba(242,169,0,0.12) !important }
+.rr-input-shell:focus-within { border-color: rgba(240,199,1,0.45) !important; background: #fff !important; box-shadow: 0 0 0 4px rgba(240,199,1,0.12) !important }
 .field-wrap.has-error { border-color: #E53E3A !important; box-shadow: 0 0 0 4px rgba(229,62,58,0.12) !important }
 .field-wrap.has-ok { border-color: #2E9E5B !important; box-shadow: 0 0 0 4px rgba(46,158,91,0.12) !important }
 :is(.field-wrap, .sr-field, .bs-field, .so-field, .rr-input-shell) :is(input[type], input:not([type]), textarea, select):not(.rr-input-plain),
@@ -1379,7 +1396,7 @@ input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placehol
 /* ── ヘルプ(by vinodjangid07)。金の丸、白い ? ── */
 .rr-help {
   width: 36px; height: 36px; border-radius: 50%; border: none; padding: 0; flex-shrink: 0;
-  background-color: #F2A900; background-image: linear-gradient(147deg, #F2A900 0%, #D4910A 74%);
+  background: var(--fill-key);
   display: flex; align-items: center; justify-content: center; cursor: pointer;
   box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.15); position: relative;
 }
@@ -1392,12 +1409,12 @@ input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placehol
 }
 .rr-help .rr-help-tip {
   position: absolute; top: -16px; opacity: 0; white-space: nowrap;
-  background-color: #F2A900; background-image: linear-gradient(147deg, #F2A900 0%, #D4910A 74%);
+  background: var(--fill-key);
   color: #fff; padding: 4px 8px; border-radius: 5px; font-size: 10px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; transition-duration: 0.2s; pointer-events: none; letter-spacing: 0.5px;
 }
 .rr-help .rr-help-tip::before {
-  position: absolute; content: ""; width: 8px; height: 8px; background-color: #D4910A;
+  position: absolute; content: ""; width: 8px; height: 8px; background-color: #F0C701;
   transform: rotate(45deg); bottom: -3px; transition-duration: 0.3s; z-index: -1;
 }
 .rr-help-hit:hover .rr-help-tip { top: -32px; opacity: 1; transition-duration: 0.3s }
@@ -1413,7 +1430,7 @@ input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placehol
   transition: opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms, transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
 }
 .rr-back::after {
-  content: ""; position: absolute; border-radius: 50%; inset: 4px; border: 3px solid #F2A900; transform: scale(1.3);
+  content: ""; position: absolute; border-radius: 50%; inset: 4px; border: 3px solid #F0C701; transform: scale(1.3);
   transition: opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); opacity: 0;
 }
 .rr-back:hover::before, .rr-back:focus-visible::before, .rr-back:active::before {
@@ -1442,12 +1459,12 @@ input:not(.rr-input-plain)::placeholder, textarea:not(.rr-input-plain)::placehol
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   transition: all 0.5s ease;
 }
-.rr-pill:hover { letter-spacing: 3px; background-color: #F2A900; color: #fff; box-shadow: rgb(212 145 10 / 55%) 0px 7px 29px 0px }
-.rr-pill:active { letter-spacing: 3px; background-color: #F2A900; color: #fff; box-shadow: rgb(212 145 10) 0px 0px 0px 0px; transform: translateY(4px); transition: 100ms }
+.rr-pill:hover { letter-spacing: 3px; background-color: #F0C701; color: #fff; box-shadow: rgb(0 0 0 / 18%) 0px 7px 29px 0px }
+.rr-pill:active { letter-spacing: 3px; background-color: #F0C701; color: #fff; box-shadow: rgb(0 0 0 / 20%) 0px 0px 0px 0px; transform: translateY(4px); transition: 100ms }
 .rr-pill:disabled { opacity: 0.5; cursor: default }
 
 /* ── 線のボタン(by himanshu9682)。線は金、描く面は白。幅は親に合わせる ── */
-.rr-line { --line_color: #D4910A; --back_color: #ffffff;
+.rr-line { --line_color: var(--label); --back_color: #ffffff;
   position: relative; z-index: 0; display: block; width: 100%; max-width: 320px; height: 52px; margin: 0 auto;
   text-decoration: none; font-size: 13px; font-weight: bold; color: var(--line_color); letter-spacing: 2px;
   transition: all 0.3s ease; background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;
@@ -1482,31 +1499,27 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
 input[type="number"] { -moz-appearance: textfield; appearance: textfield }
 
 /* ── 店舗ホームの Players のカード(オーナー指定・2026-11-09)。スマホは 1 列、PC は 3 列(2026-11-10)。1 人 1 行 ── */
-.sp-grid { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 8px; background: rgba(120,120,128,0.06) }
-html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px }
-.sp-card {
-  display: flex; align-items: center; gap: 8px; min-width: 0;
-  padding: 8px 8px 8px 8px; border-radius: 16px; background: #fff;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 12px -6px rgba(0,0,0,0.10);
-  transition: opacity 0.28s ease, box-shadow 0.18s ease, transform 0.12s ease;
-}
-.sp-card.is-selected { box-shadow: 0 0 0 2px rgba(242,169,0,0.55), 0 4px 12px -6px rgba(0,0,0,0.10) }
+.sp-grid { display: grid; grid-template-columns: minmax(0, 1fr) }
+html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.sp-card { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 64px; padding: 8px 12px; border-top: 1px solid var(--hairline); transition: opacity 0.28s ease }
+.sp-grid > .sp-card:first-child { border-top: none }
+.sp-card.is-selected { background: #FCF7DD }
 .sp-hit { display: block; padding: 0; border: none; background: none; cursor: pointer; font-family: inherit; color: inherit }
 /* 操作ボタンは白い丸(.rr-pill と同じ考え・オーナー確定 2026-11-10)。アイコンの色で区別し、乗せる・押すと金で塗ってアイコンは白 */
 .sp-btn {
-  width: 38px; height: 38px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  width: 40px; height: 44px; border-radius: 12px; border: 0; padding: 0; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  background: #fff; color: var(--label2);
-  box-shadow: 0 0 0 1px rgba(60,60,67,0.10), 0 2px 6px -2px rgba(0,0,0,0.12);
+  background: none; color: var(--label2);
   transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.1s ease-out;
 }
-.sp-btn.is-gold { color: #D4910A }
+.sp-btn.is-gold { color: var(--accent-ink) }
 .sp-btn.is-red { color: #C62828 }
 .sp-btn.is-green { color: #1E7B34 }
-.sp-btn:hover, .sp-btn:focus-visible { background: #F2A900; color: #fff; box-shadow: 0 6px 16px -4px rgba(212,145,10,0.55); outline: none }
-.sp-btn:active { background: #F2A900; color: #fff; transform: scale(0.92); box-shadow: 0 0 0 0 rgba(212,145,10,0); transition: 100ms }
+.sp-btn:hover { background: rgba(58,50,16,0.08) }
+.sp-btn:focus-visible { outline: 2px solid #12110C; outline-offset: -2px }
+.sp-btn:active { background: rgba(58,50,16,0.14); transform: scale(0.92); transition: 100ms }
 /* 全員退店(Players の見出しの右)。白い丸、赤い字。押す・乗せると金 */
-.rr-pill.sp-allout { min-height: 32px; padding: 0 16px; font-size: 11px; letter-spacing: 1px; color: #C62828; box-shadow: 0 0 0 1px rgba(60,60,67,0.10), 0 2px 6px -2px rgba(0,0,0,0.12) }
+.rr-pill.sp-allout { min-height: 32px; padding: 0 16px; font-size: 11px; letter-spacing: 1px; color: #C62828; box-shadow: 0 0 0 1px rgba(58,50,16,0.10), 0 2px 6px -2px rgba(0,0,0,0.12) }
 .rr-pill.sp-allout:hover, .rr-pill.sp-allout:active { color: #fff; letter-spacing: 1.5px }
 @media (prefers-reduced-motion: reduce) { .sp-btn:active { transform: none } }
 
@@ -1547,20 +1560,20 @@ html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; p
 .rr-btn.is-block { display: flex; width: 100% }
 .rr-btn.is-sm { min-height: 44px; padding: 0 16px; font-size: 12px; letter-spacing: 1.5px }
 /* 金: 字は黒、塗ると金に白い字(金の面の上の字は白) */
-.rr-btn.is-gold { --rr-btn-c: #F2A900; --rr-btn-fg: #1C1C1E }
+.rr-btn.is-gold { --rr-btn-c: #F0C701; --rr-btn-fg: #1C1C1E }
 /* 金で塗ったまま(主な操作)。乗せると濃い金が広がる */
-.rr-btn.is-solid { --rr-btn-c: #B57F00; --rr-btn-fg: #fff; background: #F2A900; border-color: #F2A900 }
+.rr-btn.is-solid { --rr-btn-c: #C9A300; --rr-btn-fg: #fff; background: var(--fill-key); border-color: #F0C701 }
 .rr-btn.is-danger { --rr-btn-c: #C62828; --rr-btn-fg: #C62828 }
 .rr-btn.is-danger-solid { --rr-btn-c: #8E1B1B; --rr-btn-fg: #fff; background: #C62828; border-color: #C62828 }
 .rr-btn.is-green { --rr-btn-c: #1E7B34; --rr-btn-fg: #1E7B34 }
-.rr-btn.is-mute { --rr-btn-c: #545458; --rr-btn-fg: #545458; border-color: rgba(60,60,67,0.22) }
+.rr-btn.is-mute { --rr-btn-c: #545458; --rr-btn-fg: #545458; border-color: rgba(58,50,16,0.22) }
 /* 暗い面の上(タイマー等): 白の枠、塗ると白に黒い字 */
 .rr-btn.is-on-dark { --rr-btn-c: #fff; --rr-btn-fg: #fff }
 .rr-btn.is-on-dark:is(:hover, :active, :focus-visible):not(:disabled) { color: #1C1C1E }
 
  /* 暗い操作バーの丸いアイコンボタン(店舗ホームのタイマー全画面): 乗せると金の輪、押すと縮む */
 .rr-ctl > div { transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.1s ease-out }
-.rr-ctl:hover > div { box-shadow: 0 0 0 2px #F2A900 }
+.rr-ctl:hover > div { box-shadow: 0 0 0 2px #F0C701 }
 .rr-ctl:active > div { transform: scale(0.92) }
 
 /* 見出しの右の緑のチェック(確定): 乗せると少し大きく光り、押すと縮む */
@@ -1570,7 +1583,7 @@ html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; p
 
 /* ── チェックボックス(by Tsiangana)。金で塗り、白いチェックが描かれる ── */
 .ios-checkbox {
-  --checkbox-size: 24px; --checkbox-color: #F2A900; --checkbox-bg: rgba(242,169,0,0.18); --checkbox-border: #E2B64B;
+  --checkbox-size: 24px; --checkbox-color: #F0C701; --checkbox-bg: rgba(240,199,1,0.4); --checkbox-border: #8C8772;
   position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
   user-select: none; -webkit-tap-highlight-color: transparent; flex-shrink: 0;
 }
@@ -1593,17 +1606,17 @@ html.pc .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; p
 /* ── 切り替え(by Yaya12085)。灰の溝の中で、選んだものだけ白い面と太字 ── */
 .rr-seg {
   position: relative; display: flex; flex-wrap: wrap; gap: 0; box-sizing: border-box;
-  border-radius: 0.5rem; background: #EEE; box-shadow: 0 0 0 1px rgba(0,0,0,0.06);
+  border-radius: 0.5rem; background: #F1EBD3; box-shadow: inset 0 0 0 1px var(--hairline);
   padding: 0.25rem; width: 100%; font-size: 13px;
 }
 .rr-seg > button, .rr-seg > .rr-seg-item {
   flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 36px; padding: 0.5rem 0.5rem; border: none; border-radius: 0.5rem; background: transparent;
-  color: rgba(51,65,85,1); font-family: inherit; font-size: inherit; font-weight: 500; cursor: pointer;
+  color: var(--label2); font-family: inherit; font-size: inherit; font-weight: 500; cursor: pointer;
   transition: all 0.15s ease-in-out;
 }
 .rr-seg > :is(button, .rr-seg-item):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on) {
-  background: #fff; font-weight: 700; color: #1C1C1E; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  background: #fff; font-weight: 700; color: var(--label); box-shadow: 0 0 0 1px var(--hairline), 0 1px 3px rgba(0,0,0,0.1);
 }
 .rr-seg > button:active { transform: scale(0.98) }
 
@@ -1618,33 +1631,32 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 
 .rr-add-ico { display: inline-flex; flex-shrink: 0; transition: transform 0.3s }
 :is(button, a):is(:hover, :focus-visible) .rr-add-ico { transform: rotate(90deg) }
-:is(button, a):is(:hover, :focus-visible) .rr-add-ico svg { fill: #F2A900; stroke: #fff }
-:is(button, a):is(:hover, :focus-visible) .rr-add-ico svg path:first-child { stroke: #F2A900 }
+:is(button, a):is(:hover, :focus-visible) .rr-add-ico svg { fill: var(--accent-ink); stroke: #fff }
+:is(button, a):is(:hover, :focus-visible) .rr-add-ico svg path:first-child { stroke: #F0C701 }
 /* 一覧の行のボタン: 乗せると薄い金、押すと少し縮む */
 .rr-row { transition: background-color 0.18s ease, transform 0.1s ease-out }
-.rr-row:hover:not(:disabled) { background-color: rgba(242,169,0,0.07) !important }
-.rr-row:active:not(:disabled) { transform: scale(0.99); background-color: rgba(242,169,0,0.12) !important }
+.rr-row:hover:not(:disabled) { background-color: rgba(240,199,1,0.07) !important }
+.rr-row:active:not(:disabled) { transform: scale(0.99); background-color: rgba(240,199,1,0.12) !important }
 
 /* ── 丸の + ボタン(by mRcOol7)。乗せると 90 度回って金で塗られ、+ は白 ── */
 .rr-add { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; background: none; cursor: pointer; outline: none; transition: transform 0.3s; -webkit-tap-highlight-color: transparent }
-.rr-add svg { display: block; stroke: #D4910A; fill: none; transition: fill 0.3s, stroke 0.3s }
+.rr-add svg { display: block; stroke: var(--accent-ink); fill: none; transition: fill 0.3s, stroke 0.3s }
 .rr-add:is(:hover, :focus-visible) { transform: rotate(90deg) }
-.rr-add:is(:hover, :focus-visible) svg { fill: #F2A900; stroke: #fff }
-.rr-add:is(:hover, :focus-visible) svg path:first-child { stroke: #F2A900 }
-.rr-add:active svg { fill: #D4910A; stroke: #fff; transition-duration: 0s }
+.rr-add:is(:hover, :focus-visible) svg { fill: var(--accent-ink); stroke: #fff }
+.rr-add:is(:hover, :focus-visible) svg path:first-child { stroke: #F0C701 }
+.rr-add:active svg { fill: #F0C701; stroke: #fff; transition-duration: 0s }
 .rr-add:disabled { opacity: 0.45; cursor: default; transform: none }
 
 /* ── お気に入りの星(by andrew-demchenk0)。灰の星、選ぶと金。乗せると少し大きく ── */
 .rr-fav { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent }
 .rr-fav svg { fill: #8E8E93; transition: all 0.3s }
 .rr-fav:hover svg, .rr-fav:focus-visible svg { transform: scale(1.1) }
-.rr-fav[aria-pressed="true"] svg { fill: #F2A900 }
+.rr-fav[aria-pressed="true"] svg { fill: #F0C701; stroke: #7A6100; stroke-width: 12px }
 .rr-fav:active svg { transform: scale(0.9) }
 
 /* ── 空の状態の下地(by Yaya12085 の水玉。白黒を薄くした) ── */
 .rr-dots {
-  background: repeating-radial-gradient(circle, #fff, #fff 5px, rgba(28,28,30,0.045) 6px);
-  background-size: 50px 100px; border-radius: 16px;
+  background: var(--tx-beads); border-radius: 16px;
 }
 
 /* ── 手描き風のボタン(by AatreyuShau)。トップの「今すぐはじめる」だけ(app/page.tsx)。
@@ -1658,7 +1670,7 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
   transition: 0.3s ease-in-out; animation: rr-hand-idle 1s 3 ease-in-out; /* 揺れは最初の 3 回だけ(SVG のゆがみの効果は重い。電池対策・2026-11-16) */
 }
 .rr-hand .highlight {
-  position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(242,169,0,0.5);
+  position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(240,199,1,0.5);
   stroke-width: 10; stroke-linecap: round; pointer-events: none; stroke-dasharray: 1000; stroke-dashoffset: 1000;
   transition: stroke-dashoffset 0.5s ease-in-out;
 }
@@ -1668,10 +1680,10 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 .rr-hand:hover .highlight { stroke-dashoffset: 0 }
 .rr-hand:hover .button-cosm { rotate: -15deg }
 .rr-hand:active { box-shadow: inset #1C1C1Ef1 4px 4px 0 1px; rotate: -2.5deg; animation: rr-hand-active 1s infinite ease-in-out }
-.rr-hand:active .highlight { stroke-dashoffset: 1000; animation: rr-hand-hl 5s infinite, rr-hand-col 0.5s forwards; stroke: rgba(212,145,10,0.5) }
+.rr-hand:active .highlight { stroke-dashoffset: 1000; animation: rr-hand-hl 5s infinite, rr-hand-col 0.5s forwards; stroke: rgba(240,199,1,0.5) }
 .rr-hand:active .button-cosm { fill: #1C1C1Ef1; rotate: -135deg; animation: none }
 @keyframes rr-hand-idle { 0% { filter: url(#handDrawnNoise) } 50% { rotate: 2.5deg; filter: url(#handDrawnNoise2) } 100% { filter: url(#handDrawnNoise) } }
-@keyframes rr-hand-col { 0% { stroke: rgba(242,169,0,0.5) } 100% { stroke: rgba(212,145,10,0.6) } }
+@keyframes rr-hand-col { 0% { stroke: rgba(240,199,1,0.5) } 100% { stroke: rgba(240,199,1,0.6) } }
 @keyframes rr-hand-hl { 0% { stroke-dashoffset: 0 } 25% { stroke-dashoffset: 1000 } 50% { stroke-dashoffset: 1000 } 100% { stroke-dashoffset: 0 } }
 @keyframes rr-hand-hover {
   0% { rotate: 0deg; filter: url(#handDrawnNoise); translate: 0 0 } 25% { rotate: -1deg; filter: url(#handDrawnNoise2); translate: 0 -2px }
@@ -1693,15 +1705,13 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* 03: 見出しの「//」は左へぶら下げ、見出しの文字の頭をカードの端にそろえる */
 .section-hd, .con-hd { position: relative }
 .section-hd::before, .con-hd::before { position: absolute; right: 100%; margin-right: 4px }
+@media (max-width: 480px) { .section-hd::before, .con-hd::before { position: static; margin-right: 0 } }
 /* 06: 入れ子のカードは影を外す(面の重なりは 1 段まで) */
 :is(.section-card, .profile-card, .ios-card, .a-card, .sheet-card) :is(.section-card, .profile-card, .ios-card, .a-card) { box-shadow: none !important }
-.sp-card { box-shadow: inset 0 0 0 1px rgba(60,60,67,0.08) }
-.sp-card.is-selected { box-shadow: 0 0 0 2px rgba(242,169,0,0.55) }
 /* 空の状態の文(「○○はありません」など)。波紋(.rr-dots)の上に置く(オーナー指定・2026-11-10「もっと色んなところで」) */
 .rr-empty {
   display: block; text-align: center; padding: 24px 16px !important; border-radius: 16px;
-  background: repeating-radial-gradient(circle, #fff, #fff 5px, rgba(28,28,30,0.045) 6px);
-  background-size: 50px 100px;
+  background: var(--tx-beads);
 }
 
 /* 横向き全画面(components/RotatedFullscreen.tsx)の操作バー・閉じるボタン。
@@ -1712,3 +1722,155 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
   padding-right: calc(16px + max(env(safe-area-inset-bottom, 0px), env(safe-area-inset-right, 0px))) !important;
 }
 .rf-close { right: calc(12px + max(env(safe-area-inset-bottom, 0px), env(safe-area-inset-right, 0px))) }
+
+/* ════════════════════════════════════════════════════════════════════════
+ * 質感(オーナー指定・2026-12-28)。「ただの黄色・ただの白」の面を作らないための素材。
+ *
+ *   重い SVG フィルターの 4 つ(.tx-obsidian* .tx-pulse-ivory .tx-ripple-yellow と紙・革の粒)は、画面では計算せず、
+ *   scripts/render-textures.cjs で先に描いた画像を敷くだけにしている(電池対策。docs/BATTERY.md)。
+ *   残り 3 つ(波・水玉・糸)は CSS だけの模様。色はアプリの 3 色にし、濃さは場所ごとに --tx-a で変える。
+ *
+ *   使い分け(並べて同じ柄を置かない)
+ *     .tx-ripple-yellow   プレイヤーの偏差値(黄色)   .tx-pulse-ivory  店舗ホームの看板(アイボリー)
+ *     .tx-obsidian        バンクロール(黒)           .tx-obsidian-ivory 店舗マイページの看板(アイボリー)
+ *     .tx-strands         トナメ作成の帯(アイボリー) .tx-waves        プロフィールの帯(黄色)
+ *     .rr-empty / .rr-dots 空の状態(水玉)
+ *     元の色は変えない。黄色だった面は黄色、白だった面はアイボリー、黒だった面だけ黒にする(オーナー確定)
+ *     .tx-paper    白いカード                      .fill-key   主なボタン
+ * ════════════════════════════════════════════════════════════════════════ */
+
+/* From Uiverse.io by 3pple10 - https://uiverse.io/3pple10/stale-emu-55
+ * MIT License, Copyright (c) chase2k25 (chandu.exe), 3pple10 */
+.tx-obsidian { background: url(/textures/obsidian.webp) 60% 40% / cover #0B0A07 }
+
+/* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/modern-goat-58
+ * MIT License, Copyright (c) chase2k25 (chandu.exe) */
+.tx-paper { background: url(/textures/paper.webp) 0 0 / 128px 128px #fff }
+.tx-yellow { background: url(/textures/grain-yellow.webp) 0 0 / 128px 128px #F0C701 }
+
+/* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/lovely-jellyfish-59 (pulse)
+ * MIT License, Copyright (c) chase2k25 (chandu.exe) */
+
+/* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/proud-husky-30
+ * MIT License, Copyright (c) chase2k25 (chandu.exe) */
+/* 明るい面の質感。元が黄色・白だった看板は、色を変えずに凹凸だけを付ける(オーナー確定 2026-12-28) */
+.tx-pulse-ivory { background: url(/textures/pulse-ivory.webp) 60% 30% / cover #FAF5DD }
+.tx-obsidian-ivory { background: url(/textures/obsidian-ivory.webp) 50% 40% / cover #FAF5DD }
+.tx-ripple-yellow { background: url(/textures/ripple-yellow.webp) 40% 30% / cover #E0B600 }
+
+/* From Uiverse.io by csemszepp - https://uiverse.io/csemszepp/neat-parrot-45
+ * MIT License, Copyright (c) Temani Afif - https://css-pattern.com/, https://github.com/Afif13 */
+.tx-waves {
+  --s: 72px; --c1: #F0C701; --c2: #F7DC52;
+  --_g: var(--c2) 6% 14%, var(--c1) 16% 24%, var(--c2) 26% 34%, var(--c1) 36% 44%, var(--c2) 46% 54%,
+    var(--c1) 56% 64%, var(--c2) 66% 74%, var(--c1) 76% 84%, var(--c2) 86% 94%;
+  background:
+    radial-gradient(100% 100% at 100% 0, var(--c1) 4%, var(--_g), rgba(122,97,0,0.34) 96%, transparent),
+    radial-gradient(100% 100% at 0 100%, transparent, rgba(122,97,0,0.34) 4%, var(--_g), var(--c1) 96%) var(--c1);
+  background-size: var(--s) var(--s);
+}
+
+/* From Uiverse.io by MikeAndrewDesigner - https://uiverse.io/MikeAndrewDesigner/fuzzy-duck-40
+ * MIT License, Copyright (c) MikeAndrewDesigner (Mike Andrew) */
+:root {
+  --tx-beads:
+    radial-gradient(25% 25% at 25% 25%, #FEFCF2 99%, transparent 101%) 28px 28px / 56px 56px,
+    radial-gradient(25% 25% at 25% 25%, #FEFCF2 99%, transparent 101%) 0 0 / 56px 56px,
+    radial-gradient(50% 50%, #FBF4D2 98%, transparent) 0 0 / 28px 28px,
+    repeating-conic-gradient(#FBF4D2 0 50%, #FEFCF2 0 100%) 14px 0 / 56px 28px;
+}
+
+/* From Uiverse.io by denverdelamasa - https://uiverse.io/denverdelamasa/quick-shrimp-54
+ * MIT License, Copyright (c) denverdelamasa (wyane) */
+.tx-strands {
+  --k: 240,199,1;
+  background:
+    radial-gradient(at bottom right, rgba(var(--k),0.92) 0 6.25px, rgba(var(--k),0.08) 6.25px 12.5px, rgba(var(--k),0.6) 12.5px 18.75px, rgba(var(--k),0.1) 18.75px 25px, rgba(var(--k),0.14) 25px 31.25px, rgba(var(--k),0.6) 31.25px 37.5px, rgba(var(--k),0.08) 37.5px 43.75px, transparent 43.75px 50px),
+    radial-gradient(at top left, transparent 0 6.25px, rgba(var(--k),0.08) 6.25px 12.5px, rgba(var(--k),0.6) 12.5px 18.75px, rgba(var(--k),0.14) 18.75px 25px, rgba(var(--k),0.1) 25px 31.25px, rgba(var(--k),0.6) 31.25px 37.5px, rgba(var(--k),0.08) 37.5px 43.75px, rgba(var(--k),0.92) 43.75px 50px, transparent 50px 125px);
+  background-blend-mode: multiply;
+  background-size: 50px 50px;
+  background-color: #FCF7DD;
+}
+
+/* 透明度を下げる・コントラストを上げる設定では、柄をやめて無地にする */
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .tx-obsidian { background: #000 }
+  .tx-ripple-yellow { background: #F0C701 }
+  .tx-pulse-ivory, .tx-obsidian-ivory { background: #FCF7DD }
+  .tx-paper, .section-card, .con-panel, .a-card, .a-list { background-image: none }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+ * どの端末でも崩れないための土台(オーナー指定・2026-12-28)
+ *   - 画面の左右の余白は --gutter(320px の端末で 12px、広い端末で 20px)。ノッチの分も足す。
+ *   - 横並びの子は縮める(min-width: 0)。長い名前が隣を押し出さない。
+ *   - 折り返せない長い英数字(ID・URL)は、はみ出す前に折る。
+ * ════════════════════════════════════════════════════════════════════════ */
+:root { --gutter: clamp(12px, 4.4vw, 20px) }
+body { overflow-wrap: break-word; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+.gutter { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)) }
+/* Tailwind の個別指定(min-w-…)が勝つように、弱い層に置く */
+@layer base { .flex > *, .grid > * { min-width: 0 } .flex > .shrink-0 { min-width: auto } }
+/* 横に寝かせたスマホ: 下のナビと一覧が画面を食いつぶさないよう、余白だけ詰める */
+@media (max-height: 460px) and (orientation: landscape) { .section-card { padding: 16px } }
+
+/* ════════════════════════════════════════════════════════════════════════
+ * 並べ方の部品(2026-12-28)。カードの中に箱を並べる代わりに、罫と余白だけで区切る。
+ *   .k-stats 数字の並び / .k-rows 一覧 / .k-days 日付の帯 / .k-rank 順位の数字 / .k-chip 小さな札 / .k-ico 丸いアイコンボタン
+ * ════════════════════════════════════════════════════════════════════════ */
+.k-stats { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)) }
+.k-stats > * { position: relative; min-width: 0; padding: 4px 12px }
+.k-stats > * + *::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: var(--hairline) }
+.k-stats > :first-child { padding-left: 0 }
+.k-stat-l { font-size: 10px; font-weight: 600; color: var(--label3); line-height: 1.4 }
+.k-stat-v { font-family: var(--stack-mono); font-variant-numeric: tabular-nums slashed-zero; font-weight: 700; color: var(--label); font-size: clamp(14px, 4.2vw, 17px); line-height: 1.3; letter-spacing: -0.02em }
+.k-stat-v.is-lg { font-size: clamp(22px, 7vw, 28px); line-height: 1.15; letter-spacing: -0.04em }
+
+.k-rows > * + *, .k-rows > * + .k-row { border-top: 1px solid var(--hairline) }
+.k-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 0; background: none; border: none; text-align: left; font-family: inherit; color: var(--label); min-width: 0 }
+button.k-row { cursor: pointer; transition: opacity var(--a-press) }
+button.k-row:active { opacity: 0.55 }
+
+.k-rank { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--stack-mono); font-size: 13px; font-weight: 700; color: var(--label2) }
+.k-rank.is-1 { background: var(--fill-key); color: #fff }
+.k-rank.is-2 { box-shadow: inset 0 0 0 1.5px var(--label); color: var(--label) }
+.k-rank.is-3 { box-shadow: inset 0 0 0 1px #8C8772; color: var(--label) }
+
+.k-chip { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; white-space: nowrap; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; line-height: 1.6; color: var(--accent-ink); background: rgba(240, 199, 1, 0.18) }
+.on-ink .k-chip { background: rgba(240, 199, 1, 0.14) }
+
+.k-ico { width: 44px; height: 44px; margin: -4px; border: 0; padding: 4px; background: none; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--label); cursor: pointer; text-decoration: none; transition: transform var(--a-press) }
+.k-ico > span { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px var(--hairline); background: #fff }
+.on-ink .k-ico > span { background: rgba(252, 247, 221, 0.08) }
+.k-ico:active { transform: scale(0.92) }
+
+.k-days { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity }
+.k-days::-webkit-scrollbar { display: none }
+.k-day { flex: 0 0 20%; min-width: 52px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border: none; background: none; cursor: pointer; font-family: inherit; color: var(--label) }
+.k-day-w { font-size: 10px; font-weight: 600; color: var(--label3) }
+.k-day-n { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--stack-mono); font-size: 19px; font-weight: 600; letter-spacing: -0.04em; transition: transform var(--a-press) }
+.k-day:active .k-day-n { transform: scale(0.92) }
+.k-day.is-on .k-day-n { background: var(--fill-key); color: #fff; font-weight: 700 }
+.k-day-dot { width: 5px; height: 5px; border-radius: 50%; background: #F0C701; box-shadow: 0 0 0 1px rgba(122, 97, 0, 0.5) }
+
+/* 画面のいちばん上の看板。文字の大きさは端末の幅で変わる */
+.k-hero-num { font-family: var(--stack-mono); font-variant-numeric: tabular-nums slashed-zero; font-weight: 700; font-size: clamp(46px, 16vw, 68px); line-height: 0.95; letter-spacing: -0.06em; color: #FCF7DD }
+
+/* 画面の中身の幅。スマホは 448px まで、タブレットは 640px まで(PC は html.pc の指定が勝つ) */
+.page-w { width: 100%; max-width: 448px }
+@media (min-width: 700px) { .page-w { max-width: 640px } }
+
+/* シートと確認画面は、透けないアイボリーの紙にする。後ろの文字が透けて灰色ににごるのを防ぎ、ぼかしの負荷も無くす */
+.a-sheet:not(.is-bare), .a-dialog { background: url(/textures/paper.webp) 0 0 / 128px 128px #fff !important; backdrop-filter: none !important }
+
+/* 押せる範囲を 44px 以上にする。見た目の大きさは変えず、透明な当たり判定だけを広げる(Apple HIG) */
+.hit, .rr-seg > button, .rr-pill, .sp-hit, .sp-btn, .a-switch, .gold-btn { position: relative }
+.hit::before, .rr-seg > button::before, .rr-pill::before, .sp-hit::before, .sp-btn::before, .a-switch::before, .gold-btn::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+}
+/* 収支の色。白地でも 4.5:1 以上(#1E7B34 = 5.33 / #C62828 = 5.62)。黒い面では明るい方にする */
+.net-positive { color: #1E7B34 }
+.net-negative { color: #C62828 }
+.net-neutral { color: var(--label2) }
+.on-ink .net-positive { color: #5BE07C }
+.on-ink .net-negative { color: #FF8A80 }

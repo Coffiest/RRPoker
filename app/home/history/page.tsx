@@ -143,7 +143,7 @@ export default function HistoryPage() {
           <button
             type="button"
             onClick={() => router.replace("/home")}
-            className="mt-6 h-[48px] w-full rounded-[20px] bg-[#F2A900] text-[14px] font-semibold text-label"
+            className="mt-6 h-[48px] w-full rounded-[20px] fill-key text-[14px] font-semibold"
           >
             ホームへ戻る
           </button>

@@ -41,7 +41,7 @@ export default function StoreRegisterPage() {
   })()
   const pwMatch = confirmPassword.length > 0 && password === confirmPassword
   const pwMismatch = confirmPassword.length > 0 && password !== confirmPassword
-  const strengthColor = ['#333', '#FF3B30', '#FF9500', '#F2A900', '#34C759'][pwStrength]
+  const strengthColor = ['#333', '#FF3B30', '#FF9500', '#F0C701', '#34C759'][pwStrength]
   const strengthLabel = ['', '弱い', '普通', '強い', '非常に強い'][pwStrength]
 
   // 背景のにじみは動かさない(電池対策・2026-12-23)。以前は毎コマ(rAF)状態を書き換え、
@@ -99,7 +99,7 @@ export default function StoreRegisterPage() {
     return (
       <div style={{ minHeight: '100dvh', background: "transparent", display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 24px' }}>
         <div style={{ maxWidth: 400, width: '100%', textAlign: 'center' }}>
-          <div style={{ width: 76, height: 76, borderRadius: 24, background: 'linear-gradient(135deg,#F2A900,#D4910A)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 0 48px rgba(242,169,0,0.4)' }}>
+          <div style={{ width: 76, height: 76, borderRadius: 24, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 0 48px rgba(0,0,0,0.16)' }}>
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="white" strokeWidth="2" strokeLinecap="round" />
               <polyline points="22,6 12,13 2,6" stroke="white" strokeWidth="2" strokeLinecap="round" />
@@ -110,14 +110,14 @@ export default function StoreRegisterPage() {
             <strong style={{ color: 'var(--label)' }}>{email}</strong> 宛に確認メールを送信しました。<br />
             メール内のリンクをクリックしてアカウントを有効化してください。
           </p>
-          <div style={{ background: 'rgba(242,169,0,0.08)', border: '1px solid rgba(242,169,0,0.2)', borderRadius: 14, padding: '16px 16px', marginBottom: 24, textAlign: 'left' }}>
-            <p style={{ fontSize: 12, color: 'rgba(242,169,0,0.85)', fontWeight: 600, lineHeight: 1.7 }}>
+          <div style={{ background: 'rgba(240,199,1,0.08)', border: '1px solid rgba(240,199,1,0.2)', borderRadius: 14, padding: '16px 16px', marginBottom: 24, textAlign: 'left' }}>
+            <p style={{ fontSize: 12, color: 'rgba(240,199,1,0.85)', fontWeight: 600, lineHeight: 1.7 }}>
               <Mail size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />メールが届かない場合は迷惑メールフォルダをご確認ください。<br />
               <Store size={12} strokeWidth={2} color="currentColor" aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />メール認証後、ログインすると店舗情報の登録に進みます。
             </p>
           </div>
           <button onClick={() => router.push('/login')}
-            style={{ width: '100%', height: 52, borderRadius: 16, background: 'linear-gradient(135deg,#F2A900,#D4910A)', border: 'none', fontSize: 16, fontWeight: 700, color: '#1a1a1a', cursor: 'pointer', boxShadow: '0 0 32px rgba(242,169,0,0.35)' }}
+            style={{ width: '100%', height: 52, borderRadius: 16, background: 'var(--fill-key)', border: 'none', fontSize: 16, fontWeight: 700, color: '#fff', cursor: 'pointer', boxShadow: '0 0 32px rgba(0,0,0,0.16)' }}
           >ログイン画面へ</button>
         </div>
       </div>
@@ -158,15 +158,15 @@ export default function StoreRegisterPage() {
         .sr-badge-anim { animation: sr-badge-in .6s cubic-bezier(.22,1,.36,1) .1s both; }
         .sr-field {
           position: relative; display: flex; align-items: center;
-          background: #F2F2F7;
-          border: 1.5px solid rgba(60,60,67,0.14);
+          background: #F6F1DE;
+          border: 1.5px solid rgba(58,50,16,0.14);
           border-radius: 14px; height: 52px;
           transition: border-color .18s, box-shadow .18s, background .18s;
         }
         .sr-field:focus-within {
-          border-color: #F2A900;
-          box-shadow: 0 0 0 3px rgba(242,169,0,0.18), 0 0 20px rgba(242,169,0,0.08);
-          background: #F2F2F7;
+          border-color: #F0C701;
+          box-shadow: 0 0 0 3px rgba(240,199,1,0.18), 0 0 20px rgba(0,0,0,0.08);
+          background: #F6F1DE;
         }
         .sr-field.field-error {
           border-color: #FF3B30 !important;
@@ -185,10 +185,10 @@ export default function StoreRegisterPage() {
         .sr-input::placeholder { color: var(--label3); }
         .sr-btn {
           width: 100%; height: 54px; border-radius: 16px; border: none; cursor: pointer;
-          background: linear-gradient(135deg, #F2A900 0%, #D4910A 100%);
+          background: var(--fill-key);
           font-size: 16px; font-weight: 800; color: #fff;
           display: flex; align-items: center; justify-content: center; gap: 8px;
-          box-shadow: 0 4px 24px rgba(242,169,0,0.4), 0 0 48px rgba(242,169,0,0.12);
+          box-shadow: 0 4px 24px rgba(0,0,0,0.16), 0 0 48px rgba(0,0,0,0.12);
           transition: transform .13s, opacity .13s, box-shadow .13s;
           font-family: inherit;
         }
@@ -200,21 +200,21 @@ export default function StoreRegisterPage() {
           border-top-color: #fff; border-radius: 50%;
           animation: spin .7s linear infinite;
         }
-        .sr-divider { height: 1px; background: #F2F2F7; }
+        .sr-divider { height: 1px; background: #F6F1DE; }
         button { -webkit-tap-highlight-color: transparent; }
       `}</style>
 
       {/* 背景 orb */}
       <div style={{ position: 'fixed', inset: 0, zIndex: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-        <div style={{ position: 'absolute', top: `calc(5% + ${orb1y}px)`, right: `calc(0% + ${orb1x}px)`, width: 360, height: 360, borderRadius: '50%', background: 'radial-gradient(circle, rgba(242,169,0,0.14) 0%, transparent 65%)', animation: 'sr-glow-pulse 6s ease-in-out 3' }} />
-        <div style={{ position: 'absolute', bottom: `calc(10% + ${orb2y}px)`, left: `calc(-5% + ${orb2x}px)`, width: 280, height: 280, borderRadius: '50%', background: 'radial-gradient(circle, rgba(242,169,0,0.09) 0%, transparent 65%)', animation: 'sr-glow-pulse 8s ease-in-out 2s 3' }} />
-        <div style={{ position: 'absolute', top: `calc(40% + ${orb3y}px)`, left: `calc(35% + ${orb3x}px)`, width: 200, height: 200, borderRadius: '50%', background: 'radial-gradient(circle, rgba(212,145,10,0.07) 0%, transparent 65%)', animation: 'sr-glow-pulse 10s ease-in-out 4s 3' }} />
+        <div style={{ position: 'absolute', top: `calc(5% + ${orb1y}px)`, right: `calc(0% + ${orb1x}px)`, width: 360, height: 360, borderRadius: '50%', background: 'radial-gradient(circle, rgba(240,199,1,0.14) 0%, transparent 65%)', animation: 'sr-glow-pulse 6s ease-in-out 3' }} />
+        <div style={{ position: 'absolute', bottom: `calc(10% + ${orb2y}px)`, left: `calc(-5% + ${orb2x}px)`, width: 280, height: 280, borderRadius: '50%', background: 'radial-gradient(circle, rgba(240,199,1,0.09) 0%, transparent 65%)', animation: 'sr-glow-pulse 8s ease-in-out 2s 3' }} />
+        <div style={{ position: 'absolute', top: `calc(40% + ${orb3y}px)`, left: `calc(35% + ${orb3x}px)`, width: 200, height: 200, borderRadius: '50%', background: 'radial-gradient(circle, rgba(240,199,1,0.07) 0%, transparent 65%)', animation: 'sr-glow-pulse 10s ease-in-out 4s 3' }} />
         {/* 上部グロー帯 */}
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(242,169,0,0.3), transparent)' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(240,199,1,0.3), transparent)' }} />
       </div>
 
       {/* ヘッダー */}
-      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(60,60,67,0.14)' }}>
+      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(58,50,16,0.14)' }}>
         <div style={{ maxWidth: 480, margin: '0 auto', padding: '0 24px', minHeight: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <BackButton />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -231,7 +231,7 @@ export default function StoreRegisterPage() {
         {/* Hero */}
         <div className="sr-appear sr-d1" style={{ textAlign: 'center', padding: '40px 0 32px' }}>
           {/* ストアバッジ */}
-          <div className="sr-badge-anim" style={{ width: 76, height: 76, borderRadius: 24, background: 'linear-gradient(135deg,#F2A900 0%,#D4910A 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 0 0 12px rgba(242,169,0,0.08), 0 0 48px rgba(242,169,0,0.3)' }}>
+          <div className="sr-badge-anim" style={{ width: 76, height: 76, borderRadius: 24, background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 0 0 12px rgba(240,199,1,0.08), 0 0 48px rgba(0,0,0,0.16)' }}>
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
               <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               <polyline points="9,22 9,12 15,12 15,22" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -239,9 +239,9 @@ export default function StoreRegisterPage() {
           </div>
 
           {/* 店舗専用ラベル */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(242,169,0,0.12)', border: '1px solid rgba(242,169,0,0.3)', borderRadius: 99, padding: '4px 16px', marginBottom: 16 }}>
-            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F2A900', display: 'inline-block', boxShadow: '0 0 6px rgba(242,169,0,0.8)' }} />
-            <span style={{ fontSize: 11, fontWeight: 800, color: '#F2A900', letterSpacing: '0.16em', textTransform: 'uppercase' }}>店舗専用アカウント登録</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.12)', border: '1px solid rgba(240,199,1,0.3)', borderRadius: 99, padding: '4px 16px', marginBottom: 16 }}>
+            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F0C701', display: 'inline-block', boxShadow: '0 0 6px rgba(0,0,0,0.16)' }} />
+            <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--accent-ink)', letterSpacing: '0.16em', textTransform: 'uppercase' }}>店舗専用アカウント登録</span>
           </div>
 
           <h1 style={{ fontSize: 28, fontWeight: 900, color: 'var(--label)', letterSpacing: '-0.6px', lineHeight: 1.2, marginBottom: 8 }}>
@@ -252,7 +252,7 @@ export default function StoreRegisterPage() {
           </p>
 
           {/* プレイヤー向け案内 */}
-          <div style={{ marginTop: 16, display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', border: '1px solid rgba(60,60,67,0.14)', borderRadius: 99, padding: '8px 16px' }}>
+          <div style={{ marginTop: 16, display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', border: '1px solid rgba(58,50,16,0.14)', borderRadius: 99, padding: '8px 16px' }}>
             <span style={{ fontSize: 11, color: 'var(--label3)' }}>プレイヤーとして登録する方は</span>
             <button type="button" onClick={() => router.push('/register')}
               style={{ fontSize: 11, fontWeight: 700, color: 'var(--label2)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textDecorationColor: 'rgba(255,255,255,0.2)' }}
@@ -261,16 +261,16 @@ export default function StoreRegisterPage() {
         </div>
 
         {/* フォームカード */}
-        <div className="sr-appear sr-d2" style={{ background: '#fff', border: '1px solid rgba(60,60,67,0.14)', borderRadius: 24, padding: 24, backdropFilter: 'blur(12px)', marginBottom: 16 }}>
+        <div className="sr-appear sr-d2" style={{ background: '#fff', border: '1px solid rgba(58,50,16,0.14)', borderRadius: 24, padding: 24, backdropFilter: 'blur(12px)', marginBottom: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24 }}>
-            <div style={{ width: 3, height: 16, borderRadius: 2, background: 'linear-gradient(#F2A900,#D4910A)' }} />
+            <div style={{ width: 3, height: 16, borderRadius: 2, background: 'var(--fill-key)' }} />
             <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label2)' }}>アカウント情報</p>
           </div>
 
           {/* ソーシャル登録 — 丸アイコン */}
           <div style={{ display:'flex', justifyContent:'center', gap: 24, marginBottom: 16 }}>
             <button onClick={handleGoogleRegister} disabled={isLoading || googleLoading}
-              style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(60,60,67,0.14)', background:'#F2F2F7', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.18)', transition:'transform .13s, opacity .13s', flexShrink:0 }}
+              style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(58,50,16,0.14)', background:'#F6F1DE', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.18)', transition:'transform .13s, opacity .13s', flexShrink:0 }}
             >
               {googleLoading
                 ? <Loader size={24} />
@@ -297,9 +297,9 @@ export default function StoreRegisterPage() {
 
           {/* or 区切り */}
           <div style={{ display:'flex', alignItems:'center', gap: 8, marginBottom: 16 }}>
-            <div style={{ height:1, background:'#F2F2F7', flex:1 }}/>
+            <div style={{ height:1, background:'#F6F1DE', flex:1 }}/>
             <span style={{ fontSize:11, fontWeight:600, color:'var(--label3)', letterSpacing:'0.04em' }}>または</span>
-            <div style={{ height:1, background:'#F2F2F7', flex:1 }}/>
+            <div style={{ height:1, background:'#F6F1DE', flex:1 }}/>
           </div>
 
           {/* メール */}
@@ -344,7 +344,7 @@ export default function StoreRegisterPage() {
               <div style={{ marginTop: 8 }}>
                 <div style={{ display: 'flex', gap: 4, marginBottom: 4 }}>
                   {[1, 2, 3, 4].map(i => (
-                    <div key={i} style={{ flex: 1, height: 3, borderRadius: 2, background: i <= pwStrength ? strengthColor : 'rgba(60,60,67,0.14)', transition: 'background .25s' }} />
+                    <div key={i} style={{ flex: 1, height: 3, borderRadius: 2, background: i <= pwStrength ? strengthColor : 'rgba(58,50,16,0.14)', transition: 'background .25s' }} />
                   ))}
                 </div>
                 <p style={{ fontSize: 10, fontWeight: 600, color: strengthColor, transition: 'color .25s' }}>パスワード強度: {strengthLabel}</p>
@@ -386,7 +386,7 @@ export default function StoreRegisterPage() {
           )}
 
           <p style={{ fontSize: 11, color: 'var(--label2)', lineHeight: 1.6, marginBottom: 16, textAlign: 'center' }}>
-            {t('storeRegister.privacyNotice')}<a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: '#F2A900', fontWeight: 700 }}>{t('common.privacyPolicy')}</a>{t('storeRegister.privacyNoticeSuffix')}
+            {t('storeRegister.privacyNotice')}<a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-ink)', fontWeight: 700 }}>{t('common.privacyPolicy')}</a>{t('storeRegister.privacyNoticeSuffix')}
           </p>
 
           <button className={`sr-btn${success ? ' success-state' : ''}`} onClick={handleRegister} disabled={isLoading}>
@@ -409,25 +409,25 @@ export default function StoreRegisterPage() {
           <div style={{ marginTop: 16, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
             <span style={{ fontSize: 13, color: 'var(--label3)' }}>既にアカウントをお持ちの方は</span>
             <button type="button" onClick={() => router.push('/login')}
-              style={{ fontSize: 13, fontWeight: 700, color: '#F2A900', background: 'none', border: 'none', cursor: 'pointer', padding: '0 4px' }}
+              style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-ink)', background: 'none', border: 'none', cursor: 'pointer', padding: '0 4px' }}
             >ログイン →</button>
           </div>
         </div>
 
         {/* 店舗機能紹介 */}
-        <div className="sr-appear sr-d3" style={{ background: '#fff', border: '1px solid rgba(60,60,67,0.14)', borderRadius: 20, padding: '16px 24px', marginBottom: 16 }}>
+        <div className="sr-appear sr-d3" style={{ background: '#fff', border: '1px solid rgba(58,50,16,0.14)', borderRadius: 20, padding: '16px 24px', marginBottom: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-            <div style={{ width: 3, height: 14, borderRadius: 2, background: 'linear-gradient(#F2A900,#D4910A)' }} />
+            <div style={{ width: 3, height: 14, borderRadius: 2, background: 'var(--fill-key)' }} />
             <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label3)' }}>店舗向け機能</p>
           </div>
           {[
-            { icon: <Trophy size={18} strokeWidth={2} color="#D4910A" aria-hidden />, title: 'トーナメント管理', desc: 'エントリー・リエントリー・アドオンを自動集計' },
-            { icon: <Coins size={18} strokeWidth={2} color="#D4910A" aria-hidden />, title: 'チップ残高管理', desc: 'プレイヤーの購入・引き出し履歴をリアルタイムで管理' },
-            { icon: <ChartColumn size={18} strokeWidth={2} color="#D4910A" aria-hidden />, title: 'ランキング', desc: '店舗内の純増ランキングを自動生成' },
-            { icon: <Timer size={18} strokeWidth={2} color="#D4910A" aria-hidden />, title: 'ブラインドタイマー', desc: 'プリセット管理付きのスマートタイマー' },
+            { icon: <Trophy size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, title: 'トーナメント管理', desc: 'エントリー・リエントリー・アドオンを自動集計' },
+            { icon: <Coins size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, title: 'チップ残高管理', desc: 'プレイヤーの購入・引き出し履歴をリアルタイムで管理' },
+            { icon: <ChartColumn size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, title: 'ランキング', desc: '店舗内の純増ランキングを自動生成' },
+            { icon: <Timer size={18} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, title: 'ブラインドタイマー', desc: 'プリセット管理付きのスマートタイマー' },
           ].map((f, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '8px 0', borderBottom: i < 3 ? '1px solid rgba(60,60,67,0.14)' : 'none' }}>
-              <div style={{ width: 36, height: 36, borderRadius: 11, background: 'rgba(242,169,0,0.1)', border: '1px solid rgba(242,169,0,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>{f.icon}</div>
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '8px 0', borderBottom: i < 3 ? '1px solid rgba(58,50,16,0.14)' : 'none' }}>
+              <div style={{ width: 36, height: 36, borderRadius: 11, background: 'rgba(240,199,1,0.1)', border: '1px solid rgba(240,199,1,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>{f.icon}</div>
               <div>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)' }}>{f.title}</p>
                 <p style={{ fontSize: 11, color: 'var(--label3)', marginTop: 4 }}>{f.desc}</p>
@@ -445,7 +445,7 @@ export default function StoreRegisterPage() {
           </div>
           <p style={{ fontSize: 10, color: 'var(--label3)' }}>プレイヤーとして登録する場合は</p>
           <button type="button" onClick={() => router.push('/register')}
-            style={{ fontSize: 11, color: 'var(--label3)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textDecorationColor: 'rgba(60,60,67,0.14)' }}
+            style={{ fontSize: 11, color: 'var(--label3)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textDecorationColor: 'rgba(58,50,16,0.14)' }}
           >通常の新規登録はこちら</button>
         </div>
       </div>

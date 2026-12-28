@@ -1,9 +1,8 @@
 'use client'
 
 /**
- * 画面の下地。方眼(ブループリント)と、金色のにじみ。
- * にじみは以前ゆっくり動かしていたが、全画面でずっと描き直し、上に重なるぼかし(ヘッダー・下のナビ)も
- * 毎コマ計算し直すため電池を減らしていた。位置を止めた(見た目の位置と色は同じ。電池対策・2026-11-16)。
+ * 画面の下地。アイボリー(#FCF7DD)の地に方眼(ブループリント)。
+ * 以前あった金色のにじみ(丸いぼかし)は、作り物っぽく見えるのでやめた(2026-12-28)。
  *
  * ログイン画面と同じ下地を、ホーム・マイページ・入出金でも使う。
  * 各画面で書くと必ずズレていくので、1か所にまとめて同じものを敷く。
@@ -14,45 +13,13 @@
  * `position: fixed` で画面に貼り付けるので、スクロールしても方眼は動かない。
  * 内容より後ろ(zIndex: 0)に置き、指はすべて素通しにする。
  */
-export default function TechBackdrop({ base = '#F2F2F7' }: { base?: string }) {
+export default function TechBackdrop({ base = '#FCF7DD' }: { base?: string }) {
   return (
     <div
       aria-hidden="true"
       style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none', overflow: 'hidden', background: base }}
     >
-      <style>{`
-        @keyframes techOrbDrift {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50%      { transform: translate3d(0, -18px, 0) scale(1.06); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .tech-orb { animation: none !important; }
-        }
-      `}</style>
-
       <div className="tech-grid" style={{ position: 'absolute', inset: 0, opacity: 0.6 }} />
-
-      <div
-        className="tech-orb"
-        style={{
-          position: 'absolute', top: '6%', right: '-8%', width: 280, height: 280, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(242,169,0,0.11) 0%, transparent 70%)',
-        }}
-      />
-      <div
-        className="tech-orb"
-        style={{
-          position: 'absolute', bottom: '12%', left: '-10%', width: 220, height: 220, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(242,169,0,0.07) 0%, transparent 70%)',
-        }}
-      />
-      <div
-        className="tech-orb"
-        style={{
-          position: 'absolute', top: '44%', left: '38%', width: 160, height: 160, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(242,169,0,0.06) 0%, transparent 70%)',
-        }}
-      />
     </div>
   )
 }

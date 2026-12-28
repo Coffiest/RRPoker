@@ -32,7 +32,7 @@ export function TimerBgSwatches({ value, onPick, onImage, busy, defaultLabel }: 
   const sw = (key: string, selected: boolean, onClick: () => void, inner: React.ReactNode, bg: string, label: string) => (
     <button key={key} type="button" onClick={onClick} aria-label={label} aria-pressed={selected} title={label}
       style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, minHeight: 44, padding: 0, border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>
-      <span style={{ width: 48, height: 48, borderRadius: 24, background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: selected ? '0 0 0 3px #fff, 0 0 0 5px #F2A900' : 'inset 0 0 0 1px rgba(60,60,67,0.18)' }}>
+      <span style={{ width: 48, height: 48, borderRadius: 24, background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: selected ? '0 0 0 3px #fff, 0 0 0 5px #F0C701' : 'inset 0 0 0 1px rgba(58,50,16,0.18)' }}>
         {inner}
       </span>
       <span style={{ fontSize: 10, color: 'var(--label2)', maxWidth: 72, textAlign: 'center', lineHeight: 1.2 }}>{label}</span>
@@ -42,11 +42,11 @@ export function TimerBgSwatches({ value, onPick, onImage, busy, defaultLabel }: 
     <div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(72px, 1fr))', gap: 16 }}>
         {defaultLabel !== undefined && sw('default', value === null, () => onPick(null),
-          <span className="tech-label" style={{ fontSize: 9, color: 'var(--label2)' }}>AUTO</span>, '#F2F2F7', defaultLabel)}
+          <span className="tech-label" style={{ fontSize: 9, color: 'var(--label2)' }}>AUTO</span>, '#F6F1DE', defaultLabel)}
         {TIMER_COLORS.map(c => sw(c.id, value === c.id, () => onPick(c.id),
           value === c.id ? <Check size={20} strokeWidth={2.5} color={c.dark ? '#fff' : '#1C1C1E'} aria-hidden /> : null, c.bg, c.label))}
         {sw('image', value === 'image', () => fileRef.current?.click(),
-          <ImagePlus size={20} strokeWidth={2} color="#545458" aria-hidden />, '#F2F2F7', busy ? '読み込み中…' : '画像')}
+          <ImagePlus size={20} strokeWidth={2} color="#545458" aria-hidden />, '#F6F1DE', busy ? '読み込み中…' : '画像')}
       </div>
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onImage(f) }} />
     </div>
@@ -83,7 +83,7 @@ export default function TimerBgPicker({ storeId, tournamentId, value, compact }:
       <button type="button" onClick={() => setOpen(true)} aria-label="タイマーの背景を変える" title="タイマーの背景"
         style={{ width: 44, height: 44, margin: compact ? -6 : 0, padding: 0, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}>
         <span style={{ width: 32, height: 32, borderRadius: 16, background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.08), inset 0 0 0 1px var(--sep)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Paintbrush size={16} strokeWidth={2} color="#D4910A" aria-hidden />
+          <Paintbrush size={16} strokeWidth={2} color="var(--accent-ink)" aria-hidden />
         </span>
       </button>
       <AppleSheet open={open} onClose={() => setOpen(false)} title={<span className="tech-label" style={{ fontSize: 11, color: 'var(--label)', letterSpacing: '0.14em' }}>TIMER BACKGROUND</span>}>

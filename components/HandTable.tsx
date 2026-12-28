@@ -57,15 +57,15 @@ export function actionBadge(a: { action: string; amount?: number }): { text: str
   }
 }
 
-const GOLD = "#F2A900"
-const GOLD_DK = "#D4910A"
+const GOLD = "#F0C701"
+const GOLD_DK = "#F0C701"
 
 const BADGE_STYLE: Record<SeatBadgeTone, CSSProperties> = {
-  raise: { background: "#FFF8E7", color: "#9A6200", border: "1px solid rgba(242,169,0,0.45)" },
-  call: { background: "#FFFFFF", color: "#1C1C1E", border: "1px solid rgba(60,60,67,0.18)" },
-  fold: { background: "#F2F2F7", color: "#545458", border: "1px solid rgba(60,60,67,0.12)" },
+  raise: { background: "#FCF7DD", color: "var(--accent-ink)", border: "1px solid rgba(240,199,1,0.45)" },
+  call: { background: "#FFFFFF", color: "#1C1C1E", border: "1px solid rgba(58,50,16,0.18)" },
+  fold: { background: "#F6F1DE", color: "#545458", border: "1px solid rgba(58,50,16,0.12)" },
   allin: { background: "#FFF1F0", color: "#C62828", border: "1px solid rgba(229,62,58,0.45)" },
-  blind: { background: "#FFFFFF", color: "#545458", border: "1px solid rgba(60,60,67,0.18)" },
+  blind: { background: "#FFFFFF", color: "#545458", border: "1px solid rgba(58,50,16,0.18)" },
 }
 
 /** 卓の上での席の位置(%)。rel=0 が一番下で、時計回り。 */
@@ -86,15 +86,15 @@ export default function HandTable({ seats, anchorPos, board, boardCount, onBoard
       {/* フェルト(白)とレール(金)。カードの上端に色の線を入れる意匠ではなく、卓そのものの縁 */}
       <div className="absolute" style={{
         left: "20%", right: "20%", top: "12%", bottom: "12%", borderRadius: 9999,
-        background: "linear-gradient(135deg,#F2A900,#D4910A)", padding: 7,
-        boxShadow: "0 10px 28px rgba(212,145,10,0.22), 0 2px 6px rgba(0,0,0,0.08)",
+        background: "var(--fill-key)", padding: 7,
+        boxShadow: "0 10px 28px rgba(0,0,0,0.16), 0 2px 6px rgba(0,0,0,0.08)",
       }}>
         <div className="relative h-full w-full" style={{ borderRadius: 9999, background: "#FFFFFF", boxShadow: "inset 0 2px 10px rgba(0,0,0,0.06)" }}>
-          <div className="absolute pointer-events-none" style={{ inset: 7, borderRadius: 9999, border: `1.5px solid rgba(242,169,0,0.55)` }} />
+          <div className="absolute pointer-events-none" style={{ inset: 7, borderRadius: 9999, border: `1.5px solid rgba(240,199,1,0.55)` }} />
           {/* 中央: ポット・ボード・ロゴ */}
           <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ gap: 8, padding: "0 10%" }}>
             {pot && (
-              <span className="tech-num rounded-full" style={{ padding: "2px 10px", fontSize: 10, fontWeight: 800, color: "#1C1C1E", background: "rgba(242,169,0,0.14)" }}>
+              <span className="tech-num rounded-full" style={{ padding: "2px 10px", fontSize: 10, fontWeight: 800, color: "#1C1C1E", background: "rgba(240,199,1,0.14)" }}>
                 {pot}
               </span>
             )}
@@ -104,7 +104,7 @@ export default function HandTable({ seats, anchorPos, board, boardCount, onBoard
                   const c = board[i]
                   const inner = c
                     ? <PlayingCard card={c} height={34} />
-                    : <span style={{ width: 24, height: 34, borderRadius: 5, border: "1.5px dashed rgba(212,145,10,0.55)", background: "rgba(242,169,0,0.06)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, color: "#9A6200" }}>?</span>
+                    : <span style={{ width: 24, height: 34, borderRadius: 5, border: "1.5px dashed rgba(240,199,1,0.55)", background: "rgba(240,199,1,0.06)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, color: "var(--accent-ink)" }}>?</span>
                   return onBoardClick
                     ? <button key={i} type="button" onClick={() => onBoardClick(i)} className="active:scale-95 transition-transform" style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}>{inner}</button>
                     : <span key={i}>{inner}</span>
@@ -132,8 +132,8 @@ export default function HandTable({ seats, anchorPos, board, boardCount, onBoard
         if (s.hidden) return null
         const p = pointOf(i)
         const pill: CSSProperties = s.hero
-          ? { background: "linear-gradient(135deg,#F2A900,#D4910A)", color: "#fff", border: "none" }
-          : { background: "#fff", color: "#1C1C1E", border: s.selected || s.turn ? `2px solid ${GOLD}` : "1px solid rgba(60,60,67,0.16)" }
+          ? { background: "var(--fill-key)", color: "#fff", border: "none" }
+          : { background: "#fff", color: "#1C1C1E", border: s.selected || s.turn ? `2px solid ${GOLD}` : "1px solid rgba(58,50,16,0.16)" }
         const Tag = s.onClick ? "button" : "div"
         return (
           <Tag key={s.pos} type={s.onClick ? "button" : undefined} onClick={s.onClick}
@@ -150,7 +150,7 @@ export default function HandTable({ seats, anchorPos, board, boardCount, onBoard
             {/* 席の札(ポジション) */}
             <div className="relative flex items-center justify-center rounded-full" style={{
               ...pill, position: "relative", zIndex: 2, minWidth: 50, height: 22, padding: "0 10px",
-              boxShadow: s.hero ? "0 3px 10px rgba(242,169,0,0.35)" : "0 2px 8px rgba(0,0,0,0.10)",
+              boxShadow: s.hero ? "0 3px 10px rgba(0,0,0,0.16)" : "0 2px 8px rgba(0,0,0,0.10)",
             }}>
               {s.turn && (
                 <span className="absolute animate-ping rounded-full pointer-events-none" style={{ inset: -3, border: `2px solid ${GOLD}`, opacity: 0.5 }} />

@@ -21,7 +21,7 @@ export default function StepButton({ kind, onClick, label, size = 40, hit = 44, 
       className="group outline-none duration-300 hover:rotate-90 disabled:opacity-40 disabled:hover:rotate-0"
       style={{ minWidth: hit, minHeight: hit, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: 0, border: 'none', background: 'none', cursor: disabled ? 'default' : 'pointer', flexShrink: 0, ...style }}>
       <svg viewBox="0 0 24 24" width={size} height={size} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-        className="fill-none stroke-[#D4910A] duration-300 group-hover:fill-[#F2A900] group-active:fill-[#D4910A] group-active:duration-0">
+        className="fill-none stroke-[var(--accent-ink)] duration-300 group-hover:fill-[var(--accent-ink)] group-active:fill-[var(--accent-ink)] group-active:duration-0">
         <path strokeWidth="1.5" d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" />
         <path strokeWidth="1.5" d="M8 12H16" className="duration-300 group-hover:stroke-white group-active:stroke-white" />
         {kind === 'plus' && <path strokeWidth="1.5" d="M12 16V8" className="duration-300 group-hover:stroke-white group-active:stroke-white" />}

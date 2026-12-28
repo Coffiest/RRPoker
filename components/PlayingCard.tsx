@@ -54,7 +54,7 @@ function CardFace({ card, height }: { card: string; height: number }) {
   return (
     <span
       className="inline-flex flex-col items-center justify-center font-bold leading-none select-none"
-      style={{ ...box, background: "#FFFFFF", border: "1px solid #E8E3DB", color: SUIT_COLOR[suit], fontSize: Math.max(5, height * 0.3) }}
+      style={{ ...box, background: "#FFFFFF", border: "1px solid #E6E0C8", color: SUIT_COLOR[suit], fontSize: Math.max(5, height * 0.3) }}
     >
       <span>{card.slice(0, -1)}</span>
       <span>{SUIT_GLYPH[suit]}</span>

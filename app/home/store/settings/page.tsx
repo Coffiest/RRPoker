@@ -55,12 +55,12 @@ type StampPlayer = {
 }
 
 const CLR = {
-  bg:      "#FFFBF5",
+  bg:      "#FCF7DD",
   white:   "#FFFFFF",
-  surface: "#F5F3EF",
-  border:  "#E8E3DB",
-  gold:    "#F2A900",
-  goldDk:  "#D4910A",
+  surface: "#F6F1DE",
+  border:  "#E6E0C8",
+  gold:    "#F0C701",
+  goldDk:  "var(--accent-ink)",
   ink:     "#1D1D1F",
   gray2:   "#545458",
   gray3:   "#6E6E73",

@@ -24,7 +24,7 @@ export function ConsolePanel({
 }) {
   const dark = tone === 'dark'
   const bg = dark ? '#0E0E10' : '#FFFFFF'
-  const bar = dark ? '#1A1A1E' : '#F2F2F7'
+  const bar = dark ? '#1A1A1E' : '#F6F1DE'
   const line = dark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)'
   const titleColor = dark ? 'rgba(255,255,255,0.42)' : 'var(--label3)'
 
@@ -52,7 +52,7 @@ export function ConsolePanel({
         <svg width="38" height="8" viewBox="0 0 38 8" aria-hidden="true" style={{ flexShrink: 0 }}>
           <circle cx="4" cy="4" r="4" fill={dark ? '#3A3A40' : '#D8D8DE'} />
           <circle cx="17" cy="4" r="4" fill={dark ? '#3A3A40' : '#D8D8DE'} />
-          <circle cx="30" cy="4" r="4" fill="#F2A900" />
+          <circle cx="30" cy="4" r="4" fill="var(--accent-ink)" />
         </svg>
         <span className="tech-label" style={{ fontSize: 9.5, color: titleColor, letterSpacing: '0.16em' }}>{title}</span>
       </div>
@@ -83,9 +83,9 @@ export function ConsoleLine({
   const dark = tone === 'dark'
   const color =
     kind === 'cmd' ? (dark ? 'rgba(255,255,255,0.92)' : '#1C1C1E')
-    : kind === 'ok' ? '#F2A900'
-    : kind === 'note' ? (dark ? 'rgba(255,255,255,0.32)' : 'rgba(60,60,67,0.40)')
-    : (dark ? 'rgba(255,255,255,0.62)' : 'rgba(60,60,67,0.62)')
+    : kind === 'ok' ? '#F0C701'
+    : kind === 'note' ? (dark ? 'rgba(255,255,255,0.32)' : 'rgba(58,50,16,0.40)')
+    : (dark ? 'rgba(255,255,255,0.62)' : 'rgba(58,50,16,0.62)')
 
   const prefix = kind === 'cmd' ? '$' : kind === 'out' ? '>' : kind === 'note' ? '//' : ''
 

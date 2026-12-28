@@ -8,18 +8,18 @@ import { hapticTap } from '@/lib/haptics'
 type ActiveTab = 'home' | 'action' | 'mypage'
 
 const IND_LEFT: Record<ActiveTab, string> = {
-  home:   'calc(100% / 6 - 3px)',
-  action: 'calc(50% - 22px)',
-  mypage: 'calc(5 * 100% / 6 - 41px)',
+  home:   'calc(100% / 6 - 24px)',
+  action: 'calc(50% - 24px)',
+  mypage: 'calc(5 * 100% / 6 - 24px)',
 }
 
 const GLASS: React.CSSProperties = {
   borderRadius: 9999,
-  background: 'rgba(255,255,255,0.14)',
-  backdropFilter: 'blur(100px) saturate(1.8) brightness(1.12)',
-  WebkitBackdropFilter: 'blur(100px) saturate(1.8) brightness(1.12)',
-  border: '1px solid rgba(255,255,255,0.55)',
-  boxShadow: '0 20px 60px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.10), inset 0 1.5px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(255,255,255,0.20)',
+  background: 'rgba(255,253,244,0.86)',
+  backdropFilter: 'blur(20px) saturate(1.4)',
+  WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
+  border: 'none',
+  boxShadow: '0 0 0 1px rgba(58,50,16,0.14), 0 8px 24px -8px rgba(58,50,16,0.34)',
 }
 
 function getActiveTab(pathname: string): ActiveTab {
@@ -55,15 +55,15 @@ export default function StoreBottomNav() {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const col = (tab: ActiveTab) => ({
-    color: activeTab === tab ? '#F2A900' : '#3C3C43',
+    color: activeTab === tab ? 'var(--label)' : 'var(--label2)',
     fontWeight: activeTab === tab ? 700 : 400,
   })
 
   return (
-    <nav className="pc-hide fixed bottom-5 left-4 right-4 z-[80]">
+    <nav className="pc-hide fixed left-0 right-0 z-[80] gutter" style={{ bottom: 'max(20px, env(safe-area-inset-bottom, 0px))' }}>
       <div
-        className="mx-auto max-w-sm relative grid grid-cols-3 items-center"
-        style={{ ...GLASS, padding: '16px 32px' }}
+        className="mx-auto max-w-[400px] relative grid grid-cols-3 items-center"
+        style={{ ...GLASS, padding: '12px 0' }}
       >
         {/* Sliding indicator */}
         <div style={{
@@ -71,13 +71,13 @@ export default function StoreBottomNav() {
           left: indLeft,
           top: '50%',
           transform: 'translateY(-50%)',
-          width: 44,
-          height: 44,
+          width: 48,
+          height: 48,
           borderRadius: '50%',
-          background: 'rgba(242,169,0,0.14)',
+          background: 'rgba(240,199,1,0.34)',
           opacity: indVisible ? 1 : 0,
           transition: transition
-            ? 'left 0.5s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease'
+            ? 'left 0.4s cubic-bezier(0.32,0.72,0,1), opacity 0.25s ease'
             : 'opacity 0.25s ease',
           pointerEvents: 'none',
         }} />
@@ -87,7 +87,7 @@ export default function StoreBottomNav() {
           type="button"
           onClick={() => { hapticTap(); router.push('/home/store') }}
           className="flex flex-col items-center gap-1"
-          style={{ ...col('home'), background: 'none', border: 'none', cursor: 'pointer' }}
+          style={{ ...col('home'), background: 'none', border: 'none', cursor: 'pointer', minHeight: 48, justifyContent: 'center' }}
         >
           <FiHome size={22} />
           <span style={{ fontSize: 10, fontWeight: col('home').fontWeight, letterSpacing: '0.06em' }}>HOME</span>
@@ -97,18 +97,16 @@ export default function StoreBottomNav() {
         <div className="flex justify-center">
           <button
             type="button"
-            onClick={() => { hapticTap(); router.push('/home/store/tournaments') }}
+            aria-label="トーナメント" onClick={() => { hapticTap(); router.push('/home/store/tournaments') }}
             className="flex items-center justify-center active:scale-95 transition-all"
             style={{
               width: 48,
               height: 48,
               borderRadius: '50%',
-              background: 'linear-gradient(135deg,#F2A900,#D4910A)',
+              background: 'var(--fill-key)',
               border: 'none',
               cursor: 'pointer',
-              boxShadow: activeTab === 'action'
-                ? '0 4px 20px rgba(242,169,0,0.70), 0 0 0 4px rgba(242,169,0,0.18)'
-                : '0 4px 16px rgba(242,169,0,0.45)',
+              boxShadow: activeTab === 'action' ? '0 0 0 3px rgba(240,199,1,0.35)' : 'none',
               transition: 'box-shadow 0.35s ease',
             }}
           >
@@ -121,7 +119,7 @@ export default function StoreBottomNav() {
           type="button"
           onClick={() => { hapticTap(); router.push('/home/store/mypage') }}
           className="flex flex-col items-center gap-1"
-          style={{ ...col('mypage'), background: 'none', border: 'none', cursor: 'pointer' }}
+          style={{ ...col('mypage'), background: 'none', border: 'none', cursor: 'pointer', minHeight: 48, justifyContent: 'center' }}
         >
           <FiUser size={22} />
           <span style={{ fontSize: 10, fontWeight: col('mypage').fontWeight, letterSpacing: '0.06em' }}>MY PAGE</span>

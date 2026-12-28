@@ -156,9 +156,9 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, marginBottom: 24 }}>
                 <div style={{
                   width: 84, height: 84, borderRadius: '50%',
-                  overflow: 'hidden', background: '#F2F2F7',
+                  overflow: 'hidden', background: '#F6F1DE',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  border: '3px solid rgba(242,169,0,0.25)',
+                  border: '3px solid rgba(240,199,1,0.25)',
                   flexShrink: 0,
                 }}>
                   {player.iconUrl
@@ -178,15 +178,15 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
 
               {/* ── RR Rating カード */}
               <div style={{
-                background: 'linear-gradient(135deg, #FFFBF0, #FFF3CC)',
-                border: '1px solid rgba(242,169,0,0.25)',
+                background: 'linear-gradient(135deg, #FCF7DD, #FBEFB0)',
+                border: '1px solid rgba(240,199,1,0.25)',
                 borderRadius: 20,
                 padding: '16px 24px',
                 marginBottom: 16,
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
               }}>
                 <div>
-                  <p className="tech-label tech-label-bracket" style={{ fontSize: 10, color: '#D4910A', marginBottom: 8 }}>
+                  <p className="tech-label tech-label-bracket" style={{ fontSize: 10, color: 'var(--accent-ink)', marginBottom: 8 }}>
                     RR Rating
                   </p>
                   <p className="tech-num" style={{ fontSize: 34, fontWeight: 800, color: '#1C1C1E', letterSpacing: '-1px', lineHeight: 1 }}>
@@ -195,11 +195,11 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
                 </div>
                 <div style={{
                   width: 54, height: 54, borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #F2A900, #D4910A)',
+                  background: 'var(--fill-key)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0,
                 }}>
-                  <Trophy size={24} strokeWidth={2} color="#D4910A" aria-hidden />
+                  <Trophy size={24} strokeWidth={2} color="var(--accent-ink)" aria-hidden />
                 </div>
               </div>
 
@@ -211,7 +211,7 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
                   { label: 'ROI', value: roi ? `${roi}%` : '—' },
                 ].map(({ label, value }) => (
                   <div key={label} style={{
-                    background: '#F2F2F7', borderRadius: 16,
+                    background: '#F6F1DE', borderRadius: 16,
                     padding: '16px 8px', textAlign: 'center',
                   }}>
                     <p style={{ fontSize: 10, fontWeight: 600, color: 'var(--label3)', letterSpacing: '0.03em', marginBottom: 8 }}>
@@ -226,15 +226,15 @@ export default function PlayerProfileModal({ uid, onClose }: Props) {
 
               {/* ── プロフィール詳細 */}
               {(player.affiliation || player.region || player.favoriteHand || player.pokerHistory) && (
-                <div style={{ background: '#F2F2F7', borderRadius: 20, overflow: 'hidden' }}>
+                <div style={{ background: '#F6F1DE', borderRadius: 20, overflow: 'hidden' }}>
                   {[
                     { icon: player.affiliationIconUrl
                         // eslint-disable-next-line @next/next/no-img-element -- 店舗のアイコン(data URL)
                         ? <img src={player.affiliationIconUrl} alt="" style={{ width: 24, height: 24, borderRadius: '50%', objectFit: 'cover' }} />
-                        : <Users size={20} strokeWidth={2} color="#D4910A" aria-hidden />, label: '所属', value: player.affiliation },
-                    { icon: <MapPin size={20} strokeWidth={2} color="#D4910A" aria-hidden />, label: '地域', value: player.region },
-                    { icon: <Spade size={20} strokeWidth={2} color="#D4910A" aria-hidden />, label: '好きなハンド', value: player.favoriteHand },
-                    { icon: <Clock size={20} strokeWidth={2} color="#D4910A" aria-hidden />, label: 'ポーカー歴', value: player.pokerHistory },
+                        : <Users size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: '所属', value: player.affiliation },
+                    { icon: <MapPin size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: '地域', value: player.region },
+                    { icon: <Spade size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: '好きなハンド', value: player.favoriteHand },
+                    { icon: <Clock size={20} strokeWidth={2} color="var(--accent-ink)" aria-hidden />, label: 'ポーカー歴', value: player.pokerHistory },
                   ].filter(r => r.value).map(({ icon, label, value }, i, arr) => (
                     <div key={label} style={{
                       padding: '16px 16px',

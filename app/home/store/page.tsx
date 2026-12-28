@@ -1,6 +1,6 @@
 "use client"
 
-import WhenVisible from "@/components/WhenVisible"
+import FitFrame from '@/components/FitFrame'
 import { hasWaiting, keepWaiting, withoutWaiting } from "@/lib/waitingLevel"
 import { showToast } from "@/lib/toast"
 import TimerBgPicker from "@/components/TimerBgPicker"
@@ -119,14 +119,14 @@ function FitEndButton({ t, onOpen, compact }: { t: any; onOpen: () => void; comp
   if (!ready) {
     return (
       <button type="button" className="action-btn" disabled aria-disabled
-        style={{ flexDirection: 'column', gap: 0, background: '#E5E5EA', color: 'var(--label2)', border: 'none', cursor: 'default', lineHeight: 1.2, ...(compact ? { height: 36, fontSize: 11 } : {}) }}>
+        style={{ flexDirection: 'column', gap: 0, background: '#E6E0C8', color: 'var(--label2)', border: 'none', cursor: 'default', lineHeight: 1.2, ...(compact ? { height: 44, fontSize: 11 } : {}) }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><FiClock size={size}/> 終了時刻を設定</span>
         <span style={{ fontSize: 9, fontWeight: 500, color: 'var(--label2)' }}>{started ? 'RC後に押せます' : 'スタート後・RC後に押せます'}</span>
       </button>
     )
   }
   return (
-    <button type="button" className="action-btn btn-gold" onClick={onOpen} style={compact ? { height: 36, fontSize: 11 } : undefined}>
+    <button type="button" className="action-btn btn-gold" onClick={onOpen} style={compact ? { height: 44, fontSize: 11 } : undefined}>
       <FiClock size={size}/> 終了時刻を設定
     </button>
   )
@@ -137,7 +137,6 @@ function FitEndButton({ t, onOpen, compact }: { t: any; onOpen: () => void; comp
 // 目立つ配色にならないようにする（Apple Walletの取引アイコンと同じ考え方）。
 type ActionTileProps = { label: string; icon: ReactNode; direction: "add" | "subtract"; onClick: () => void; disabled?: boolean }
 function ActionTile({ label, icon, direction, onClick, disabled }: ActionTileProps) {
-  const tintBg = direction === "add" ? "rgba(52,199,89,0.12)" : "rgba(255,59,48,0.1)"
   return (
     <button
       type="button"
@@ -145,24 +144,13 @@ function ActionTile({ label, icon, direction, onClick, disabled }: ActionTilePro
       disabled={disabled}
       style={{
         display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8,
-        height: 84, borderRadius: 22, border: "none",
-        // ガラスの面。枠線ではなく、上端の光と内側の縁で輪郭を出す
-        background: "rgba(255,255,255,0.62)",
-        backdropFilter: "blur(22px) saturate(190%)",
-        WebkitBackdropFilter: "blur(22px) saturate(190%)",
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(255,255,255,0.45), 0 2px 10px rgba(0,0,0,0.05)",
-        cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.4 : 1, padding: 0,
+        height: 76, borderRadius: 14, border: "none", background: "#F6F1DE",
+        cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.4 : 1, padding: 0, minWidth: 0,
         WebkitTapHighlightColor: "transparent",
-        // 離してからではなく、押した瞬間に沈む
-        transition: "background 100ms ease-out, transform 100ms ease-out",
       }}
-      onPointerDown={e => { if (!disabled) { e.currentTarget.style.background = "rgba(255,255,255,0.82)"; e.currentTarget.style.transform = "scale(0.955)" } }}
-      onPointerUp={e => { e.currentTarget.style.background = "rgba(255,255,255,0.62)"; e.currentTarget.style.transform = "scale(1)" }}
-      onPointerLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.62)"; e.currentTarget.style.transform = "scale(1)" }}
+      className="pressable"
     >
-      <div style={{ width: 36, height: 36, borderRadius: 999, background: tintBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        {icon}
-      </div>
+      <span aria-hidden style={{ display: "flex", color: direction === "add" ? "#1E7B34" : "#C62828" }}>{icon}</span>
       <span style={{ fontSize: 12, fontWeight: 700, color: "var(--label)" }}>{label}</span>
     </button>
   )
@@ -1275,7 +1263,7 @@ export default function StorePage() {
             <p className="tech-caret" style={{ fontFamily: 'var(--stack-mono)', fontSize: 15.5, fontWeight: 800, color: 'var(--label)', letterSpacing: '0.01em', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</p>
           </button>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-            <span className="tech-label" style={{ fontSize: 8.5, color: '#34C759' }}>LIVE</span>
+            <span className="tech-label" style={{ fontSize: 9, color: '#1E7B34' }}>LIVE</span>
             <span className="tech-status-dot" style={{ background: '#34C759' }} />
             <MergeGrip gripProps={gripProps} />
           </span>
@@ -1284,26 +1272,18 @@ export default function StorePage() {
         <EndBadge t={t} />
         <div style={{ display: open ? undefined : 'none' }}>
         {/* Fee / Stack info */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '4px 8px', marginBottom: 16, padding: '8px 8px', background: 'var(--fill)', borderRadius: 10 }}>
+        <div className="k-stats" style={{ marginBottom: 16 }}>
           {[
             { label: 'Entry',   fee: Number(t.entryFee),   stack: Number(t.entryStack) },
             { label: 'Reentry', fee: Number(t.reentryFee), stack: Number(t.reentryStack) },
             { label: 'Add-on',  fee: Number(t.addonFee),   stack: Number(t.addonStack) },
           ].map(item => (
-            <div key={item.label} style={{ textAlign: 'center' }}>
-              <p className="tech-label tech-label-bracket" style={{ fontSize: 8, color: 'var(--label3)', marginBottom: 4 }}>{item.label}</p>
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 4, marginBottom: 4 }}>
-                <span style={{ fontSize: 8, fontWeight: 600, color: 'var(--label2)' }}>Fee:</span>
-                <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--label)' }}>
-                  {item.fee > 0 ? item.fee.toLocaleString() : '—'}
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 4 }}>
-                <span style={{ fontSize: 8, fontWeight: 600, color: 'var(--label2)' }}>Stack:</span>
-                <span style={{ fontSize: 10, fontWeight: 500, color: 'var(--label2)' }}>
-                  {item.stack > 0 ? item.stack.toLocaleString() : '—'}
-                </span>
-              </div>
+            <div key={item.label}>
+              <p className="tech-label" style={{ fontSize: 9, color: 'var(--label3)', marginBottom: 4 }}>{item.label}</p>
+              <p className="k-stat-v">{item.fee > 0 ? item.fee.toLocaleString() : '—'}</p>
+              <p className="tech-num" style={{ fontSize: 10, color: 'var(--label2)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ color: 'var(--label3)' }}>Stack </span>{item.stack > 0 ? item.stack.toLocaleString() : '—'}
+              </p>
             </div>
           ))}
         </div>
@@ -1312,29 +1292,13 @@ export default function StorePage() {
         <div style={{
           position: 'relative',
           width: '100%',
-          height: '224px',
           overflow: 'hidden',
           borderRadius: 12,
           marginBottom: 16,
           border: '1px solid var(--sep)',
           background: '#fff',
         }}>
-          <WhenVisible>
-            <iframe
-            src={`/home/store/timer/${t.id}?embed=1`}
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '1200px',
-              height: '800px',
-              transform: 'scale(0.28)',
-              transformOrigin: 'top left',
-              border: 'none',
-              pointerEvents: 'none',
-            }}
-          />
-          </WhenVisible>
+          <FitFrame src={`/home/store/timer/${t.id}?embed=1`} title={`${t.name} のタイマー`} />
           {/* タイマーの背景(lib/timerTheme.ts)のペイントボタンは、プレビューの右上に重ねる(2026-11-09) */}
           {storeId && (
             <div style={{ position: 'absolute', top: 2, right: 2, zIndex: 2 }}>
@@ -1344,7 +1308,7 @@ export default function StorePage() {
         </div>
 
         {/* Action buttons */}
-        <div className="tc-actions" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 16 }}>
+        <div className="tc-actions" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, marginBottom: 16 }}>
           {/* TIMER(タイマー画面を開く)は PC 版だけ。スマホは下の拡大ボタンを使う(オーナー指定)。 */}
           <button className="action-btn btn-gold pc-show" onClick={() => openTimer(t.id)}>
             <FiClock size={14}/> Timer
@@ -1372,24 +1336,24 @@ export default function StorePage() {
         />
 
         {/* Timer controls(PC で横に並べたとき、カードの下端にそろえる) */}
-        <div className="pc-push-bottom" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, paddingTop: 16, borderTop: '1px solid var(--sep)' }}>
-          <button className="timer-btn" onClick={() => prevLevel(t.id)}
-            style={{ width: 44, height: 44, borderRadius: '50%', background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', border: '1px solid var(--sep)' }}
+        <div className="pc-push-bottom" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'clamp(8px, 4vw, 16px)', paddingTop: 16, borderTop: '1px solid var(--hairline)' }}>
+          <button className="timer-btn" aria-label="前のレベル" onClick={() => prevLevel(t.id)}
+            style={{ width: 44, height: 44, borderRadius: '50%', background: '#fff', border: '1px solid #A8A18A' }}
           ><FiSkipBack size={17} style={{ color: 'var(--label)' }}/></button>
 
-          <button className="timer-btn" onClick={() => toggleTimer(t.id)}
-            style={{ width: 56, height: 56, borderRadius: '50%', background: 'linear-gradient(135deg,#F2A900,#D4910A)', boxShadow: '0 4px 14px rgba(242,169,0,0.32)' }}
+          <button className="timer-btn" aria-label={timerRunning[t.id] ? "一時停止" : "再生"} onClick={() => toggleTimer(t.id)}
+            style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--fill-key)' }}
           >
-            {timerRunning[t.id] ? <FiPause size={20} style={{ color: 'white' }}/> : <FiPlay size={20} style={{ color: 'white', marginLeft: 4 }}/>}
+            {timerRunning[t.id] ? <FiPause size={22} style={{ color: '#fff' }}/> : <FiPlay size={22} style={{ color: '#fff', marginLeft: 4 }}/>}
           </button>
 
-          <button className="timer-btn" onClick={() => nextLevel(t.id)}
-            style={{ width: 44, height: 44, borderRadius: '50%', background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', border: '1px solid var(--sep)' }}
+          <button className="timer-btn" aria-label="次のレベル" onClick={() => nextLevel(t.id)}
+            style={{ width: 44, height: 44, borderRadius: '50%', background: '#fff', border: '1px solid #A8A18A' }}
           ><FiSkipForward size={17} style={{ color: 'var(--label)' }}/></button>
 
           {/* 拡大はスマホ版だけ。PC 版は上の TIMER を使う(オーナー指定)。 */}
           <button className="timer-btn pc-hide" aria-label="タイマーを拡大表示" onClick={() => setExpandedTimerId(t.id)}
-            style={{ width: 44, height: 44, borderRadius: '50%', background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', border: '1px solid var(--sep)' }}
+            style={{ width: 44, height: 44, borderRadius: '50%', background: '#fff', border: '1px solid #A8A18A' }}
           ><FiMaximize2 size={16} style={{ color: 'var(--label)' }}/></button>
         </div>
         </div>
@@ -1405,7 +1369,7 @@ export default function StorePage() {
       <div className="ios-card" style={{ overflow: 'hidden' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '16px 16px', minHeight: 64 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            {ts.length > 1 && <p className="tech-label" style={{ fontSize: 8.5, color: '#D4910A', marginBottom: 4 }}>SPLIT · {ts.length}</p>}
+            {ts.length > 1 && <p className="tech-label" style={{ fontSize: 8.5, color: 'var(--accent-ink)', marginBottom: 4 }}>SPLIT · {ts.length}</p>}
             {ts.map(t => (
               <p key={t.id} style={{ fontFamily: 'var(--stack-mono)', fontSize: 14, fontWeight: 800, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</p>
             ))}
@@ -1424,24 +1388,21 @@ export default function StorePage() {
   // ── 合体したタイマーのカード(2〜4 分割) ──
   const renderGroupCard = (ids: string[], gripProps: React.HTMLAttributes<HTMLElement>) => {
     const ts = ids.map(id => activeTournaments.find(x => x.id === id)).filter(Boolean) as any[]
-    const smallBtn: React.CSSProperties = { width: 38, height: 38, borderRadius: '50%', background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', border: '1px solid var(--sep)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }
+    const smallBtn: React.CSSProperties = { width: 38, height: 38, borderRadius: '50%', background: '#fff', border: '1px solid #A8A18A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }
     return (
       <div className="ios-card con-live-panel pc-fill" style={{ overflow: 'hidden' }}>
         <div className="pc-fill-inner" style={{ padding: '16px 16px 16px', position: 'relative', zIndex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, gap: 8 }}>
             <p className="tech-caret" style={{ fontFamily: 'var(--stack-mono)', fontSize: 15.5, fontWeight: 800, color: 'var(--label)' }}>SPLIT · {ts.length}</p>
             <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-              <span className="tech-label" style={{ fontSize: 8.5, color: '#34C759' }}>LIVE</span>
+              <span className="tech-label" style={{ fontSize: 9, color: '#1E7B34' }}>LIVE</span>
               <span className="tech-status-dot" style={{ background: '#34C759' }} />
               <MergeGrip gripProps={gripProps} />
             </span>
           </div>
           {/* 分割表示そのものを縮小して見せる */}
-          <div style={{ position: 'relative', width: '100%', height: 224, overflow: 'hidden', borderRadius: 12, marginBottom: 16, border: '1px solid var(--sep)', background: '#000' }}>
-            <WhenVisible>
-              <iframe src={`/home/store/timer/split?ids=${ts.map(t => t.id).join(',')}&preview=1`} title="split-preview"
-              style={{ position: 'absolute', top: 0, left: 0, width: '1200px', height: '800px', transform: 'scale(0.28)', transformOrigin: 'top left', border: 'none', pointerEvents: 'none' }} />
-            </WhenVisible>
+          <div style={{ position: 'relative', width: '100%', overflow: 'hidden', borderRadius: 12, marginBottom: 16, border: '1px solid var(--sep)', background: '#000' }}>
+            <FitFrame src={`/home/store/timer/split?ids=${ts.map(t => t.id).join(',')}&preview=1`} title="split-preview" />
           </div>
           {/* 合体したタイマーの拡大は、ここの 1 つだけ(分割のまま全画面で見る) */}
           {/* TIMER · SPLIT は PC 版だけ、拡大ボタンはスマホ版だけ(オーナー指定)。 */}
@@ -1453,26 +1414,26 @@ export default function StorePage() {
               style={{ ...smallBtn, width: 44, height: 44 }}><FiMaximize2 size={16} style={{ color: 'var(--label)' }}/></button>
           </div>
           {/* トーナメントごとの操作 */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div className="k-rows">
             {ts.map(t => (
-              <div key={t.id} style={{ padding: 8, borderRadius: 12, background: 'var(--fill)' }}>
+              <div key={t.id} style={{ padding: '12px 0' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <p style={{ flex: 1, minWidth: 0, fontSize: 12, fontWeight: 700, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</p>
                 {storeId && <TimerBgPicker storeId={storeId} tournamentId={t.id} value={t.timerBg ?? null} compact />}
                 <button className="timer-btn" aria-label="前のレベル" onClick={() => prevLevel(t.id)} style={smallBtn}><FiSkipBack size={15} style={{ color: 'var(--label)' }}/></button>
-                <button className="timer-btn" aria-label={timerRunning[t.id] ? '一時停止' : '再生'} onClick={() => toggleTimer(t.id)} style={{ ...smallBtn, background: 'linear-gradient(135deg,#F2A900,#D4910A)', border: 'none' }}>
-                  {timerRunning[t.id] ? <FiPause size={16} style={{ color: 'white' }}/> : <FiPlay size={16} style={{ color: 'white', marginLeft: 4 }}/>}
+                <button className="timer-btn" aria-label={timerRunning[t.id] ? '一時停止' : '再生'} onClick={() => toggleTimer(t.id)} style={{ ...smallBtn, background: 'var(--fill-key)', border: 'none' }}>
+                  {timerRunning[t.id] ? <FiPause size={16} style={{ color: '#fff' }}/> : <FiPlay size={16} style={{ color: '#fff', marginLeft: 3 }}/>}
                 </button>
                 <button className="timer-btn" aria-label="次のレベル" onClick={() => nextLevel(t.id)} style={smallBtn}><FiSkipForward size={15} style={{ color: 'var(--label)' }}/></button>
               </div>
               {/* 大会名の下に、開始・RC・終了 */}
               <ClockLine t={t} style={{ margin: '0 0 0 4px' }} />
               {/* 単体のカードと同じ操作 */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8, marginTop: 8 }}>
-                <button className="action-btn btn-gold" style={{ height: 36, fontSize: 11 }} onClick={() => openAdjustModal(t.id, getLiveLevelState(t).remainingSec, (t.customBlindLevels && t.customBlindLevels.length > 0) ? t.customBlindLevels : presetMap[t.blindPresetId]?.levels ?? null)}><FiEdit2 size={13}/> ADJUST</button>
-                <button className="action-btn btn-gold" style={{ height: 36, fontSize: 11 }} onClick={() => setShowPlayerModal(t.id)}><FiUsers size={13}/> PLAYERS</button>
+              <div className="tc-mini" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, marginTop: 8 }}>
+                <button className="action-btn btn-gold" style={{ height: 44, fontSize: 11 }} onClick={() => openAdjustModal(t.id, getLiveLevelState(t).remainingSec, (t.customBlindLevels && t.customBlindLevels.length > 0) ? t.customBlindLevels : presetMap[t.blindPresetId]?.levels ?? null)}><FiEdit2 size={13}/> ADJUST</button>
+                <button className="action-btn btn-gold" style={{ height: 44, fontSize: 11 }} onClick={() => setShowPlayerModal(t.id)}><FiUsers size={13}/> PLAYERS</button>
                 <FitEndButton t={t} compact onOpen={() => setFitEndId(t.id)} />
-                <button className="action-btn btn-gold" style={{ height: 36, fontSize: 11 }} onClick={() => setShowPrizeModal(t.id)}><FiDollarSign size={13}/> PAY OUT</button>
+                <button className="action-btn btn-gold" style={{ height: 44, fontSize: 11 }} onClick={() => setShowPrizeModal(t.id)}><FiDollarSign size={13}/> PAY OUT</button>
               </div>
               </div>
             ))}
@@ -1497,9 +1458,8 @@ export default function StorePage() {
     <main className="min-h-[100dvh] w-full max-w-full overflow-x-hidden pb-32" style={{ background: "transparent", position: 'relative', zIndex: 1 }}>
       <style>{`
         :root {
-          --gold:#F2A900; --gold-dk:#D4910A;
-          --label:#1C1C1E;
-          --sep:rgba(60,60,67,0.12); --fill:rgba(120,120,128,0.12);
+          --gold:var(--accent-ink); --gold-dk:var(--accent-ink);
+          --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
           --green:#34C759; --red:#FF3B30;
         }
         @keyframes slideUp {
@@ -1510,10 +1470,6 @@ export default function StorePage() {
         @keyframes pulse-dot {
           0%,100%{ opacity:1; transform:scale(1); }
           50%    { opacity:0.4; transform:scale(0.7); }
-        }
-        @keyframes shimmer {
-          0%  { background-position:-200% center; }
-          100%{ background-position:200% center; }
         }
         @keyframes badge-pop {
           0%  { transform:scale(0.6); opacity:0; }
@@ -1531,18 +1487,11 @@ export default function StorePage() {
         .d4  { animation-delay:.27s; }
         .d5  { animation-delay:.33s; }
 
-        /* 紙のカードではなく計器の板に見せる。上端の金の線が読み込み位置を示す。 */
+        /* 面は紙の質感(.tx-paper と同じ画像)と細い線。上端の線は使わない(CLAUDE.md) */
         .ios-card {
-          position:relative;
-          background:#fff; border-radius:18px;
-          border:1px solid rgba(60,60,67,0.10);
-          box-shadow:0 2px 12px rgba(0,0,0,0.05);
-          overflow:hidden;
-        }
-        .ios-card::before {
-          display:none; /* カード上端の線は禁止(CLAUDE.md・オーナー確定) */ content:""; position:absolute; top:0; left:0; right:0; height:2px;
-          background:linear-gradient(90deg,transparent,#F2A900 40%,#FFE07A 50%,#F2A900 60%,transparent);
-          opacity:0.55; pointer-events:none;
+          position:relative; overflow:hidden; border-radius:20px;
+          background:url(/textures/paper.webp) 0 0 / 128px 128px #fff;
+          box-shadow:0 0 0 1px var(--hairline), 0 1px 2px rgba(58,50,16,0.05), 0 12px 24px -16px rgba(58,50,16,0.22);
         }
         /* 見出しは二重スラッシュ付きの等幅。下の罫が左から引かれる。 */
         .section-hd {
@@ -1553,22 +1502,14 @@ export default function StorePage() {
           padding: 0 0 8px; margin-bottom:16px;
           display:flex; align-items:center; gap:8px;
         }
-        .section-hd::before { content:"//"; color:#F2A900; opacity:.75; }
+        .section-hd::before { content:"//"; color:var(--accent-ink); opacity:.75; }
         .section-hd::after {
           content:""; position:absolute; left:0; bottom:0; width:100%; height:1px;
-          background:linear-gradient(90deg,rgba(242,169,0,0.55),rgba(242,169,0,0.06));
+          background:var(--hairline);
           transform-origin:left center;
           animation:techDraw .7s cubic-bezier(.22,1,.36,1) both;
         }
         @media (prefers-reduced-motion: reduce) { .section-hd::after { animation:none; } }
-
-        /* Gold accent line */
-
-        /* Stat chip */
-        .stat-chip {
-          background:#F2F2F7; border-radius:12px; padding:8px 8px; text-align:center;
-          font-family:var(--stack-mono); font-variant-numeric:tabular-nums slashed-zero;
-        }
 
         /* Action btn */
         .action-btn {
@@ -1580,21 +1521,14 @@ export default function StorePage() {
         }
         .action-btn:active { transform:scale(0.965); opacity:.9; filter:brightness(.95); }
 
-        /* Gold btn */
-        .btn-gold {
-          background:linear-gradient(135deg,#F2A900,#D4910A);
-          color:#1a1a1a;
-          box-shadow:0 3px 10px rgba(242,169,0,0.28);
+        /* 主ボタン。黄色い革の粒に白い文字 */
+        .btn-gold { background:var(--fill-key); color:#fff; }
+        /* 大会カードの中の操作は、線だけの静かなボタン。1枚のカードで塗るのは再生だけ */
+        .tc-actions .action-btn, .tc-mini .action-btn {
+          background:transparent; color:var(--label); box-shadow:inset 0 0 0 1px #A8A18A; min-width:0; padding:0 8px;
+          letter-spacing:.04em; font-size:12.5px; white-space:nowrap;
         }
-
-        /* Outline btn */
-        .btn-outline-gold {
-          background:#fff; border:1.5px solid rgba(242,169,0,0.45); color:#D4910A;
-        }
-
-        /* Danger btn */
-        .btn-danger { background:rgba(255,59,48,0.09); color:#FF3B30; border:1.5px solid rgba(255,59,48,0.2); }
-
+        .tc-actions .action-btn:disabled, .tc-mini .action-btn:disabled { box-shadow:none; background:#F6F1DE !important; }
         /* Timer controls */
         .timer-btn {
           display:flex; align-items:center; justify-content:center;
@@ -1602,57 +1536,14 @@ export default function StorePage() {
         }
         .timer-btn:active { transform:scale(0.9); }
 
-        /* Player row */
-        .player-row {
-          display:flex; align-items:center; justify-content:space-between;
-          padding:16px 16px; background:#fff; transition:background .12s;
-        }
-        .player-row:not(:last-child) { border-bottom:1px solid var(--sep); }
-        .player-row:active { background:#F2F2F7; }
-
-        /* Tab bar */
-        .tab-item {
-          flex:1; padding:8px 0; font-size:13px; font-weight:600;
-          background:none; border:none; cursor:pointer; position:relative;
-          transition:color .15s;
-        }
-
-        /* Request card */
-        .req-card {
-          background:#fff; border-radius:16px; padding:16px;
-          box-shadow:0 1px 4px rgba(0,0,0,0.05);
-        }
+        /* 申請の操作 */
         .req-action {
-          height:38px; border-radius:10px; border:none; cursor:pointer;
+          min-height:44px; border-radius:10px; cursor:pointer; padding:0 4px;
           font-size:12px; font-weight:700; transition:transform .12s ease;
           display:flex; align-items:center; justify-content:center;
         }
         .req-action:active { transform:scale(0.95); }
 
-        /* Pending player */
-        .pending-row {
-          background:#F2F2F7; border-radius:14px; padding:16px 16px;
-          display:flex; align-items:center; justify-content:space-between;
-        }
-
-        /* Glass nav */
-        .glass-nav {
-          background:rgba(255,255,255,0.85);
-          backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-        }
-
-        /* Adjust modal */
-        .adj-btn {
-          height:44px; border-radius:12px; border:none; cursor:pointer;
-          font-size:13px; font-weight:700; transition:transform .12s, opacity .12s;
-        }
-        .adj-btn:active { transform:scale(0.96); opacity:.85; }
-        .adj-btn-dark { background:#1C1C1E; color:#fff; }
-        .adj-btn-gold { background:linear-gradient(135deg,#F2A900,#D4910A); color:#1a1a1a; box-shadow:0 2px 8px rgba(242,169,0,0.25); }
-        .adj-btn-add  { background:linear-gradient(135deg,#007AFF,#0066DD); color:#fff; }
-        .adj-btn-sub  { background:rgba(255,59,48,0.1); color:#FF3B30; border:1.5px solid rgba(255,59,48,0.2); }
-
-        .divider { height:1px; background:var(--sep); }
         .pulse { animation:pulse-dot 1.8s ease-in-out infinite; will-change: transform, opacity; }
         button { -webkit-tap-highlight-color:transparent; }
       `}</style>
@@ -1674,7 +1565,7 @@ export default function StorePage() {
                 onClick={() => setSplitIds(ids => on ? ids.filter(x => x !== t.id) : [...ids, t.id])}
                 style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 52, padding: '8px 16px', border: 'none', borderTop: i ? '1px solid var(--sep)' : 'none', background: 'none', fontFamily: 'inherit', textAlign: 'left', cursor: full ? 'default' : 'pointer', opacity: full ? 0.5 : 1 }}>
                 <span style={{ flex: 1, fontSize: 14, fontWeight: 600, color: 'var(--label)' }}>{t.name || '名称なし'}</span>
-                <span className="tech-label" style={{ fontSize: 8.5, color: timerRunning[t.id] ? '#34C759' : 'var(--label3)' }}>{timerRunning[t.id] ? 'RUNNING' : 'PAUSED'}</span>
+                <span className="tech-label" style={{ fontSize: 9, color: timerRunning[t.id] ? '#1E7B34' : 'var(--label3)' }}>{timerRunning[t.id] ? 'RUNNING' : 'PAUSED'}</span>
                 <CheckMark on={on} />
               </button>
             )
@@ -1700,13 +1591,12 @@ export default function StorePage() {
       {historyPlayerId && balGroupId && <PlayerHistoryModal playerId={historyPlayerId} storeId={balGroupId} storeIds={historyStoreIds} playerName={storePlayers.find(p => p.id === historyPlayerId)?.name} chipUnit={store?.chipUnitLabel} chipUnitBefore={store?.chipUnitBefore} onClose={() => setHistoryPlayerId(null)} />}
       <PlayerProfileModal uid={profileUid} onClose={() => setProfileUid(null)} />
 
-      <div className="pc-wide" style={{ maxWidth: 480, margin: '0 auto', padding: '0 16px' }}>
+      <div className="pc-wide page-w gutter" style={{ margin: '0 auto' }}>
 
         {/* ── Store Header Card ── */}
         <div ref={headerCardRef} className="su d0" style={{ marginTop: 16, position: 'relative' }}>
           <div
             className="ios-card"
-            style={{ overflow: 'hidden' }}
             onTouchStart={e => { cardTouchStartX.current = e.touches[0].clientX; cardTouchStartY.current = e.touches[0].clientY; e.currentTarget.style.transition = 'none' }}
             onTouchMove={e => {
               // 横に引いた分だけカードが指について動く(引くほど重くなる)
@@ -1725,7 +1615,7 @@ export default function StorePage() {
               if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && dx > 0) setSwitcherOpen(p => !p)
             }}
           >
-            <div style={{ padding: '16px 16px 16px', display: 'flex', alignItems: 'center', gap: 16 }}>
+            <div className="tx-pulse-ivory" style={{ padding: '24px clamp(16px, 5vw, 24px)', display: 'flex', alignItems: 'center', gap: 16 }}>
               {/* Store icon — double-tap to toggle switcher, long-press to show picker */}
               {store?.iconUrl ? (
                 <div
@@ -1735,12 +1625,12 @@ export default function StorePage() {
                   onTouchEnd={cancelLongPress}
                   onTouchMove={cancelLongPress}
                 >
-                  <img src={store.iconUrl} alt={store.name} style={{ width: 60, height: 60, borderRadius: '50%', objectFit: 'cover', boxShadow: '0 3px 10px rgba(0,0,0,0.1)' }}/>
-                  <div style={{ position: 'absolute', bottom: 2, right: 2, width: 12, height: 12, borderRadius: '50%', background: '#34C759', border: '2px solid white' }} className="pulse"/>
+                  <img src={store.iconUrl} alt={store.name} style={{ width: 60, height: 60, borderRadius: '50%', objectFit: 'cover', boxShadow: '0 0 0 1px rgba(122,97,0,0.22)' }}/>
+                  <div style={{ position: 'absolute', bottom: 2, right: 2, width: 12, height: 12, borderRadius: '50%', background: '#34C759', border: '2px solid #FCF7DD' }} className="pulse"/>
                 </div>
               ) : (
                 <div
-                  style={{ width: 60, height: 60, borderRadius: '50%', background: 'linear-gradient(135deg,#F2A900,#D4910A)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, color: 'white', fontWeight: 800, flexShrink: 0, boxShadow: '0 3px 10px rgba(242,169,0,0.28)', cursor: 'pointer' }}
+                  style={{ width: 60, height: 60, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, color: 'white', fontWeight: 800, flexShrink: 0, boxShadow: '0 0 0 1px rgba(122,97,0,0.22)', cursor: 'pointer' }}
                   onClick={handleIconTap}
                   onTouchStart={startLongPress}
                   onTouchEnd={cancelLongPress}
@@ -1753,21 +1643,22 @@ export default function StorePage() {
                   <span className="tech-status-dot" />
                   <span className="tech-label" style={{ fontSize: 8.5, color: 'var(--label3)' }}>STORE ONLINE</span>
                 </div>
-                <p className="font-display" style={{ fontSize: 18, fontWeight: 800, color: 'var(--label)', letterSpacing: '-0.3px', marginBottom: 8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{store?.name ?? ""}</p>
+                <p className="font-display line-clamp-3" style={{ fontSize: 'clamp(18px, 5.6vw, 22px)', fontWeight: 700, color: 'var(--label)', letterSpacing: '-0.02em', lineHeight: 1.25, marginBottom: 12 }}>{store?.name ?? ""}</p>
                 <button onClick={copyCode}
-                  className="con-btn"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: copiedCode ? 'rgba(52,199,89,0.12)' : 'rgba(255,255,255,0.6)', borderRadius: 999, padding: '8px 16px', border: 'none', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.5), 0 1px 4px rgba(0,0,0,0.05)', cursor: 'pointer', transition: 'background 240ms cubic-bezier(0.32,0.72,0,1)' }}
+                  className="con-btn hit" aria-label="店舗コードをコピー"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 36, background: copiedCode ? 'rgba(52,199,89,0.2)' : 'rgba(255,255,255,0.72)', borderRadius: 10, padding: '0 12px', border: 'none', boxShadow: 'inset 0 0 0 1px var(--hairline)', cursor: 'pointer', transition: 'background 240ms cubic-bezier(0.32,0.72,0,1)' }}
                 >
                   <span className="tech-label" style={{ fontSize: 8.5, color: 'var(--label3)' }}>CODE</span>
-                  <span className="con-mono" style={{ fontSize: 12, fontWeight: 700, color: copiedCode ? '#28A745' : 'var(--label2)', letterSpacing: '0.08em' }}>{store?.code ?? ""}</span>
-                  {copiedCode ? <FiCheck size={12} style={{ color: '#28A745' }}/> : <FiCopy size={12} style={{ color: 'var(--label3)' }}/>}
+                  <span className="con-mono" style={{ fontSize: 12, fontWeight: 700, color: copiedCode ? '#1E7B34' : 'var(--accent-ink)', letterSpacing: '0.08em' }}>{store?.code ?? ""}</span>
+                  {copiedCode ? <FiCheck size={12} style={{ color: '#1E7B34' }}/> : <FiCopy size={12} style={{ color: 'var(--label3)' }}/>}
                 </button>
               </div>
               {/* QRスキャンボタン + 通知バッジ */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+              <div style={{ position: 'relative', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
                 <button
+                  aria-label="QRスキャンで入店"
                   onClick={() => setIsScannerOpen(true)}
-                  style={{ width: 44, height: 44, borderRadius: 999, background: 'linear-gradient(180deg,#FFC53D 0%,#F2A900 46%,#DE9A00 100%)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 18px rgba(242,169,0,0.30)', flexShrink: 0, transition: 'transform 100ms ease-out, filter 100ms ease-out' }}
+                  style={{ width: 44, height: 44, borderRadius: 999, background: 'var(--fill-key)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'transform 100ms ease-out, filter 100ms ease-out' }}
                   onMouseDown={e => (e.currentTarget.style.transform = 'scale(0.93)')}
                   onMouseUp={e => (e.currentTarget.style.transform = 'scale(1)')}
                   onTouchStart={e => { e.currentTarget.style.transform = 'scale(0.93)' }}
@@ -1775,18 +1666,18 @@ export default function StorePage() {
                   title="QRスキャンで入店"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M2 7V4a2 2 0 012-2h3" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                    <path d="M17 2h3a2 2 0 012 2v3" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                    <path d="M22 17v3a2 2 0 01-2 2h-3" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                    <path d="M7 22H4a2 2 0 01-2-2v-3" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                    <rect x="6" y="6" width="4" height="4" rx="1" fill="white"/>
-                    <rect x="14" y="6" width="4" height="4" rx="1" fill="white"/>
-                    <rect x="6" y="14" width="4" height="4" rx="1" fill="white"/>
-                    <rect x="14" y="14" width="4" height="4" rx="1" fill="white"/>
+                    <path d="M2 7V4a2 2 0 012-2h3" stroke="#fff" strokeWidth="2" strokeLinecap="round"/>
+                    <path d="M17 2h3a2 2 0 012 2v3" stroke="#fff" strokeWidth="2" strokeLinecap="round"/>
+                    <path d="M22 17v3a2 2 0 01-2 2h-3" stroke="#fff" strokeWidth="2" strokeLinecap="round"/>
+                    <path d="M7 22H4a2 2 0 01-2-2v-3" stroke="#fff" strokeWidth="2" strokeLinecap="round"/>
+                    <rect x="6" y="6" width="4" height="4" rx="1" fill="#fff"/>
+                    <rect x="14" y="6" width="4" height="4" rx="1" fill="#fff"/>
+                    <rect x="6" y="14" width="4" height="4" rx="1" fill="#fff"/>
+                    <rect x="14" y="14" width="4" height="4" rx="1" fill="#fff"/>
                   </svg>
                 </button>
                 {notifCount > 0 && (
-                  <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#FF3B30', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 800, color: 'white', animation: 'badge-pop .4s cubic-bezier(.22,1,.36,1)' }}>
+                  <div style={{ position: 'absolute', top: -8, right: -8, pointerEvents: 'none', minWidth: 22, height: 22, borderRadius: 11, padding: '0 4px', background: '#C62828', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: 'white', animation: 'badge-pop .4s cubic-bezier(.22,1,.36,1)' }}>
                     {notifCount}
                   </div>
                 )}
@@ -1797,10 +1688,10 @@ export default function StorePage() {
             <div style={{ maxHeight: switcherOpen ? 80 : 0, overflow: 'hidden', transition: 'max-height 0.3s cubic-bezier(0.4,0,0.2,1)' }}>
               <div style={{ borderTop: '1px solid var(--sep)', display: 'flex', alignItems: 'center', gap: 8, padding: '8px 16px' }}>
                 {ownedStores.map(s => (
-                  <button key={s.id} onClick={() => switchStore(s.id)} style={{ width: 46, height: 46, borderRadius: '50%', padding: 0, border: 'none', cursor: 'pointer', flexShrink: 0, outline: s.id === storeId ? '2.5px solid #F2A900' : '2px solid transparent', outlineOffset: 2, background: 'transparent', transition: 'outline .15s' }}>
+                  <button key={s.id} onClick={() => switchStore(s.id)} style={{ width: 46, height: 46, borderRadius: '50%', padding: 0, border: 'none', cursor: 'pointer', flexShrink: 0, outline: s.id === storeId ? '2.5px solid #F0C701' : '2px solid transparent', outlineOffset: 2, background: 'transparent', transition: 'outline .15s' }}>
                     {s.iconUrl
                       ? <img src={s.iconUrl} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}/>
-                      : <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'linear-gradient(135deg,#F2A900,#D4910A)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, color: 'white', fontWeight: 800 }}>店</div>
+                      : <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, color: 'white', fontWeight: 800 }}>店</div>
                     }
                   </button>
                 ))}
@@ -1818,16 +1709,16 @@ export default function StorePage() {
                 <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--label2)', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 16 }}>アカウント切替</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {ownedStores.map(s => (
-                    <button key={s.id} onClick={() => switchStore(s.id)} className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 8, background: s.id === storeId ? 'rgba(242,169,0,0.08)' : 'transparent', border: 'none', cursor: 'pointer', borderRadius: 12, padding: '8px 8px', width: '100%', textAlign: 'left' }}>
+                    <button key={s.id} onClick={() => switchStore(s.id)} className="rr-row" style={{ display: 'flex', alignItems: 'center', gap: 8, background: s.id === storeId ? 'rgba(240,199,1,0.08)' : 'transparent', border: 'none', cursor: 'pointer', borderRadius: 12, padding: '8px 8px', width: '100%', textAlign: 'left' }}>
                       {s.iconUrl
                         ? <img src={s.iconUrl} alt={s.name} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}/>
-                        : <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'linear-gradient(135deg,#F2A900,#D4910A)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, color: 'white', fontWeight: 800, flexShrink: 0 }}>店</div>
+                        : <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--fill-key)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, color: 'white', fontWeight: 800, flexShrink: 0 }}>店</div>
                       }
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</p>
-                        {s.id === storeId && <p style={{ fontSize: 11, color: '#F2A900', fontWeight: 600 }}>表示中</p>}
+                        {s.id === storeId && <p style={{ fontSize: 11, color: 'var(--accent-ink)', fontWeight: 600 }}>表示中</p>}
                       </div>
-                      {s.id === storeId && <FiCheck size={14} style={{ color: '#F2A900', flexShrink: 0 }}/>}
+                      {s.id === storeId && <FiCheck size={14} style={{ color: 'var(--accent-ink)', flexShrink: 0 }}/>}
                     </button>
                   ))}
                 </div>
@@ -1845,9 +1736,9 @@ export default function StorePage() {
 
         {/* ── Tournaments ── */}
         <div className="su d1" style={{ marginTop: 24 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, padding: '0 4px' }}>
-            <p className="section-hd" style={{ marginBottom: 0 }}>Today's Tournaments</p>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '4px 8px', marginBottom: 8, padding: '0 4px' }}>
+            <p className="section-hd" style={{ marginBottom: 0, whiteSpace: "nowrap", minWidth: 0 }}>Today's Tournaments</p>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap', marginLeft: 'auto' }}>
             {activeTournaments.length >= 2 && (
               <button type="button" onClick={() => { setSplitIds(activeTournaments.slice(0, 4).map(t => t.id)); setSplitOpen(true) }}
                 className="rr-btn is-gold is-sm" style={{ fontFamily: 'var(--stack-mono)', fontSize: 11 }}>
@@ -1855,7 +1746,7 @@ export default function StorePage() {
               </button>
             )}
             {activeTournaments.length > 0 && (
-              <span className="con-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 700, color: '#34C759', background: 'rgba(52,199,89,0.10)', border: '1px solid rgba(52,199,89,0.22)', borderRadius: 8, padding: '4px 8px' }}>
+              <span className="con-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 700, color: '#1E7B34' }}>
                 <span className="tech-status-dot" style={{ background: '#34C759' }} />
                 {activeTournaments.length} ACTIVE
               </span>
@@ -1864,10 +1755,7 @@ export default function StorePage() {
           </div>
 
           {activeTournaments.length === 0 ? (
-            <div className="ios-card" style={{ padding: '32px 24px', textAlign: 'center' }}>
-              <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--fill)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 8px' }}>
-                <FiClock size={22} style={{ color: 'var(--label3)' }}/>
-              </div>
+            <div className="ios-card" style={{ padding: 8 }}>
               <p className="rr-empty term-comment" style={{ fontSize: 13, color: 'var(--label2)' }}>開催中のトーナメントはありません</p>
             </div>
           ) : (
@@ -1881,7 +1769,7 @@ export default function StorePage() {
           const ets = expandedSplitIds.map(id => activeTournaments.find(t => t.id === id)).filter(Boolean) as any[]
           const circle = (gold?: boolean): React.CSSProperties => ({
             width: gold ? 44 : 36, height: gold ? 44 : 36, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: gold ? 'none' : '1px solid rgba(255,255,255,0.22)', cursor: 'pointer',
-            background: gold ? 'linear-gradient(135deg,#F2A900,#D4910A)' : 'rgba(255,255,255,0.14)', flexShrink: 0,
+            background: gold ? 'var(--fill-key)' : 'rgba(255,255,255,0.14)', flexShrink: 0,
           })
           const close = () => { setExpandedSplitIds(null); setExpandSplitCtrl(false) }
           return (
@@ -1930,9 +1818,9 @@ export default function StorePage() {
           const iconCircle = (gold?: boolean): React.CSSProperties => ({
             width: gold ? 52 : 42, height: gold ? 52 : 42, borderRadius: '50%',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: gold ? 'linear-gradient(135deg,#F2A900,#D4910A)' : 'rgba(255,255,255,0.14)',
+            background: gold ? 'var(--fill-key)' : 'rgba(255,255,255,0.14)',
             border: gold ? 'none' : '1px solid rgba(255,255,255,0.22)',
-            boxShadow: gold ? '0 4px 14px rgba(242,169,0,0.38)' : 'none',
+            boxShadow: gold ? '0 4px 14px rgba(0,0,0,0.16)' : 'none',
           })
           const labelStyle: React.CSSProperties = { fontSize: 9, fontWeight: 700, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.08em' }
           return (
@@ -1993,7 +1881,7 @@ export default function StorePage() {
                             ? <FiPause size={20} style={{ color: '#fff' }} />
                             : <FiPlay size={20} style={{ color: '#fff', marginLeft: 4 }} />}
                         </div>
-                        <span style={{ ...labelStyle, color: 'rgba(242,169,0,0.8)' }}>
+                        <span style={{ ...labelStyle, color: 'rgba(240,199,1,0.8)' }}>
                           {timerRunning[et.id] ? 'PAUSE' : 'START'}
                         </span>
                       </button>
@@ -2046,7 +1934,7 @@ export default function StorePage() {
                 </div>
 
                 {/* Header */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px', borderBottom: '1px solid #F2F2F7', flexShrink: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px', borderBottom: '1px solid #F6F1DE', flexShrink: 0 }}>
                   <p style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E', margin: 0 }}>タイム調整</p>
                   <div style={{ display: 'flex', gap: 8 }}>
                     <button onClick={() => { setExpandAdjustOpen(false); setExpandedTimerId(null); router.push(`/home/store/tournaments?edit=${et.id}`) }}
@@ -2054,7 +1942,7 @@ export default function StorePage() {
                     ><FiEdit2 size={13}/> 詳細</button>
                     <RingButton label="閉じる" onClick={() => setExpandAdjustOpen(false)} icon={<FiX />} />
                     <button onClick={async () => { await confirmAdjustTime(et.id); setExpandAdjustOpen(false) }}
-                      style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg,#F2A900,#D4910A)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 8px rgba(242,169,0,0.25)', transition: 'all 0.18s ease-out' }}
+                      style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--fill-key)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.16)', transition: 'all 0.18s ease-out' }}
                     ><FiCheck size={16} style={{ color: '#fff' }}/></button>
                   </div>
                 </div>
@@ -2075,14 +1963,14 @@ export default function StorePage() {
                   <input type="range" min={0} max={7200} step={10}
                     value={adjustSeconds[et.id] ?? 0}
                     onChange={e => setAdjustSeconds(p => ({ ...p, [et.id]: Number(e.target.value) }))}
-                    style={{ width: '100%', accentColor: '#F2A900', height: 5, borderRadius: 2.5, cursor: 'pointer' }}
+                    style={{ width: '100%', accentColor: '#F0C701', height: 5, borderRadius: 2.5, cursor: 'pointer' }}
                   />
 
                   {/* Quick Adjust Buttons */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     {[{ label: '-1分', diff: -60 }, { label: '+1分', diff: 60 }, { label: '-10秒', diff: -10 }, { label: '+10秒', diff: 10 }].map((b, i) => (
                       <button key={i} onClick={() => updateAdjustTime(et.id, b.diff)}
-                        style={{ height: 44, borderRadius: 12, border: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 700, background: b.diff > 0 ? 'linear-gradient(135deg,#F2A900,#D4910A)' : '#F2F2F7', color: b.diff > 0 ? '#1C1C1E' : '#1C1C1E', boxShadow: b.diff > 0 ? '0 2px 8px rgba(242,169,0,0.25)' : 'none', transition: 'all 0.18s ease-out' }}
+                        style={{ height: 44, borderRadius: 12, border: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 700, background: b.diff > 0 ? 'var(--fill-key)' : '#F6F1DE', color: b.diff > 0 ? '#1C1C1E' : '#1C1C1E', boxShadow: b.diff > 0 ? '0 2px 8px rgba(0,0,0,0.16)' : 'none', transition: 'all 0.18s ease-out' }}
                       >{b.label}</button>
                     ))}
                   </div>
@@ -2179,7 +2067,7 @@ export default function StorePage() {
                   <input type="range" min={0} max={7200} step={10} aria-label="残り時間"
                     value={adjustSeconds[t.id] ?? 0}
                     onChange={e => setAdjustSeconds(p => ({ ...p, [t.id]: Number(e.target.value) }))}
-                    style={{ width: '100%', accentColor: '#F2A900', cursor: 'pointer' }} />
+                    style={{ width: '100%', accentColor: '#F0C701', cursor: 'pointer' }} />
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     {[{ label: '-1分', diff: -60 }, { label: '+1分', diff: 60 }, { label: '-10秒', diff: -10 }, { label: '+10秒', diff: 10 }].map(b => (
                       <button key={b.label} type="button" onClick={() => updateAdjustTime(t.id, b.diff)}
@@ -2200,21 +2088,21 @@ export default function StorePage() {
           <div className="su d2" style={{ marginTop: 24 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, padding: '0 4px' }}>
               <p className="section-hd" style={{ marginBottom: 0 }}>引き出しリクエスト</p>
-              <span style={{ fontSize: 11, fontWeight: 800, color: '#fff', background: '#FF3B30', borderRadius: 99, padding: '4px 8px', animation: 'badge-pop .4s cubic-bezier(.22,1,.36,1)' }}>{withdrawRequests.length}</span>
+              <span style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, fontWeight: 700, color: '#fff', background: 'var(--fill-key)', borderRadius: 8, padding: '2px 8px', animation: 'badge-pop .4s cubic-bezier(.22,1,.36,1)' }}>{withdrawRequests.length}</span>
             </div>
             <div className="ios-card" style={{ overflow: 'hidden' }}>
               {withdrawRequests.map((req, idx) => (
                 <div key={req.id} style={{ padding: '16px 16px', borderBottom: idx < withdrawRequests.length - 1 ? '1px solid var(--sep)' : 'none' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,59,48,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <FiMinus size={14} style={{ color: '#FF3B30' }}/>
+                      <div style={{ width: 24, height: 24, borderRadius: '50%', background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <FiMinus size={18} style={{ color: '#C62828' }}/>
                       </div>
                       <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--label)' }}>{playerMap[req.playerId]?.name ?? req.playerId}</p>
                     </div>
-                    <p style={{ fontSize: 18, fontWeight: 900, color: '#FF3B30', letterSpacing: '-0.3px' }}>{req.amount.toLocaleString()}</p>
+                    <p style={{ fontSize: 18, fontWeight: 700, color: '#C62828', letterSpacing: '-0.3px' }}>{req.amount.toLocaleString()}</p>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
                     {[
                       { label: 'Buy-in', type: 'buyin' as const },
                       { label: 'トナメ E', type: 'tE' as const },
@@ -2226,12 +2114,12 @@ export default function StorePage() {
                       <button key={i}
                         className="req-action"
                         onClick={() => b.type === null ? rejectWithdraw(req) : b.special ? setWithdrawOtherOpenId(req.id) : approveWithdrawWithType(req, b.type as any)}
-                        style={{ background: b.type === null ? 'rgba(255,59,48,0.07)' : 'rgba(255,59,48,0.85)', color: b.type === null ? '#FF3B30' : '#fff', border: b.type === null ? '1px solid rgba(255,59,48,0.2)' : 'none' }}
+                        style={{ background: b.type === null ? 'transparent' : '#F6F1DE', color: b.type === null ? '#C62828' : 'var(--label)', border: b.type === null ? '1px solid #C62828' : 'none' }}
                       >{b.label}</button>
                     ))}
                   </div>
                   {withdrawOtherOpenId === req.id && (
-                    <div style={{ marginTop: 8, background: 'rgba(242,169,0,0.07)', border: '1px solid rgba(242,169,0,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ marginTop: 8, background: 'rgba(240,199,1,0.07)', border: '1px solid rgba(240,199,1,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
                       <RrCheckbox checked={withdrawOtherNetGain} onChange={setWithdrawOtherNetGain} style={{ fontSize: 13, color: 'var(--label)', fontWeight: 500 }}>純増する</RrCheckbox>
                       <input value={withdrawOtherComment} onChange={e => setWithdrawOtherComment(e.target.value)}
                         style={{ height: 40, borderRadius: 10, border: '1.5px solid var(--sep)', background: '#fff', padding: '0 16px', fontSize: 14, outline: 'none', color: 'var(--label)' }}
@@ -2253,24 +2141,24 @@ export default function StorePage() {
           <div className="su d2" style={{ marginTop: 16 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, padding: '0 4px' }}>
               <p className="section-hd" style={{ marginBottom: 0 }}>預け入れリクエスト</p>
-              <span style={{ fontSize: 11, fontWeight: 800, color: '#fff', background: '#34C759', borderRadius: 99, padding: '4px 8px', animation: 'badge-pop .4s cubic-bezier(.22,1,.36,1)' }}>{depositRequests.length}</span>
+              <span style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, fontWeight: 700, color: '#fff', background: 'var(--fill-key)', borderRadius: 8, padding: '2px 8px', animation: 'badge-pop .4s cubic-bezier(.22,1,.36,1)' }}>{depositRequests.length}</span>
             </div>
             <div className="ios-card" style={{ overflow: 'hidden' }}>
               {depositRequests.map((req, idx) => (
                 <div key={req.id} style={{ padding: '16px 16px', borderBottom: idx < depositRequests.length - 1 ? '1px solid var(--sep)' : 'none' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'rgba(52,199,89,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <FiPlus size={14} style={{ color: '#34C759' }}/>
+                      <div style={{ width: 24, height: 24, borderRadius: '50%', background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <FiPlus size={18} style={{ color: '#1E7B34' }}/>
                       </div>
                       <div>
                         <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--label)' }}>{playerMap[req.playerId]?.name ?? req.playerId}</p>
                         {req.comment && <p style={{ fontSize: 11, color: 'var(--label2)', marginTop: 4 }}>{req.comment}</p>}
                       </div>
                     </div>
-                    <p style={{ fontSize: 18, fontWeight: 900, color: '#34C759', letterSpacing: '-0.3px' }}>{req.amount.toLocaleString()}</p>
+                    <p style={{ fontSize: 18, fontWeight: 700, color: '#1E7B34', letterSpacing: '-0.3px' }}>{req.amount.toLocaleString()}</p>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 8 }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
                     {[
                       { label: 'Cash Out', type: 'cashout' as const },
                       { label: 'チップ購入', type: 'chip' as const },
@@ -2280,12 +2168,12 @@ export default function StorePage() {
                       <button key={i}
                         className="req-action"
                         onClick={() => b.type === null ? rejectDeposit(req) : b.special ? setDepositOtherOpenId(req.id) : approveDepositWithType(req, b.type as any)}
-                        style={{ background: b.type === null ? 'rgba(255,59,48,0.07)' : 'rgba(52,199,89,0.85)', color: b.type === null ? '#FF3B30' : '#fff', border: b.type === null ? '1px solid rgba(255,59,48,0.2)' : 'none' }}
+                        style={{ background: b.type === null ? 'transparent' : '#F6F1DE', color: b.type === null ? '#C62828' : 'var(--label)', border: b.type === null ? '1px solid #C62828' : 'none' }}
                       >{b.label}</button>
                     ))}
                   </div>
                   {depositOtherOpenId === req.id && (
-                    <div style={{ marginTop: 8, background: 'rgba(242,169,0,0.07)', border: '1px solid rgba(242,169,0,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ marginTop: 8, background: 'rgba(240,199,1,0.07)', border: '1px solid rgba(240,199,1,0.2)', borderRadius: 14, padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
                       <RrCheckbox checked={depositOtherNetGain} onChange={setDepositOtherNetGain} style={{ fontSize: 13, color: 'var(--label)', fontWeight: 500 }}>純増する</RrCheckbox>
                       <input value={depositOtherComment} onChange={e => setDepositOtherComment(e.target.value)}
                         style={{ height: 40, borderRadius: 10, border: '1.5px solid var(--sep)', background: '#fff', padding: '0 16px', fontSize: 14, outline: 'none', color: 'var(--label)' }}
@@ -2307,19 +2195,19 @@ export default function StorePage() {
           <div className="su d3" style={{ marginTop: 16 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, padding: '0 4px' }}>
               <p className="section-hd" style={{ marginBottom: 0 }}>入店申請</p>
-              <span style={{ fontSize: 11, fontWeight: 800, color: '#1a1a1a', background: '#FFD60A', borderRadius: 99, padding: '4px 8px' }}>{pendingPlayers.length}</span>
+              <span style={{ fontFamily: 'var(--stack-mono)', fontSize: 11, fontWeight: 700, color: '#fff', background: 'var(--fill-key)', borderRadius: 8, padding: '2px 8px' }}>{pendingPlayers.length}</span>
             </div>
             <div className="ios-card" style={{ overflow: 'hidden' }}>
               {pendingPlayers.map((player, idx) => (
-                <div key={player.id} style={{ padding: '16px 16px', borderBottom: idx < pendingPlayers.length - 1 ? '1px solid var(--sep)' : 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }} onClick={() => setProfileUid(player.id)}>
+                <div key={player.id} style={{ padding: '16px 16px', borderBottom: idx < pendingPlayers.length - 1 ? '1px solid var(--sep)' : 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', minWidth: 0 }} onClick={() => setProfileUid(player.id)}>
                     <PlayerAvatar src={player.iconUrl} size={38} />
                     <div>
                       <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--label)' }}>{player.name}</p>
                       <p style={{ fontSize: 10, color: 'var(--label2)', marginTop: 4 }}>来店 {player.visitCount ?? 0}回 · 前回 {formatDateTime(player.lastVisitedAt)}</p>
                     </div>
                   </div>
-                  <div style={{ display: 'flex', gap: 8 }}>
+                  <div style={{ display: 'flex', gap: 8, flexShrink: 0, whiteSpace: 'nowrap' }}>
                     <button onClick={() => approvePlayer(player.id)}
                       className="rr-btn is-green is-sm" style={{ padding: '0 16px' }}
                     >許可</button>
@@ -2337,7 +2225,7 @@ export default function StorePage() {
         <div style={{ marginTop: 24 }}>
 
           {/* Section header + stats */}
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 8 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8 }}>
             <p className="section-hd" style={{ marginBottom: 0, letterSpacing: 0.5 }}>Players</p>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               {/* Total balance of in-store players */}
@@ -2359,14 +2247,14 @@ export default function StorePage() {
                 </button>
               )}
               {/* In-store count badge */}
-              <span style={{ fontSize: 12, fontWeight: 800, background: 'linear-gradient(135deg, #34C759 0%, #30B452 100%)', color: '#fff', borderRadius: 99, padding: '4px 8px', boxShadow: '0 2px 8px rgba(52,199,89,0.25)' }}>
+              <span style={{ fontSize: 13, fontWeight: 700, color: '#1E7B34', whiteSpace: 'nowrap' }}>
                 {inPlayers.length}名
               </span>
             </div>
           </div>
 
           {/* Main card */}
-          <div className="ios-card" style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)', borderRadius: 20 }}>
+          <div className="ios-card">
 
             {/* Search */}
             <div style={{ padding: '8px 8px 0' }}>
@@ -2374,11 +2262,11 @@ export default function StorePage() {
                 <FiSearch size={15} style={{ position: 'absolute', left: 13, top: '50%', transform: 'translateY(-50%)', color: 'var(--label2)', pointerEvents: 'none' }}/>
                 <input
                   type="text" value={playerSearchInput} onChange={e => setPlayerSearchInput(e.target.value)}
-                  placeholder="名前・IDで検索…"
-                  style={{ width: '100%', height: 36, borderRadius: 13, border: 'none', background: 'var(--fill)', paddingLeft: 40, paddingRight: playerSearchInput ? 36 : 13, fontSize: 14, color: 'var(--label)', outline: 'none', boxSizing: 'border-box', transition: 'background 0.2s ease' }}
+                  placeholder="名前・IDで検索…" aria-label="プレイヤーを検索"
+                  style={{ width: '100%', height: 44, borderRadius: 12, border: 'none', background: '#F6F1DE', paddingLeft: 40, paddingRight: playerSearchInput ? 40 : 13, fontSize: 16, color: 'var(--label)', outline: 'none', boxSizing: 'border-box', transition: 'background 0.2s ease' }}
                 />
                 {playerSearchInput && (
-                  <button onClick={() => setPlayerSearchInput("")} style={{ position: 'absolute', right: 9, top: '50%', transform: 'translateY(-50%)', width: 22, height: 22, borderRadius: '50%', background: 'rgba(60,60,67,0.3)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.15s ease' }}>
+                  <button onClick={() => setPlayerSearchInput("")} style={{ position: 'absolute', right: 9, top: '50%', transform: 'translateY(-50%)', width: 22, height: 22, borderRadius: '50%', background: 'rgba(58,50,16,0.3)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.15s ease' }}>
                     <FiX size={10} style={{ color: '#fff' }}/>
                   </button>
                 )}
@@ -2387,7 +2275,7 @@ export default function StorePage() {
                     {filteredPlayers.map((p, i) => (
                       <button key={p.id} onClick={() => selectPlayer(p.id)}
                         style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '16px 16px', textAlign: 'left', background: 'none', border: 'none', borderBottom: i < filteredPlayers.length - 1 ? '1px solid var(--sep)' : 'none', cursor: 'pointer', transition: 'background 0.15s ease' }}
-                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(242,169,0,0.02)'}
+                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(240,199,1,0.02)'}
                         onMouseLeave={e => e.currentTarget.style.background = 'none'}
                       >
                         <PlayerAvatar src={p.iconUrl} size={28} />
@@ -2443,22 +2331,22 @@ export default function StorePage() {
 
                       {/* 名前と ID / 残高と収支 */}
                       <button type="button" className="sp-hit" onClick={() => setProfileUid(player.id)} style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-                        <span style={{ display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 }}>
-                          <span style={{ fontSize: 13, fontWeight: 700, color: player.name ? 'var(--label)' : 'var(--label2)', letterSpacing: '-0.2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{player.name || '名前未設定'}</span>
-                          {pid && <span className="tech-num" style={{ fontSize: 10, color: 'var(--label2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>@{pid}</span>}
+                        <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8, minWidth: 0 }}>
+                          <span style={{ fontSize: 13, fontWeight: 700, color: player.name ? 'var(--label)' : 'var(--label2)', letterSpacing: '-0.2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>{player.name || '名前未設定'}</span>
+                          {pid && <span className="tech-num" style={{ fontSize: 10, color: 'var(--label2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>@{pid}</span>}
                         </span>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
+                        <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8, marginTop: 4 }}>
                           <span className="tech-num" style={{ fontSize: 14, fontWeight: 800, color: 'var(--label)', letterSpacing: '-0.3px' }}>
                             {fmtChip(player.balance, store?.chipUnitLabel, store?.chipUnitBefore)}
                           </span>
-                          <span className="tech-num" style={{ fontSize: 10, fontWeight: 700, padding: '4px 8px', borderRadius: 6, color: player.netGain >= 0 ? '#1E7B34' : '#C62828', background: player.netGain >= 0 ? 'rgba(52,199,89,0.12)' : 'rgba(255,59,48,0.10)' }}>
+                          <span className="tech-num" style={{ fontSize: 10, fontWeight: 600, whiteSpace: 'nowrap', color: player.netGain >= 0 ? '#1E7B34' : '#C62828' }}>
                             {player.netGain >= 0 ? '+' : ''}{fmtChip(player.netGain, store?.chipUnitLabel, store?.chipUnitBefore)}
                           </span>
                         </span>
                       </button>
 
                       {/* 操作: 履歴・チップの増減・退店(入店) */}
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
                         <button type="button" className="sp-btn" onClick={() => setHistoryPlayerId(player.id)} aria-label="履歴" title="履歴"><FiClock size={16} aria-hidden /></button>
                         <button type="button" className="sp-btn is-gold" onClick={() => { setAdjustModalPlayer(player); setAdjustError("") }} aria-label="チップを増減" title="チップを増減"><FiDollarSign size={17} strokeWidth={2.4} aria-hidden /></button>
                         {player.isInStore ? (
@@ -2515,10 +2403,7 @@ export default function StorePage() {
 
       {/* ── Footer ── */}
       <footer style={{ padding: '0 24px 48px', textAlign: 'center', maxWidth: 480, margin: '0 auto' }}>
-        <div style={{ height: 1, background: 'var(--sep)', marginBottom: 24 }}/>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 16 }}>
-
-        </div>
+        <div style={{ height: 1, background: 'var(--hairline)', marginBottom: 24 }}/>
         <p style={{ fontSize: 10, color: 'var(--label3)', marginBottom: 4 }}>ver 1.11.0</p>
         <p style={{ fontSize: 10, color: 'var(--label3)', marginBottom: 4 }}>RRPoker by Runner Runner</p>
         <p style={{ fontSize: 10, color: 'var(--label3)' }}>製作者 : なおゆき</p>
@@ -2544,7 +2429,7 @@ export default function StorePage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {adjustModalPlayer.iconUrl
                   ? <img src={adjustModalPlayer.iconUrl} alt="" style={{ width: 38, height: 38, borderRadius: '50%', objectFit: 'cover' }}/>
-                  : <div style={{ width: 38, height: 38, borderRadius: 10, background: 'rgba(242,169,0,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  : <div style={{ width: 38, height: 38, borderRadius: 10, background: 'rgba(240,199,1,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <FiUser size={16} style={{ color: 'var(--gold)' }}/>
                     </div>
                 }
@@ -2588,33 +2473,33 @@ export default function StorePage() {
                     <span style={{ fontSize: 22, fontWeight: 700, color: adjustValue ? 'var(--label2)' : 'var(--label3)' }}>{store.chipUnitLabel}</span>
                   )}
                   {adjustValue && (
-                    <button onClick={() => setAdjustValue("")} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', width: 26, height: 26, borderRadius: '50%', background: 'rgba(120,120,128,0.16)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                    <button onClick={() => setAdjustValue("")} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', width: 26, height: 26, borderRadius: '50%', background: 'rgba(120,106,48,0.16)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
                       <FiX size={11} style={{ color: 'var(--label2)' }}/>
                     </button>
                   )}
                 </div>
                 {adjustError && (
-                  <p style={{ textAlign: 'center', fontSize: 11, fontWeight: 600, color: '#FF3B30', margin: '8px 0 0' }}>{adjustError}</p>
+                  <p style={{ textAlign: 'center', fontSize: 11, fontWeight: 600, color: '#C62828', margin: '8px 0 0' }}>{adjustError}</p>
                 )}
               </div>
 
               {/* Ring Game */}
               <div style={{ marginBottom: 16 }}>
                 <p className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--label3)', margin: '0 0 8px' }}>Ring Game</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
-                  <ActionTile label="Buy-in" direction="subtract" icon={<FiSend size={15} style={{ color: '#FF3B30' }}/>} onClick={() => runStoreAdjustment('buyin')} />
-                  <ActionTile label="Cash Out" direction="add" icon={<FiInbox size={15} style={{ color: '#34C759' }}/>} onClick={() => runStoreAdjustment('cashout')} />
-                  <ActionTile label="チップ購入" direction="add" icon={<FiCreditCard size={15} style={{ color: '#34C759' }}/>} onClick={() => runStoreAdjustment('chip')} />
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
+                  <ActionTile label="Buy-in" direction="subtract" icon={<FiSend size={19}/>} onClick={() => runStoreAdjustment('buyin')} />
+                  <ActionTile label="Cash Out" direction="add" icon={<FiInbox size={19}/>} onClick={() => runStoreAdjustment('cashout')} />
+                  <ActionTile label="チップ購入" direction="add" icon={<FiCreditCard size={19}/>} onClick={() => runStoreAdjustment('chip')} />
                 </div>
               </div>
 
               {/* Tournament */}
               <div style={{ marginBottom: 16 }}>
                 <p className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--label3)', margin: '0 0 8px' }}>Tournament</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
-                  <ActionTile label="Entry" direction="subtract" icon={<FiPlay size={15} style={{ color: '#FF3B30' }}/>} onClick={() => runStoreAdjustment('tE')} />
-                  <ActionTile label="Re-entry" direction="subtract" icon={<FiRefreshCw size={15} style={{ color: '#FF3B30' }}/>} onClick={() => runStoreAdjustment('tR')} />
-                  <ActionTile label="Add-on" direction="subtract" icon={<FiPlusCircle size={15} style={{ color: '#FF3B30' }}/>} onClick={() => runStoreAdjustment('tA')} />
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
+                  <ActionTile label="Entry" direction="subtract" icon={<FiPlay size={19}/>} onClick={() => runStoreAdjustment('tE')} />
+                  <ActionTile label="Re-entry" direction="subtract" icon={<FiRefreshCw size={19}/>} onClick={() => runStoreAdjustment('tR')} />
+                  <ActionTile label="Add-on" direction="subtract" icon={<FiPlusCircle size={19}/>} onClick={() => runStoreAdjustment('tA')} />
                 </div>
               </div>
 
@@ -2632,9 +2517,7 @@ export default function StorePage() {
                   onPointerUp={e => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.transform = 'scale(1)' }}
                   onPointerLeave={e => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.transform = 'scale(1)' }}
                 >
-                  <div style={{ width: 28, height: 28, borderRadius: 9, background: 'rgba(52,199,89,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <FiAward size={14} style={{ color: '#34C759' }}/>
-                  </div>
+                  <FiAward size={18} style={{ color: '#1E7B34' }}/>
                   <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--label)' }}>プライズ</span>
                 </button>
               </div>
@@ -2654,8 +2537,8 @@ export default function StorePage() {
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 8 }}>
-                  <ActionTile label="手動プラス" direction="add" icon={<FiPlus size={16} style={{ color: '#34C759' }}/>} onClick={() => runAdjustment('add', manualNetGain)} />
-                  <ActionTile label="手動マイナス" direction="subtract" icon={<FiMinus size={16} style={{ color: '#FF3B30' }}/>} onClick={() => runAdjustment('subtract', manualNetGain)} />
+                  <ActionTile label="手動プラス" direction="add" icon={<FiPlus size={19}/>} onClick={() => runAdjustment('add', manualNetGain)} />
+                  <ActionTile label="手動マイナス" direction="subtract" icon={<FiMinus size={19}/>} onClick={() => runAdjustment('subtract', manualNetGain)} />
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 16px', background: 'var(--fill)', borderRadius: 14 }}>
@@ -2677,8 +2560,8 @@ export default function StorePage() {
           <div style={{ width: '100%', maxWidth: 320, background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}
             onClick={e => e.stopPropagation()}>
             <div style={{ padding: '32px 24px 16px', textAlign: 'center' }}>
-              <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(255,59,48,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-                <FiAlertTriangle size={24} style={{ color: '#FF3B30' }}/>
+              <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+                <FiAlertTriangle size={24} style={{ color: '#C62828' }}/>
               </div>
               <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', marginBottom: 8 }}>バンクロールがマイナスになります</p>
               <p style={{ fontSize: 13, color: 'var(--label2)', lineHeight: 1.5 }}>
@@ -2729,7 +2612,7 @@ export default function StorePage() {
       {/* QR入店結果トースト */}
       {qrCheckinResult && (
         <div style={{ position: 'fixed', bottom: 100, left: '50%', transform: 'translateX(-50%)', zIndex: 400, maxWidth: 320, width: 'calc(100% - 40px)' }}>
-          <div style={{ borderRadius: 20, padding: '16px 16px', display: 'flex', alignItems: 'center', gap: 16, boxShadow: '0 8px 32px rgba(0,0,0,0.2)', animation: 'slideUp .35s cubic-bezier(.22,1,.36,1)', background: qrCheckinResult.success ? 'linear-gradient(135deg,#1C1C1E,#2C2C2E)' : 'linear-gradient(135deg,#FF3B30,#CC2200)' }}>
+          <div style={{ borderRadius: 20, padding: '16px 16px', display: 'flex', alignItems: 'center', gap: 16, boxShadow: '0 8px 32px rgba(0,0,0,0.2)', animation: 'slideUp .35s cubic-bezier(.22,1,.36,1)', background: qrCheckinResult.success ? 'var(--fill-key)' : '#A31F1F' }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, background: qrCheckinResult.success ? 'rgba(52,199,89,0.18)' : 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               {qrCheckinResult.success
                 ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#34C759" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -2740,7 +2623,7 @@ export default function StorePage() {
               <p style={{ fontSize: 13, fontWeight: 700, color: 'white', letterSpacing: '-0.1px' }}>
                 {qrCheckinResult.success ? `${qrCheckinResult.name || 'プレイヤー'} が入店しました` : 'QRコードが無効です'}
               </p>
-              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', marginTop: 4 }}>
+              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.78)', marginTop: 4 }}>
                 {qrCheckinResult.success ? '入店が承認されました' : 'RRPokerのQRコードを読み取ってください'}
               </p>
             </div>

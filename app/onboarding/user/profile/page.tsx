@@ -275,7 +275,7 @@ export default function UserProfileOnboardingPage() {
 
   return (
     <main
-      style={{ background: '#FFFBF5' }}
+      style={{ background: '#FCF7DD' }}
       className={`min-h-screen px-6 pb-16 ${isExiting ? 'page-slide-out' : 'page-slide-in'}`}
     >
       <style>{`
@@ -290,7 +290,7 @@ export default function UserProfileOnboardingPage() {
 
         .profile-card {
           background: linear-gradient(145deg, #ffffff 0%, #fefefe 100%);
-          box-shadow: 0 2px 8px rgba(242,169,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+          box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
         }
         .field-input {
           height: 48px;
@@ -306,9 +306,9 @@ export default function UserProfileOnboardingPage() {
         }
         .field-input::placeholder { color: var(--label3); }
         .field-input:focus {
-          border-color: #F2A900;
+          border-color: #F0C701;
           background: #fffdf7;
-          box-shadow: 0 0 0 3px rgba(242,169,0,0.12);
+          box-shadow: 0 0 0 3px rgba(240,199,1,0.12);
         }
         .field-input.has-error {
           border-color: #f87171;
@@ -324,11 +324,11 @@ export default function UserProfileOnboardingPage() {
         }
         .divider-line {
           height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(242,169,0,0.18), transparent);
+          background: linear-gradient(90deg, transparent, rgba(240,199,1,0.18), transparent);
         }
         .btn-primary {
-          background: linear-gradient(135deg, #F2A900 0%, #D4910A 100%);
-          box-shadow: 0 4px 16px rgba(242,169,0,0.28), 0 1px 3px rgba(0,0,0,0.08);
+          background: var(--fill-key);
+          box-shadow: 0 4px 16px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.08);
           transition: transform 0.13s ease, box-shadow 0.13s ease, opacity 0.13s ease;
           border-radius: 20px;
           height: 54px;
@@ -345,8 +345,8 @@ export default function UserProfileOnboardingPage() {
           height: 96px;
           border-radius: 9999px;
           overflow: hidden;
-          border: 2.5px dashed #F2A900;
-          background: #fffbf5;
+          border: 2.5px dashed #F0C701;
+          background: #FCF7DD;
           cursor: pointer;
           transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
           display: flex;
@@ -354,13 +354,13 @@ export default function UserProfileOnboardingPage() {
           justify-content: center;
         }
         .icon-ring:hover, .icon-ring.hovered {
-          border-color: #D4910A;
-          box-shadow: 0 0 0 4px rgba(242,169,0,0.12);
+          border-color: #F0C701;
+          box-shadow: 0 0 0 4px rgba(240,199,1,0.12);
           transform: scale(1.03);
         }
         .icon-ring.has-image {
           border-style: solid;
-          border-color: #F2A900;
+          border-color: #F0C701;
         }
         .icon-overlay {
           position: absolute;
@@ -386,8 +386,8 @@ export default function UserProfileOnboardingPage() {
           width: 26px;
           height: 26px;
           border-radius: 9999px;
-          background: linear-gradient(135deg, #F2A900, #D4910A);
-          box-shadow: 0 2px 6px rgba(242,169,0,0.4);
+          background: var(--fill-key);
+          box-shadow: 0 2px 6px rgba(0,0,0,0.16);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -406,7 +406,7 @@ export default function UserProfileOnboardingPage() {
           <h1 className="font-display text-[24px] font-semibold tracking-[-0.3px] text-label">プロフィール設定</h1>
           <p className="mt-2 text-[14px] text-label2">あなたの情報を入力してください</p>
           <p className="mt-2 text-[11px] text-label3 leading-relaxed">
-            本名・住所・電話番号などの個人情報は不要です。詳しくは<a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4910A] font-semibold">プライバシーポリシー</a>をご覧ください。
+            本名・住所・電話番号などの個人情報は不要です。詳しくは<a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[var(--accent-ink)] font-semibold">プライバシーポリシー</a>をご覧ください。
           </p>
         </div>
 
@@ -425,10 +425,10 @@ export default function UserProfileOnboardingPage() {
             ) : (
               <div className="flex flex-col items-center gap-2">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="8" r="4" stroke="#F2A900" strokeWidth="1.8" strokeLinecap="round"/>
-                  <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="#F2A900" strokeWidth="1.8" strokeLinecap="round"/>
+                  <circle cx="12" cy="8" r="4" stroke="var(--accent-ink)" strokeWidth="1.8" strokeLinecap="round"/>
+                  <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="var(--accent-ink)" strokeWidth="1.8" strokeLinecap="round"/>
                 </svg>
-                <span className="text-[10px] font-semibold text-[#F2A900] tracking-wide">TAP</span>
+                <span className="text-[10px] font-semibold text-[var(--accent-ink)] tracking-wide">TAP</span>
               </div>
             )}
 
@@ -467,7 +467,7 @@ export default function UserProfileOnboardingPage() {
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="text-[14px] font-medium text-label">ポーカーネーム</label>
-              <span className="text-[11px] font-semibold text-[#F2A900]">必須</span>
+              <span className="text-[11px] font-semibold text-[var(--accent-ink)]">必須</span>
             </div>
             <input
               type="text"
@@ -488,13 +488,13 @@ export default function UserProfileOnboardingPage() {
                 
                 <HelpButton size={22} label="Player IDの説明" tip="説明" style={{ margin: -11 }} onClick={() => setShowIdInfo(v => !v)} />
               </div>
-              <span className="text-[11px] font-semibold text-[#F2A900]">必須</span>
+              <span className="text-[11px] font-semibold text-[var(--accent-ink)]">必須</span>
             </div>
 
             {/* ? 説明パネル */}
             {showIdInfo && (
-              <div className="mb-4 rounded-2xl p-4" style={{ background: '#FFFBF0', border: '1px solid rgba(242,169,0,0.25)' }}>
-                <p className="text-[12px] font-semibold mb-2" style={{ color: '#92610A' }}>Player ID とは？</p>
+              <div className="mb-4 rounded-2xl p-4" style={{ background: '#FCF7DD', border: '1px solid rgba(240,199,1,0.25)' }}>
+                <p className="text-[12px] font-semibold mb-2" style={{ color: 'var(--accent-ink)' }}>Player ID とは？</p>
                 <ul className="space-y-2">
                   {[
                     '名前（ポーカーネーム）を変えても、店舗があなたを識別するためのIDです',
@@ -503,8 +503,8 @@ export default function UserProfileOnboardingPage() {
                     '使える文字：半角英小文字 (a–z)・数字 (0–9)・アンダースコア (_)・ハイフン (-)',
                   ].map((txt, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span style={{ color: '#F2A900', flexShrink: 0, marginTop: 4 }}>•</span>
-                      <span className="text-[11px] leading-relaxed" style={{ color: '#92610A' }}>{txt}</span>
+                      <span style={{ color: 'var(--accent-ink)', flexShrink: 0, marginTop: 4 }}>•</span>
+                      <span className="text-[11px] leading-relaxed" style={{ color: 'var(--accent-ink)' }}>{txt}</span>
                     </li>
                   ))}
                 </ul>
@@ -553,7 +553,7 @@ export default function UserProfileOnboardingPage() {
                   onClick={handleAutoGet}
                   disabled={autoGetLoading}
                   className="flex items-center gap-1 transition-opacity"
-                  style={{ fontSize: 11, fontWeight: 600, color: '#F2A900', opacity: autoGetLoading ? 0.5 : 1, cursor: autoGetLoading ? 'default' : 'pointer', background: 'none', border: 'none', padding: 0 }}
+                  style={{ fontSize: 11, fontWeight: 600, color: 'var(--accent-ink)', opacity: autoGetLoading ? 0.5 : 1, cursor: autoGetLoading ? 'default' : 'pointer', background: 'none', border: 'none', padding: 0 }}
                 >
                   {autoGetLoading ? (
                     <Loader size={16} />
@@ -585,7 +585,7 @@ export default function UserProfileOnboardingPage() {
                         border: '1px solid #e5e7eb',
                         cursor: 'pointer', transition: 'all 0.15s',
                       }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = '#FFFBF0'; (e.currentTarget as HTMLButtonElement).style.borderColor = '#F2A900'; (e.currentTarget as HTMLButtonElement).style.color = '#D4910A' }}
+                      onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = '#FCF7DD'; (e.currentTarget as HTMLButtonElement).style.borderColor = '#F0C701'; (e.currentTarget as HTMLButtonElement).style.color = '#F0C701' }}
                       onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = '#f3f4f6'; (e.currentTarget as HTMLButtonElement).style.borderColor = '#e5e7eb'; (e.currentTarget as HTMLButtonElement).style.color = '#374151' }}
                     >
                       @{s}
@@ -650,7 +650,7 @@ export default function UserProfileOnboardingPage() {
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {['1年未満', '1〜3年', '3〜5年', '5年以上'].map(opt => (
                 <button key={opt} type="button" onClick={() => setPokerHistory(p => p === opt ? '' : opt)}
-                  style={{ minHeight: 44, padding: '0 16px', borderRadius: 999, border: 'none', background: pokerHistory === opt ? 'rgba(242,169,0,0.16)' : 'rgba(120,120,128,0.10)', boxShadow: pokerHistory === opt ? 'inset 0 0 0 1.5px #F2A900' : 'none', fontSize: 13, fontWeight: 600, color: pokerHistory === opt ? '#995C00' : 'var(--label)', cursor: 'pointer', fontFamily: 'inherit' }}>
+                  style={{ minHeight: 44, padding: '0 16px', borderRadius: 999, border: 'none', background: pokerHistory === opt ? 'rgba(240,199,1,0.16)' : 'rgba(120,106,48,0.10)', boxShadow: pokerHistory === opt ? 'inset 0 0 0 1.5px #F0C701' : 'none', fontSize: 13, fontWeight: 600, color: pokerHistory === opt ? 'var(--accent-ink)' : 'var(--label)', cursor: 'pointer', fontFamily: 'inherit' }}>
                   {opt}
                 </button>
               ))}

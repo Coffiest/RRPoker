@@ -37,11 +37,11 @@ const CENTER_INDEX = 1
 
 const GLASS: React.CSSProperties = {
   borderRadius: 9999,
-  background: 'rgba(255,255,255,0.14)',
-  backdropFilter: 'blur(100px) saturate(1.8) brightness(1.12)',
-  WebkitBackdropFilter: 'blur(100px) saturate(1.8) brightness(1.12)',
-  border: '1px solid rgba(255,255,255,0.55)',
-  boxShadow: '0 20px 60px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.10), inset 0 1.5px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(255,255,255,0.20)',
+  background: 'rgba(255,253,244,0.86)',
+  backdropFilter: 'blur(20px) saturate(1.4)',
+  WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
+  border: 'none',
+  boxShadow: '0 0 0 1px rgba(58,50,16,0.14), 0 8px 24px -8px rgba(58,50,16,0.34)',
 }
 
 /** パスから選択中のタブを決める。 */
@@ -126,8 +126,8 @@ export default function PlayerBottomNav() {
         style={{
           width: L.tabWidth, flexShrink: 0, background: 'none', border: 'none', cursor: 'pointer',
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: L.itemGap,
-          padding: 0, overflow: 'hidden',
-          color: isActive ? '#F2A900' : '#3C3C43',
+          padding: 0, overflow: 'hidden', minHeight: 44, justifyContent: 'center',
+          color: isActive ? 'var(--label)' : 'var(--label2)',
           fontWeight: isActive ? 700 : 400,
         }}
       >
@@ -205,10 +205,10 @@ export default function PlayerBottomNav() {
               width: L.indicatorSize,
               height: L.indicatorSize,
               borderRadius: '50%',
-              background: 'rgba(242,169,0,0.14)',
+              background: 'rgba(240,199,1,0.34)',
               opacity: activeIndex === CENTER_INDEX ? 0 : 1,
               transition: transition
-                ? 'left 0.5s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease'
+                ? 'left 0.4s cubic-bezier(0.32,0.72,0,1), opacity 0.25s ease'
                 : 'opacity 0.25s ease',
               pointerEvents: 'none',
             }} />
@@ -232,12 +232,10 @@ export default function PlayerBottomNav() {
             >
               <div style={{
                 width: L.circleSize, height: L.circleSize, borderRadius: '50%',
-                background: 'linear-gradient(135deg,#F2A900,#D4910A)',
+                background: 'var(--fill-key)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0,
-                boxShadow: activeTab === 'action'
-                  ? '0 4px 18px rgba(242,169,0,0.70), 0 0 0 4px rgba(242,169,0,0.18)'
-                  : '0 4px 14px rgba(242,169,0,0.45)',
+                boxShadow: activeTab === 'action' ? '0 0 0 3px rgba(240,199,1,0.35)' : 'none',
                 transition: 'box-shadow 0.35s ease',
               }}>
                 <MdQrCode2 size={Math.round(L.iconSize * 1.1)} style={{ color: '#fff' }} />
@@ -290,15 +288,15 @@ export default function PlayerBottomNav() {
                 display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                 gap: 4, padding: 0,
                 boxShadow: toolsOpen
-                  ? '0 20px 60px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.10), inset 0 1.5px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(255,255,255,0.20), 0 0 0 3px rgba(242,169,0,0.30)'
+                  ? '0 0 0 2px #12110C'
                   : GLASS.boxShadow,
                 transition: 'box-shadow 0.2s ease',
               }}
             >
-              <span style={{ fontSize: Math.max(13, Math.round(16 * L.scale)), fontWeight: toolsOpen ? 300 : 900, color: toolsOpen ? '#3C3C43' : '#F2A900', lineHeight: 1 }}>
+              <span style={{ fontSize: Math.max(13, Math.round(16 * L.scale)), fontWeight: toolsOpen ? 300 : 900, color: 'var(--label)', lineHeight: 1 }}>
                 {toolsOpen ? '×' : '+'}
               </span>
-              <span style={{ fontSize: Math.max(7, Math.round(8 * L.scale)), fontWeight: 700, color: '#3C3C43', letterSpacing: '0.06em', lineHeight: 1 }}>TOOLS</span>
+              <span style={{ fontSize: Math.max(7, Math.round(8 * L.scale)), fontWeight: 700, color: 'var(--label2)', letterSpacing: '0.06em', lineHeight: 1 }}>TOOLS</span>
             </button>
           </div>
         </div>

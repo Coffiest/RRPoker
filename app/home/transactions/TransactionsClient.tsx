@@ -66,9 +66,9 @@ const CSS = `
   }
   .tx-key:active {
     transform: scale(0.93);
-    background: linear-gradient(135deg,#F2A900,#D4910A);
+    background: var(--fill-key);
     color: #fff;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 3px rgba(242,169,0,0.18);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 3px rgba(240,199,1,0.18);
   }
   @media (prefers-reduced-motion: reduce) {
     .tx-key { animation: none; }
@@ -80,7 +80,7 @@ const CSS = `
   }
   .qr-scan-line {
     position: absolute; left: 4px; right: 4px; height: 2px;
-    background: linear-gradient(90deg, transparent, #F2A900, transparent);
+    background: linear-gradient(90deg, transparent, #F0C701, transparent);
     animation: qr-scan-line 2.2s ease-in-out 3;
     border-radius: 2px;
   }
@@ -265,9 +265,9 @@ export default function TransactionsClient() {
 
           {/* QR card */}
           <div className="tx-slide-2" style={{ background: '#fff', borderRadius: 22, padding: '32px 24px 24px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', textAlign: 'center' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(242,169,0,0.1)', border: '1px solid rgba(242,169,0,0.25)', borderRadius: 99, padding: '4px 16px', marginBottom: 24 }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F2A900', display: 'inline-block' }} />
-              <span className="tech-label tech-label-bracket" style={{ fontSize: 11, color: '#D4910A' }}>入店QRコード</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.1)', border: '1px solid rgba(240,199,1,0.25)', borderRadius: 99, padding: '4px 16px', marginBottom: 24 }}>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#F0C701', display: 'inline-block' }} />
+              <span className="tech-label tech-label-bracket" style={{ fontSize: 11, color: 'var(--accent-ink)' }}>入店QRコード</span>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 24 }}>
@@ -282,7 +282,7 @@ export default function TransactionsClient() {
                     style={{ display: 'block' }}
                   />
                 ) : (
-                  <div style={{ width: 210, height: 210, background: '#F2F2F7', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 210, height: 210, background: '#F6F1DE', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <BsQrCodeScan size={48} color="var(--label3)" />
                   </div>
                 )}
@@ -291,8 +291,8 @@ export default function TransactionsClient() {
             </div>
 
             {/* Player info */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: '#F2F2F7', borderRadius: 16, padding: '16px 16px', textAlign: 'left' }}>
-              <div style={{ width: 44, height: 44, borderRadius: '50%', border: '2px solid #F2A900', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: '#F6F1DE', borderRadius: 16, padding: '16px 16px', textAlign: 'left' }}>
+              <div style={{ width: 44, height: 44, borderRadius: '50%', border: '2px solid #F0C701', overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 {userIconUrl
                   ? <img src={userIconUrl} alt={userName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   : <User size={18} strokeWidth={2} color="#6E6E73" aria-hidden />
@@ -332,7 +332,7 @@ export default function TransactionsClient() {
         </div>
 
         {/* iOS Segmented Control */}
-        <div className="tx-slide-2" style={{ display: 'flex', background: '#E5E5EA', borderRadius: 11, padding: 4, marginBottom: 16 }}>
+        <div className="tx-slide-2" style={{ display: 'flex', background: '#E6E0C8', borderRadius: 11, padding: 4, marginBottom: 16 }}>
           {(['deposit', 'withdraw'] as const).map(m => (
             <button
               key={m}
@@ -357,7 +357,7 @@ export default function TransactionsClient() {
         <div className="tx-slide-3 tech-corners" style={{ background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
 
           {/* Amount display */}
-          <div className="tech-dots" style={{ padding: '24px 24px 16px', borderBottom: '0.5px solid #F2F2F7', textAlign: 'center', backgroundPosition: 'center' }}>
+          <div className="tech-dots" style={{ padding: '24px 24px 16px', borderBottom: '0.5px solid #F6F1DE', textAlign: 'center', backgroundPosition: 'center' }}>
             <p className="tech-label tech-label-bracket" style={{ color: 'var(--label3)', marginBottom: 8 }}>
               {mode === 'deposit' ? 'あずけるチップ数' : 'ひきだすチップ数'}
             </p>
@@ -409,7 +409,7 @@ export default function TransactionsClient() {
             <button
               type="button"
               onClick={clearAmount}
-              style={{ marginTop: 8, width: '100%', height: 44, borderRadius: 12, background: '#F2F2F7', border: 'none', fontSize: 14, fontWeight: 500, color: '#6C6C70', cursor: 'pointer' }}
+              style={{ marginTop: 8, width: '100%', height: 44, borderRadius: 12, background: '#F6F1DE', border: 'none', fontSize: 14, fontWeight: 500, color: '#6C6C70', cursor: 'pointer' }}
             >
               <span className="tech-label">CLEAR</span>
             </button>
@@ -423,9 +423,9 @@ export default function TransactionsClient() {
             </div>
           )}
           {message && (
-            <div style={{ margin: '0 16px 16px', display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(242,169,0,0.10)', borderRadius: 12, padding: '8px 16px' }}>
-              <FiCheckCircle color="#D4910A" size={16} style={{ flexShrink: 0 }} />
-              <p style={{ fontSize: 13, fontWeight: 500, color: '#D4910A' }}>{message}</p>
+            <div style={{ margin: '0 16px 16px', display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(240,199,1,0.10)', borderRadius: 12, padding: '8px 16px' }}>
+              <FiCheckCircle color="var(--accent-ink)" size={16} style={{ flexShrink: 0 }} />
+              <p style={{ fontSize: 13, fontWeight: 500, color: 'var(--accent-ink)' }}>{message}</p>
             </div>
           )}
 
@@ -434,7 +434,7 @@ export default function TransactionsClient() {
             <button
               type="button"
               onClick={submit}
-              style={{ width: '100%', height: 54, borderRadius: 16, background: 'linear-gradient(135deg,#F2A900,#C97D00)', border: 'none', fontSize: 16, fontWeight: 700, color: '#fff', cursor: 'pointer', boxShadow: '0 4px 16px rgba(242,169,0,0.40)', letterSpacing: '0.3px' }}
+              style={{ width: '100%', height: 54, borderRadius: 16, background: 'var(--fill-key)', border: 'none', fontSize: 16, fontWeight: 700, color: '#fff', cursor: 'pointer', boxShadow: '0 4px 16px rgba(0,0,0,0.16)', letterSpacing: '0.3px' }}
             >
               {mode === 'deposit' ? 'あずける（申請）' : 'ひきだす（申請）'}
             </button>
@@ -461,9 +461,9 @@ export default function TransactionsClient() {
 
             <h2 style={{ fontSize: 18, fontWeight: 700, color: '#1C1C1E', textAlign: 'center', marginBottom: 24 }}>引き出し確認</h2>
 
-            <div style={{ background: '#F9F9FB', borderRadius: 18, padding: '24px', textAlign: 'center', marginBottom: 24 }}>
+            <div style={{ background: '#FCF7DD', borderRadius: 18, padding: '24px', textAlign: 'center', marginBottom: 24 }}>
               <p style={{ fontSize: 12, color: 'var(--label3)', marginBottom: 8, fontWeight: 500 }}>ディーラーに見せてください</p>
-              <p style={{ fontSize: 52, fontWeight: 800, color: '#F2A900', letterSpacing: '-1.5px', lineHeight: 1.1 }}>
+              <p style={{ fontSize: 52, fontWeight: 800, color: 'var(--accent-ink)', letterSpacing: '-1.5px', lineHeight: 1.1 }}>
                 {fmtChip(Number(amount || 0))}
               </p>
             </div>
@@ -478,13 +478,13 @@ export default function TransactionsClient() {
             <div style={{ display: 'flex', gap: 8 }}>
               <button
                 onClick={() => setIsWithdrawModalOpen(false)}
-                style={{ flex: 1, height: 52, borderRadius: 16, background: '#F2F2F7', border: 'none', fontSize: 15, fontWeight: 600, color: '#3C3C43', cursor: 'pointer' }}
+                style={{ flex: 1, height: 52, borderRadius: 16, background: '#F6F1DE', border: 'none', fontSize: 15, fontWeight: 600, color: '#3C3C43', cursor: 'pointer' }}
               >
                 キャンセル
               </button>
               <button
                 onClick={confirmWithdraw}
-                style={{ flex: 1, height: 52, borderRadius: 16, background: 'linear-gradient(135deg,#F2A900,#C97D00)', border: 'none', fontSize: 15, fontWeight: 700, color: '#fff', cursor: 'pointer', boxShadow: '0 4px 14px rgba(242,169,0,0.38)' }}
+                style={{ flex: 1, height: 52, borderRadius: 16, background: 'var(--fill-key)', border: 'none', fontSize: 15, fontWeight: 700, color: '#fff', cursor: 'pointer', boxShadow: '0 4px 14px rgba(0,0,0,0.16)' }}
               >
                 確認完了
               </button>

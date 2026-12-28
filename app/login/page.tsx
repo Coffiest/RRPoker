@@ -176,9 +176,9 @@ export default function LoginPage() {
     <div style={{ minHeight: '100dvh', background: "transparent", overflowX: 'hidden' }}>
       <style>{`
         :root {
-          --gold:#F2A900; --gold-dk:#D4910A; --gold-lt:#FFE07A;
+          --gold:#F0C701; --gold-dk:#F0C701; --gold-lt:#F7DC52;
           --label:#1C1C1E;
-          --sep:rgba(60,60,67,0.12); --fill:rgba(120,120,128,0.12);
+          --sep:rgba(58,50,16,0.12); --fill:rgba(120,106,48,0.12);
           --green:#34C759; --red:#FF3B30;
         }
 
@@ -205,8 +205,8 @@ export default function LoginPage() {
           100% { transform:scale(1); opacity:1; }
         }
         @keyframes field-focus-in {
-          from { box-shadow:0 0 0 0 rgba(242,169,0,0); }
-          to   { box-shadow:0 0 0 3.5px rgba(242,169,0,0.18); }
+          from { box-shadow:0 0 0 0 rgba(240,199,1,0); }
+          to   { box-shadow:0 0 0 3.5px rgba(240,199,1,0.18); }
         }
         @keyframes error-shake {
           0%,100% { transform:translateX(0); }
@@ -247,7 +247,7 @@ export default function LoginPage() {
 
         /* ── Shimmer text ── */
         .shimmer-text {
-          background: linear-gradient(90deg,#D4910A 0%,#F2A900 30%,#FFE07A 48%,#F2A900 66%,#D4910A 100%);
+          background: linear-gradient(90deg,#F0C701 0%,#F0C701 30%,#F7DC52 48%,#F0C701 66%,#F0C701 100%);
           background-size:300% auto;
           -webkit-background-clip:text; -webkit-text-fill-color:transparent;
           background-clip:text; animation:shimmer 3s linear 3;
@@ -262,15 +262,15 @@ export default function LoginPage() {
         /* ── Form fields ── */
         .field-wrap {
           position:relative; border-radius:14px;
-          background:#F2F2F7;
+          background:#F6F1DE;
           border:1.5px solid transparent;
           transition:border-color .18s, background .18s, box-shadow .18s;
           overflow:hidden;
         }
         .field-wrap.focused {
           border-color:var(--gold);
-          background:#FFFBF5;
-          box-shadow:0 0 0 3.5px rgba(242,169,0,0.15);
+          background:#FCF7DD;
+          box-shadow:0 0 0 3.5px rgba(240,199,1,0.15);
           animation:field-focus-in .18s ease-out;
         }
         .field-wrap.has-error { border-color:var(--red); background:#FFF5F5; }
@@ -284,9 +284,9 @@ export default function LoginPage() {
         /* ── Primary button ── */
         .btn-gold {
           width:100%; height:54px; border-radius:16px; border:none; cursor:pointer;
-          background:linear-gradient(135deg,#F2A900 0%,#D4910A 100%);
+          background:var(--fill-key);
           color:#1a1a1a; font-size:16px; font-weight:800; letter-spacing:-.2px;
-          box-shadow:0 4px 18px rgba(242,169,0,0.32), 0 1px 3px rgba(0,0,0,0.08);
+          box-shadow:0 4px 18px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.08);
           display:flex; align-items:center; justify-content:center; gap:8px;
           transition:transform .13s ease, opacity .13s ease, box-shadow .13s ease;
           position:relative; overflow:hidden;
@@ -298,7 +298,7 @@ export default function LoginPage() {
           pointer-events:none;
         }
         .btn-gold:active  { transform:scale(0.97); opacity:.88; }
-        .btn-gold:hover   { box-shadow:0 6px 24px rgba(242,169,0,0.42); }
+        .btn-gold:hover   { box-shadow:0 6px 24px rgba(0,0,0,0.16); }
         .btn-gold:disabled{ opacity:.5; pointer-events:none; }
         .btn-gold.success-state {
           background:linear-gradient(135deg,#34C759,#28A745) !important;
@@ -308,22 +308,22 @@ export default function LoginPage() {
         /* ── Google button ── */
         .btn-google {
           width:100%; height:50px; border-radius:14px;
-          border:1.5px solid rgba(60,60,67,0.14); background:#fff;
+          border:1.5px solid rgba(58,50,16,0.14); background:#fff;
           display:flex; align-items:center; justify-content:center; gap:8px;
           font-size:15px; font-weight:600; color:var(--label); cursor:pointer;
           box-shadow:0 1px 4px rgba(0,0,0,0.06);
           transition:transform .13s ease, box-shadow .13s ease, border-color .13s;
         }
-        .btn-google:hover  { border-color:rgba(60,60,67,0.25); box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+        .btn-google:hover  { border-color:rgba(58,50,16,0.25); box-shadow:0 2px 8px rgba(0,0,0,0.08); }
         .btn-google:active { transform:scale(0.97); }
         .btn-google:disabled { opacity:.5; pointer-events:none; }
 
         /* ── Header CTA ── */
         .header-cta {
-          background:linear-gradient(135deg,#F2A900,#D4910A);
+          background:var(--fill-key);
           border:none; border-radius:20px; padding:8px 16px;
           color:white; font-size:13px; font-weight:700; cursor:pointer;
-          box-shadow:0 2px 8px rgba(242,169,0,0.28);
+          box-shadow:0 2px 8px rgba(0,0,0,0.16);
           white-space:nowrap; display:flex; align-items:center; gap:4px;
           transition:transform .12s, opacity .12s;
         }
@@ -386,9 +386,9 @@ export default function LoginPage() {
       <div style={{ position:'fixed', inset:0, zIndex:0, overflow:'hidden', pointerEvents:'none' }}>
         {/* 方眼の下地 */}
         <div className="tech-grid" style={{ position:'absolute', inset:0, opacity:0.6 }}/>
-        <div style={{ position:'absolute', top:`calc(8% + ${orb1y}px)`, right:`calc(5% + ${orb1x}px)`, width:280, height:280, borderRadius:'50%', background:'radial-gradient(circle,rgba(242,169,0,0.11) 0%,transparent 70%)', transition:'transform .1s linear' }}/>
-        <div style={{ position:'absolute', bottom:`calc(15% + ${orb2y}px)`, left:`calc(2% + ${orb2x}px)`, width:220, height:220, borderRadius:'50%', background:'radial-gradient(circle,rgba(242,169,0,0.07) 0%,transparent 70%)' }}/>
-        <div style={{ position:'absolute', top:`calc(45% + ${orb3y}px)`, left:`calc(40% + ${orb3x}px)`, width:160, height:160, borderRadius:'50%', background:'radial-gradient(circle,rgba(242,169,0,0.06) 0%,transparent 70%)' }}/>
+        <div style={{ position:'absolute', top:`calc(8% + ${orb1y}px)`, right:`calc(5% + ${orb1x}px)`, width:280, height:280, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.11) 0%,transparent 70%)', transition:'transform .1s linear' }}/>
+        <div style={{ position:'absolute', bottom:`calc(15% + ${orb2y}px)`, left:`calc(2% + ${orb2x}px)`, width:220, height:220, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.07) 0%,transparent 70%)' }}/>
+        <div style={{ position:'absolute', top:`calc(45% + ${orb3y}px)`, left:`calc(40% + ${orb3x}px)`, width:160, height:160, borderRadius:'50%', background:'radial-gradient(circle,rgba(240,199,1,0.06) 0%,transparent 70%)' }}/>
       </div>
 
       {/* ════════════════════════════════════
@@ -399,7 +399,7 @@ export default function LoginPage() {
         style={{
           background: headerElevated ? 'rgba(255,255,255,0.96)' : 'rgba(255,255,255,0.88)',
           backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)',
-          borderBottomColor: headerElevated ? 'rgba(60,60,67,0.12)' : 'rgba(60,60,67,0.05)',
+          borderBottomColor: headerElevated ? 'rgba(58,50,16,0.12)' : 'rgba(58,50,16,0.05)',
           transition:'background .2s, border-color .2s',
           position:'relative', zIndex:50,
         }}
@@ -425,9 +425,9 @@ export default function LoginPage() {
       {menuOpen && <div className="fixed inset-0 z-[999]" style={{ background:'rgba(0,0,0,0.3)', backdropFilter:'blur(3px)' }} onClick={() => setMenuOpen(false)}/>}
       <aside
         className={menuOpen ? 'drawer' : ''}
-        style={{ position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh', width:'80%', maxWidth:340, background:'white', borderLeft:'1px solid rgba(60,60,67,0.1)', boxShadow:'-8px 0 32px rgba(0,0,0,0.12)', transform:menuOpen?'translateX(0)':'translateX(100%)', transition:menuOpen?'none':'transform .25s cubic-bezier(.22,1,.36,1)', display:'flex', flexDirection:'column' }}
+        style={{ position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh', width:'80%', maxWidth:340, background:'white', borderLeft:'1px solid rgba(58,50,16,0.1)', boxShadow:'-8px 0 32px rgba(0,0,0,0.12)', transform:menuOpen?'translateX(0)':'translateX(100%)', transition:menuOpen?'none':'transform .25s cubic-bezier(.22,1,.36,1)', display:'flex', flexDirection:'column' }}
       >
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding: '16px 24px', borderBottom:'1px solid rgba(60,60,67,0.08)' }}>
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding: '16px 24px', borderBottom:'1px solid rgba(58,50,16,0.08)' }}>
           <p style={{ fontSize:14, fontWeight:700, color:'var(--label)' }}>メニュー</p>
           <button onClick={() => setMenuOpen(false)} style={{ fontSize:13, color:'var(--label2)', background:'none', border:'none', cursor:'pointer', padding: '4px 8px' }}>閉じる</button>
         </div>
@@ -438,7 +438,7 @@ export default function LoginPage() {
             { label:'パスワードを忘れた方', action:() => { setMenuOpen(false); router.push('/forgot-password') }, gold:false },
           ].map(item => (
             <button key={item.label} onClick={item.action}
-              style={{ width:'100%', borderRadius:14, border:item.gold?'1.5px solid rgba(242,169,0,0.4)':'1px solid rgba(60,60,67,0.12)', background:item.gold?'rgba(242,169,0,0.06)':'none', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:600, color:item.gold?'#D4910A':'var(--label)', cursor:'pointer' }}
+              style={{ width:'100%', borderRadius:14, border:item.gold?'1.5px solid rgba(240,199,1,0.4)':'1px solid rgba(58,50,16,0.12)', background:item.gold?'rgba(240,199,1,0.06)':'none', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:600, color:item.gold?'var(--accent-ink)':'var(--label)', cursor:'pointer' }}
             >{item.label}</button>
           ))}
         </div>
@@ -454,9 +454,9 @@ export default function LoginPage() {
           <div className="logo-wrap" style={{ display:'inline-block', marginBottom: 16 }}>
             <div style={{ position:'relative', display:'inline-block' }}>
               {/* グロー */}
-              <div style={{ position:'absolute', inset:-12, borderRadius:30, background:'radial-gradient(circle,rgba(242,169,0,0.2) 0%,transparent 70%)', filter:'blur(8px)' }}/>
+              <div style={{ position:'absolute', inset:-12, borderRadius:30, background:'radial-gradient(circle,rgba(240,199,1,0.2) 0%,transparent 70%)', filter:'blur(8px)' }}/>
               <img src="/logo.png" alt="RRPoker"
-                style={{ width:80, height:80, borderRadius:24, objectFit:'cover', position:'relative', zIndex:1, boxShadow:'0 8px 28px rgba(242,169,0,0.28), 0 2px 8px rgba(0,0,0,0.1)', display:'block' }}
+                style={{ width:80, height:80, borderRadius:24, objectFit:'cover', position:'relative', zIndex:1, boxShadow:'0 8px 28px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.1)', display:'block' }}
               />
             </div>
           </div>
@@ -487,7 +487,7 @@ export default function LoginPage() {
             {/* ソーシャルログイン — 丸アイコン */}
             <div style={{ display:'flex', justifyContent:'center', gap: 24, marginBottom: 16 }}>
               <button onClick={handleGoogleLogin} disabled={loading || googleLoading}
-                style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(60,60,67,0.15)', background:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.07)', transition:'transform .13s, box-shadow .13s', flexShrink:0 }}
+                style={{ width:52, height:52, borderRadius:'50%', border:'1.5px solid rgba(58,50,16,0.15)', background:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 6px rgba(0,0,0,0.07)', transition:'transform .13s, box-shadow .13s', flexShrink:0 }}
               >
                 {googleLoading
                   ? <Loader size={24} />
@@ -635,7 +635,7 @@ export default function LoginPage() {
           {/* 実際のホーム(app/home/page.tsx の統合カード)と同じ金の面・同じ並び。
               以前は黒いバンクロールのカードで、ログイン後の画面と違っていた。 */}
           <div className="section-card" style={{ padding: 0, overflow:'hidden', animation:'card-float 4.5s ease-in-out 3' }}>
-            <div style={{ background:'linear-gradient(135deg,#F2A900 0%,#C97D00 100%)', padding: '16px 24px 24px', position:'relative', overflow:'hidden' }}>
+            <div style={{ background:'var(--fill-key)', padding: '16px 24px 24px', position:'relative', overflow:'hidden' }}>
               <div className="tech-grid" style={{ position:'absolute', inset:0, opacity:0.14, pointerEvents:'none' }} />
               <div className="tech-dots" style={{ position:'absolute', inset:0, opacity:0.10, pointerEvents:'none' }} />
               <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom: 16, position:'relative', zIndex:1 }}>
@@ -712,7 +712,7 @@ export default function LoginPage() {
               <button
                 onClick={handleAdminLogin}
                 disabled={adminLoading || !adminPw.trim()}
-                style={{ flex:1, padding: '8px 0', borderRadius:12, border:'none', background:'#F2A900', color:'#000', fontSize:14, fontWeight:700, cursor:'pointer', opacity: adminLoading || !adminPw.trim() ? 0.5 : 1 }}
+                style={{ flex:1, padding: '8px 0', borderRadius:12, border:'none', background: 'var(--fill-key)', color:'#fff', fontSize:14, fontWeight:700, cursor:'pointer', opacity: adminLoading || !adminPw.trim() ? 0.5 : 1 }}
               >{adminLoading ? "確認中..." : "ログイン"}</button>
             </div>
           </div>

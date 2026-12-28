@@ -30,7 +30,7 @@ export default function UserWelcomePage() {
           <button
             type="button"
             onClick={() => router.replace('/home')}
-            className="mt-6 h-[52px] w-full rounded-[24px] bg-[#F2A900] text-[16px] font-semibold text-label shadow-sm transition-transform active:scale-[0.99]"
+            className="mt-6 h-[52px] w-full rounded-[24px] fill-key text-[16px] font-semibold shadow-sm transition-transform active:scale-[0.99]"
           >
             はじめる
           </button>
