@@ -26,6 +26,8 @@
 - トナメ偏差値のカードは黄色の波紋(`.tx-ripple-yellow`)に白い文字。黄色い面の白文字は `.on-yellow` / `.fill-key` の影で輪郭を出す。
 - ただの黄色・ただの白のカードを作らない。質感の部品(`.tx-*`・`--fill-key`)と使い分けは `app/globals.css` の「質感」の見出しにある。重い模様は `scripts/render-textures.cjs` で先に画像にする。SVG フィルターを画面に直接置かない。
 - 白地の上の「黄色の文字」は `var(--accent-ink)`(#D4910A)。黒い面には `.on-ink` を付ける(灰 3 段が明るい色に替わる)。
+- **ポップアップは 4 種類だけ(2026-12-28)。** 下から出る `components/AppleSheet.tsx`(左に ×、2 枚目なら左に戻る `onBack`・右に ×、決定は右の緑の ✓ = `confirm`)、中央の短い確認 `AppleDialog` / `ConfirmDialog`、吹き出し `Popover`、右から出る `MenuDrawer`。その場限りの `fixed inset-0` のモーダルを作らない。重なりと Esc は `lib/overlayStack.ts` が持つ。
+- **入力と設定は「白い組と行」で作る(2026-12-28)。** 見出し `.f-h`・組 `.f-group`・行 `.f-row`(左に名前 `.f-l`・右に値 `.f-v`)・下の説明 `.f-note`・検索 `.f-search`・並ぶ操作 `.f-tiles`。入力欄に箱を描かず、行そのものを欄にする。大事なボタンは `.a-cap.is-main`(1 画面に 1 つ)、文字の操作は `.a-txt`、丸いボタンは `.a-round`。
 - 並べ方は `.k-*`(数字の列 `.k-stats`・行 `.k-rows`・順位 `.k-rank`・日付 `.k-days`)を使い、箱を箱に入れない。画面の幅は `.page-w`。
 - 下の階層の画面の見出しは `components/PageHead.tsx`(左に戻る・右に題名)。内訳の行は `.k-kv`、紙の面は `var(--paper)`、影は `var(--card-shadow)`。ぼんやり光る玉・光る文字・グラデーションの飾りは使わない(作り物に見える)。
 - 押せる範囲が 44px に足りないときは `.hit` を付ける(見た目の大きさは変わらない)。

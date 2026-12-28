@@ -107,7 +107,7 @@ export default function WithdrawConfirmClient() {
   return (
     <main className="min-h-screen pb-32">
       <HomeHeader homePath="/home" myPagePath="/home/mypage" />
-      <div className="gutter pc-form mx-auto max-w-sm">
+      <div className="gutter pc-form page-w mx-auto">
         <div className="pt-[72px] text-center">
           <h1 className="font-display text-[24px] font-bold text-label">確認画面</h1>
         </div>

@@ -10,8 +10,6 @@
  * 記録の付け方は lib/quickEntry.ts(Player 画面の保存と同じ)。入店していない人は ✓ で入店も行う。
  */
 
-import { FiX } from "react-icons/fi"
-import { RingButton } from "@/components/BackButton"
 import { useEffect, useState } from 'react'
 import { FiLogIn, FiLogOut } from 'react-icons/fi'
 import AppleSheet from '@/components/AppleSheet'
@@ -116,22 +114,15 @@ export default function QrPlayerSheet({ player, tournaments, entriesLive, storeI
   return (
     <>
       <AppleSheet open={!!player} onClose={onClose} maxWidth={480} maxHeightVh={94}
-        title={player && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
-            <span style={{ flex: 1, textAlign: 'center', fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>Players</span>
-            <button className="rr-ok" type="button" onClick={() => void save()} disabled={saving} aria-label="確定"
-              style={{ width: 44, height: 44, borderRadius: '50%', background: saving ? '#E6E0C8' : '#1E7B34', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: saving ? 'default' : 'pointer', boxShadow: saving ? 'none' : '0 2px 8px rgba(52,199,89,0.35)', fontSize: 18, color: '#fff', lineHeight: 1, flexShrink: 0 }}>{saving ? '…' : '✓'}</button>
-          </div>
-        )}>
+        title="Players" confirm={{ onClick: () => void save(), busy: saving }}>
         {player && (
           <div style={{ paddingBottom: 16 }}>
             {/* プレイヤー: 名前・入店・残高(確定後の残高も) */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px', background: '#fff', borderRadius: 12, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', marginBottom: 8 }}>
-              <PlayerAvatar src={player.iconUrl} size={32} />
+            <div className="f-group" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 12, marginBottom: 12 }}>
+              <PlayerAvatar src={player.iconUrl} size={44} />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontSize: 13, fontWeight: 700, color: '#1C1C1E', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{player.loading ? '読み込み中' : player.name || '名前未設定'}</p>
-                <p className="tech-num" style={{ display: 'flex', alignItems: 'baseline', gap: 4, flexWrap: 'wrap', fontSize: 10, color: 'var(--label2)' }}>
+                <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{player.loading ? '読み込み中' : player.name || '名前未設定'}</p>
+                <p className="tech-num" style={{ display: 'flex', alignItems: 'baseline', gap: '0 4px', flexWrap: 'wrap', fontSize: 12, color: 'var(--label2)' }}>
                   <span className="tech-label" style={{ fontSize: 9, color: player.inStore ? '#1E7B34' : 'var(--label2)' }}>{player.loading ? 'LOADING' : player.inStore ? 'IN STORE' : 'NOT CHECKED IN'}</span>
                   <span style={{ fontWeight: 700, color: 'var(--accent-ink)' }}>BR</span>
                   <span style={{ fontWeight: 700, color: '#1C1C1E' }}>{fmt(player.balance, chipUnit, chipUnitBefore)}</span>
@@ -141,23 +132,23 @@ export default function QrPlayerSheet({ player, tournaments, entriesLive, storeI
                 </p>
               </div>
               {player.loading ? <Loader size={24} /> : player.inStore ? (
-                <button className="rr-btn is-danger is-sm" style={{ padding: '0 16px', letterSpacing: 1 }} type="button" onClick={() => void onCheckOut()} disabled={busy}>
+                <button className="a-cap is-danger" style={{ minHeight: 44, padding: '0 16px', fontSize: 14 }} type="button" onClick={() => void onCheckOut()} disabled={busy}>
                   <FiLogOut size={13} /> 退店
                 </button>
               ) : (
-                <button className="rr-btn is-green is-sm" style={{ padding: '0 16px', letterSpacing: 1 }} type="button" onClick={() => void onCheckIn()} disabled={busy}>
+                <button className="a-cap" style={{ minHeight: 44, padding: '0 16px', fontSize: 14, color: '#1E7B34' }} type="button" onClick={() => void onCheckIn()} disabled={busy}>
                   <FiLogIn size={13} /> 入店
                 </button>
               )}
             </div>
 
-            {tournaments.length === 0 && <p className="rr-empty term-comment" style={{ fontSize: 13, color: 'var(--label2)', padding: '8px 4px' }}>開催中のトーナメントはありません</p>}
+            {tournaments.length === 0 && <p className="f-empty">開催中のトーナメントはありません</p>}
             {!player.loading && !player.inStore && tournaments.length > 0 && (
-              <p style={{ fontSize: 11, color: 'var(--label2)', margin: '0 4px 8px' }}>エントリー等を ✓ で確定すると、入店も同時にします。</p>
+              <p className="f-note" style={{ margin: '0 16px 12px' }}>エントリー等を右上のチェックで確定すると、入店も同時にします。</p>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {tournaments.map(t => {
+            <div className={tournaments.length ? 'f-group' : undefined}>
+              {tournaments.map((t, ti) => {
                 const b = base(t.id), x = d(t.id)
                 const eqER = Number(t.entryFee ?? 0) === Number(t.reentryFee ?? 0) && Number(t.entryStack ?? 0) === Number(t.reentryStack ?? 0)
                 const hasAddon = Number(t.addonFee ?? 0) > 0 || Number(t.addonStack ?? 0) > 0
@@ -172,22 +163,22 @@ export default function QrPlayerSheet({ player, tournaments, entriesLive, storeI
                 ]
                 const bustWas = Number(t.bustCount ?? 0), bustNow = bustWas + x.bust
                 return (
-                  <div key={t.id} style={{ background: '#fff', borderRadius: 12, padding: '8px 8px 8px', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
+                  <div key={t.id} style={{ padding: '6px 4px 12px 16px', borderTop: ti ? '1px solid var(--hairline)' : 'none' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                      <p style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 700, color: '#1C1C1E', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</p>
+                      <p style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</p>
                       {/* Bust(大会全体の数。Player 画面と同じ) */}
                       <span className="tech-label" style={{ fontSize: 9, color: 'var(--label2)' }}>Bust</span>
-                      <StepButton kind="minus" label="バストを減らす" size={24} hit={30} disabled={bustNow <= 0} onClick={() => bump(t.id, 'bust', -1)} />
+                      <StepButton kind="minus" label="バストを減らす" size={28} hit={36} disabled={bustNow <= 0} onClick={() => bump(t.id, 'bust', -1)} />
                       <Num now={bustNow} was={bustWas} />
-                      <StepButton kind="plus" label="バストを増やす" size={24} hit={30} onClick={() => bump(t.id, 'bust', 1)} />
+                      <StepButton kind="plus" label="バストを増やす" size={28} hit={36} onClick={() => bump(t.id, 'bust', 1)} />
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${fields.length}, 1fr)` }}>
                       {fields.map(f => (
                         <div key={f.key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
                           <span className="tech-label" style={{ fontSize: 9, color: 'var(--label2)', width: 12 }}>{f.key}</span>
-                          <StepButton kind="minus" label={`${f.label}を減らす`} size={26} hit={32} disabled={f.now <= 0} onClick={f.minus} />
+                          <StepButton kind="minus" label={`${f.label}を減らす`} size={28} hit={36} disabled={f.now <= 0} onClick={f.minus} />
                           <Num now={f.now} was={f.was} />
-                          <StepButton kind="plus" label={`${f.label}を増やす`} size={26} hit={32} onClick={f.plus} />
+                          <StepButton kind="plus" label={`${f.label}を増やす`} size={28} hit={36} onClick={f.plus} />
                         </div>
                       ))}
                     </div>
@@ -207,7 +198,7 @@ export default function QrPlayerSheet({ player, tournaments, entriesLive, storeI
 function Num({ now, was }: { now: number; was: number }) {
   return (
     <span style={{ position: 'relative', minWidth: 22, textAlign: 'center' }}>
-      <span className="tech-num" style={{ fontSize: 14, fontWeight: 800, color: '#1C1C1E' }}>{now}</span>
+      <span className="tech-num" style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)' }}>{now}</span>
       {now !== was && <span className="tech-num" style={{ position: 'absolute', left: '50%', top: '100%', transform: 'translateX(-50%)', fontSize: 9, fontWeight: 700, color: '#C62828', whiteSpace: 'nowrap', lineHeight: 1 }}>{was}→{now}</span>}
     </span>
   )

@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { hapticTap } from '@/lib/haptics'
 import { createPortal } from 'react-dom'
+import { Check, ChevronLeft, X } from 'lucide-react'
+import { pushOverlay } from '@/lib/overlayStack'
+import Loader from '@/components/Loader'
 
 /**
  * 下から出る面。指で掴んで下げられ、投げれば飛び、途中で掴み返せる。
@@ -35,9 +38,44 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
+/**
+ * シートの見出し。左に閉じる(×)、中央に題名、右に確定か操作を 1 つ。
+ * 以前は画面ごとに ×が左・右・無しとばらばらだった。必ずこれを使う(2026-12-28)。
+ */
+export function SheetNav({ title, subtitle, right, confirm, onClose, onBack }: {
+  title?: React.ReactNode
+  subtitle?: React.ReactNode
+  right?: React.ReactNode
+  confirm?: Props['confirm']
+  onClose: () => void
+  onBack?: () => void
+}) {
+  return (
+    <div className="a-sheet-nav">
+      {onBack
+        ? <button type="button" className="a-round" onClick={onBack} aria-label="戻る"><span><ChevronLeft size={18} strokeWidth={2.2} aria-hidden /></span></button>
+        : <button type="button" className="a-round" onClick={onClose} aria-label="閉じる"><span><X size={18} strokeWidth={2.2} aria-hidden /></span></button>}
+      <div className="a-sheet-ttl">
+        {typeof title === 'string' ? <h2>{title}</h2> : title}
+        {subtitle != null && <p>{subtitle}</p>}
+      </div>
+      <div className="a-sheet-right">
+        {confirm ? (
+          <button type="button" className="a-round is-ok" onClick={confirm.onClick} disabled={confirm.disabled || confirm.busy} aria-label={confirm.label ?? '確定'}>
+            <span>{confirm.busy ? <Loader size={16} light /> : <Check size={19} strokeWidth={2.6} aria-hidden />}</span>
+          </button>
+        ) : onBack && !right ? (
+          <button type="button" className="a-round" onClick={onClose} aria-label="閉じる"><span><X size={18} strokeWidth={2.2} aria-hidden /></span></button>
+        ) : right}
+      </div>
+    </div>
+  )
+}
+
 type Props = {
   open: boolean
-  onClose: () => void
+  /** 閉じきったときに 1 度呼ばれる。why は閉じ方(× / 外側・引き下げ・Esc)。 */
+  onClose: (why: 'button' | 'away') => void
   children: React.ReactNode
   /** シート上部に固定で出す見出し。スクロールしても動かない。 */
   title?: React.ReactNode
@@ -54,22 +92,50 @@ type Props = {
    * すでに持っている画面を、作りを変えずにこの面へ載せ替えるときに使う。
    */
   bare?: boolean
-  /** 面の背景。既定は白。 */
+  /** 面の背景。既定は --sheet-bg(淡いアイボリー)。中身は白い組(.f-group)に入れる。 */
   background?: string
+  /** 題名の下の小さな一行(店名・大会名など) */
+  subtitle?: React.ReactNode
+  /** 見出しの右。確定(緑の ✓)か、その場の操作を 1 つだけ。 */
+  right?: React.ReactNode
+  /** シートの中の 2 枚目にいるとき。左が「戻る」になり、× は右へ移る。 */
+  onBack?: () => void
+  /** 緑の ✓。押すと呼ばれる。閉じるかどうかは呼ばれた側が決める。 */
+  confirm?: { onClick: () => void; label?: string; disabled?: boolean; busy?: boolean }
+  /** 見出しのすぐ下に固定で出すもの(切り替え・検索など)。スクロールしても動かない。 */
+  pinned?: React.ReactNode
+  /** 保存中など、閉じてはいけないとき。掴んでも元の位置へ戻る。 */
+  locked?: boolean
+  /** 読み上げの名前。title が文字でないときに渡す。 */
+  label?: string
 }
 
 export default function AppleSheet({
   open,
   onClose,
-  children,
-  title,
-  footer,
+  children: childrenNow,
+  title: titleNow,
+  subtitle: subtitleNow,
+  right: rightNow,
+  confirm: confirmNow,
+  pinned: pinnedNow,
+  footer: footerNow,
   maxHeightVh = 88,
-  maxWidth = 420,
+  maxWidth = 440,
   zIndex = 100,
   bare = false,
   background,
+  locked = false,
+  label,
+  onBack,
 }: Props) {
+  // 閉じる動きの間は、開いていたときの中身をそのまま見せる(元のデータが先に消えても、面が空にならない)。
+  const shown = useRef({ children: childrenNow, title: titleNow, subtitle: subtitleNow, right: rightNow, confirm: confirmNow, pinned: pinnedNow, footer: footerNow })
+  if (open) shown.current = { children: childrenNow, title: titleNow, subtitle: subtitleNow, right: rightNow, confirm: confirmNow, pinned: pinnedNow, footer: footerNow }
+  const { children, title, subtitle, right, confirm, pinned, footer } = shown.current
+  const lockedRef = useRef(locked)
+  lockedRef.current = locked
+
   const sheetRef = useRef<HTMLDivElement | null>(null)
   const scrimRef = useRef<HTMLDivElement | null>(null)
   const bodyRef = useRef<HTMLDivElement | null>(null)
@@ -162,14 +228,16 @@ export default function AppleSheet({
   )
 
   const dismiss = useCallback(
-    (velocity = 0) => {
+    (velocity = 0, why: 'button' | 'away' = 'away') => {
+      // 利用者が閉じようとしたが、閉じてはいけない間は元の位置へ戻す。
+      if (openRef.current && lockedRef.current) { springTo(0, { velocity }); return }
       const h = height.current || window.innerHeight
       springTo(h, {
         velocity,
         onRest: () => {
           // 閉じきったら DOM から外す(残すと透明な幕が画面を覆い、何も押せなくなる)。
           setMounted(false)
-          if (openRef.current) onCloseRef.current()
+          if (openRef.current) onCloseRef.current(why)
         },
       })
     },
@@ -186,7 +254,8 @@ export default function AppleSheet({
     if (!mounted || !open) return
     const el = sheetRef.current
     if (!el) return
-    height.current = el.offsetHeight
+    // PC では中央に出すので、画面の外まで送る距離が長くなる。
+    height.current = document.documentElement.classList.contains('pc') ? (window.innerHeight + el.offsetHeight) / 2 : el.offsetHeight
     y.current = height.current
     v.current = 0
     paint()
@@ -197,20 +266,13 @@ export default function AppleSheet({
 
   useEffect(() => stop, [stop])
 
-  // 背後のスクロールを止める。面が動く間に下が動くと、掴んでいる感じが壊れる。
+  // 背後のスクロールを止め、Esc は一番上の面だけが受け取る(lib/overlayStack.ts)。
   useEffect(() => {
     if (!mounted) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = prev }
-  }, [mounted])
-
-  // Esc で閉じる。
-  useEffect(() => {
-    if (!mounted) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') dismiss(0) }
+    const o = pushOverlay()
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && o.isTop()) dismiss(0) }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => { window.removeEventListener('keydown', onKey); o.release() }
   }, [mounted, dismiss])
 
   /* ---- ジェスチャー -------------------------------------------------- */
@@ -288,7 +350,8 @@ export default function AppleSheet({
 
   // 親の重なり順(z-index)に閉じ込められないよう、body の直下に出す。
   return createPortal(
-    <div style={{ position: 'fixed', inset: 0, zIndex }}>
+    // 押した合図を、React の親(下にあるシートや行)へ伝えない。
+    <div style={{ position: 'fixed', inset: 0, zIndex }} onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}>
       <div
         ref={scrimRef}
         className="a-scrim"
@@ -296,6 +359,7 @@ export default function AppleSheet({
         style={{ position: 'absolute', inset: 0 }}
       />
       <div
+        className="a-sheet-wrap"
         style={{
           position: 'absolute',
           inset: 0,
@@ -308,11 +372,14 @@ export default function AppleSheet({
         <div
           ref={sheetRef}
           className="a-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label={label ?? (typeof title === 'string' ? title : undefined)}
           style={{
             pointerEvents: 'auto',
             width: '100%',
             maxWidth,
-            maxHeight: `${maxHeightVh}vh`,
+            maxHeight: `${maxHeightVh}dvh`,
             display: 'flex',
             flexDirection: 'column',
             willChange: 'transform',
@@ -327,35 +394,12 @@ export default function AppleSheet({
         >
           <div className="a-grabber" />
           {bare ? children : <>
-          {title != null && (
-            <div style={{ flexShrink: 0, padding: '16px 24px 16px' }}>{title}</div>
-          )}
-          <div
-            ref={bodyRef}
-            className="a-edge-bottom"
-            style={{
-              position: 'relative',
-              flex: 1,
-              overflowY: 'auto',
-              overscrollBehavior: 'contain',
-              padding: '0 24px',
-              touchAction: 'pan-y',
-            }}
-          >
+          <SheetNav title={title} subtitle={subtitle} right={right} confirm={confirm} onBack={onBack} onClose={() => dismiss(0, 'button')} />
+          {pinned != null && <div className="a-sheet-pinned">{pinned}</div>}
+          <div ref={bodyRef} className={`a-sheet-body${footer == null ? ' is-last' : ''}`}>
             {children}
           </div>
-          {footer != null && (
-            <div
-              style={{
-                flexShrink: 0,
-                padding: '16px 24px calc(16px + max(0px, env(safe-area-inset-bottom)))',
-                borderTop: '1px solid var(--a-sep)',
-                background: 'var(--a-surface)',
-              }}
-            >
-              {footer}
-            </div>
-          )}
+          {footer != null && <div className="a-sheet-foot">{footer}</div>}
           </>}
         </div>
       </div>

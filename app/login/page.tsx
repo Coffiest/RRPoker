@@ -1,9 +1,11 @@
 'use client'
 
-import { useState, useEffect, useRef } from "react"
+import MenuDrawer from '@/components/MenuDrawer'
+import AppleDialog from '@/components/AppleDialog'
+import { useState, useEffect } from "react"
 import Loader from "@/components/Loader"
 import { signInWithEmailAndPassword } from "firebase/auth"
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore"
+import { doc, getDoc, setDoc } from "firebase/firestore"
 import { auth, db } from "@/lib/firebase"
 import { useRouter } from "next/navigation"
 import { useSearchParams } from "next/navigation"
@@ -263,7 +265,7 @@ export default function LoginPage() {
 
         /* ── Primary button ── */
         .btn-gold {
-          width:100%; height:54px; border-radius:16px; border:none; cursor:pointer;
+          width:100%; height:54px; border-radius:999px; border:none; cursor:pointer;
           background:var(--fill-key);
           color:#fff; font-size:16px; font-weight:800; letter-spacing:-.2px;
           box-shadow:0 4px 18px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.08);
@@ -287,7 +289,7 @@ export default function LoginPage() {
 
         /* ── Google button ── */
         .btn-google {
-          width:100%; height:50px; border-radius:14px;
+          width:100%; height:50px; border-radius:999px;
           border:1.5px solid rgba(58,50,16,0.14); background:#fff;
           display:flex; align-items:center; justify-content:center; gap:8px;
           font-size:15px; font-weight:600; color:var(--label); cursor:pointer;
@@ -397,27 +399,11 @@ export default function LoginPage() {
       </header>
 
       {/* ドロワー */}
-      {menuOpen && <div className="fixed inset-0 z-[999]" style={{ background:'rgba(0,0,0,0.3)', backdropFilter:'blur(3px)' }} onClick={() => setMenuOpen(false)}/>}
-      <aside
-        className={menuOpen ? 'drawer' : ''}
-        style={{ position:'fixed', right:0, top:0, zIndex:1000, height:'100dvh', width:'80%', maxWidth:340, background:'var(--paper)', borderLeft:'1px solid rgba(58,50,16,0.1)', boxShadow: menuOpen ? '-8px 0 32px rgba(0,0,0,0.12)' : 'none' /* 閉じている間に影が右端へ漏れるのを防ぐ */, transform:menuOpen?'translateX(0)':'translateX(100%)', transition:menuOpen?'none':'transform .25s cubic-bezier(.22,1,.36,1)', display:'flex', flexDirection:'column' }}
-      >
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding: '16px 24px', borderBottom:'1px solid rgba(58,50,16,0.08)' }}>
-          <p style={{ fontSize:14, fontWeight:700, color:'var(--label)' }}>メニュー</p>
-          <button className="hit" onClick={() => setMenuOpen(false)} style={{ fontSize:13, color:'var(--label2)', background:'none', border:'none', cursor:'pointer', padding: '4px 8px' }}>閉じる</button>
-        </div>
-        <div style={{ padding: '16px 24px', display:'flex', flexDirection:'column', gap: 8 }}>
-          {[
-            { label:'ログイン', action:() => { setMenuOpen(false); document.getElementById('form-anchor')?.scrollIntoView({ behavior:'smooth' }) }, gold:true },
-            { label:'新規登録はこちら', action:() => { setMenuOpen(false); router.push('/register') }, gold:false },
-            { label:'パスワードを忘れた方', action:() => { setMenuOpen(false); router.push('/forgot-password') }, gold:false },
-          ].map(item => (
-            <button key={item.label} onClick={item.action}
-              style={{ width:'100%', borderRadius:14, border:item.gold?'1.5px solid rgba(242, 169, 0,0.4)':'1px solid rgba(58,50,16,0.12)', background:item.gold?'rgba(242, 169, 0,0.06)':'none', padding: '16px 16px', textAlign:'left', fontSize:14, fontWeight:600, color:item.gold?'var(--accent-ink)':'var(--label)', cursor:'pointer' }}
-            >{item.label}</button>
-          ))}
-        </div>
-      </aside>
+      <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} groups={[[
+        { label: 'ログイン', kind: 'main', onClick: () => document.getElementById('form-anchor')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: '新規登録はこちら', onClick: () => router.push('/register') },
+        { label: 'パスワードを忘れた方', onClick: () => router.push('/forgot-password') },
+      ]]} />
 
       {/* ════════════════════════════════════
           MAIN CONTENT
@@ -654,41 +640,16 @@ export default function LoginPage() {
       </div>
 
       {/* Admin password modal */}
-      {adminModalOpen && (
-        <div
-          style={{ position:'fixed', inset:0, background:'rgba(0,0,0,0.6)', backdropFilter:'blur(6px)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:9999, padding: 24 }}
-          onClick={() => setAdminModalOpen(false)}
-        >
-          <div
-            style={{ background:'#1C1C1E', borderRadius:20, padding: 32, width:'100%', maxWidth:320, boxShadow:'0 20px 60px rgba(0,0,0,0.5)' }}
-            onClick={e => e.stopPropagation()}
-          >
-            <p style={{ fontSize:15, fontWeight:700, color:'#fff', marginBottom: 4 }}>管理者認証</p>
-            <p style={{ fontSize:12, color:'#888' /* contrast-ok: 暗いモーダルの上 */, marginBottom: 24 }}>パスワードを入力してください</p>
-            <input aria-label="管理者パスワード"
-              type="password"
-              value={adminPw}
-              onChange={e => setAdminPw(e.target.value)}
-              onKeyDown={e => e.key === "Enter" && handleAdminLogin()}
-              placeholder="Password"
-              autoFocus
-              style={{ width:'100%', background:'#2C2C2E', border:'1px solid #3A3A3C', borderRadius:12, padding: '16px 16px', color:'#fff', fontSize:14, outline:'none', boxSizing:'border-box', marginBottom: 8 }}
-            />
-            {adminError && <p style={{ fontSize:12, color:'#FF453A', marginBottom: 8 }}>{adminError}</p>}
-            <div style={{ display:'flex', gap: 8, marginTop: 8 }}>
-              <button
-                onClick={() => setAdminModalOpen(false)}
-                style={{ flex:1, padding: '8px 0', borderRadius:12, border:'1px solid #3A3A3C', background:'transparent', color:'#888' /* contrast-ok: 暗いモーダルの上 */, fontSize:14, cursor:'pointer' }}
-              >キャンセル</button>
-              <button
-                onClick={handleAdminLogin}
-                disabled={adminLoading || !adminPw.trim()}
-                style={{ flex:1, padding: '8px 0', borderRadius:12, border:'none', background: 'var(--fill-key)', color:'#fff', fontSize:14, fontWeight:700, cursor:'pointer', opacity: adminLoading || !adminPw.trim() ? 0.5 : 1 }}
-              >{adminLoading ? "確認中..." : "ログイン"}</button>
-            </div>
-          </div>
-        </div>
-      )}
+      <AppleDialog open={adminModalOpen} onClose={() => setAdminModalOpen(false)} zIndex={9999} title="管理者認証" message="パスワードを入力してください"
+        actions={[
+          { label: 'キャンセル', onClick: () => setAdminModalOpen(false) },
+          { label: adminLoading ? '確認中...' : 'ログイン', kind: 'main', onClick: handleAdminLogin, disabled: adminLoading || !adminPw.trim() },
+        ]}>
+        <input aria-label="管理者パスワード" type="password" value={adminPw} onChange={e => setAdminPw(e.target.value)}
+          onKeyDown={e => e.key === "Enter" && handleAdminLogin()} placeholder="Password" autoFocus
+          style={{ width: '100%', minHeight: 48, marginTop: 16, padding: '0 16px', fontSize: 16 }} />
+        {adminError && <p role="alert" style={{ marginTop: 8, fontSize: 13, color: '#C62828' }}>{adminError}</p>}
+      </AppleDialog>
     </div>
   )
 }

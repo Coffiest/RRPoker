@@ -3,7 +3,7 @@
 import { ChartColumn, Coins, Mail, Store, Timer, TriangleAlert, Trophy } from 'lucide-react'
 import BackButton from "@/components/BackButton"
 import Loader from "@/components/Loader"
-import { useState, useEffect, useRef } from "react"
+import { useState } from "react"
 import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth"
 import { doc, setDoc, serverTimestamp } from "firebase/firestore"
 import { auth, db } from "@/lib/firebase"
@@ -109,7 +109,7 @@ export default function StoreRegisterPage() {
             </p>
           </div>
           <button onClick={() => router.push('/login')}
-            style={{ width: '100%', height: 52, borderRadius: 16, background: 'var(--fill-key)', border: 'none', fontSize: 16, fontWeight: 700, color: '#fff', cursor: 'pointer', boxShadow: '0 0 32px rgba(0,0,0,0.16)' }}
+            style={{ width: '100%', height: 52, borderRadius: 999, background: 'var(--fill-key)', border: 'none', fontSize: 16, fontWeight: 700, color: '#fff', cursor: 'pointer', boxShadow: '0 0 32px rgba(0,0,0,0.16)' }}
           >ログイン画面へ</button>
         </div>
       </div>
@@ -176,7 +176,7 @@ export default function StoreRegisterPage() {
         }
         .sr-input::placeholder { color: var(--label3); }
         .sr-btn {
-          width: 100%; height: 54px; border-radius: 16px; border: none; cursor: pointer;
+          width: 100%; height: 54px; border-radius: 999px; border: none; cursor: pointer;
           background: var(--fill-key);
           font-size: 16px; font-weight: 800; color: #fff;
           display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -245,7 +245,7 @@ export default function StoreRegisterPage() {
             <span style={{ fontSize: 11, color: 'var(--label3)' }}>プレイヤーとして登録する方は</span>
             <button className="hit" type="button" onClick={() => router.push('/register')}
               style={{ fontSize: 11, fontWeight: 700, color: 'var(--label2)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textDecorationColor: 'rgba(255,255,255,0.2)' }}
-            >こちら →</button>
+            >こちら</button>
           </div>
         </div>
 
@@ -398,7 +398,7 @@ export default function StoreRegisterPage() {
             <span style={{ fontSize: 13, color: 'var(--label3)' }}>既にアカウントをお持ちの方は</span>
             <button className="hit" type="button" onClick={() => router.push('/login')}
               style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-ink)', background: 'none', border: 'none', cursor: 'pointer', padding: '0 4px' }}
-            >ログイン →</button>
+            >ログイン</button>
           </div>
         </div>
 

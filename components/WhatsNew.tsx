@@ -36,30 +36,23 @@ export default function WhatsNew({ uid, role, seen, createdAtMs }: Props) {
   if (list.length === 0) return null
   return (
     <AppleSheet open={open} onClose={close} maxWidth={480} zIndex={400}
-      title={
-        <div>
-          <p className="tech-label" style={{ fontSize: 10, color: 'var(--label3)', margin: 0 }}>{"// WHAT'S NEW"}</p>
-          <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)', margin: '4px 0 0' }}>新しくなりました</p>
-        </div>
-      }
-      footer={<button type="button" className="rr-btn is-solid is-block" style={{ minHeight: 48, fontSize: 14 }} onClick={close}>OK</button>}
+      title="新しくなりました" subtitle={<span className="tech-label">{"// WHAT'S NEW"}</span>}
+      footer={<button type="button" className="a-cap is-main" onClick={close}>OK</button>}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, paddingBottom: 16 }}>
-        {list.map(r => (
-          <section key={r.id}>
-            <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', margin: 0 }}>{r.title}</p>
-            <p className="tech-num" style={{ fontSize: 10, color: 'var(--label3)', margin: '4px 0 0' }}>{r.date.replace(/-/g, '.')}</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
-              {r.items.map((it, i) => (
-                <div key={i} style={{ padding: '12px 0', borderTop: i ? '1px solid var(--hairline)' : 'none' }}>
-                  <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--label)', margin: 0 }}>{it.title}</p>
-                  <p style={{ fontSize: 13, color: 'var(--label2)', margin: '4px 0 0', lineHeight: 1.6 }}>{it.body}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
+      {list.map((r, n) => (
+        <section key={r.id} style={{ marginTop: n ? 32 : 0 }}>
+          <h3 style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.01em', lineHeight: 1.35, color: 'var(--label)', margin: '0 4px' }}>{r.title}</h3>
+          <p className="tech-num" style={{ fontSize: 12, color: 'var(--label3)', margin: '4px 4px 12px' }}>{r.date.replace(/-/g, '.')}</p>
+          <div className="f-group">
+            {r.items.map((it, i) => (
+              <div key={i} style={{ padding: '14px 16px', borderTop: i ? '1px solid var(--hairline)' : 'none' }}>
+                <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--label)', margin: 0 }}>{it.title}</p>
+                <p style={{ fontSize: 14, color: 'var(--label2)', margin: '4px 0 0', lineHeight: 1.65 }}>{it.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
     </AppleSheet>
   )
 }

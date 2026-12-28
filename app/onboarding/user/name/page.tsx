@@ -52,7 +52,7 @@ export default function NamePage() {
           style={{ width: '100%', height: 48, padding: '0 16px', fontSize: 16, color: 'var(--label)', boxSizing: 'border-box' }} />
         {error && <p style={{ fontSize: 12, color: '#C62828', margin: '8px 4px 0' }}>{error}</p>}
         <button type="button" onClick={() => void save()} disabled={saving || !name.trim()}
-          style={{ width: '100%', height: 48, marginTop: 16, borderRadius: 14, border: 'none', background: 'var(--fill-key)', color: '#fff', fontSize: 15, fontWeight: 700, cursor: 'pointer', opacity: saving || !name.trim() ? 0.5 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          style={{ width: '100%', height: 48, marginTop: 16, borderRadius: 999, border: 'none', background: 'var(--fill-key)', color: '#fff', fontSize: 15, fontWeight: 700, cursor: 'pointer', opacity: saving || !name.trim() ? 0.5 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {saving ? <Loader size={24} light /> : 'ホームへ進む'}
         </button>
       </div>

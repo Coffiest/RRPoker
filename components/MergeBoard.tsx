@@ -177,10 +177,9 @@ export default function MergeBoard({ items, editing, setEditing, onMerge, render
 
       {editing && typeof document !== 'undefined' && createPortal(
         <div style={{ position: 'fixed', left: 0, right: 0, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 112px)', display: 'flex', justifyContent: 'center', zIndex: 1200, pointerEvents: 'none' }}>
-          <div style={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 16, padding: '8px 8px 8px 24px', borderRadius: 999, background: 'rgba(28,28,30,0.86)', backdropFilter: 'blur(20px)', color: '#fff' }}>
+          <div style={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 12, padding: '6px 6px 6px 20px', borderRadius: 999, background: '#FFFDF4', color: 'var(--label2)', boxShadow: '0 0 0 1px rgba(58,50,16,0.08), 0 12px 32px rgba(58,50,16,0.22)' }}>
             <span className="tech-label" style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'none' }}>$ merge --drag-onto-another</span>
-            <button type="button" onClick={() => setEditing(false)} className="gl-press"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, padding: '0 16px', borderRadius: 999, border: 'none', background: 'var(--fill-key)', color: '#fff', fontSize: 13, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' }}>
+            <button type="button" onClick={() => setEditing(false)} className="a-cap is-main" style={{ minHeight: 44, padding: '0 18px', fontSize: 14 }}>
               <CheckIcon size={16} /> DONE
             </button>
           </div>

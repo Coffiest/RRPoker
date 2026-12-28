@@ -53,41 +53,14 @@ export default function PasswordChangePage() {
       <div className="pc-form page-w gutter mx-auto">
         <PageHead title="パスワード変更" />
 
-        <div className="section-card">
-          <input aria-label="現在のパスワード"
-            type="password"
-            placeholder="現在のパスワード"
-            value={currentPassword}
-            onChange={e => setCurrentPassword(e.target.value)}
-            className="mt-2 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
-          />
-          <input aria-label="新しいパスワード"
-            type="password"
-            placeholder="新しいパスワード"
-            value={newPassword}
-            onChange={e => setNewPassword(e.target.value)}
-            className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
-          />
-          <input aria-label="新しいパスワード（確認）"
-            type="password"
-            placeholder="新しいパスワード（確認）"
-            value={confirmPassword}
-            onChange={e => setConfirmPassword(e.target.value)}
-            className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
-          />
-
-          {error && <p className="mt-4 text-center text-[13px] text-[#C62828]">{error}</p>}
-          {success && <p className="mt-4 text-center text-[13px] text-[#1E7B34]">{success}</p>}
-
-          <button
-            type="button"
-            onClick={changePassword}
-            disabled={loading}
-            className="mt-4 rr-btn is-solid is-block min-h-[48px] disabled:opacity-60"
-          >
-            変更する
-          </button>
+        <div className="f-group">
+          <div className="f-row"><input aria-label="現在のパスワード" type="password" autoComplete="current-password" placeholder="現在のパスワード" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} style={{ flex: 1, textAlign: 'left' }} /></div>
+          <div className="f-row"><input aria-label="新しいパスワード" type="password" autoComplete="new-password" placeholder="新しいパスワード" value={newPassword} onChange={e => setNewPassword(e.target.value)} style={{ flex: 1, textAlign: 'left' }} /></div>
+          <div className="f-row"><input aria-label="新しいパスワード（確認）" type="password" autoComplete="new-password" placeholder="新しいパスワード（確認）" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} style={{ flex: 1, textAlign: 'left' }} /></div>
         </div>
+        {error && <p role="alert" className="f-note" style={{ fontWeight: 600, color: '#C62828' }}>{error}</p>}
+        {success && <p role="status" className="f-note" style={{ fontWeight: 600, color: '#1E7B34' }}>{success}</p>}
+        <button type="button" onClick={changePassword} disabled={loading} className="a-cap is-main" style={{ width: '100%', marginTop: 24 }}>変更する</button>
       </div>
     </main>
   )

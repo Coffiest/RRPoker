@@ -1,5 +1,6 @@
 "use client"
 
+import { ChevronRight } from "lucide-react"
 import PageHead from "@/components/PageHead"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
@@ -116,101 +117,42 @@ export default function StoreSettingsPage() {
       <div className="pc-form page-w gutter mx-auto">
         <PageHead title="設定" />
 
-        <div className="section-card">
-          <label className="k-label">店舗名</label>
-          <input aria-label="店舗名"
-            type="text"
-            value={name}
-            onChange={e => setName(e.target.value)}
-            className="mt-2 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[16px]"
-          />
+        <div className="f-group">
+          <label className="f-row"><span style={{ flexShrink: 0 }}>店舗名</span>
+            <input type="text" value={name} onChange={e => setName(e.target.value)} style={{ flex: 1 }} /></label>
+            <label className="f-row" style={{ cursor: 'pointer' }}>
+              <span style={{ flexShrink: 0 }}>店舗アイコン</span>
+              <span className="f-v" style={{ overflowWrap: 'anywhere' }}>{file ? file.name : '画像を選ぶ'}</span>
+              <ChevronRight size={17} className="f-chev" aria-hidden />
+              <input type="file" accept="image/*" aria-label="店舗アイコン" onChange={e => setFile(e.target.files?.[0] ?? null)} className="sr-only" />
+            </label>
+          <label className="f-row"><span style={{ flexShrink: 0 }}>住所</span>
+            <input type="text" value={address} onChange={e => setAddress(e.target.value)} style={{ flex: 1 }} /></label>
+        </div>
 
-          <div className="mt-4" />
-          <label className="k-label">店舗アイコン</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={e => setFile(e.target.files?.[0] ?? null)}
-            className="mt-2 w-full text-[14px]"
-          />
-
-          <div className="mt-4" />
-          <label className="k-label">住所</label>
-          <input aria-label="住所"
-            type="text"
-            value={address}
-            onChange={e => setAddress(e.target.value)}
-            className="mt-2 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[16px]"
-          />
-
-          <div className="mt-4" />
-          <label className="k-label">チップ単位</label>
-          <div className="mt-2 rr-seg" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
-            {UNIT_OPTIONS.map(option => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setUnit(option)}
-                aria-pressed={unit === option}
-              >
-                {option}
-              </button>
-            ))}
+        <p className="f-h">チップ単位</p>
+        <div className="rr-seg">
+          {UNIT_OPTIONS.map(option => (
+            <button key={option} type="button" onClick={() => setUnit(option)} aria-pressed={unit === option}>{option}</button>
+          ))}
+        </div>
+        {unit === "その他" && (
+          <div className="f-group" style={{ marginTop: 12 }}>
+            <label className="f-row"><span style={{ flexShrink: 0 }}>単位</span>
+              <input type="text" aria-label="チップ単位" placeholder="単位を入力" value={customUnit} onChange={e => setCustomUnit(e.target.value)} style={{ flex: 1 }} /></label>
           </div>
+        )}
+        <button type="button" onClick={saveProfile} className="a-cap is-main" style={{ width: '100%', marginTop: 24 }}>保存する</button>
+        {error && <p role="alert" className="f-note" style={{ fontWeight: 600, color: '#C62828' }}>{error}</p>}
+        {success && <p role="status" className="f-note" style={{ fontWeight: 600, color: '#1E7B34' }}>{success}</p>}
 
-          {unit === "その他" && (
-            <input aria-label="チップ単位"
-              type="text"
-              placeholder="単位を入力"
-              value={customUnit}
-              onChange={e => setCustomUnit(e.target.value)}
-              className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[16px]"
-            />
-          )}
-
-          <button
-            type="button"
-            onClick={saveProfile}
-            className="rr-btn is-solid is-block mt-4" style={{ minHeight: 48 }}
-          >
-            保存する
-          </button>
+        <p className="f-h" style={{ marginTop: 32 }}>パスワード変更</p>
+        <div className="f-group">
+          <div className="f-row"><input aria-label="現在のパスワード" type="password" autoComplete="current-password" placeholder="現在のパスワード" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} style={{ flex: 1, textAlign: 'left' }} /></div>
+          <div className="f-row"><input aria-label="新しいパスワード" type="password" autoComplete="new-password" placeholder="新しいパスワード" value={newPassword} onChange={e => setNewPassword(e.target.value)} style={{ flex: 1, textAlign: 'left' }} /></div>
+          <div className="f-row"><input aria-label="新しいパスワード(確認)" type="password" autoComplete="new-password" placeholder="新しいパスワード（確認）" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} style={{ flex: 1, textAlign: 'left' }} /></div>
+          <button type="button" onClick={changePassword} className="f-row is-main is-center">パスワードを変更</button>
         </div>
-
-        <div className="mt-4 section-card">
-          <p className="text-[14px] font-semibold text-label">パスワード変更</p>
-          <input aria-label="現在のパスワード"
-            type="password"
-            placeholder="現在のパスワード"
-            value={currentPassword}
-            onChange={e => setCurrentPassword(e.target.value)}
-            className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
-          />
-          <input aria-label="新しいパスワード"
-            type="password"
-            placeholder="新しいパスワード"
-            value={newPassword}
-            onChange={e => setNewPassword(e.target.value)}
-            className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
-          />
-          <input aria-label="新しいパスワード(確認)"
-            type="password"
-            placeholder="新しいパスワード（確認）"
-            value={confirmPassword}
-            onChange={e => setConfirmPassword(e.target.value)}
-            className="mt-4 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[14px]"
-          />
-          <button
-            type="button"
-            onClick={changePassword}
-            className="rr-btn is-gold is-block mt-4" style={{ minHeight: 48 }}
-          >
-            パスワードを変更
-          </button>
-        </div>
-
-        {error && <p className="mt-4 text-center text-[13px] text-[#C62828]">{error}</p>}
-        {success && <p className="mt-4 text-center text-[13px] text-[#1E7B34]">{success}</p>}
       </div>
     </main>
   )

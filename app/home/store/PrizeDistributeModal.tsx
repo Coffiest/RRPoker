@@ -1,11 +1,10 @@
 "use client"
 
-import { FiX } from "react-icons/fi"
-import { RingButton } from "@/components/BackButton"
-import { TriangleAlert } from 'lucide-react'
+import { Check, ChevronsUpDown, Gift, Plus } from "lucide-react"
+import AppleSheet from "@/components/AppleSheet"
+import ConfirmDialog from "@/components/ConfirmDialog"
 import PlayerAvatar from "@/components/PlayerAvatar"
 import Loader from "@/components/Loader"
-import { useDragToClose } from "@/lib/useDragToClose"
 import { useEffect, useMemo, useState } from "react"
 import {
   collection,
@@ -28,6 +27,8 @@ type Props = {
   chipUnit?: string
   chipUnitBefore?: boolean
   onClose: () => void
+  /** 全画面のタイマーの上に出すときは大きくする */
+  zIndex?: number
 }
 
 type Participant = {
@@ -51,9 +52,7 @@ function fmtChip(amount: number, unit?: string, before?: boolean): string {
   return before ? `${unit}${amount.toLocaleString()}` : `${amount.toLocaleString()}${unit}`
 }
 
-export default function PrizeDistributeModal({ tournamentId, storeId, balanceGroupId, chipUnit, chipUnitBefore, onClose }: Props) {
-  // 下から出る画面を指で下に引いて閉じられるように(見た目は元のまま)
-  const sheetDrag = useDragToClose(() => void (async () => { await saveDraft(); onClose() })())
+export default function PrizeDistributeModal({ tournamentId, storeId, balanceGroupId, chipUnit, chipUnitBefore, onClose, zIndex = 400 }: Props) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [confirmOpen, setConfirmOpen] = useState(false)
@@ -442,41 +441,29 @@ for (const p of payouts) {
     setSubmitting(false)
   }
 
-  return (
-    <div
-      style={{ position: 'fixed', inset: 0, zIndex: 400, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', background: 'rgba(0,0,0,0.28)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)' }}
-    >
-      <div ref={sheetDrag} style={{ width: '100%', maxWidth: 480, background: 'var(--paper)', borderRadius: '34px 34px 0 0', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.06), 0 28px 68px rgba(0,0,0,0.16)', maxHeight: '92vh', display: 'flex', flexDirection: 'column', paddingBottom: 'max(8px, env(safe-area-inset-bottom, 8px))' }}>
-
-        {/* ドラッグハンドル */}
-        <div className="a-grabber" />
-
-        {/* ヘッダー */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 16px 8px', flexShrink: 0, borderBottom: '1px solid #F6F1DE' }}>
-          <RingButton label="閉じる" onClick={onClose} icon={<FiX />} />
-          <span style={{ fontSize: 17, fontWeight: 700, color: '#1C1C1E' }}>Pay Out</span>
-          <button className="rr-ok" aria-label="確定"
-            onClick={async () => { await saveDraft(); onClose() }}
-            style={{ width: 44, height: 44, borderRadius: '50%', background: '#1E7B34', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 18, color: '#fff', lineHeight: 1 }}
-          >✓</button>
-        </div>
-
-        {/* スクロール可能ボディ */}
-        <div style={{ overflowY: 'auto', flex: 1, padding: '8px 8px 8px' }}>
+  return (<>
+      <AppleSheet open locked={submitting}
+        // × はそのまま閉じる。外側を押す・引き下げるは、書きかけを残してから閉じる
+        onClose={why => { if (why === 'button' || loading) onClose(); else void (async () => { await saveDraft(); onClose() })() }} zIndex={zIndex} maxWidth={480} maxHeightVh={94} title="Pay Out"
+        confirm={{ onClick: async () => { await saveDraft(); onClose() } }}
+        footer={<>
+          <ChipDisclaimer className="text-center" />
+          <button className="a-cap is-main" type="button" disabled={submitting}
+            onClick={() => { const v = validate(); if (v) { setError(v); return } setConfirmOpen(true) }}>Pay Out</button>
+        </>}>
           {loading ? (
             <div style={{ display: "flex", justifyContent: "center", padding: "48px 0" }}><Loader /></div>
           ) : (
             <>
-              {/* Prize Pool カード */}
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, borderBottom: '1px solid var(--hairline)', padding: '8px 8px 16px', marginBottom: 8 }}>
-                <p className="tech-label" style={{ fontSize: 10, color: 'var(--accent-ink)' }}>Prize Pool</p>
-                <p className="tech-num" style={{ fontSize: 20, fontWeight: 800, color: '#1C1C1E', letterSpacing: '-0.5px', lineHeight: 1 }}>{fmtChip(totalPrize, chipUnit, chipUnitBefore)}</p>
+              <div style={{ padding: '0 4px 20px', textAlign: 'center' }}>
+                <p className="tech-label" style={{ fontSize: 11, color: 'var(--label3)' }}>Prize Pool</p>
+                <p className="tech-num" style={{ fontSize: 38, fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.2, color: 'var(--label)' }}>{fmtChip(totalPrize, chipUnit, chipUnitBefore)}</p>
               </div>
 
               {/* 順位行(1 行に順位・入賞者・金額・景品の切り替え。2026-11-09) */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 8 }}>
+              <div className="f-group">
                 {rows.map((r, idx) => (
-                  <div key={idx} style={{ background: '#F6F1DE', borderRadius: 12, padding: '8px 8px 8px 8px' }}>
+                  <div key={idx} style={{ padding: '4px 4px 4px 12px', borderTop: idx ? '1px solid var(--hairline)' : 'none' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <span className={`k-rank is-${r.rank}`}>{r.rank}</span>
                       <PlayerPicker
@@ -491,13 +478,13 @@ for (const p of payouts) {
                         value={r.amount}
                         onChange={e => setRows(prev => prev.map((x, i) => i === idx ? { ...x, amount: e.target.value } : x))}
                         placeholder="金額" inputMode="numeric" aria-label={`${r.rank}位の金額`}
-                        style={{ width: 88, height: 44, padding: '0 8px', fontSize: 14, color: '#1C1C1E', boxSizing: 'border-box', flexShrink: 0 }}
+                        className="tech-num" style={{ width: 92, flexShrink: 0, textAlign: 'right', fontWeight: 600 }}
                       />
                       <button
                         onClick={() => setRows(prev => prev.map((x, i) => i === idx ? { ...x, showText: !x.showText } : x))}
                         aria-label="景品・メモを書く" aria-pressed={r.showText}
-                        style={{ width: 36, height: 44, borderRadius: 10, border: 'none', background: r.showText ? 'rgba(242, 169, 0,0.15)' : '#fff', color: r.showText ? 'var(--accent-ink)' : 'var(--label3)', fontSize: 18, fontWeight: 700, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                      >＋</button>
+                        className="a-round" style={{ color: r.showText ? 'var(--accent-ink)' : 'var(--label3)' }}
+                      ><Gift size={18} strokeWidth={2} aria-hidden style={{ margin: 'auto' }} /></button>
                     </div>
                     {pickerRow === idx && (
                       <PlayerPickerList participants={participants} taken={rows.filter((_, i) => i !== idx).map(x => x.playerId).filter(Boolean)} value={r.playerId}
@@ -508,7 +495,7 @@ for (const p of payouts) {
                         value={r.text}
                         onChange={e => setRows(prev => prev.map((x, i) => i === idx ? { ...x, text: e.target.value } : x))}
                         placeholder="景品・メモ"
-                        style={{ width: '100%', height: 34, marginTop: 8, padding: '0 16px', fontSize: 13, color: '#1C1C1E', boxSizing: 'border-box' }}
+                        aria-label={`${r.rank}位の景品・メモ`} style={{ width: '100%', borderTop: '1px solid var(--hairline)' }}
                       />
                     )}
                   </div>
@@ -516,63 +503,24 @@ for (const p of payouts) {
               </div>
 
               {/* 追加ボタン */}
-              <button className="rr-btn is-gold is-block is-sm" style={{ marginBottom: 8 }}
-                type="button"
-                onClick={addRow}
-                disabled={submitting}
-              >＋ 入賞者を追加</button>
+              <div className="f-group" style={{ marginTop: 8 }}>
+                <button type="button" className="f-row is-main is-center" onClick={addRow} disabled={submitting}><Plus size={18} strokeWidth={2.2} aria-hidden />入賞者を追加</button>
+              </div>
 
-              {/* コメント */}
-              <textarea
-                value={comment}
-                onChange={e => setComment(e.target.value)}
-                placeholder="コメント（タイマー画面に表示）"
-                rows={2}
-                style={{ width: '100%', borderRadius: 14, border: '1.5px solid #E6E0C8', background: '#F6F1DE', padding: '16px 16px', fontSize: 14, color: '#1C1C1E', resize: 'none', outline: 'none', boxSizing: 'border-box', marginBottom: 4 }}
-              />
+              <p className="f-h">コメント</p>
+              <div className="f-group">
+                <div className="f-row is-stack" style={{ padding: '4px 16px' }}>
+                  <textarea value={comment} onChange={e => setComment(e.target.value)} aria-label="コメント" placeholder="タイマー画面に表示" rows={2} style={{ resize: 'none' }} />
+                </div>
+              </div>
 
-              {error && <p style={{ color: '#FF3B30', fontSize: 13, marginTop: 8, textAlign: 'center' }}>{error}</p>}
+              {error && <p role="alert" style={{ color: '#C62828', fontSize: 13, fontWeight: 600, marginTop: 16, textAlign: 'center' }}>{error}</p>}
             </>
           )}
-        </div>
-
-        {/* フッター: Pay Out ボタン */}
-        <div style={{ padding: '16px 16px', paddingBottom: 'max(20px, env(safe-area-inset-bottom, 20px))', borderTop: '1px solid #F6F1DE', flexShrink: 0 }}>
-          <ChipDisclaimer className="pb-2" />
-          <button className="rr-btn is-solid is-block" style={{ minHeight: 52, fontSize: 14 }}
-            type="button"
-            onClick={() => { const v = validate(); if (v) { setError(v); return } setConfirmOpen(true) }}
-            disabled={submitting}
-          >Pay Out</button>
-        </div>
-      </div>
-
-      {/* 確認ダイアログ */}
-      {confirmOpen && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 450, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.5)', padding: '0 24px' }}>
-          <div style={{ width: '100%', maxWidth: 320, background: 'var(--paper)', borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.25)' }}>
-            <div style={{ padding: '32px 24px 16px', textAlign: 'center' }}>
-              <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(255,59,48,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 26 }}><TriangleAlert size={26} strokeWidth={2} color="#C62828" aria-hidden /></div>
-              <p style={{ fontSize: 16, fontWeight: 700, color: '#1C1C1E', marginBottom: 8 }}>プライズを配布しますか？</p>
-              <p style={{ fontSize: 13, color: 'var(--label3)', lineHeight: 1.6 }}>この操作は取り消せません</p>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: '0 16px 24px' }}>
-              <button className="rr-btn is-mute" style={{ minHeight: 48 }}
-                type="button"
-                onClick={() => setConfirmOpen(false)}
-                disabled={submitting}
-              >キャンセル</button>
-              <button className="rr-btn is-danger-solid" style={{ minHeight: 48 }}
-                type="button"
-                onClick={async () => { setConfirmOpen(false); await submitFinish() }}
-                disabled={submitting}
-              >{submitting ? '実行中…' : '実行'}</button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  )
+      </AppleSheet>
+      <ConfirmDialog zIndex={zIndex + 2000} onClose={() => setConfirmOpen(false)} request={confirmOpen
+        ? { title: 'プライズを配布しますか？', message: 'この操作は取り消せません', action: '実行', destructive: true, run: submitFinish } : null} />
+  </>)
 }
 
 /** 入賞者の欄(押すと下に検索付きの一覧が開く。別の画面は重ねない) */
@@ -582,13 +530,13 @@ function PlayerPicker({ participants, value, open, onOpen }: {
   const sel = participants.find(p => p.id === value)
   return (
     <button type="button" onClick={onOpen} aria-expanded={open}
-      style={{ flex: 1, minWidth: 0, height: 36, display: 'flex', alignItems: 'center', gap: 8, padding: '0 8px', borderRadius: 10, border: 'none', background: '#fff', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}>
-      {sel && <PlayerAvatar src={sel.iconUrl} size={20} />}
-      <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: sel ? 700 : 500, color: sel ? '#1C1C1E' : 'var(--label2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      style={{ flex: 1, minWidth: 0, minHeight: 44, display: 'flex', alignItems: 'center', gap: 8, padding: 0, border: 'none', background: 'none', cursor: 'pointer', font: 'inherit', textAlign: 'left' }}>
+      {sel && <PlayerAvatar src={sel.iconUrl} size={26} />}
+      <span style={{ minWidth: 0, fontSize: 14, fontWeight: sel ? 700 : 500, color: sel ? '#1C1C1E' : 'var(--label2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {sel ? sel.name : value ? '(対象外のプレイヤー)' : 'プレイヤーを選択'}
       </span>
       {sel?.isTemp && <span className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)' }}>TEMP</span>}
-      <span aria-hidden style={{ fontSize: 10, color: 'var(--label2)' }}>{open ? '▲' : '▼'}</span>
+      <ChevronsUpDown size={14} aria-hidden className="f-chev" />
     </button>
   )
 }
@@ -600,24 +548,21 @@ function PlayerPickerList({ participants, taken, value, onPick }: {
   const kw = q.trim().toLowerCase()
   const list = participants.filter(p => !kw || (p.name ?? '').toLowerCase().includes(kw))
   return (
-    <div style={{ marginTop: 8, background: '#fff', borderRadius: 10, padding: 8 }}>
-      <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="プレイヤー検索"
-        style={{ width: '100%', height: 34, padding: '0 16px', fontSize: 13, color: '#1C1C1E', boxSizing: 'border-box', marginBottom: 8 }} />
-      <div style={{ maxHeight: 220, overflowY: 'auto' }}>
-        {value && (
-          <button type="button" onClick={() => onPick('')}
-            style={{ width: '100%', minHeight: 36, padding: '0 8px', border: 'none', background: 'none', textAlign: 'left', fontSize: 12, color: '#C62828', cursor: 'pointer', fontFamily: 'inherit' }}>選択を外す</button>
-        )}
-        {list.length === 0 && <p className="rr-empty" style={{ fontSize: 12, color: 'var(--label2)', padding: '8px' }}>エントリーしたプレイヤーが見つかりません</p>}
+    <div style={{ borderTop: '1px solid var(--hairline)', marginRight: 8 }}>
+      <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="プレイヤー検索" aria-label="プレイヤー検索" style={{ width: '100%' }} />
+      <div style={{ maxHeight: 264, overflowY: 'auto', margin: '0 -12px' }}>
+        {value && <button type="button" className="f-row is-red" style={{ minHeight: 44, fontSize: 14 }} onClick={() => onPick('')}>選択を外す</button>}
+        {list.length === 0 && <p className="f-empty" style={{ padding: '24px 16px' }}>エントリーしたプレイヤーが見つかりません</p>}
         {list.map(p => {
           const used = taken.includes(p.id)
           return (
-            <button key={p.id} type="button" disabled={used} onClick={() => onPick(p.id)}
-              style={{ width: '100%', minHeight: 36, display: 'flex', alignItems: 'center', gap: 8, padding: '0 8px', border: 'none', borderRadius: 8, background: p.id === value ? 'rgba(242, 169, 0,0.12)' : 'none', textAlign: 'left', cursor: used ? 'default' : 'pointer', fontFamily: 'inherit', opacity: used ? 0.45 : 1 }}>
-              <PlayerAvatar src={p.iconUrl} size={22} />
-              <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: '#1C1C1E', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
+            <button key={p.id} type="button" disabled={used} onClick={() => onPick(p.id)} className="f-row" aria-pressed={p.id === value}
+              style={{ minHeight: 44, fontSize: 14, opacity: used ? 0.45 : 1 }}>
+              <PlayerAvatar src={p.iconUrl} size={26} />
+              <span className="f-l" style={{ fontWeight: p.id === value ? 700 : 400 }}>{p.name}</span>
               {p.isTemp && <span className="tech-label" style={{ fontSize: 9, color: 'var(--accent-ink)' }}>TEMP</span>}
-              {used && <span style={{ fontSize: 10, color: 'var(--label2)' }}>選択済み</span>}
+              {used && <span className="f-v" style={{ fontSize: 12 }}>選択済み</span>}
+              {p.id === value && <Check size={17} strokeWidth={2.4} color="var(--accent-ink)" aria-hidden />}
             </button>
           )
         })}

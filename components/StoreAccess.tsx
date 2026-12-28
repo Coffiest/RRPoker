@@ -5,22 +5,13 @@
 // - ManageAccessSheet: 店舗オーナーが「権限を管理」。付いている人の一覧・外す・プレイヤーIDで付ける
 // - StoreChooserSheet: 権限のある店舗が複数あるとき、どの店舗の画面を開くか選ぶ
 
+import { ChevronRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { collection, doc, getDoc, getDocs, onSnapshot, query, where } from 'firebase/firestore'
 import { db } from '@/lib/firebase'
 import AppleSheet from '@/components/AppleSheet'
 import ConfirmDialog, { type ConfirmRequest } from '@/components/ConfirmDialog'
 import { addManager, grantByStoreLogin, removeManager, type ManagedStore } from '@/lib/storeAccess'
-
-const input: React.CSSProperties = {
-  width: '100%', height: 44, borderRadius: 12, border: '1px solid var(--sep)', padding: '0 16px',
-  fontSize: 14, color: 'var(--label)', background: '#fff', outline: 'none', fontFamily: 'inherit',
-}
-const goldBtn: React.CSSProperties = {
-  width: '100%', minHeight: 48, borderRadius: 999, border: 'none', cursor: 'pointer',
-  background: 'var(--fill-key)', color: '#fff', fontSize: 14, fontWeight: 700, fontFamily: 'inherit',
-}
-const note: React.CSSProperties = { fontSize: 12, color: 'var(--label3)', lineHeight: 1.6 }
 
 export function GrantAccessSheet({ open, onClose, uid }: { open: boolean; onClose: () => void; uid: string | null }) {
   const [email, setEmail] = useState('')
@@ -50,16 +41,16 @@ export function GrantAccessSheet({ open, onClose, uid }: { open: boolean; onClos
 
   return (
     <AppleSheet open={open} onClose={onClose} zIndex={1300}
-      title={<span className="tech-label" style={{ fontSize: 11, color: 'var(--label)', letterSpacing: '0.14em' }}>権限を追加</span>}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 24 }}>
-        <p style={note}>店舗のアカウントで一度だけログインすると、その店舗の画面をこのアカウントから使えるようになる。パスワードは保存しない。</p>
-        <input style={input} type="email" autoComplete="off" placeholder="店舗のメールアドレス" value={email} onChange={e => setEmail(e.target.value)} />
-        <input style={input} type="password" autoComplete="off" placeholder="店舗のパスワード" value={password} onChange={e => setPassword(e.target.value)} />
-        <button type="button" className="gl-press" style={{ ...goldBtn, opacity: busy || !email || !password ? 0.6 : 1 }} disabled={busy || !email || !password} onClick={submit}>
-          {busy ? '確認中…' : 'ログインして権限を追加'}
-        </button>
-        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? 'var(--accent-ink)' : '#C62828', textAlign: 'center' }}>{msg.text}</p>}
+      title="権限を追加">
+      <div className="f-group">
+        <div className="f-row"><input className="f-l" style={{ textAlign: 'left' }} type="email" autoComplete="off" aria-label="店舗のメールアドレス" placeholder="店舗のメールアドレス" value={email} onChange={e => setEmail(e.target.value)} /></div>
+        <div className="f-row"><input className="f-l" style={{ textAlign: 'left' }} type="password" autoComplete="off" aria-label="店舗のパスワード" placeholder="店舗のパスワード" value={password} onChange={e => setPassword(e.target.value)} /></div>
       </div>
+      <p className="f-note">店舗のアカウントで一度だけログインすると、その店舗の画面をこのアカウントから使えるようになる。パスワードは保存しない。</p>
+      <button type="button" className="a-cap is-main" style={{ width: '100%', marginTop: 24 }} disabled={busy || !email || !password} onClick={submit}>
+        {busy ? '確認中…' : 'ログインして権限を追加'}
+      </button>
+      {msg && <Note msg={msg} />}
     </AppleSheet>
   )
 }
@@ -99,33 +90,29 @@ export function ManageAccessSheet({ open, onClose, storeId }: { open: boolean; o
 
   return (
     <AppleSheet open={open} onClose={onClose} zIndex={1300}
-      title={<span className="tech-label" style={{ fontSize: 11, color: 'var(--label)', letterSpacing: '0.14em' }}>権限を管理</span>}>
+      title="権限を管理">
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 24 }}>
-        <p style={note}>権限を付けたプレイヤーは、この店舗の画面をオーナーと同じように使える。権限の付け外し・店舗の削除・解約はオーナーだけ。</p>
-        {members.length === 0 && <p style={{ ...note, textAlign: 'center', padding: '8px 0' }}>権限を付けた人はいない</p>}
+      <div className="f-group">
+        {members.length === 0 && <p className="f-empty">権限を付けた人はいない</p>}
         {members.map(m => (
-          <div key={m.uid} style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 52, padding: '0 4px 0 16px', borderRadius: 12, background: 'var(--fill)' }}>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.name}</p>
-              {m.playerId && <p className="con-mono" style={{ fontSize: 11, color: 'var(--label3)' }}>ID {m.playerId}</p>}
-            </div>
-            <button type="button" className="gl-press" onClick={() => setConfirm({
+          <div key={m.uid} className="f-row" style={{ paddingRight: 4 }}>
+            <span className="f-l">{m.name}{m.playerId && <small className="tech-num">ID {m.playerId}</small>}</span>
+            <button type="button" className="a-txt" style={{ color: '#C62828' }} onClick={() => setConfirm({
               title: '権限を外す', message: `${m.name} の権限を外しますか?`, action: '外す', destructive: true,
               run: async () => { if (storeId) await removeManager(storeId, m.uid) },
-            })} style={{ minHeight: 44, padding: '0 16px', border: 'none', background: 'none', color: '#C62828', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
-              外す
-            </button>
+            })}>外す</button>
           </div>
         ))}
-        <p className="tech-label" style={{ fontSize: 10, color: 'var(--label2)', marginTop: 8 }}>プレイヤーIDで権限を付ける</p>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <input style={{ ...input, flex: 1 }} placeholder="プレイヤーID" value={pid} onChange={e => setPid(e.target.value)} />
-          <button type="button" className="gl-press" onClick={add} disabled={!pid.trim()}
-            style={{ ...goldBtn, width: 88, opacity: pid.trim() ? 1 : 0.6 }}>付ける</button>
-        </div>
-        {msg && <p style={{ fontSize: 13, fontWeight: 600, color: msg.ok ? 'var(--accent-ink)' : '#C62828', textAlign: 'center' }}>{msg.text}</p>}
       </div>
+      <p className="f-note">権限を付けたプレイヤーは、この店舗の画面をオーナーと同じように使える。権限の付け外し・店舗の削除・解約はオーナーだけ。</p>
+      <p className="f-h">プレイヤーIDで権限を付ける</p>
+      <div className="f-group">
+        <div className="f-row" style={{ paddingRight: 4 }}>
+          <input className="f-l" style={{ textAlign: 'left' }} aria-label="プレイヤーID" placeholder="プレイヤーID" value={pid} onChange={e => setPid(e.target.value)} />
+          <button type="button" className="a-txt" onClick={add} disabled={!pid.trim()}>付ける</button>
+        </div>
+      </div>
+      {msg && <Note msg={msg} />}
     </AppleSheet>
   )
 }
@@ -133,18 +120,23 @@ export function ManageAccessSheet({ open, onClose, storeId }: { open: boolean; o
 export function StoreChooserSheet({ open, onClose, stores, onPick }: { open: boolean; onClose: () => void; stores: ManagedStore[]; onPick: (id: string) => void }) {
   return (
     <AppleSheet open={open} onClose={onClose} zIndex={1300}
-      title={<span className="tech-label" style={{ fontSize: 11, color: 'var(--label)', letterSpacing: '0.14em' }}>店舗の画面を開く</span>}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 24 }}>
+      title="店舗の画面を開く">
+      <div className="f-group">
         {stores.map(s => (
-          <button key={s.id} type="button" className="gl-press" onClick={() => onPick(s.id)}
-            style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 56, padding: '0 16px', borderRadius: 12, border: '1px solid var(--sep)', background: '#fff', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}>
+          <button key={s.id} type="button" className="f-row has-ico" onClick={() => onPick(s.id)}>
             <span style={{ width: 36, height: 36, borderRadius: '50%', overflow: 'hidden', background: 'var(--fill)', flexShrink: 0 }}>
               {s.iconUrl && <img src={s.iconUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
             </span>
-            <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--label)' }}>{s.name}</span>
+            <span className="f-l">{s.name}</span>
+            <ChevronRight size={17} className="f-chev" aria-hidden />
           </button>
         ))}
       </div>
     </AppleSheet>
   )
+}
+
+/** 追加・失敗の知らせ */
+function Note({ msg }: { msg: { ok: boolean; text: string } }) {
+  return <p role={msg.ok ? 'status' : 'alert'} style={{ marginTop: 16, textAlign: 'center', fontSize: 14, fontWeight: 600, color: msg.ok ? '#1E7B34' : '#C62828' }}>{msg.text}</p>
 }

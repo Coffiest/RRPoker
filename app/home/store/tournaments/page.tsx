@@ -1,6 +1,5 @@
 "use client"
-import { AwardIcon, CalendarIcon, CameraIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, CoffeeIcon, CopyIcon, CopyPlusIcon, PencilIcon, PlayIcon, PlusIcon, RepeatIcon, SearchIcon, Trash2Icon, TrophyIcon, XIcon, ZapIcon } from 'lucide-react'
-import BackButton, { RingButton } from "@/components/BackButton"
+import { AwardIcon, CalendarIcon, CameraIcon, CheckIcon,  ChevronRightIcon, CoffeeIcon, CopyIcon, CopyPlusIcon, PencilIcon, PlayIcon, PlusIcon, RepeatIcon, SearchIcon, Trash2Icon, TrophyIcon, XIcon, ZapIcon } from 'lucide-react'
 import { AddIcon } from "@/components/AddButton"
 
 import { useEffect, useRef, useState } from "react"
@@ -523,9 +522,7 @@ export default function TournamentsPage() {
         .no-spin::-webkit-inner-spin-button, .no-spin::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         .no-spin { -moz-appearance: textfield; }
         .tp-input:focus { box-shadow: inset 0 0 0 2px var(--gold); background: #fff; }
-        .tp-live { animation: tpLive 2s ease-in-out 3; }
-        @keyframes tpLive { 0%,100% { opacity: 1 } 50% { opacity: .4 } }
-        @media (prefers-reduced-motion: reduce) { .tp-live { animation: none } .tp-press:active { transform: none } }
+        @media (prefers-reduced-motion: reduce) { .tp-press:active { transform: none } }
       `}</style>
 
       <HomeHeader homePath="/home/store" myPagePath="/home/store/mypage" variant="store" />
@@ -539,10 +536,10 @@ export default function TournamentsPage() {
             <h1 className="font-display term-prompt tech-caret tx-paper" style={{ display: 'inline-block', maxWidth: '100%', fontSize: 'clamp(19px, 6vw, 24px)', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.2, margin: 0, padding: '12px 16px', borderRadius: 12, color: 'var(--label)' }}>cd tournaments</h1>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: 16 }}>
-            <button type="button" onClick={openCreate} className="tp-press" style={{ ...btn.primary, flex: '1 0 auto', padding: '0 16px' }}>
+            <button type="button" onClick={openCreate} className="a-cap is-main" style={{ flex: '1 0 auto', padding: '0 16px' }}>
               <PlusIcon size={20} strokeWidth={2.5} /> トーナメントを作成
             </button>
-            <button type="button" onClick={() => { resetBlindEditor(); setIsBlindModalOpen(true) }} className="tp-press" style={{ ...btn.secondary, flex: '1 0 auto', padding: '0 16px' }}>
+            <button type="button" onClick={() => { resetBlindEditor(); setIsBlindModalOpen(true) }} className="a-cap" style={{ flex: '1 0 auto', padding: '0 16px' }}>
               <ZapIcon size={18} /> ブラインド
             </button>
           </div>
@@ -587,14 +584,14 @@ export default function TournamentsPage() {
                   </div>
                   {isActive && (
                     <div style={{ display: 'flex', gap: 8, padding: '0 16px 16px' }}>
-                      <button type="button" onClick={() => handleEdit(t)} className="tp-press" style={{ ...btn.secondary, flex: 1 }} aria-label="編集">
+                      <button type="button" onClick={() => handleEdit(t)} className="a-cap" style={{ flex: 1 }} aria-label="編集">
                         <PencilIcon size={18} /> 詳細を編集
                       </button>
                     </div>
                   )}
                   {t.status === "scheduled" && (
                     <div style={{ display: 'flex', gap: 8, padding: '0 16px 16px' }}>
-                      <button type="button" onClick={() => askStartTournament(t)} disabled={!!startingId} className="tp-press" style={{ ...btn.primary, flex: 1, opacity: startingId ? 0.5 : 1 }}>
+                      <button type="button" onClick={() => askStartTournament(t)} disabled={!!startingId} className="a-cap is-main" style={{ flex: 1 }}>
                         <PlayIcon size={20} fill="currentColor" /> {startingId === t.id ? "開始しています…" : "開始する"}
                       </button>
                       <button type="button" onClick={() => handleEdit(t)} className="tp-press" style={btn.icon} aria-label="編集">
@@ -691,7 +688,7 @@ export default function TournamentsPage() {
             {tabTemplates.length > 0 && (
               <>
                 <GroupLabel small>WEEKLY</GroupLabel>
-                <div style={{ ...list, marginBottom: 24 }}>
+                <div className="f-group" style={{ ...list, marginBottom: 24 }}>
                   {tabTemplates.map((t, i) => (
                     <button key={t.id} type="button" onClick={() => handleEdit(t)} className="tp-row" style={{ ...listRow, borderTop: i ? '1px solid var(--sep)' : 'none' }}>
                       <RepeatIcon size={20} style={{ color: 'var(--gold-dk)', flexShrink: 0 }} />
@@ -708,7 +705,7 @@ export default function TournamentsPage() {
             {tabInstances.length > 0 && (
               <>
                 <GroupLabel small>UPCOMING</GroupLabel>
-                <div style={list}>
+                <div className="f-group">
                   {tabInstances.map((t, i) => (
                     <div key={t.id} style={{ ...listRow, cursor: 'default', borderTop: i ? '1px solid var(--sep)' : 'none' }}>
                       <span style={{ flex: 1, minWidth: 0 }}>
@@ -732,18 +729,18 @@ export default function TournamentsPage() {
         maxWidth={560}
         maxHeightVh={92}
         zIndex={200}
-        title={<SheetTitle title={editData ? "トーナメントを編集" : "新しいトーナメント"} onClose={closeModal} />}
+        title={editData ? "トーナメントを編集" : "新しいトーナメント"}
         footer={
           <>
             {formError && <InlineError>{formError}</InlineError>}
-            <button type="button" onClick={handleSave} disabled={saving} className="tp-press" style={{ ...btn.primary, width: '100%', opacity: saving ? 0.6 : 1 }}>
+            <button type="button" onClick={handleSave} disabled={saving} className="a-cap is-main">
               {saving ? "保存しています…" : editData ? "変更を保存" : "作成する"}
             </button>
           </>
         }
       >
         <GroupLabel small>基本情報</GroupLabel>
-        <div style={{ ...list, marginBottom: 24 }}>
+        <div className="f-group" style={{ ...list, marginBottom: 24 }}>
           <FormRow label="名称">
             <input type="text" value={form.name} onChange={e => handleChange('name', e.target.value)} placeholder="例: デイリートーナメント" style={rowInput} enterKeyHint="next" />
           </FormRow>
@@ -762,7 +759,7 @@ export default function TournamentsPage() {
         </div>
 
         <GroupLabel small>参加費とスタック</GroupLabel>
-        <div style={{ ...list, marginBottom: 8 }}>
+        <div className="f-group" style={{ ...list, marginBottom: 8 }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr)', gap: 8, padding: '8px 16px 0', fontSize: 11, color: 'var(--label2)', fontWeight: 600 }}>
             <span />
             <span style={{ textAlign: 'center' }}>参加費{chipUnit ? `(${chipUnit})` : ""}</span>
@@ -783,10 +780,10 @@ export default function TournamentsPage() {
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 11, color: 'var(--label2)', margin: '0 8px 24px' }}>使わない項目は 0 のままにします。</p>
+        <p className="f-note">使わない項目は 0 のままにします。</p>
 
         <GroupLabel small>BLINDS</GroupLabel>
-        <div style={{ ...list, marginBottom: 24 }}>
+        <div className="f-group" style={{ ...list, marginBottom: 24 }}>
           {[{ id: '', name: 'ブラインドなし', levels: [] as any[] }, ...blindPresets].map((p, i) => {
             const sel = blindPresetId === p.id
             const lv = Array.isArray(p.levels) ? p.levels.filter((l: any) => l.type === "level").length : 0
@@ -812,7 +809,7 @@ export default function TournamentsPage() {
               {/* eslint-disable-next-line @next/next/no-img-element -- 選んだ画像のプレビュー */}
               <img src={imagePreview} alt="チラシのプレビュー" style={{ width: '100%', maxHeight: 240, objectFit: 'cover', display: 'block' }} />
               <button type="button" onClick={() => { setImagePreview(null); setImageFile(null); handleChange('flyerUrl', '') }} className="tp-press" aria-label="画像を外す"
-                style={{ position: 'absolute', top: 8, right: 8, ...btn.icon, background: 'rgba(0,0,0,0.55)', color: '#fff' }}>
+                style={{ position: 'absolute', top: 8, right: 8, ...btn.icon, minHeight: 44, width: 44, background: 'rgba(0,0,0,0.55)', color: '#fff' }}>
                 <XIcon size={20} />
               </button>
             </div>
@@ -839,23 +836,16 @@ export default function TournamentsPage() {
         maxWidth={640}
         maxHeightVh={94}
         zIndex={300}
-        title={
-          blindModalView === "list"
-            ? <SheetTitle title="ブラインド" onClose={closeBlindModal} />
-            : <SheetTitle
-                title={editingBlindPresetId ? "ブラインドを編集" : "新しいブラインド"}
-                onBack={backToBlindList}
-                onClose={closeBlindModal}
-                sub={`${blindLevels.filter(l => l.type === "level").length} レベル ・ 合計 ${fmtMinutes(totalMinutes)}`}
-              />
-        }
+        title={blindModalView === "list" ? "ブラインド" : editingBlindPresetId ? "ブラインドを編集" : "新しいブラインド"}
+        subtitle={blindModalView === "list" ? undefined : `${blindLevels.filter(l => l.type === "level").length} レベル ・ 合計 ${fmtMinutes(totalMinutes)}`}
+        onBack={blindModalView === "list" ? undefined : backToBlindList}
         footer={
           blindModalView === "list" ? (
             <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" onClick={openNewBlindPreset} className="tp-press" style={{ ...btn.primary, flex: 1 }}>
+              <button type="button" onClick={openNewBlindPreset} className="a-cap is-main" style={{ flex: 1 }}>
                 <PlusIcon size={20} strokeWidth={2.5} /> 新しく作る
               </button>
-              <button type="button" onClick={() => { setAiView("input"); setAiError(""); setIsAiOpen(true) }} className="rr-pill" style={{ flex: 1 }}>
+              <button type="button" onClick={() => { setAiView("input"); setAiError(""); setIsAiOpen(true) }} className="a-cap" style={{ flex: 1 }}>
                 <ZapIcon size={20} /> 自動で作る
               </button>
             </div>
@@ -863,14 +853,14 @@ export default function TournamentsPage() {
             <>
               {blindError && <InlineError>{blindError}</InlineError>}
               <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-                <button type="button" onClick={addBlindLevel} className="rr-pill" style={{ flex: 1 }}>
+                <button type="button" onClick={addBlindLevel} className="a-cap" style={{ flex: 1 }}>
                   <PlusIcon size={20} /> レベル
                 </button>
-                <button type="button" onClick={addBlindBreak} className="rr-pill" style={{ flex: 1 }}>
+                <button type="button" onClick={addBlindBreak} className="a-cap" style={{ flex: 1 }}>
                   <CoffeeIcon size={20} /> ブレイク
                 </button>
               </div>
-              <button type="button" onClick={saveBlindPreset} disabled={blindSaving} className="tp-press" style={{ ...btn.primary, width: '100%', opacity: blindSaving ? 0.6 : 1 }}>
+              <button type="button" onClick={saveBlindPreset} disabled={blindSaving} className="a-cap is-main">
                 {blindSaving ? "保存しています…" : "保存する"}
               </button>
             </>
@@ -881,7 +871,7 @@ export default function TournamentsPage() {
           blindPresets.length === 0 ? (
             <EmptyCard icon={<ZapIcon size={32} />} title="ブラインドがまだありません" body="「新しく作る」で1から作るか、「自動で作る」でスタックと時間から作れます。" flat />
           ) : (
-            <div style={{ ...list, marginBottom: 16 }}>
+            <div className="f-group" style={{ ...list, marginBottom: 16 }}>
               {blindPresets.map((preset, i) => {
                 const lvs: Level[] = Array.isArray(preset.levels) ? preset.levels : []
                 const lvCount = lvs.filter(l => l.type === "level").length
@@ -889,26 +879,25 @@ export default function TournamentsPage() {
                 const mins = lvs.reduce((s, l) => s + (l.duration ?? 0), 0)
                 return (
                   <div key={preset.id} style={{ display: 'flex', alignItems: 'center', borderTop: i ? '1px solid var(--sep)' : 'none' }}>
-                    <button type="button" onClick={() => openEditBlindPreset(preset)} className="tp-row" style={{ ...listRow, flex: 1 }}>
+                    <button type="button" onClick={() => openEditBlindPreset(preset)} className="tp-row" style={{ ...listRow, flex: 1, minWidth: 0, paddingRight: 4 }}>
                       <span style={{ flex: 1, minWidth: 0 }}>
-                        <span style={{ display: 'block', fontSize: 14, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{preset.name}</span>
+                        <span style={{ display: 'block', fontSize: 15, fontWeight: 600, lineHeight: 1.4, overflowWrap: 'anywhere' }}>{preset.name}</span>
                         <span style={{ display: 'block', fontSize: 11, color: 'var(--label2)', marginTop: 4 }}>
                           {lvCount} レベル ・ ブレイク {brkCount} 回 ・ {fmtMinutes(mins)}
                         </span>
                       </span>
-                      <ChevronRightIcon size={20} style={{ color: 'var(--label3)' }} />
                     </button>
                     {/* テキストでコピー(LINE や SNS に貼る用。オーナー指定) */}
                     <button type="button" onClick={async () => { const ok = await copyText(blindsToText(preset.name ?? '', lvs)); showToast(ok ? 'ブラインドをコピーしました' : 'コピーできませんでした', ok ? 'ok' : 'error') }}
-                      className="tp-press" aria-label={`${preset.name}をテキストでコピー`} style={{ ...btn.icon, background: 'transparent', color: 'var(--label2)' }}>
+                      className="tp-press" aria-label={`${preset.name}をテキストでコピー`} style={{ ...btn.icon, width: 44, background: 'transparent', color: 'var(--label2)' }}>
                       <CopyIcon size={20} />
                     </button>
                     {/* 複製(全く同じブラインドを「名前（1）」で作る。オーナー指定・2026-11-09) */}
                     <button type="button" onClick={() => void duplicatePreset(preset)}
-                      className="tp-press" aria-label={`${preset.name}を複製`} title="複製" style={{ ...btn.icon, background: 'transparent', color: 'var(--label2)' }}>
+                      className="tp-press" aria-label={`${preset.name}を複製`} title="複製" style={{ ...btn.icon, width: 44, background: 'transparent', color: 'var(--label2)' }}>
                       <CopyPlusIcon size={20} />
                     </button>
-                    <button type="button" onClick={() => askDeletePreset(preset)} className="tp-press" aria-label={`${preset.name}を削除`} style={{ ...btn.icon, background: 'transparent', color: '#C62828', marginRight: 8 }}>
+                    <button type="button" onClick={() => askDeletePreset(preset)} className="tp-press" aria-label={`${preset.name}を削除`} style={{ ...btn.icon, width: 44, background: 'transparent', color: '#C62828', marginRight: 8 }}>
                       <Trash2Icon size={20} />
                     </button>
                   </div>
@@ -918,7 +907,7 @@ export default function TournamentsPage() {
           )
         ) : (
           <>
-            <div style={{ ...list, marginBottom: 16 }}>
+            <div className="f-group" style={{ ...list, marginBottom: 16 }}>
               <FormRow label="名前">
                 <input value={blindPresetName} onChange={e => { setBlindError(""); setBlindPresetName(e.target.value) }} placeholder="例: 通常トーナメント" style={rowInput} />
               </FormRow>
@@ -930,7 +919,7 @@ export default function TournamentsPage() {
               </FormRow>
             </div>
 
-            <div style={{ ...list, marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 16px' }}>
+            <div className="f-group" style={{ ...list, marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 16px' }}>
               <span style={{ fontSize: 13, flex: 1 }}>時間を一括変更</span>
               <input type="number" inputMode="numeric" value={bulkDuration} onChange={e => setBulkDuration(e.target.value)} placeholder="20" aria-label="分"
                 className="no-spin tp-input" style={{ ...numInput, width: 64 }} />
@@ -939,7 +928,7 @@ export default function TournamentsPage() {
                 const d = Math.round(Number(bulkDuration))
                 if (!bulkDuration || isNaN(d) || d <= 0) return
                 setLevels(ls => ls.map(l => l.type === "level" ? { ...l, duration: d } : l)); setBulkDuration("")
-              }} disabled={!bulkDuration} className="tp-press" style={{ ...btn.small, opacity: bulkDuration ? 1 : 0.4 }}>
+              }} disabled={!bulkDuration} className="a-txt">
                 適用
               </button>
             </div>
@@ -956,13 +945,13 @@ export default function TournamentsPage() {
         onClose={() => setIsAiOpen(false)}
         maxWidth={560}
         zIndex={400}
-        title={aiView === "input"
-          ? <SheetTitle title="ブラインドを自動で作る" sub="スタックと締切までの時間から、レベルとブレイクを決めます" onClose={() => setIsAiOpen(false)} />
-          : <SheetTitle title="この構成で作りますか？" sub={`${aiPreviewLevels.filter(l => l.type === "level").length} レベル ・ ブレイク ${aiPreviewLevels.filter(l => l.type === "break").length} 回`} onBack={() => setAiView("input")} onClose={() => setIsAiOpen(false)} />}
+        title={aiView === "input" ? "ブラインドを自動で作る" : "この構成で作りますか？"}
+        subtitle={aiView === "input" ? undefined : `${aiPreviewLevels.filter(l => l.type === "level").length} レベル ・ ブレイク ${aiPreviewLevels.filter(l => l.type === "break").length} 回`}
+        onBack={aiView === "input" ? undefined : () => setAiView("input")}
         footer={aiView === "input" ? (
           <>
             {aiError && <InlineError>{aiError}</InlineError>}
-            <button type="button" onClick={runAi} className="tp-press" style={{ ...btn.primary, width: '100%' }}>
+            <button type="button" onClick={runAi} className="a-cap is-main">
               <ZapIcon size={20} /> 構成を作る
             </button>
           </>
@@ -972,14 +961,14 @@ export default function TournamentsPage() {
             setBlindPresetName(name); setBlindLevels(aiPreviewLevels); setEditingBlindPresetId(null)
             blindSnapshot.current = ""   // 未保存として扱う
             setBlindError(""); setBlindModalView("edit"); setIsAiOpen(false); setAiView("input")
-          }} className="tp-press" style={{ ...btn.primary, width: '100%' }}>
+          }} className="a-cap is-main">
             この構成で編集に進む
           </button>
         )}
       >
         {aiView === "input" ? (
           <>
-            <div style={{ ...list, marginBottom: 24 }}>
+            <div className="f-group" style={{ ...list, marginBottom: 24 }}>
               <FormRow label="名前">
                 <input value={aiPresetName} onChange={e => setAiPresetName(e.target.value)} placeholder="例: 3時間締切" style={rowInput} />
               </FormRow>
@@ -993,7 +982,7 @@ export default function TournamentsPage() {
                 </span>
               </FormRow>
             </div>
-            <p style={{ fontSize: 11, color: 'var(--label2)', margin: '0 8px 24px' }}>最後のブレイク(10分)が終わる時刻が締切になるよう調整します。</p>
+            <p className="f-note">スタックと締切までの時間から、レベルとブレイクを決めます。最後のブレイク(10分)が終わる時刻が締切になるよう調整します。</p>
           </>
         ) : (
           <ol style={{ ...list, listStyle: 'none', padding: 0, margin: '0 0 16px' }}>
@@ -1030,11 +1019,11 @@ const card: React.CSSProperties = {
   background: PAPER, borderRadius: 20, overflow: 'hidden',
   boxShadow: '0 0 0 1px var(--hairline), 0 1px 2px rgba(58,50,16,0.05), 0 12px 24px -16px rgba(58,50,16,0.22)',
 }
-const list: React.CSSProperties = { background: PAPER, borderRadius: 16, overflow: 'hidden', boxShadow: '0 0 0 1px var(--hairline)' }
+const list: React.CSSProperties = { background: 'var(--paper)', borderRadius: 18, overflow: 'hidden', boxShadow: '0 0 0 1px var(--hairline)' }
 const listRow: React.CSSProperties = {
-  display: 'flex', alignItems: 'center', gap: 16, width: '100%', minHeight: 56,
+  display: 'flex', alignItems: 'center', gap: 12, width: '100%', minHeight: 52,
   padding: '8px 16px', background: 'transparent', border: 'none', textAlign: 'left',
-  color: 'var(--label)', fontFamily: 'inherit', fontSize: 14, cursor: 'pointer',
+  color: 'var(--label)', fontFamily: 'inherit', fontSize: 15, cursor: 'pointer',
   transition: 'background-color 100ms ease-out',
 }
 const metaItem: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 4 }
@@ -1057,43 +1046,21 @@ const btnBase: React.CSSProperties = {
   fontSize: 14, fontWeight: 600, fontFamily: 'inherit', whiteSpace: 'nowrap',
 }
 const btn = {
-  // 主ボタンは黄色い革の粒に白い文字(CLAUDE.md)
-  primary: { ...btnBase, background: 'var(--fill-key)', color: '#fff' } as React.CSSProperties,
-  secondary: { ...btnBase, background: 'transparent', color: 'var(--label)', boxShadow: 'inset 0 0 0 1px #A8A18A' } as React.CSSProperties,
-  small: { ...btnBase, minHeight: 44, padding: '0 16px', fontSize: 13, background: 'var(--label)', color: '#fff' } as React.CSSProperties,
-  icon: { ...btnBase, width: 48, minHeight: 48, padding: 0, background: 'var(--fill)', color: 'var(--label)', flexShrink: 0 } as React.CSSProperties,
+  icon: { ...btnBase, width: 48, minHeight: 48, padding: 0, borderRadius: 24, background: 'rgba(120, 106, 48, 0.13)', color: 'var(--label)', flexShrink: 0 } as React.CSSProperties,
 }
 
 function GroupLabel({ children, small }: { children: React.ReactNode; small?: boolean }) {
   return (
-    <h2 className={small ? "tech-label term-comment" : "tech-label term-prompt"} style={{ fontSize: small ? 13 : 20, fontWeight: small ? 600 : 700, color: small ? 'var(--label2)' : 'var(--label)', letterSpacing: small ? 0 : '-0.01em', margin: small ? '0 8px 8px' : '0 0 16px' }}>
+    <h2 className={small ? "tech-label term-comment" : "tech-label term-prompt"} style={{ fontSize: small ? 12 : 20, fontWeight: small ? 600 : 700, color: small ? 'var(--label2)' : 'var(--label)', letterSpacing: small ? 0 : '-0.01em', margin: small ? '20px 16px 8px' : '0 0 16px' }}>
       {children}
     </h2>
   )
 }
 
-function SheetTitle({ title, sub, onClose, onBack }: { title: string; sub?: string; onClose: () => void; onBack?: () => void }) {
+function FormRow({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode; last?: boolean }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      {onBack && (
-        <BackButton onClick={onBack} label="Back" style={{ marginLeft: -8 }} />
-      )}
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <p style={{ fontSize: 18, fontWeight: 700, letterSpacing: '-0.01em', margin: 0, lineHeight: 1.27 }}>{title}</p>
-        {sub && <p style={{ fontSize: 11, color: 'var(--label2)', margin: '4px 0 0' }}>{sub}</p>}
-      </div>
-      <RingButton label="閉じる" onClick={onClose} icon={<XIcon />} style={{ marginRight: -8 }} />
-    </div>
-  )
-}
-
-function FormRow({ label, hint, children, last }: { label: string; hint?: string; children: React.ReactNode; last?: boolean }) {
-  return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 56, padding: '4px 16px', borderBottom: last ? 'none' : '1px solid var(--sep)' }}>
-      <span style={{ flexShrink: 0, maxWidth: '55%' }}>
-        <span style={{ display: 'block', fontSize: 14, color: 'var(--label)' }}>{label}</span>
-        {hint && <span style={{ display: 'block', fontSize: 11, color: 'var(--label2)', marginTop: 4 }}>{hint}</span>}
-      </span>
+    <label className="f-row">
+      <span style={{ flexShrink: 0, maxWidth: '76%' }}>{label}{hint && <span className="f-sub">{hint}</span>}</span>
       <span style={{ flex: 1, minWidth: 0, display: 'flex', justifyContent: 'flex-end' }}>{children}</span>
     </label>
   )
@@ -1108,7 +1075,6 @@ function StatusBadge({ status }: { status: string }) {
   const [label, bg, fg] = map[status] ?? [status, '#F6F1DE', 'var(--label2)']
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, padding: '4px 8px', borderRadius: 8, background: bg, color: fg, flexShrink: 0 }}>
-      {status === 'active' && <span className="tp-live" style={{ width: 8, height: 8, borderRadius: 4, background: '#fff' }} />}
       {label}
     </span>
   )
@@ -1131,28 +1097,22 @@ function Stat({ label, value }: { label: string; value: number }) {
   )
 }
 
-function EmptyCard({ icon, title, body, flat }: { icon: React.ReactNode; title: string; body?: string; flat?: boolean }) {
+function EmptyCard({ icon, title, body }: { icon: React.ReactNode; title: string; body?: string; flat?: boolean }) {
   return (
-    <div className="rr-dots" style={{ ...(flat ? {} : card), background: undefined, padding: '32px 24px', textAlign: 'center', marginBottom: 32 }}>
-      <div style={{ color: 'var(--label3)', display: 'flex', justifyContent: 'center', marginBottom: 8 }}>{icon}</div>
-      <p style={{ fontSize: 14, fontWeight: 600, margin: 0 }}>{title}</p>
-      {body && <p style={{ fontSize: 13, color: 'var(--label2)', margin: '8px 0 0' }}>{body}</p>}
+    <div className="rr-dots f-empty" style={{ marginBottom: 32 }}>
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>{icon}</div>
+      <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--label)' }}>{title}</p>
+      {body && <p style={{ marginTop: 4 }}>{body}</p>}
     </div>
   )
 }
 
 function SearchField({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   return (
-    <div style={{ position: 'relative', marginBottom: 16 }}>
-      <SearchIcon size={20} style={{ position: 'absolute', left: 8, top: '50%', transform: 'translateY(-50%)', color: 'var(--label2)', pointerEvents: 'none' }} />
-      <input type="search" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder}
-        style={{ width: '100%', height: 44, borderRadius: 12, border: 'none', background: '#F6F1DE', padding: '0 48px 0 40px', fontSize: 14, color: 'var(--label)', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
-      {value && (
-        <button type="button" onClick={() => onChange("")} aria-label="検索語を消す" className="tp-press"
-          style={{ position: 'absolute', right: 0, top: 0, width: 44, height: 44, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--label2)' }}>
-          <XIcon size={20} />
-        </button>
-      )}
+    <div className="f-search" style={{ marginBottom: 16 }}>
+      <SearchIcon size={18} aria-hidden />
+      <input type="search" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} />
+      {value && <button type="button" className="a-round" onClick={() => onChange("")} aria-label="検索語を消す"><span><XIcon /></span></button>}
     </div>
   )
 }

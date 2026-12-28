@@ -7,6 +7,8 @@ import { auth, db } from '@/lib/firebase'
 import { doc, onSnapshot } from 'firebase/firestore'
 import { FiHome, FiUser } from 'react-icons/fi'
 import { MdQrCode2 } from 'react-icons/md'
+import { NotebookPen, Percent, Plus } from 'lucide-react'
+import Popover from '@/components/Popover'
 import PlayerQRModal from '@/app/components/PlayerQRModal'
 import { hapticTap } from '@/lib/haptics'
 import { EDGE_PADDING, computeNavLayout, indicatorCenterRatio } from '@/lib/navLayout'
@@ -70,6 +72,7 @@ export default function PlayerBottomNav() {
   const [currentStoreId, setCurrentStoreId] = useState<string | null>(null)
   const [isQROpen,  setIsQROpen]  = useState(false)
   const [toolsOpen, setToolsOpen] = useState(false)
+  const [toolsPos, setToolsPos] = useState({ right: 12, bottom: 96 })
 
   // 画面幅から寸法を決める。初期値は設計幅にしておき、マウント後に実寸で置き換える。
   const [viewportWidth, setViewportWidth] = useState(390)
@@ -149,16 +152,18 @@ export default function PlayerBottomNav() {
 
   return (
     <>
-      <style>{`
-        @keyframes toolsItemIn {
-          from { opacity:0; transform:translateY(16px) scale(0.88); }
-          to   { opacity:1; transform:translateY(0) scale(1); }
-        }
-      `}</style>
-
-      {toolsOpen && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 79 }} onClick={() => setToolsOpen(false)} />
-      )}
+      {/* TOOLS のメニュー。ボタンの角から広がる 1 枚の面 */}
+      <Popover open={toolsOpen} onClose={() => setToolsOpen(false)} label="ツール" origin="calc(100% - 28px) bottom" zIndex={90}
+        style={{ right: toolsPos.right, bottom: toolsPos.bottom }}>
+        <div className="a-menu">
+          {TOOLS_ITEMS.map(item => (
+            <button key={item.key} type="button" className="f-row" onClick={() => handleToolItem(item.event)}>
+              <span className="f-l">{item.label}</span>
+              {item.key === 'itm' ? <Percent size={18} strokeWidth={2} aria-hidden /> : <NotebookPen size={18} strokeWidth={2} aria-hidden />}
+            </button>
+          ))}
+        </div>
+      </Popover>
 
       {/*
         画面の下端に貼り付けたまま動かさない。
@@ -247,39 +252,15 @@ export default function PlayerBottomNav() {
 
           {/* ── ツール(正方形、メインピルと高さ一致) ── */}
           <div style={{ position: 'relative', flexShrink: 0 }}>
-            {toolsOpen && (
-              <div style={{
-                position: 'absolute', bottom: '100%', right: 0,
-                paddingBottom: Math.round(8 * L.scale),
-                display: 'flex', flexDirection: 'column', alignItems: 'flex-end',
-                gap: Math.round(8 * L.scale),
-              }}>
-                {TOOLS_ITEMS.map((item, i) => (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onClick={() => handleToolItem(item.event)}
-                    style={{
-                      ...GLASS,
-                      height: Math.round(42 * L.scale),
-                      // 画面の外へ出ないよう、端末幅からも上限をかける。
-                      minWidth: Math.min(Math.round(140 * L.scale), Math.max(120, viewportWidth - 32)),
-                      padding: `0 ${Math.round(16 * L.scale)}px`,
-                      border: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      animation: `toolsItemIn 0.32s cubic-bezier(0.34,1.56,0.64,1) both`,
-                      animationDelay: `${i * 0.06}s`,
-                    }}
-                  >
-                    <span style={{ fontSize: Math.max(10, Math.round(12 * L.scale)), fontWeight: 700, color: '#1C1C1E' }}>{item.label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-
             <button
               type="button"
-              onClick={() => { hapticTap(); setToolsOpen(v => !v) }}
+              onClick={e => {
+                hapticTap()
+                const r = e.currentTarget.getBoundingClientRect()
+                setToolsPos({ right: Math.max(12, document.documentElement.clientWidth - r.right), bottom: window.innerHeight - r.top + 8 })
+                setToolsOpen(v => !v)
+              }}
+              aria-expanded={toolsOpen}
               aria-label="ツール"
               style={{
                 ...GLASS,
@@ -293,9 +274,7 @@ export default function PlayerBottomNav() {
                 transition: 'box-shadow 0.2s ease',
               }}
             >
-              <span style={{ fontSize: Math.max(13, Math.round(16 * L.scale)), fontWeight: toolsOpen ? 300 : 900, color: 'var(--label)', lineHeight: 1 }}>
-                {toolsOpen ? '×' : '+'}
-              </span>
+              <Plus size={Math.max(16, Math.round(19 * L.scale))} strokeWidth={2.4} aria-hidden style={{ transform: toolsOpen ? 'rotate(45deg)' : 'none', transition: 'transform 220ms cubic-bezier(0.32,0.72,0,1)' }} />
               <span style={{ fontSize: Math.max(7, Math.round(8 * L.scale)), fontWeight: 700, color: 'var(--label2)', letterSpacing: '0.06em', lineHeight: 1 }}>TOOLS</span>
             </button>
           </div>

@@ -5,7 +5,7 @@ import HelpButton from "@/components/HelpButton"
 import BackButton from "@/components/BackButton"
 import Loader from "@/components/Loader"
 import { useRouter } from 'next/navigation'
-import { auth, db } from '@/lib/firebase'
+import {  db } from '@/lib/firebase'
 import { watchAuthState } from '@/lib/auth'
 import { doc, setDoc, getDoc } from 'firebase/firestore'
 import AffiliationPicker, { type Affiliation } from '@/components/AffiliationPicker'
@@ -520,7 +520,7 @@ export default function UserProfileOnboardingPage() {
             <div
               className="rr-input-shell flex items-stretch overflow-hidden transition-all"
               style={{
-                height: 48, borderRadius: 16,
+                height: 48, borderRadius: 999,
                 border: `1.5px solid ${idError ? '#f87171' : idStatus === 'available' ? '#34d399' : idStatus === 'unavailable' ? '#f87171' : 'rgba(58,50,16,0.14)'}`,
                 background: idError || idStatus === 'unavailable' ? '#FBE9E4' : idStatus === 'available' ? '#E4F0DC' : '#F6F1DE',
               }}

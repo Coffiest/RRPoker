@@ -32,7 +32,7 @@ export default function ForgotPasswordPage() {
 
 
   return (
-    <main className="min-h-screen px-6">
+    <main className="min-h-screen gutter">
       <div className="mx-auto max-w-sm">
         <div className="pt-[72px] text-center">
           <h1 className="font-display text-[28px] font-semibold leading-tight text-label">
@@ -41,23 +41,11 @@ export default function ForgotPasswordPage() {
           <p className="term-comment mt-2 text-[14px] text-label2">パスワード再設定</p>
         </div>
 
-        <div className="tech-corners mt-8 section-card">
-          <label className="tech-label tech-label-bracket block text-label2">メールアドレス</label>
-          <input aria-label="メールアドレス"
-            type="email"
-            placeholder="name@example.com"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            disabled={isLoading}
-            className="mt-2 h-12 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[16px] text-gray-950 outline-none placeholder:text-gray-500 focus:border-gray-300"
-          />
-
-          <button
-            type="button"
-            onClick={handleResetPassword}
-            disabled={isLoading}
-            className="mt-4 rr-btn is-solid is-block min-h-[48px] shadow-sm transition-transform active:scale-[0.99] disabled:opacity-50"
-          >
+        <div style={{ marginTop: 32 }}>
+          <div className="f-group">
+            <div className="f-row"><input aria-label="メールアドレス" type="email" autoComplete="email" placeholder="name@example.com" value={email} onChange={e => setEmail(e.target.value)} disabled={isLoading} style={{ flex: 1, textAlign: 'left' }} /></div>
+          </div>
+          <button type="button" onClick={handleResetPassword} disabled={isLoading} className="a-cap is-main" style={{ width: '100%', marginTop: 16 }}>
             {isLoading ? "送信中..." : "再設定メールを送信"}
           </button>
 
@@ -73,7 +61,7 @@ export default function ForgotPasswordPage() {
           <button
             type="button"
             onClick={() => router.push("/login")}
-            className="hover:text-gray-700 transition-colors"
+            className="a-txt"
           >
             ログインに戻る
           </button>

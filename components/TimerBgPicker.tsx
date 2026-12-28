@@ -86,8 +86,8 @@ export default function TimerBgPicker({ storeId, tournamentId, value, compact }:
           <Paintbrush size={16} strokeWidth={2} color="var(--accent-ink)" aria-hidden />
         </span>
       </button>
-      <AppleSheet open={open} onClose={() => setOpen(false)} title={<span className="tech-label" style={{ fontSize: 11, color: 'var(--label)', letterSpacing: '0.14em' }}>TIMER BACKGROUND</span>}>
-        <p style={{ fontSize: 12, color: 'var(--label2)', margin: '0 0 16px', lineHeight: 1.6 }}>
+      <AppleSheet open={open} onClose={() => setOpen(false)} title="TIMER BACKGROUND">
+        <p className="f-note" style={{ margin: '0 4px 16px' }}>
           選ぶとすぐタイマー画面(TV・分割・プレイヤーの画面も)に反映されます。
         </p>
         <div style={{ paddingBottom: 24 }}>

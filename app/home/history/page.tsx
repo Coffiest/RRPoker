@@ -139,11 +139,11 @@ export default function HistoryPage() {
       <main className="min-h-screen pb-24">
         <HomeHeader homePath="/home" myPagePath="/home/mypage" />
         <div className="page-w gutter mx-auto pt-[72px] text-center">
-          <p className="rr-empty term-comment text-[14px] text-label2">入店中の店舗がありません</p>
+          <p className="rr-dots f-empty term-comment">入店中の店舗がありません</p>
           <button
             type="button"
             onClick={() => router.replace("/home")}
-            className="mt-6 rr-btn is-solid is-block min-h-[48px]"
+            className="a-cap is-main" style={{ width: "100%" }}
           >
             ホームへ戻る
           </button>
@@ -159,13 +159,13 @@ export default function HistoryPage() {
         <PageHead title="チップ移動履歴" className="term-prompt-arrow" />
 
         {sortedItems.length === 0 ? (
-          <p className="rr-empty term-comment text-center text-[13px] text-label2">履歴がありません</p>
+          <p className="rr-dots f-empty term-comment">履歴がありません</p>
         ) : (
-          <div className="section-card k-rows" style={{ paddingTop: 4, paddingBottom: 4 }}>
+          <div className="f-group">
             {sortedItems.map(item => (
-              <div key={item.id} className="k-row justify-between">
+              <div key={item.id} className="f-row justify-between">
                   <p className={`text-[14px] font-semibold ${getColor(item)}`}>{getLabel(item)}</p>
-                  <p className="tech-num text-[15px] font-bold text-label">{getAmountLabel(item)}</p>
+                  <p className="tech-num text-[17px] font-bold text-label">{getAmountLabel(item)}</p>
                 </div>
             ))}
           </div>

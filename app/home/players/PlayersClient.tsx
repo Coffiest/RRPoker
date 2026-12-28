@@ -67,7 +67,7 @@ export default function Page() {
         myPagePath="/home/mypage"
         menuItems={getCommonMenuItems(router, 'user')}
       />
-      <div className="gutter pc-page mx-auto max-w-sm">
+      <div className="gutter pc-page page-w mx-auto">
         <div className="pt-[56px] text-center">
           <h1 className="text-[22px] font-semibold text-label">入店中プレイヤー</h1>
         </div>

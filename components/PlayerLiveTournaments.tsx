@@ -230,13 +230,13 @@ export default function PlayerLiveTournaments({ storeId }: Props) {
       )}
 
       <AppleSheet open={blindsOf !== null} onClose={() => setBlindsOf(null)} zIndex={1300}
-        title={<span className="tech-label" style={{ fontSize: 11, color: 'var(--label)', letterSpacing: '0.14em' }}>BLINDS · {blindsOf?.name ?? ''}</span>}>
+        title="BLINDS" subtitle={blindsOf?.name}>
         {blindsOf && <BlindList t={blindsOf} />}
       </AppleSheet>
 
       {/* プライズ(ブラインドと同じ下から出る画面。見るだけ) */}
       <AppleSheet open={prizesOf !== null} onClose={() => setPrizesOf(null)} zIndex={1300}
-        title={<span className="tech-label" style={{ fontSize: 11, color: 'var(--label)', letterSpacing: '0.14em' }}>PRIZES · {prizesOf?.name ?? ''}</span>}>
+        title="PRIZES" subtitle={prizesOf?.name}>
         {prizesOf && <PrizeList t={tournaments.find(x => x.id === prizesOf.id) ?? prizesOf} />}
       </AppleSheet>
     </div>
@@ -246,20 +246,18 @@ export default function PlayerLiveTournaments({ storeId }: Props) {
 function BlindList({ t }: { t: LiveTournament }) {
   const levels: TimerLevel[] = t.customBlindLevels ?? []
   if (levels.length === 0) {
-    return <p className="rr-empty" style={{ fontSize: 13, color: 'var(--label3)', textAlign: 'center', padding: '24px 0' }}>ブラインド表がありません</p>
+    return <p className="f-empty">ブラインド表がありません</p>
   }
   const live = computeLiveLevelState(
     t.currentLevelIndex, t.levelStartedAtMs, t.levelStartedRemaining ?? t.timeRemaining, levels, t.timerRunning, getServerNow(),
   ).levelIndex
   let lv = 0
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingBottom: 16 }}>
+    <div className="f-group">
       {/* テキストでコピー(オーナー指定)。見るだけの機能で、大会には何も書き込まない */}
-      <button type="button"
-        onClick={async () => { const ok = await copyText(blindsToText(t.name ?? '', levels)); showToast(ok ? 'ブラインドをコピーしました' : 'コピーできませんでした', ok ? 'ok' : 'error') }}
-        className="gl-press"
-        style={{ alignSelf: 'flex-end', minHeight: 44, padding: '0 16px', marginBottom: 8, borderRadius: 12, border: '1px solid var(--sep)', background: '#fff', display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--stack-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--label)', cursor: 'pointer' }}>
-        <FiCopy size={14} /> COPY TEXT
+      <button type="button" className="f-row is-main"
+        onClick={async () => { const ok = await copyText(blindsToText(t.name ?? '', levels)); showToast(ok ? 'ブラインドをコピーしました' : 'コピーできませんでした', ok ? 'ok' : 'error') }}>
+        <FiCopy size={17} /> COPY TEXT
       </button>
       {levels.map((l, i) => {
         // 自動スタートの「Waiting for start」は表に出さない(lib/waitingLevel.ts)
@@ -268,19 +266,15 @@ function BlindList({ t }: { t: LiveTournament }) {
         if (!isBreak) lv++
         const now = i === live
         return (
-          <div key={i} style={{
-            display: 'flex', alignItems: 'center', gap: 16, minHeight: 40, padding: '0 16px', borderRadius: 10,
-            background: now ? 'rgba(242, 169, 0,0.12)' : isBreak ? 'var(--fill)' : 'transparent',
-            fontFamily: 'var(--stack-mono)', fontSize: 13, color: 'var(--label)',
-          }}>
-            <span style={{ width: 64, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: now ? 'var(--accent-ink)' : 'var(--label2)' }}>
+          <div key={i} className="f-row" aria-current={now || undefined} style={{ minHeight: 46, gap: 16, background: now ? 'rgba(242, 169, 0, 0.16)' : undefined }}>
+            <span className="tech-num" style={{ width: 52, fontSize: 12, fontWeight: 700, color: now ? 'var(--accent-ink)' : 'var(--label2)' }}>
               {isBreak ? 'BREAK' : `LV ${lv}`}
             </span>
             <span style={{ flex: 1, fontWeight: now ? 800 : 600 }} className="tech-num">
               {isBreak ? '' : `${(l.smallBlind ?? 0).toLocaleString()} / ${(l.bigBlind ?? 0).toLocaleString()}`}
               {!isBreak && l.ante ? <span style={{ color: 'var(--label3)', fontWeight: 500 }}>{` (${l.ante.toLocaleString()})`}</span> : null}
             </span>
-            <span style={{ fontSize: 11, color: 'var(--label3)' }}>{l.duration ?? '-'}min</span>
+            <span className="tech-num" style={{ fontSize: 13, color: 'var(--label3)' }}>{l.duration ?? '-'}min</span>
           </div>
         )
       })}
@@ -292,24 +286,24 @@ function BlindList({ t }: { t: LiveTournament }) {
 function PrizeList({ t }: { t: LiveTournament }) {
   const prizes = t.prizes ?? []
   if (prizes.length === 0) {
-    return <p style={{ fontSize: 13, color: 'var(--label2)', textAlign: 'center', padding: '24px 0' }}>プライズはまだ決まっていません</p>
+    return <p className="f-empty">プライズはまだ決まっていません</p>
   }
   const total = prizes.reduce((s, p) => s + p.amount, 0)
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingBottom: 16 }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', padding: '8px 16px', marginBottom: 4, borderBottom: '1px solid var(--hairline)' }}>
-        <span className="tech-label" style={{ fontSize: 10, color: 'var(--accent-ink)' }}>PRIZE POOL</span>
-        <span className="tech-num" style={{ fontSize: 20, fontWeight: 800, color: 'var(--label)' }}>{total.toLocaleString()}</span>
+    <>
+      <div style={{ padding: '0 4px 20px', textAlign: 'center' }}>
+        <p className="tech-label" style={{ fontSize: 11, color: 'var(--label3)' }}>PRIZE POOL</p>
+        <p className="tech-num" style={{ fontSize: 38, fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.2, color: 'var(--label)' }}>{total.toLocaleString()}</p>
       </div>
-      {prizes.map(p => (
-        <div key={p.place} style={{ display: 'flex', alignItems: 'center', gap: 16, minHeight: 44, padding: '8px 16px', borderBottom: '1px solid var(--hairline)' }}>
-          <span className={`k-rank is-${p.place}`}>{p.place}</span>
-          <span style={{ flex: 1, minWidth: 0 }}>
-            {p.amount > 0 && <span className="tech-num" style={{ display: 'block', fontSize: 16, fontWeight: 800, color: 'var(--label)' }}>{p.amount.toLocaleString()}</span>}
-            {p.text && <span style={{ display: 'block', fontSize: 12, color: 'var(--label2)', overflowWrap: 'anywhere' }}>{p.text}</span>}
-          </span>
-        </div>
-      ))}
-    </div>
+      <div className="f-group">
+        {prizes.map(p => (
+          <div key={p.place} className="f-row">
+            <span className={`k-rank is-${p.place}`}>{p.place}</span>
+            <span className="f-l" style={{ overflowWrap: 'anywhere' }}>{p.text || `${p.place}位`}</span>
+            {p.amount > 0 && <span className="tech-num" style={{ fontSize: 17, fontWeight: 700 }}>{p.amount.toLocaleString()}</span>}
+          </div>
+        ))}
+      </div>
+    </>
   )
 }

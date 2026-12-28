@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
+import { ArrowRight, Check } from 'lucide-react'
 
 export interface TutorialStep {
   target: string
@@ -150,80 +151,38 @@ export default function TutorialOverlay({ steps, onDone, onSkip }: Props) {
         {show && (
           <div
             onClick={e => e.stopPropagation()}
+            role="dialog" aria-label={step.title}
+            className="a-dialog"
             style={{
               position: 'absolute',
               left: '50%',
               transform: 'translateX(-50%)',
-              width: 'calc(100% - 48px)',
-              maxWidth: 340,
-              background: 'var(--paper)',
-              borderRadius: 22,
-              padding: '24px 24px 16px',
-              boxShadow: '0 8px 48px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.08)',
+              width: 'calc(100% - 32px)',
+              maxWidth: 360,
+              padding: '20px 12px 12px 20px',
               zIndex: 4,
               animation: 'tut-fade 0.28s cubic-bezier(0.22,1,0.36,1) both',
               ...(tooltipPos ?? {}),
             }}
           >
-            {/* 現在位置を数値でも示す。ドットだけだと残り手数が読み取れない */}
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
-              <span className="tech-label tech-label-bracket" style={{ color: 'var(--label3)' }}>
-                STEP {currentStep + 1} / {steps.length}
-              </span>
+            {/* 現在位置は数値と棒の両方で示す */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12, paddingRight: 8 }}>
+              <div aria-hidden style={{ flex: 1, display: 'flex', gap: 4 }}>
+                {steps.map((_, i) => (
+                  <span key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i <= currentStep ? '#F2A900' : 'rgba(120, 106, 48, 0.2)' }} />
+                ))}
+              </div>
+              <span className="tech-num" style={{ fontSize: 12, color: 'var(--label3)' }}>{currentStep + 1} / {steps.length}</span>
             </div>
 
-            {/* Step dots */}
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 4, marginBottom: 16 }}>
-              {steps.map((_, i) => (
-                <div key={i} style={{
-                  width: i === currentStep ? 20 : 6,
-                  height: 6,
-                  borderRadius: 99,
-                  background: i === currentStep ? '#F2A900' : '#E6E0C8',
-                  transition: 'all 0.25s ease',
-                  flexShrink: 0,
-                }} />
-              ))}
-            </div>
-
-            {/* Title */}
-            <p className="term-prompt-arrow" style={{ fontSize: 16, fontWeight: 700, color: '#1C1C1E', marginBottom: 8, lineHeight: 1.3 }}>
-              {step.title}
-            </p>
-
-            {/* Body */}
-            <p style={{ fontSize: 14, color: '#48484A', lineHeight: 1.65, marginBottom: 16 }}>
-              {step.body}
-            </p>
+            <p style={{ fontSize: 18, fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--label)', marginBottom: 6, lineHeight: 1.35 }}>{step.title}</p>
+            <p style={{ fontSize: 15, color: 'var(--label2)', lineHeight: 1.6, marginBottom: 16, paddingRight: 8 }}>{step.body}</p>
 
             {/* Buttons */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <button
-                type="button"
-                onClick={onSkip}
-                style={{ fontSize: 13, color: 'var(--label3)', background: 'none', border: 'none', cursor: 'pointer', padding: '8px 0', fontFamily: 'inherit', fontWeight: 500 }}
-              >
-                スキップ
-              </button>
-              <button
-                type="button"
-                onClick={advance}
-                style={{
-                  height: 42,
-                  paddingInline: 32,
-                  borderRadius: 99,
-                  background: 'var(--fill-key)',
-                  border: 'none',
-                  cursor: 'pointer',
-                  color: '#fff',
-                  fontSize: 14,
-                  fontWeight: 700,
-                  fontFamily: 'inherit',
-                  boxShadow: '0 3px 14px rgba(0,0,0,0.16)',
-                  letterSpacing: '-0.1px',
-                }}
-              >
-                {isLast ? 'はじめる ✓' : '次へ →'}
+              <button type="button" onClick={onSkip} className="a-txt" style={{ marginLeft: -12, color: 'var(--label3)' }}>スキップ</button>
+              <button type="button" onClick={advance} className="a-cap is-main" style={{ minHeight: 46, padding: '0 22px' }}>
+                {isLast ? <>はじめる<Check size={17} strokeWidth={2.4} aria-hidden /></> : <>次へ<ArrowRight size={17} strokeWidth={2.4} aria-hidden /></>}
               </button>
             </div>
           </div>
