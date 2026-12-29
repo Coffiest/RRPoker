@@ -1705,12 +1705,12 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 /* ════════════════════════════════════════════════════════════════════════
  * 質感(オーナー指定・2026-12-28)。「ただの黄色・ただの白」の面を作らないための素材。
  *
- *   重い SVG フィルターの模様(.face-balance と革の粒)は、画面では計算せず、
+ *   重い SVG フィルターの模様(石目と革の粒)は、画面では計算せず、
  *   scripts/render-textures.cjs で先に描いた画像を敷くだけにしている(電池対策。docs/BATTERY.md)。
  *   色はアプリの 3 色。
  *
  *   模様は「何の面か」の印。1 つの役割に 1 つの模様、1 つの模様に 1 つの役割(オーナー指示・2026-12-28)。
- *     .app-bg       画面の地(アイボリーの革)全画面共通。components/TechBackdrop.tsx だけが使う
+ *     .app-bg       画面の地(アイボリーの石目)全画面共通。components/TechBackdrop.tsx だけが使う
  *     .face-rating  トナメ偏差値(偏差値の山) components/RatingFace.tsx だけが使う
  *     .face-balance 残高・バンクロール(黒曜石)
  *     .face-store   店の看板(透明なガラス)。店名とアイコンを大きく出す面
@@ -1740,14 +1740,9 @@ button:hover > .rr-expand, .rr-expand:hover { background: rgba(197,197,197,0.7) 
 .rating-curve .is-above { fill: rgba(255, 255, 255, 0.24) }
 .face-rating .term-prompt-arrow::before { color: #fff }
 
-/* 画面の地。革の粒に、窓から差す斜めの光の帯を重ねる(ガラスの後ろに「透けて見えるもの」が要る。無地だと透けが分からない)。
-   帯は片側だけくっきりして反対側へ消える光。幅も間隔も向きもばらばらで、くり返さない。方眼・波の柄に戻さない(オーナー指示) */
-.app-bg {
-  background:
-    linear-gradient(118deg, transparent 0 8%, rgba(242, 169, 0, 0.24) 8%, rgba(242, 169, 0, 0) 27%, transparent 27% 41%, rgba(255, 255, 255, 0.9) 41%, rgba(255, 255, 255, 0) 52%, rgba(242, 169, 0, 0.26) 52%, rgba(242, 169, 0, 0.02) 79%, rgba(255, 255, 255, 0.7) 79%, rgba(255, 255, 255, 0) 88%, rgba(242, 169, 0, 0.2) 88%, rgba(242, 169, 0, 0)),
-    linear-gradient(64deg, transparent 0 33%, rgba(242, 169, 0, 0.13) 33%, rgba(242, 169, 0, 0) 58%, transparent 58% 70%, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0) 92%),
-    url(/textures/grain-ivory.webp) 0 0 / 128px 128px #FBF5DC;
-}
+/* 画面の地。オーナー支給の stale-emu-55(クレジットは上)を、形はそのままで色だけアイボリーと黄色にしたもの。
+   自作の柄・光・グラデーションを足さない(オーナー指示 2026-12-29)。変えるときは支給された素材の中から選ぶ */
+.app-bg { background: url(/textures/stone-ivory.webp) 50% 0 / cover #FBF1CD }
 
 /* ぼかせない端末では、半透明だと後ろの文字が重なって読めないので、浮く面だけ不透明にする */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
