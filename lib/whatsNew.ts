@@ -22,6 +22,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: '2026-12-29-clear',
+    date: '2026-12-29',
+    audience: 'all',
+    title: 'ガラスがもっと透けるように',
+    items: [
+      {
+        title: '後ろがはっきり透けます',
+        body: '下のメニュー・カード・ボタンを薄いガラスにし、背景に光の帯を入れました。',
+      },
+    ],
+  },
+  {
     id: '2026-12-28-glass',
     date: '2026-12-28',
     audience: 'all',

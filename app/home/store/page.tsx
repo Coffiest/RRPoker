@@ -2178,7 +2178,7 @@ export default function StorePage() {
                   </button>
                 )}
                 {playerSearchInput && filteredPlayers.length > 0 && (
-                  <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 20, marginTop: 8, background: 'var(--lg-sheet)', backdropFilter: 'blur(26px) saturate(190%) brightness(1.25)', WebkitBackdropFilter: 'blur(26px) saturate(190%) brightness(1.25)', borderRadius: 22, boxShadow: 'var(--lg-rim), 0 12px 40px -8px rgba(58,50,16,0.38)', overflow: 'hidden' }}>
+                  <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 20, marginTop: 8, background: 'var(--lg-sheet)', backdropFilter: 'blur(14px) contrast(0.6) brightness(1.45) saturate(135%)', WebkitBackdropFilter: 'blur(14px) contrast(0.6) brightness(1.45) saturate(135%)', borderRadius: 22, boxShadow: 'var(--lg-rim), 0 12px 40px -8px rgba(58,50,16,0.38)', overflow: 'hidden' }}>
                     {filteredPlayers.map((p, i) => (
                       <button key={p.id} onClick={() => selectPlayer(p.id)}
                         style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '16px 16px', textAlign: 'left', background: 'none', border: 'none', borderBottom: i < filteredPlayers.length - 1 ? '1px solid var(--sep)' : 'none', cursor: 'pointer', transition: 'background 0.15s ease' }}

@@ -72,7 +72,7 @@ export default function DealerConfirmSheet({
         style={{
           transform: 'rotate(180deg)',
           width: '100%', maxWidth: 340,
-          background: 'var(--lg-sheet)', backdropFilter: 'blur(26px) saturate(190%) brightness(1.25)', WebkitBackdropFilter: 'blur(26px) saturate(190%) brightness(1.25)', borderRadius: 34, overflow: 'hidden',
+          background: 'var(--lg-sheet)', backdropFilter: 'blur(14px) contrast(0.6) brightness(1.45) saturate(135%)', WebkitBackdropFilter: 'blur(14px) contrast(0.6) brightness(1.45) saturate(135%)', borderRadius: 34, overflow: 'hidden',
           boxShadow: '0 18px 50px rgba(0,0,0,0.28)',
         }}
       >
