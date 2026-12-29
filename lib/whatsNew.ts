@@ -22,6 +22,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    id: '2026-12-29-stone',
+    date: '2026-12-29',
+    audience: 'all',
+    title: '背景が石の模様に',
+    items: [
+      {
+        title: '全画面の背景を変えました',
+        body: 'アイボリーと金の石の模様が、ガラスのカード越しに透けて見えます。',
+      },
+    ],
+  },
+  {
     id: '2026-12-29-clear',
     date: '2026-12-29',
     audience: 'all',
@@ -29,7 +41,7 @@ export const RELEASES: Release[] = [
     items: [
       {
         title: '後ろがはっきり透けます',
-        body: '下のメニュー・カード・ボタンを薄いガラスにし、背景に光の帯を入れました。',
+        body: '下のメニュー・カード・ボタンを薄いガラスにしました。',
       },
     ],
   },
